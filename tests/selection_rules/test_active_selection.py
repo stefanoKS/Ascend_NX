@@ -9,7 +9,7 @@ from FreeCAD import Vector
 import Part
 from PySide6.QtCore import QPoint,Qt
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QDialogButtonBox
 
 from core.design import index
 from core.frames import ABS
@@ -141,6 +141,70 @@ class RuleBar(unittest.TestCase):
         self.assertFalse(self.v.intent_preview)
         self.w.cancel()
         self.assertEqual((self.d.state(),self.d.depth),original)
+
+    def choose_face_option(self, key):
+        row = self.w.editor.collector.rows["face"]
+        QTest.mouseClick(row.more, Qt.LeftButton)
+        self.pump()
+        dialog = row.options_dialog
+        self.assertTrue(dialog.isVisible())
+        index = dialog.rule.findData(key)
+        self.assertGreaterEqual(index, 0)
+        dialog.rule.setCurrentIndex(index)
+        QTest.mouseClick(dialog.actions.button(QDialogButtonBox.Ok), Qt.LeftButton)
+        self.pump()
+        return dialog
+
+    def test_direct_analytic_rules_wait_for_a_real_seed(self):
+        cylinder = self.d.create("cylinder", "Pin", diameter=8, height=14)
+        self.w.sync()
+        shape = self.d.active.shapes[cylinder]
+        wall = subname(shape, next(f for f in shape.Faces if isinstance(f.Surface, Part.Cylinder)))
+        before = self.d.state(), self.d.depth
+        for kind in ("pull_face", "move_face", "offset_region"):
+            for key in ("Coaxial faces", "Equal radius"):
+                with self.subTest(command=kind, rule=key):
+                    self.w.select(cylinder)
+                    self.w.command(kind)
+                    self.pump()
+                    p = self.w.editor
+                    self.assertTrue(p.provisional_face)
+                    self.choose_face_option(key)
+                    self.assertEqual(self.w.intent.rule.currentData(), key)
+                    self.assertFalse(p.value("face"))
+                    self.assertFalse(p.ok.isEnabled())
+                    self.w.select(cylinder + ":" + wall)
+                    self.pump()
+                    self.assertEqual(p.collector.chosen, (wall,))
+                    self.assertFalse(p.provisional_face)
+                    self.w.cancel()
+                    self.pump()
+                    self.assertEqual((self.d.state(), self.d.depth), before)
+
+    def test_invalid_direct_rule_keeps_explicit_faces_and_previous_rule(self):
+        before = self.d.state(), self.d.depth
+        self.w.command("move_face")
+        self.pump()
+        p = self.w.editor
+        p.collector.rows["face"].select.click()
+        self.w.select(self.b + ":" + face(self.d.active.shapes[self.b], "Top"))
+        self.pump()
+        self.assertFalse(p.provisional_face)
+        self.choose_face_option("Parallel faces")
+        previous = p.value("face")
+        self.assertEqual(len(previous), 2)
+        dialog = self.choose_face_option("Equal radius")
+        self.assertTrue(dialog.isVisible())
+        self.assertIn("cylindrical", dialog.problem.text())
+        self.assertEqual(self.w.intent.rule.currentData(), "Parallel faces")
+        self.assertEqual(p.value("face"), previous)
+        dialog.rule.setCurrentIndex(dialog.rule.findData("Faces"))
+        QTest.mouseClick(dialog.actions.button(QDialogButtonBox.Ok), Qt.LeftButton)
+        self.pump()
+        self.assertEqual(self.w.intent.rule.currentData(), "Faces")
+        self.assertEqual(p.value("face"), previous)
+        self.w.cancel()
+        self.assertEqual((self.d.state(), self.d.depth), before)
 
     def test_dismiss_move_then_remove_seed(self):
         p = self.start()

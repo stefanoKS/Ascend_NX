@@ -590,6 +590,10 @@ class Options(QDialog):
         if self.rule is not None:
             previous_rule = w.intent.rule.currentData()
             _apply_rule(panel, key, self.rule.currentData())
+            if (self.target.family == "direct"
+                    and self.target.direct_rule != self.rule.currentData()):
+                self.notice(w.prompt.text())
+                return
         if self.modifiers and self.edited:
             changes = {k:self.edited[k] for k in self.modifiers if k in self.edited}
             if changes:

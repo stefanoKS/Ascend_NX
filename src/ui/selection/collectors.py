@@ -340,18 +340,26 @@ class Collector:
                 return arm(p,"tools")
             self.w.set_filter("face")
         elif self.family == "direct":
+            previous_rule = self.direct_rule
             self.direct_rule = rule
             p.active = "face"
-            self.w.set_filter("face")
-            # Expand existing picks atomically or reject the entire proposed set.
-            if rule != "Faces" and p.value("face"):
+            picks = p.value("face")
+            if (rule != "Faces" and getattr(p, "provisional_face", False)
+                    and picks == ["Top"]):
+                # The initial preview isn't a user pick. In particular it
+                # cannot seed a cylindrical rule before the first click.
+                p.provisional_face = False
+                p.set_value("face", [])
+            elif rule != "Faces" and picks:
+                # Preserve the last valid set and rule on incompatible input.
                 try:
-                    self.expand_direct(_subnames(self.shape, p.value("face")))
+                    self.expand_direct(_subnames(self.shape, picks))
                 except PICK_ERRORS as exc:
-                    self.w.prompt.setText(str(exc))
-                    self.direct_rule = "Faces"
+                    self.direct_rule = previous_rule
                     self.update()
+                    self.w.prompt.setText(str(exc))
                     return
+            self.w.set_filter("face")
         self.preview(False)
 
     def take(self, uid):
