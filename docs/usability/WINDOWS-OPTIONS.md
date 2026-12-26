@@ -1,5 +1,7 @@
 # B0 option evidence for Through Curves, Through Curve Mesh and Sketch
 
+**Earlier review.** The counts and examples here refer to the original usability pass. Use the [command comparison](COMMAND-REVIEW.html) and [U8 windows](U8.html) for later changes and remaining limits.
+
 26 December 2026 · Windows x64 · FreeCAD 26.3 · Qt offscreen · synthetic geometry in millimetres
 
 ## Reference boundary

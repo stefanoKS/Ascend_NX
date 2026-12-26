@@ -1,6 +1,8 @@
 # File and exchange contract
 
-Keep an FCStd master for authoring and a separate STEP copy for exchange. The [native workflow](guides/INTEGRATED.md) retains `GPT_NX/Design/1` and the [original AP214 trial](evidence/nx2406-roundtrip.json) is historical. The [current evidence table](VALIDATION.md#independent-step-checks) identifies 37 returned cases in eight families and nine separate NX-authored inputs, including which results postdate the last full regression. The requirements below remain the broader release target.
+**26 December 2026 · Holiday pause.** [Status](../STATUS.md) identifies the revision under review. See [Command Review](usability/COMMAND-REVIEW.html) for controls and [U8](usability/U8.html) for outstanding checks. The reproduction procedures below are for a future authorized review. No new trials, development or release are authorized by this handover.
+
+Keep an [FCStd master](guides/INTEGRATED.md) for editing and a separate STEP copy for exchange. The [historical trials](VALIDATION.md#independent-step-checks) include 37 returns across eight families and nine separate NX-authored inputs. The [original AP214 trial](evidence/nx2406-roundtrip.json) provides earlier context. The [UR10e check](#separate-ur10e-transfer) is a separate secondary benchmark. Each result applies to the recorded files, translator versions and settings.
 
 ## Choose the right file for the job
 
@@ -25,6 +27,12 @@ Choose **File → Export STEP**. Start with **Displayed assembly** and leave the
 | AP203 | The CONFIG_CONTROL_DESIGN writer transfers geometry and product structure. The reader also recognizes the trial edition 2 inputs. | The writer omits colors and reports that omission. |
 
 Each writer accepts mm or inches. The translator uses [OCCT's STEP options](https://occt3d.com/dev/doc/overview/html/occt_user_guides__step.html) through the bundled Part extension. The adapter serializes access to the writer and restores AP214IS and mm, including after an exception. The selected protocol is checked against the actual file schema and the declared length units. Reads normalize lengths to mm. A missing unit or conflicting length scale blocks import.
+
+### Progress, cancellation and file ownership
+
+The [File commands](../src/ui/transfer.py) handle small transfers directly. The [progress window](../src/ui/transfer_progress.py) starts a [disposable worker](../src/ui/transfer_worker.py) for imports of at least 1 MiB. On export, any one threshold in the resolved graph is sufficient for that route. The thresholds are 32 combined body and component records, 200 faces, 800 edges or 1 MiB of retained STEP payload.
+
+Review the staged import before replacing the open model. An accepted import needs **Save As** for its native file. For large exports the worker uses a snapshot including unsaved edits. The main application checks the report, staged output, cancellation, document and destination before replacing the destination on the same volume. A changed destination blocks the operation. This check cannot lock out a concurrent writer. Cancellation may be delayed during synchronous stages. See [STEP transfer windows](usability/STEP-WINDOWS.md) for the exact boundaries.
 
 ### Save the transfer report
 
@@ -72,6 +80,12 @@ The [second Guide transfer](evidence/nx2406-seat.json) checks the entire edit be
 
 All six retained six definitions, six occurrences, two uses of the shared pin and five placed solids. The 30 returned solids had zero measured symmetric difference at the test tolerance. The maximum centre displacement was below 1.1 × 10⁻¹¹ mm. The native trial also checked the four newly inferred constraints and final positions before export. STEP contains the resulting assembly, with no inference settings or constraint history.
 
+### Separate UR10e transfer
+
+The [B1 review](usability/B1.html) covers an offline assembly with six editable hinges. The [AP242 export](usability/evidence/B1-step.json) and [NX AP214 return](usability/evidence/B1-nx.json) retained eight definitions, seven occurrences and 23 solids. The flange target was recovered. Labels and face partitions changed. OCCT measured a −0.01790% change in summed solid volume, with a larger local difference on Wrist 1. The separate NX mass-properties comparison yielded a different result. [The benchmark guide](guides/UR10E.md) explains the measurements and unresolved discrepancy. This trial does not establish mass-property equivalence, test a Cylindrical joint or exercise a physical robot.
+
+The STEP reader reported zero repairs. During conversion to a native project, one straight edge on a planar face needed a tolerance adjustment. The [storage check](../src/exchange/native_storage.py) applies only to fresh STEP imports. It bounds the adjustment by four floating-point parameter steps and 10⁻⁹ mm, checks the remaining bytes, reruns validation and reports the change. Opening an existing native file never invokes this recovery.
+
 ## Other exchange paths
 
 **Package Project** writes a manifest, native project and portable definition records into a new folder. **Insert Project Package** checks identity, revision and dependencies before accepting replacements. Native data preserves supported history and mates. Reusing a package remaps internal identities. Inserting a product omits standalone project views and study history.
@@ -80,11 +94,21 @@ IGES is available for unstructured parts with optional sewing. DXF reads and wri
 
 ## Reference geometry in exchange
 
-Preserve the fixed part frame, Datum CSYS, named datum references and associative links in the native project. The active WCS is an input convenience and must never silently relocate exported geometry. Export part and assembly geometry in the defined product frames by default. Exclude construction objects unless the requested scope and verified schema support them. Test with a deliberately displaced WCS and a rotated subassembly to catch double transforms.
+The product frames define placement. Moving the WCS changes the input frame. It must leave exported products in place. A displaced WCS and rotated subassembly are useful checks for a double transform.
+
+| Input | Native authoring | STEP result |
+| --- | --- | --- |
+| Datum CSYS and points along curves | Retain construction features, their references, direction, distance or parameter and applicable expressions. | Export the resulting part or occurrence geometry in its defined frame. Construction references stay in FCStd. |
+| [Sketch](usability/SKETCH-INTERACTION.md) and [curve picks](usability/CURVE-INTERACTION.md) | Retain accepted dimensions, relations, supported spline end conditions and ordered Composite Curve sources with their directions. A selection menu or an unfinished edit is temporary. | The optional outlines and curves setting transfers eligible geometry. Sketch equations, selection rules and parent references stay in FCStd. |
+| [History and suppression](usability/NAVIGATOR-INTERACTION.md) | Retain the feature tree and suppression choices. | Only evaluated geometry in scope transfers. An active hidden component is included unless visible-only export excludes it. |
+| [Cylindrical joint](usability/CYLINDRICAL-JOINT.md) | Store the two axis references, optional centers and independent travel and angular drives and limits. An absent drive leaves its coordinate free within any limits. | Transfer the solved placement. Reopening STEP cannot reconstruct drives, limits or permitted motion. |
+| See-Thru, selection highlighting and the sketch grid | These display aids leave saved object opacity and geometry intact. | Visible-only export checks actual body visibility for each occurrence. Dimming and temporary previews do not change that choice. |
 
 ## Native lifecycle
 
-For M0, the active schema is GPT_NX/M0/2. Revision 1 is read with defaults for the additional settings. Opening leaves the original file unchanged. Save As keeps a copy compatible with the old application. See [datum settings and migration](guides/DATUM-SETTINGS.md).
+The [native reader and writer](../src/core/model.py) use `GPT_NX/Design/1` for a nonempty design graph and `GPT_NX/M0/2` for the datum-only format. The reader accepts `GPT_NX/M0/1` with defaults for added settings. Opening leaves the source file untouched. Save As to another name to retain the original. Older readers may reject newer features such as Cylindrical even when the schema name is unchanged. See [datum settings and migration](guides/DATUM-SETTINGS.md).
+
+Save writes a temporary sibling copy, reads it back to check metadata and nodes, flushes the file and replaces the destination. Open rebuilds the verified model with fresh undo history. The following lifecycle and STEP criteria describe the broader release target. Check the recorded evidence before relying on any individual recovery or interoperability path.
 
 1. Open into a staging document. Validate schema, units, identities, references and paths before replacing an active session. Never execute project-supplied scripts automatically.
 2. Preserve original geometry for imported objects and local feature history for subsequent edits. Retain shared part definitions, opposite-hand links and constraint definitions. Validate after a restart in a fresh process. Undo history need not persist across restarts.
@@ -103,7 +127,7 @@ For M0, the active schema is GPT_NX/M0/2. Revision 1 is read with defaults for t
 
 - Offer displayed assembly, work part or selection. Preview the structure and units, including only requested items. Default to active unsuppressed product geometry, including hidden components. Exclude construction objects and previews. Provide an explicit option for visible-only export. Explain each exclusion.
 - Emit each shared definition once with occurrence placements relative to the parent. Keep opposite-hand parts distinct. Preserve product names, colors where supported, and separate solid and sheet objects. Never fuse or flatten without an explicit alternate export selection.
-- Trial the host's structured exporter. If the hierarchy fails, use [OCCT XDE](https://occt3d.com/dev/doc/overview/html/occt_user_guides__xde.html) and the assembly-aware [STEP translator](https://occt3d.com/dev/doc/overview/html/occt_user_guides__step.html), including STEPCAFControl_Reader and STEPCAFControl_Writer. Avoid treating a single compound shape as sufficient evidence of preserved structure.
+- The [adapter](../src/exchange/step.py) uses FreeCAD’s structured `Import.export` path and checks the resulting product tree. A compound alone cannot establish that placements and shared definitions survived. See [OCCT XDE](https://occt3d.com/dev/doc/overview/html/occt_user_guides__xde.html) and the [STEP translator](https://occt3d.com/dev/doc/overview/html/occt_user_guides__step.html) for the underlying exchange concepts.
 - Validate output by reopening before replacing the destination. Compare the model against the requested scope. A missing solid, flattened hierarchy, changed handedness, wrong dimensions or unexplained pose mismatch blocks success. A metadata loss requires a visible report.
 - Report schema, exporter version, unit conversion, definition and occurrence counts, solids and sheets, bounding boxes, failed entities, repairs, warnings and known losses. Allow saving the report alongside the file without embedding private source paths or usernames.
 

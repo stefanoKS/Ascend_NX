@@ -1,0 +1,64 @@
+{
+  "gate": "C0",
+  "tested_commit": "cb22c7ea39ddc0a09f1030acb1190d0ea57f354f",
+  "runtime": "FreeCAD 26.3 for Windows x64",
+  "purpose": "Source relocation, launchers, project integrity and regression checks",
+  "layout": {
+    "tracked_root_folders": [
+      37,
+      7
+    ],
+    "application_packages_under_src": 29,
+    "ui_top_level_files": [
+      170,
+      20
+    ],
+    "modeling_top_level_files": [
+      73,
+      13
+    ],
+    "assembly_top_level_files": [
+      47,
+      13
+    ]
+  },
+  "smoke_checks": [
+    "Ascend NX.cmd passed",
+    "Open example.cmd passed",
+    "Open Four Bar.cmd passed",
+    "Open Guide.cmd passed",
+    "Open Index Set.cmd passed",
+    "Open Linear Stage.cmd passed",
+    "Open STEP Guide.cmd passed",
+    "Open UR10e.cmd passed"
+  ],
+  "private_files_included": false,
+  "workbook_link": "docs/reports/CAD-feature-register.xlsx",
+  "register_rows": 556,
+  "unchanged_protected_files": 68,
+  "additional_checks": [
+    "All 555 application modules loaded in an isolated interpreter",
+    "Cold CAD initialization passed before discovery",
+    "Existing eight launch entry points smoke-tested in the updated working directory"
+  ],
+  "limits": [
+    "Testing performed on the development PC, separate machine check remains open.",
+    "Snapshot predates later selection and interface changes."
+  ],
+  "regression": {
+    "source_sha256": "97a0480ea405ce78f871eb5a251829bc0cf23c8cfd133ca1efaa4cecc70e84a8",
+    "inputs": 1009,
+    "command": ".\\run.cmd test",
+    "started_utc": "2026-12-26T05:56:23.7463262Z",
+    "finished_utc": "2026-12-26T06:21:27.0695776Z",
+    "seconds": 1497.271,
+    "status": "OK",
+    "run": 2038,
+    "source_modules": 309,
+    "log_sha256": "76bb3dae6aa10fdc74633ea511adfc9bebecb96369d095aa0e740cceebf55db9",
+    "scope": "Unique passed cases in discovery order. Compared with an independent discovery of the same source. No skips or repeated cases.",
+    "same_names_as": "I0-tests.json",
+    "case_file": "I0-tests.json",
+    "case_file_sha256": "a8664f037e93131ee4976c7e823be391d6676d20dbcbb64314e9098498e82afb"
+  }
+}

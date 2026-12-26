@@ -1,33 +1,46 @@
-# One NX Modeling workflow
+# One modeling session in Ascend NX
 
-**Reference** is the installed NX 2406.1700 environment. These are target interactions based on the owner's requirements and [published examples](REFERENCES.md). The actual local toolbar, mouse profile, defaults and action counts remain unmeasured.
+**26 December 2026 · Holiday handover.** [Ribbon and command locations](RIBBON.md) · [U5 navigation review](usability/U5.html) · [U8 review](usability/U8.html) · [Command review](usability/COMMAND-REVIEW.html)
 
-The current application provides [configurable mouse and radial controls](guides/NAVIGATION.md), [on-model dimension entry](guides/INTEGRATED.md#edit-dimensions-and-formulas), [group editing](guides/GROUPS.md) and [in-context assembly changes](guides/ASSEMBLY-EDITS.md). Operator timing against a live NX session remains unmeasured.
+This guide describes the current source and retains the Guide fixture as a repeatable comparison plan. The reference is Siemens NX 2406.1700 and its [published workflows](REFERENCES.md). Actual action counts, timing and the owner's personalized NX layout remain unmeasured. The earlier walkthrough and option checks below apply to their recorded builds. They do not establish complete NX equivalence.
 
 ## Follow the command in progress
 
-Keep one session across the [Modeling, Curve, Surface and Assembly ribbon tabs](RIBBON.md). Browsing a tab never changes work target or discards pending selections. Use a shared Home tab with direct commands such as Datum CSYS, Plane, Axis, Point, WCS, Sketch, Extrude, Revolve, Hole, Trim Body, Add Component and Move Component. Offer the same commands through Command Finder and appropriate selection menus. Keep the Work Part, Displayed Part, selection filter and next input visible. The Part Navigator shows the Work Part's history. The Assembly Navigator shows where it is used. The Sketch Navigator helps inspect active curves and dimensions. Changing navigator views never changes which modeling operations are available.
+Use **Home**, **Modeling**, **Curve**, **Surface** and **Assembly** in the same window. Browsing tabs keeps the Work Part, displayed assembly, camera, selected geometry and active command. A sketch can supply a section to a solid or sheet feature. A part can contain its own geometry and component occurrences. Components can also be placed without constraints.
+
+- Press **Ctrl+Space** or **Ctrl+K** for Command Finder. Use the upper-right language and appearance buttons to switch between English and Japanese or light and dark. The buttons name the choice you can switch to. Names you give parts and features remain project data.
+- Use the **Resource Bar** to open Part Navigator for the Work Part's history, Assembly Navigator for occurrences, or Constraint Navigator for relations and their participants. Drag the sidebar's right edge to resize it. Double-click the edge to reset the width. Right-click a column heading to choose columns. [Navigator details](usability/NAVIGATOR-INTERACTION.md)
+- Use **Show** to change visibility. **Suppress** changes whether a feature contributes to the model. **Now** or **Make Current Feature** moves the history position. Release the timeline slider to regenerate. Roll forward to return to the end. Select features and choose **Feature Group** to organize them. [Groups and dependencies](guides/GROUPS.md)
+- Set type, subtype where available, and scope on the selection bar. The active command's selection row controls what a pick means. Use its three-dot button to inspect the available rules. A broad scope such as **Entire Assembly** does not authorize editing a different Work Part. [Selection choices](usability/SELECTION-OPTIONS.md)
+- For overlapping objects, pause and click, or right-click → **Select from List**. Hover a QuickPick row to inspect the candidate. Select it to supply that object to the command. The [click audit](usability/NX-CLICK-AUDIT.md) covers delay settings, pinned placement, temporary See-Thru, view rotation and rendering.
+
+**Start with a reference.** Open **Modeling → Construction → Datum CSYS** for the working basis. A datum is part of the model. Moving the WCS changes the input frame. To place a plane along a curve, choose **Datum Plane → Normal to curve**, select the curve and set the distance. Use **From end** to measure back from the far endpoint, or pick a supported point for **Through point** and enter a signed offset. The plane normal follows the tangent for the normal-to-curve method. Right-click the orange grip for position options. See [datum controls](guides/DATUM-SETTINGS.md) and the [curve-location checks](../tests/command_windows/test_datum_curve.py).
 
 **Start with the command or the geometry.** Extrude can consume an existing sketch, curves or a suitable face boundary. With no section ready, choose Sketch Section inside Extrude. Sketch tools appear temporarily on the chosen plane. Finish Sketch returns to the running Extrude with its section populated, limits preserved and preview updated. Cancel Sketch returns to the previous section. A standalone sketch finishes back in Modeling and can drive more than one feature.
 
 **Choose the result in the command.** Extrude and Revolve can produce sheet or solid bodies when the section permits. An open line can generate a trimming sheet. A closed rectangle can generate a solid or a sheet. Show the result in preview. No permanent category choice, document transfer or conversion is needed.
 
-| Action | Expected response |
-| --- | --- |
-| Hover or select | Highlight the same occurrence or feature in the view and tree. Show ambiguity candidates and respect filters. |
-| Select before starting a tool | Consume compatible objects in the correct field and prompt for missing ones. Do the same operation starting with the command. |
-| Confirm a field | Advance the next required selection. Offer a configurable middle-button shortcut and keyboard equivalent. Never accept a destructive action implicitly. |
-| Edit a number or flip a direction | Preview the affected geometry and target promptly. Suppress outdated previews. Include units and expressions. |
-| Apply, OK or Cancel | Apply commits one result and keeps the tool ready. OK commits and closes. Cancel removes only the current preview. Earlier Apply results remain undoable. |
-| Invalid selection or operation | Explain the problem beside the relevant input. Keep other entries and the last valid model. Offer reselection, an orientation change or a return to editing. |
+## Edit a sketch, curve or assembly in place
+
+| Task | Operator steps | What to check |
+| --- | --- | --- |
+| Reopen a sketch | Double-click its Part Navigator row or visible sketch curve. Use **Sketch parameters** to change the support. | The view faces the sketch plane. **Sketch → Display** contains Sketch Grid and Sketch Navigator. Finish or Cancel returns to the caller or previous view. |
+| Set a dimension | In the active sketch, double-click the callout, type a value and press **Enter**. | Typing alone leaves the geometry unchanged. Escape or moving focus away discards unaccepted text. Other modeling dialogs can update their preview while you type. [On-model entry](guides/INTEGRATED.md#edit-dimensions-and-formulas) |
+| Constrain or draw | Open **Constraints** on the sketch ribbon, bottom strip or shortcut menu. Use the Arc arrow for three-point, center or radius methods. | Choose a relation and select compatible geometry. Review dimensions and suppressed relations in Sketch Navigator. [Sketch controls and limits](usability/SKETCH-INTERACTION.md) |
+| Create a spline | Start **Spline** inside Sketch, or **Curve → Base → Studio Spline** for a modeling curve. Place points or poles. Set Start and End independently where supported. | Opening either tool creates no points. G0 joins positions, G1 adds tangency, G2 matches curvature and G3 adds the curvature derivative. Check the selected endpoint and degree. [Curve controls and limits](usability/CURVE-INTERACTION.md) |
+| Collect a chain | Choose **Curve → Derived → Composite Curve**. Try Single Curve, Connected Curves or Tangent Curves on the floating rule bar. | Inspect highlighted source edges and path direction. Use Show Result to compare the proposal. Resolve branches explicitly. Available rules vary by command. |
+| Position a part | Make the parent assembly the Work Part. Use **Assembly → Position → Align** for two explicit references or choose **Auto Align** from its arrow and drag between compatible faces. | Review moving and stationary references, inferred relation and remaining freedom. Ambiguous drops need individual picks. [Assembly options](usability/ASSEMBLY-OPTIONS.md) |
+| Inspect a relation | Right-click an occurrence and choose **Show Constraints of Component**. Open the first header's menu to group by constraint, status or component. | Expand participants. The same relation can appear below both components. Suppressing either row affects the same saved relation. Nested changes require the owning parent to be the Work Part. [Assembly edits](guides/ASSEMBLY-EDITS.md) |
+
+**Confirm or recover.** In commands with an Apply button, Apply commits the current result and keeps the command open. OK commits and closes. Cancel discards the current preview. Earlier Apply results remain undoable. For a supported selection row, right-click → Back reactivates the previous input. Invalid geometry or a missing reference requires correction before acceptance. See [mouse and radial controls](guides/NAVIGATION.md).
 
 ## Guide fixture walkthrough
 
-W0 to W4 are consecutive checkpoints in **one session on the same fixture**. Keep Guide displayed throughout. For the first demonstration, run through W4 step 2, omitting the W3 conflict trial. W5 deliberately tests reopening and exchange. W6 continues on a copy of the exchanged design.
+These checkpoints describe the comparison exercise. For a ready-made example, [Open Guide](../examples/Open%20Guide.cmd) loads the assembled fixture. To build it yourself, begin with an empty design named **Guide** in millimetres. W0–W4 use that same session and displayed root. For the short demonstration, stop at W4 step 2 and omit the W3 conflict trial. W5 deliberately tests reopening and exchange. W6 continues on a copy of the exchanged design.
 
 ### W0 · Establish the datum references
 
-1. The standalone datum trial T00 must already have passed. For this integrated fixture, start **Guide** in millimetres. Create **Plate** at the origin and make it the Work Part.
+1. The project used [T00](ACCEPTANCE.md) to verify the datum foundation before this integration exercise. In **Guide**, use **Add Component** to create **Plate** at the origin and make it the Work Part.
 2. In Modeling, define **Plate CSYS** at the absolute origin with aligned axes. Expose its XY support, X direction and YZ mirror plane. Create an offset plane at +10 mm for checking the top face.
 3. Move the WCS temporarily, verify that Plate CSYS and its children stay fixed, then reset the WCS. Keep the named references available throughout the build.
 
@@ -60,7 +73,9 @@ Drag a seated pin laterally. Explain which constraint blocks it. Suppress Touch 
 
 ### W5 · Exchange and reopen
 
-Save a native project, close the program, reopen and edit one dimension. Restore the reference values. Export the displayed assembly to STEP. Review included items and expected losses. Open the result in a fresh session and another CAD system. Compare the full structure and physical measurements. Repeat in the inbound direction with a file created by the other system. Follow [the exchange procedure](EXCHANGE.md).
+Save a native project (`.FCStd`), close the program, reopen and edit one dimension. Restore the reference values. Use **File → Export STEP**, choose **Displayed assembly** and check the product count and exclusions. Record the protocol, units and optional report. Use **File → Import STEP** to review the return file before accepting. Save the imported design under a new native name. STEP transfers geometry and supported product structure. Keep the native project for feature history and assembly constraints.
+
+For the independent exchange comparison, open the result in a second CAD system. Compare the structure, placements and physical measurements. Repeat in the inbound direction with a file created by the other system. Follow the [STEP window guide](usability/STEP-WINDOWS.md) and [exchange procedure](EXCHANGE.md).
 
 ### W6 · Modify the exchanged plate
 
@@ -70,7 +85,7 @@ In a copy of the STEP assembly from W5, make the imported plate the Work Part. O
 
 Open the [STEP version of Guide](../examples/Open%20STEP%20Guide.cmd) as a separate exercise. Select **Plate-1** in the assembly and search for **Seat pins**. Review both contacts, fix the plate and create four new native constraints. Change the Work Part to Plate-1. Keep the assembly visible as you [edit hole pitch and bore diameters](guides/DRIVING.md). Follow the [seating sequence](guides/SEAT-COMPONENTS.md) for the 75 mm and 78 mm checks. A native reopen must preserve the constraints. STEP exchanges the resulting geometry.
 
-### Reading the automated walkthrough
+### Historical automated walkthrough
 
 [The continuous test](../tests/integration/test_continuous.py) and [workflow checks](../tests/integration/workflow_checks.py) exercise W0–W6 in one Qt session, including WCS reset, sketch return, sheet trim, motion conflict, shared edits, STEP and a direct edit after reopening. [The timing runner](../verification/walkthrough.py) records stage medians after warm-up. It supplies file-dialog choices programmatically and still writes actual native and STEP files. The [26 December report](usability/evidence/U4-walkthrough.json) covers five measured trials. Operator comparisons below remain a separate exercise.
 

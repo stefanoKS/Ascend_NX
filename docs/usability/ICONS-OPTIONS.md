@@ -1,5 +1,7 @@
 # B0 · Thicken and command discovery
 
+**Earlier review.** The counts and examples here refer to the original usability pass. Use the [method and command artwork](COMMAND-REVIEW.html) and [U8 windows](U8.html) for later changes and remaining limits.
+
 ## Reference scope
 
 Start with [Siemens’ new-user guide](https://www.siemens.com/en-us/products/designcenter/cad-software/new-user/), [Discover NX](https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.exnx/exnx_ovr), [Part modeling](https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.exnx/tnx_modeling1) and the [NX 2406 Thicken topic](https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.modeling/create_freeform_fff_thick_sheet_op). The Siemens [first-part walkthrough](https://blogs.sw.siemens.com/designcenter/nx-how-to-series-modeling-a-part-for-the-first-time/) and the local [reference notes](NX-REFERENCE.md) inform the Home and Sketch checks. Layout varies with role, release and width.

@@ -44,7 +44,9 @@ For a tangent circle or arc, the supports and solution must be in a common plane
 
 ## Studio Spline
 
-1. Choose **Through points** and click **New path**. Select a coordinate frame and a placement plane. **XY**, **YZ** and **ZX** use the frame axes. **View** faces the camera. The offset follows the selected plane normal.
+Starting the command leaves the point list empty. The first pick establishes a point. A second compatible pick can produce an open preview. Right-click a numbered point to inspect its available changes. Choose a support near the intended endpoint and set the condition at Start or End. **Free** leaves that end independent. **G0** matches position, **G1** adds direction, **G2** adds curvature and **G3** adds the curvature derivative on supported inputs. Incompatible degrees or endpoints disable acceptance until corrected. See the [U7 examples](../usability/CURVE-INTERACTION.md).
+
+1. Choose **Through points**. Use **New path** to clear an existing path when necessary. Select a coordinate frame and a placement plane. **XY**, **YZ** and **ZX** use the frame axes. **View** faces the camera. The offset follows the selected plane normal.
 2. Click in the model to add points. Toggle **Add in view** off when finished. Drag a numbered point in the view plane, in a local coordinate plane, or along a local axis using **Drag**. To move along a foreshortened axis, turn the view until the axis is visible.
 3. Double-click a cell for an exact local coordinate, including units or an existing length expression. Dragging preserves formulas by rejecting a move that would overwrite them. **Insert** adds a row after the selected row. The arrows reorder points with their weights and links.
 4. To follow a datum, select a row, choose a point in **Datum** and click **Link row**. During placement a link appends another row. Squares mark controlled positions. **Release** keeps the datum's current coordinates and removes that row's link. For a matched endpoint, change its condition to **Free**.
@@ -102,6 +104,8 @@ Select a curve, connected path or one model edge with **Pick source edge**. **Me
 The default output is one path with additional edge boundaries. **Separate paths** creates a single feature containing individually split wires. Corners always creates separate paths. Use distinct interior cuts and at most 10,000 pieces. Selecting an edge preserves the owning body. If an edit makes the edge ambiguous, reselect it.
 
 ## Composite Curve
+
+Use the small **Curve Rule** control or the three dots on the active curve row. **Single Curve** takes individual picks. **Connected Curves** and **Tangent Curves** expand one seed. **Chain Between** takes two ordered picks. **Feature Curves**, **Curves in Group**, **Face Edges** and **Outer Loop of Face** use the chosen source. Inspect the highlighted path and input count before confirming. Cancel in the options window leaves the previous rule and picks intact. See the [per-command limits](../usability/CURVE-INTERACTION.md#curve-selection-options).
 
 1. Select curves in traversal order. **Pick edges** also accepts individual edges of the same solid or sheet. Use the arrows to reorder the rows.
 2. Choose **Reverse row** for each backward segment or enable **Orient in order** to find the unique set of directions for that order. If two arrangements work, set directions manually. **Reverse result** changes the final path direction.

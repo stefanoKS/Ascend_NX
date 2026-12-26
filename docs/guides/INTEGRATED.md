@@ -4,6 +4,10 @@ Open [the Guide assembly](../../examples/Open%20Guide.cmd) on Windows. This is a
 
 **Edition guide.** These instructions describe the workspace at the holiday pause. See [version boundaries](../../STATUS.md#which-copy-to-use) for the older portable ZIP, and [all guides](../INDEX.md) for additional operations. Local extraction is available in this workspace. Extracting a selected region directly from a sibling occurrence remains a separate prototype.
 
+## Current interaction guide
+
+See the [U5–U8 review](../usability/index.html) and [command comparison](../usability/COMMAND-REVIEW.html) for the 26 December build. Switch language and appearance in the top bar. Drag the navigator divider to resize it. Right-click a heading to select columns. The three navigators share one view. A saved sketch opens directly with a double-click. Press Enter to accept a sketch dimension. Start a spline with your own points. Use the ellipsis on a pick row to inspect the available filters and rules.
+
 ## Find a workflow
 
 | Task | Guides |

@@ -30,3 +30,19 @@ Start at [ui/main.py](ui/main.py) for a window, [core/model.py](core/model.py) f
 Run [run.cmd](../run.cmd) from the repository root. [The development entry point](../runtime/entry.py) adds `src` and the checkout root for the private interpreter. [The installed launcher](../bat/Launch.pyw) loads the installed `src`. Use package imports such as `from core.model import Document`. Editors can use `src` as their Python source root.
 
 The user profile, desktop launchers, private CAD and examples stay outside this folder. [Setup](../bat/setup/stage.py) and [packaging](../verification/portable.py) use explicit package lists. Review both if adding a new application package.
+
+## Follow a U5–U8 interaction
+
+The [holiday handover](../HANDOVER.md) identifies the reviewed source. The following entry points share one modeling session.
+
+| Topic | Start here |
+| --- | --- |
+| Sidebar, Part and Constraint navigators | [Options](ui/shell/navigator_options.py), [history](ui/shell/part_navigator.py), [relations](ui/shell/constraint_navigator.py) |
+| Appearance and language | [Appearance](ui/shell/appearance.py), [theme](ui/shell/theme.py), [language](ui/shell/language.py) |
+| Clicks and selection | [Context menus](ui/shell/context_actions.py), [pick rows](ui/selection/pick_controls.py), [QuickPick](ui/selection/picking.py), [intent](ui/selection/intent_bar.py) |
+| Floating panels and icons | [Command window](ui/command_window.py), [snap and favorite layouts](ui/shell/dialog_layouts.py), [method artwork](ui/parameters/method_art.py), [relation artwork](ui/parameters/relation_art.py) |
+| Sketch and spline entry | [Sketch](ui/sketch.py), [sketch controls](ui/sketch_tools/), [Studio Spline](ui/commands/curves/studio_spline.py) |
+| Datum and station placement | [Location controls](ui/parameters/curve_location.py), [station grip](ui/viewport/curve_grip.py) |
+| Assembly selection | [Align](ui/commands/assembly/align_task.py), [other assembly tools](ui/commands/assembly/), [assembly model](assembly/) |
+
+To find a recorded command or its selected test fixture, use the [offline comparison](../docs/usability/COMMAND-REVIEW.html). Keep staging and packaging lists aligned whenever a new top-level package is added.

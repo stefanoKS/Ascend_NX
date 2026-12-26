@@ -1,19 +1,21 @@
 # Architecture and decision record
 
+**26 December 2026 · Holiday pause.** [Status](../STATUS.md) identifies the implementation under review. [Command Review](usability/COMMAND-REVIEW.html) records supported controls and discrepancies. [U8](usability/U8.html) is the review handover. The pause carries no approval for further implementation, release or distribution.
+
 The [source map](../src/README.md) connects the shared catalog, UI, document, modeling and assembly packages. The developer launcher loads `src` and the project root. An installed application loads its versioned `src` directory. [Package locations](../src/core/locations.py) keep private files and runtime profiles independent of panel depth.
 
 **Decision state** · The [FreeCAD 26.3 M0 trial](M0.md) passed G4. [The F4 trial](guides/INTEGRATED.md) selected the same runtime with OCCT, the application-owned Qt interface and solvers, and a structured STEP adapter. The application owns command and view state. The native document stores versioned project inputs and datum links. See the [technology map](TECHNOLOGY.md) and [pinned runtime](../runtime/README.md).
 
 ## Selected implementation
 
-Ascend NX runs as a modular Windows desktop application in one process. The private runtime provides Python, Qt, native documents and the OCCT geometry kernel. The application owns the ribbon, command stack, view, feature definitions, sketch and assembly behavior and validation. Display meshes in the software and VTK views are derived data. All tabs operate in the same workspace.
+Ascend NX runs as a modular Windows desktop application. The main process owns the interactive document. The private runtime provides Python, Qt, native documents and the OCCT geometry kernel. The application owns the ribbon, command stack, view, feature definitions, sketch and assembly behavior and validation. Display meshes in the software and VTK views are derived data. All tabs operate in the same workspace.
 
 1. The [window](../src/ui/window.py) and [workspace](../src/ui/workspace.py) keep selection, displayed root, work occurrence and command context. A caller can suspend its preview to edit an internal section.
 2. The [document](../src/core/model.py) reads the committed inputs, stages a candidate design, and evaluates the [product graph](../src/core/design.py) and [feature history](../src/core/history.py). Previews do not write native objects. Repeated occurrences resolve to shared definitions with separate poses.
 3. Accepted edits enter one host transaction including parameter and reference changes. Undo and redo restore committed state. Native open reads the supported metadata subset and rebuilds the design from it. It does not execute arbitrary FreeCAD proxies.
-4. STEP uses the [exchange contract](EXCHANGE.md). Native constraints and editable history remain in the native file. Geometry is checked after STEP translation. See the [workflow guide](guides/INTEGRATED.md) and [measured external returns](evidence/nx2406-local.json).
+4. STEP uses the [exchange contract](EXCHANGE.md). Small transfers run directly. Larger UI transfers use a disposable [worker process](../src/ui/transfer_worker.py) with its own temporary profile. The [parent](../src/ui/transfer_progress.py) owns cancellation and validates the staged result before replacing a project or publishing a file. Native constraints and editable history remain in the native file. See the [transfer boundaries](usability/STEP-WINDOWS.md) and [measured external returns](evidence/nx2406-local.json).
 
-The next portability gate is running the offline archive on an independent Windows machine. Redistribution also requires review of all bundled dependency terms. These decisions leave the architecture alternatives below available for future evaluation.
+The [I0 installation](usability/I0.html) and [C0 relocation](usability/C0.html) have their own evidence. Independent clean-machine qualification and review of bundled dependency terms remain open. The architecture alternatives below are historical decisions and contingencies.
 
 ## Implementation choices
 
@@ -37,11 +39,31 @@ Use the Python and Qt bindings provided by the selected runtime for commands and
 | Persistence and exchange | Versioned native state and explicit mappings to STEP products, instances and metadata | Treat a rendered mesh as an authoritative solid or promise imported feature history |
 | Verification | Independent dimensions, topology invariants, motion and exchange fixtures | Use the exporter as the sole judge of its output |
 
-Use one local process and one writer for the active document. Queue model commits in revision order. Cache shared geometry by definition and revision. Use immutable snapshots for eligible analysis. Isolate translation in a helper process only if runtime incompatibility, stability or large transfers justify the boundary. The UI consumes progress and a validated result, never half-built objects.
+Use one writer for the active document. Queue model commits in revision order. Cache shared geometry by definition and revision. Send immutable snapshots to eligible analysis and [Render Studio](../src/ui/commands/review/render_studio.py) workers. The STEP helper handles a private copy. A failure, cancellation or stale result leaves the active document and previous export intact until the publication boundary.
+
+## Interaction boundaries after C0
+
+The [repository move](usability/evidence/C0.json) changed package locations. A command still shares the same work occurrence, camera, selection, preview and undo stack across tabs. Command IDs are independent of translated labels. The [operator gates](usability/GATES.md) distinguish implementation, automated checks and comparison in a licensed NX session.
+
+| Interaction | Authoritative input and resulting behavior |
+| --- | --- |
+| U5 · Navigators | The [Part Navigator](../src/ui/shell/part_navigator.py) reads Work Part history. Assembly shows occurrences. [Constraint Navigator](../src/ui/shell/constraint_navigator.py) can list the same relation under either participant, with one mate ID. Changing the sidebar width, columns or grouping updates [local preferences](../src/ui/shell/navigator_options.py). Visibility, explicit suppression and making an earlier feature current are distinct operations. [Rollback](../src/core/organize.py) keeps prior suppression values so rolling forward restores them. |
+| U6 · Direct sketch edit | [Sketch entry](../src/ui/sketch_entry.py) and [sketch tools](../src/ui/sketch_tools/) use the placed support, independent of the current camera. Double-click a saved sketch to edit in place. The grid and constraint controls belong to that session. A [dimension callout](../src/ui/sketch_tools/callouts.py) stages text until Enter. Escape or loss of focus drops unsubmitted text. [Continuity](../src/sketching/continuity.py) is solved on acceptance for supported open endpoints. A live sketch spline can still show its unconstrained interpolant. |
+| U7 · Command selection | The [active row](../src/ui/parameters/reference_steps.py) owns the pick. [Selection Options](../src/ui/selection/pick_controls.py) stages compatible rules. A candidate must pass [type and scope filters](../src/ui/selection/filtering.py) and the collector’s geometry checks. [Composite Curve](../src/ui/commands/curves/composite_selection.py) stores ordered resolved references and directions. A new neighboring curve cannot silently join that saved list. Custom-angle edge expansion also stores explicit picks. Compare the [associativity limits](usability/CURVE-INTERACTION.md). |
+| U7 · Spline construction | [Studio Spline](../src/ui/commands/curves/studio_spline.py) opens without samples. [Modeling geometry](../src/modeling/curve/studio_spline.py) evaluates the selected open endpoints and requested continuity through G3 where supported. Free, G0, G1, G2 and G3 have different derivative requirements. These controls and the planar sketch solver share terminology and have different support limits. |
+| U8 · Comparison | The [command inventory](usability/evidence/U8-actions.json), [reference links](usability/evidence/U8-links.json) and [option comparisons](NX-SOURCES.md) support review. Command discovery, a matching NXOpen type or an icon alone cannot demonstrate a working setting. |
+
+### Display emphasis
+
+The [See-Thru preferences](../src/ui/viewport/see_thru.py) belong to the view session. All, Preview and De-emphasized Objects can be toggled independently. A live preview keeps its geometry and active participants in focus. Delayed positioning leaves the committed display in place. Full occurrence paths prevent the same part under another parent from acquiring focus accidentally.
+
+[Scene drawing](../src/ui/scene.py) derives temporary records after clipping. The canonical shapes, item opacities, selection filters and geometry used by Render Studio stay unchanged. A change in the dimmed set or style invalidates the affected drawing cache. Hover alone reuses the geometry batches.
+
+The [VTK path](../src/ui/rendering/gpu.py) and [software fallback](../src/ui/rendering/software.py) depth-test a common shell across dimmed occurrences. Shell uses one tint. Original Color Shell preserves body colors. The Layers style blends multiple depths. The local limits are 30% shell opacity, 16% per layer and a budget of eight peeling passes. A more transparent saved appearance retains its lower opacity. Rendering deeply nested or intersecting translucent objects may differ by backend. See the [pixel and workflow cases](../tests/integration/test_see_thru.py). Direct visual comparison with NX remains open.
 
 ## Decision history and acceptance order
 
-G4 and F4 are historical decisions. The current work queue is in the [handover](../HANDOVER.md#next-checkpoint). The following sequence explains how the platform was chosen.
+G4 and F4 are historical decisions. The [handover](../HANDOVER.md) describes the pause and the conditions for resuming. The following sequence explains how the platform was chosen.
 
 1. **F0 to G4.** Start a clean trial host, create one native document and implement the datum-only path. Prove preview, failure, transaction rollback, stable child references and a clean restart. No solver, solid or translator feature work before G4.
 2. **F1 to F3.** Reuse the accepted datum plane and persistent references. Test the embedded sketch return, linked sheet trim, rigid mate freedoms and STEP structure. Keep only one authoritative document and profile per test process.
@@ -55,6 +77,8 @@ Keep the absolute frame per definition immutable. Treat the WCS as input and dis
 Use a right-handed orthonormal basis. Normalize the positive X direction, take the cross product with a nonparallel XY direction to obtain positive Z, then construct Y from Z and X. Reject coincident, nearly collinear or nonfinite inputs before changing the document. Distinguish distances, points, vectors and plane normals. Give each principal plane a deterministic in-plane axis pair. Report the coordinate frame alongside every position field.
 
 A placed sketch uses a support reference, a horizontal reference, an origin and orientation sign. It must never depend on the current camera or on a subsequent WCS rotation. Preserve the same references for section placement, mirror planes, pattern directions, sweep frames and assembly constraints. Rebuild in dependency order and show explicitly where a parent becomes invalid.
+
+The [curve station evaluator](../src/core/curve_station.py) resolves a trimmed edge and a distance, arc-length percentage, parameter, parameter percentage or point reference. Through point requires an on-curve point. Nearest point requires a unique projection. A signed point offset is measured along the edge. The [station grip](../src/ui/parameters/curve_location.py) converts back to the active units and leaves a named expression for deliberate field editing. A screen chord cannot stand in for arc length.
 
 ## ADR 01 · One independent desktop application
 
@@ -73,7 +97,7 @@ F4 selected the current host and custom interface. The [technology summary](TECH
 
 ## ADR 02 · Model ownership
 
-Use one authoritative document model with typed references. The [native document adapter](../src/core/model.py) stores the committed design in the Project object’s `DatumProject` string under `GPT_NX/Design/1`. Datum objects also retain `DatumInputs` and `DatumParents`. The reader handles the earlier `GPT_NX/M0/1` and `GPT_NX/M0/2` records. The UI reads evaluated projections of those inputs. Do not build a second independently mutable geometry or placement database.
+Use one authoritative document model with typed references. The [native document adapter](../src/core/model.py) stores the committed design in the Project object’s `DatumProject` string under `GPT_NX/Design/1` when the design graph differs from the empty graph. A datum-only project can use `GPT_NX/M0/2`. The reader also handles `GPT_NX/M0/1`. Datum objects retain `DatumInputs` and `DatumParents`. The UI reads evaluated projections of those inputs. Do not build a second independently mutable geometry or placement database.
 
 | Object | Meaning and invariants |
 | --- | --- |
@@ -93,7 +117,7 @@ Register each operation once. Home, Command Finder, keyboard shortcuts and selec
 
 When a command requests an internal sketch, suspend its dialog state including the active field, values, target, references, occurrence path, view and revision. Finish Sketch restores the caller and fills that field. Cancel Sketch restores the prior field unchanged. Canceling the outer feature removes its provisional sketch. Committing both creates one undo record. An existing standalone sketch remains owned by the Work Part even if the consuming feature is canceled. Reject a stale or changed owner before committing.
 
-The following are conceptual API contracts for F0. They specify behavior, not a programming language or an implemented interface.
+These conceptual F0 contracts describe the required behavior at each boundary. The current code uses the modules linked above.
 
 | Boundary | Required input | Result |
 | --- | --- | --- |
@@ -111,6 +135,8 @@ The lead owns command transaction boundaries. Validate input, evaluate affected 
 Keep document mutations and view updates on the host's supported thread. Use immutable inputs or separate processes for heavy work until thread behavior is proven. Cancel superseded previews and never publish stale results. Cache tessellation by definition and revision. Render repeated occurrences with transforms.
 
 ## ADR 04 · Assembly semantics
+
+The [Cylindrical task](../src/ui/commands/assembly/cylindrical_task.py) resolves a vector and center for each participant. Its [coordinate equations](../src/assembly/constraints/cylindrical.py) keep travel and rotation independent. An unchecked coordinate remains available to Move Component or another constraint. A single stop still permits motion away from it. Equal limits lock a coordinate. Both the single-component and closed-group solvers use this distinction when reporting degrees of freedom. Opposite hands reverse angular sign and exchange angular limits when both reference frames are reflected. An ambiguous mapping with signed settings needs fresh placement choices. See [joint limits, arrangements and remaining gaps](usability/CYLINDRICAL-JOINT.md).
 
 - A free rigid body starts with six degrees of freedom. Coaxial alignment leaves axial translation and spin. Seating on the perpendicular shoulder leaves spin. Rotation lock removes the final freedom. Measure residuals and remaining movement rather than subtracting the nominal number of equations.
 - Preserve operator-level relationships even if a backend represents an aligned and seated pair with one revolute joint. Suppressing contact must restore sliding. A constrained drag is a temporary goal inside the permitted motion. Never overwrite a mate to satisfy a drag.

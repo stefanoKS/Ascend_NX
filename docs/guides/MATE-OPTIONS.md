@@ -2,6 +2,14 @@
 
 These workflows cover A010, A011, A014, A015, A018, A021, A023, A025, A026, A100 and A102. They extend the existing Assembly commands. The [Siemens overview of assembly constraints](https://blogs.sw.siemens.com/designcenter/designcenter-nx-tips-tricks-assembly-constraints/) describes reviewing related components, diagnosing conflicts and orienting planar or cylindrical references. Here the user picks each reference and confirms a solved preview.
 
+## Use the compact selection rows
+
+**Align** opens two rows for a moving reference and a stationary reference. The yellow row is active. The check and count identify a completed pick. Use the three dots for type, subtype, scope, priority and candidate search. Use the target to return to the graphics area. **Prefer Center/Axis Over Object** selects eligible centers or axes. Check **Reverse Direction** before accepting. Expand the panel for applicable advanced controls. Some edits reopen in the general constraint form.
+
+Select two planes to align them, two axes for coaxial alignment, or two points for coincidence. **Align/Lock** excludes point pairs. **Auto Align** accepts a drag between compatible references or two separate picks. Inspect the inferred relation before applying. **Cylindrical Joint** takes two vectors and two on-axis centers and supports separate limits and drives for distance and angle. See [the window examples](../usability/U8.html), [joint procedure](../usability/CYLINDRICAL-JOINT.md) and [comparison limits](../usability/ASSEMBLY-OPTIONS.md).
+
+To find a saved constraint, select an occurrence in **Assembly Navigator** and use **Show Constraints of Component**. Selecting a relation in **Constraint Navigator** marks its participants. **Show All Constraints** returns to the Work Part list. The Work Part also has a **Constraints** folder. This is separate from sketch relations.
+
 ## Constrain imported and native parts
 
 For one or more pins already in their bores, select the plate and choose [Seat Components](SEAT-COMPONENTS.md). You can review coaxial and shoulder constraints together and choose whether they follow subsequent plate edits. Try the [STEP assembly](../../examples/Open%20STEP%20Guide.cmd).
@@ -10,7 +18,7 @@ Make the parent assembly the Work Part. Pick the moving occurrence and a sibling
 
 * Use **Parallel**, **Perpendicular** or **Angle** on plane normals, cylinder or cone axes, straight edges or circular rims. **Reverse reference direction** changes the orientation of the reference. Parallel leaves position free.
 * **Coaxial** can use a circular rim to find the unique adjacent wall axis. **Concentric** uses the center at the selected rim. **Fit Constraint** requires matching cylindrical or conical wall geometry. A rim can identify the wall. Radius and angle tolerances still apply. **Match installed diameter** needs a compatible deformable definition.
-* For **Distance**, **Touch**, **Align** and **Planar**, pick two planar references. **Use current offset and direction** reads the committed pose, chooses the closer normal direction and measures the signed projected separation. Nonparallel planes will rotate to satisfy the constraint. Check the result before confirming.
+* For **Distance**, **Touch**, planar **Align** and **Planar**, pick two planar references. **Use current offset and direction** reads the committed pose, chooses the closer normal direction and measures the signed projected separation. Nonparallel planes will rotate to satisfy the constraint. Check the result before confirming.
 * **Angle** defaults to the included angle from 0° to 180°. For a turn through 180°, enable **Signed angle about an axis** and choose **Reference axis** on the reference component or Work Part. The two directions are projected perpendicular to that axis. Positive rotation follows the right-hand rule. A projection of zero length is invalid. This mode cannot also lock rotation. **Use current angle** takes the current included angle or the principal signed angle. A signed input can include further turns, which resolve to the same final orientation.
 
 **Find Assembly Relations** keeps the existing Fit, Coaxial, Touch and Align defaults. Enable Parallel, Perpendicular or Distance as needed. These additional suggestions use actual finite face separation and orientation error against **Linear limit** and **Angle limit**. Distance is restricted to planes and retains the signed projected offset. Check the reported gap, orientation error and part references before choosing a pair. **Settings only** saves the options for this Work Part. Adding a pair rechecks it and rejects a stale or duplicate choice.

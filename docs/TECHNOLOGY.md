@@ -1,10 +1,16 @@
 # Ascend NX technology and libraries
 
-**Windows x64 · 26 December 2026**
+**Windows x64 · 26 December 2026 · Holiday pause**
+
+Use [Status](../STATUS.md) for the revision under review, [Command Review](usability/COMMAND-REVIEW.html) for individual options and [U8](usability/U8.html) for the handover and open checks. This is a technical description of the paused work. Development, release and distribution require separate decisions.
 
 Ascend NX is a local Python desktop application. It runs inside a private FreeCAD distribution that supplies the Python interpreter, native documents, a geometric modeling kernel and graphical libraries. The project implements the command flow, modeling operations, feature history, constraints, assembly behavior and interface. Normal modeling and STEP exchange work offline without Siemens NX, a paid CAD seat or a license server.
 
-For version provenance, use the [integrated test record](usability/evidence/U4.json), [runtime and notices](../runtime/README.md) and [setup script](../runtime/setup.ps1). The [validation record](VALIDATION.md) explains when each snapshot was tested.
+For version provenance, use the [runtime and notices](../runtime/README.md) and [setup script](../runtime/setup.ps1). The [validation record](VALIDATION.md) explains when each snapshot was tested. The [U4 run](usability/evidence/U4.json) predates the installer, repository move and later interaction changes.
+
+## Where the code lives after C0
+
+The [C0 review](usability/C0.html) and [source map](../src/README.md) describe the move under `src`. The [developer entry point](../runtime/entry.py) adds the source directory and project root to the private interpreter’s search path. Imports still use package names such as `core.model`. The [installed launcher](../bat/Launch.pyw) loads its versioned source directory. [Verification](../verification/README.md), [tests](../tests/README.md), [example launchers](../examples/) and [setup](../bat/README.md) have separate homes. The tracked runtime scripts and the locally extracted `.runtime` data have different roles.
 
 ## Windows installation
 
@@ -12,12 +18,25 @@ The [single-file installer](../bat/Install.bat) uses Windows PowerShell 5.1 and 
 
 The [WPF welcome window](../bat/setup/Setup.xaml) and [PowerShell worker](../bat/setup/Install-Core.ps1) install for the current Windows user. The [staging code](../bat/setup/stage.py) copies allowed packages, examples and notices, checks the result and gives each distinct build its own folder. Windows Script Host saves the shortcuts after a successful Guide check. The [launcher](../bat/Launch.pyw) starts the embedded interpreter with a private profile. The [Qt symbol](../src/ui/branding.py) also supplies [ten Windows icon sizes](../verification/desktop_icon.py) and the [setup artwork](../bat/AscendNX.png). No additional Python package is required.
 
-## Usability and assembly changes
+The [U8 installed build record](usability/evidence/U8-install.json) includes the exact library versions reported by the installed interpreter. All 591 source modules across 29 packages loaded from that build in isolation. Its eight other files are the launcher, two icon files, First steps, three STEP examples and runtime notes. The [installed walkthrough](usability/evidence/U8-installed-walkthrough.json) exercised 337 of the modules in normal Guide workflows. Importing a module alone does not establish feature coverage.
+
+## Technology behind U5–U8
+
+| Operator action | Implementation and retained state |
+| --- | --- |
+| Resize a navigator, change its columns, switch language or theme | Qt handles the [sidebar and columns](../src/ui/shell/navigator_options.py) and [English, Japanese, light and dark preferences](../src/ui/shell/appearance.py). Those preferences stay in the local profile. [Part history](../src/ui/shell/part_navigator.py) and [constraint review](../src/ui/shell/constraint_navigator.py) access the same document. Suppression and rollback change evaluated feature state. |
+| Select a curve or face in a command | [Pick rows](../src/ui/parameters/reference_steps.py) open [Selection Options](../src/ui/selection/pick_controls.py). [Collectors](../src/ui/selection/collectors.py) and [rule evaluation](../src/core/selection_rules.py) restrict choices to the active input. Ordered picks can be retained explicitly. See [which rules remain associative](usability/CURVE-INTERACTION.md). |
+| Locate a datum on a path | The [station evaluator](../src/core/curve_station.py) measures an exact trimmed edge. The [graphics control](../src/ui/parameters/curve_location.py) converts a dragged station back to the chosen unit or parameter and protects named expressions. [Method artwork](../src/ui/parameters/method_art.py) identifies the available constructions. |
+| Re-enter a sketch and change a dimension | The [sketch session](../src/ui/sketch.py) manages the working plane, grid and caller. [Dimension callouts](../src/ui/sketch_tools/callouts.py) hold typing until Enter. [Planar continuity](../src/sketching/continuity.py) and [modeling Studio Spline](../src/modeling/curve/studio_spline.py) use separate geometry code for endpoint conditions. Both start from the operator’s inputs. |
+| Constrain a shaft and inspect its motion | [Cylindrical Joint](usability/CYLINDRICAL-JOINT.md) combines two vector and point pairs with independent distance and angle drives or stops. [The joint equations](../src/assembly/constraints/cylindrical.py) use the existing solver and native mate records. The earlier hinge-based robot trial remains separate. |
+| See an edit through surrounding bodies | [See-Thru](../src/ui/viewport/see_thru.py) shares session actions across menus. The [scene](../src/ui/scene.py) gives disposable appearance records to the two renderers. Picking, appearance filters, native objects and [Render Studio snapshots](../src/ui/commands/review/render_studio.py) retain their original data. |
+
+## Command, translation and review services
 
 - The Qt [command window](../src/ui/command_window.py) hosts the existing editor. The [selection controls](../src/ui/selection/intent_bar.py), [active selection](../src/ui/selection/active_selection.py) and [filters](../src/ui/selection/filtering.py) route picks in the displayed assembly and Work Part. [Ribbon settings](../src/ui/shell/ribbon_options.py) and the [view toolbar](../src/ui/shell/view_toolbar.py) share the command registry.
 - Large [STEP transfers](../src/ui/transfer_worker.py) run in a separate process using the same interpreter and CAD libraries. [Progress and cancellation](../src/ui/transfer_progress.py) stay with the parent window. The [native storage check](../src/exchange/native_storage.py) verifies a narrowly bounded correction when serializing a newly imported body.
 - The [robot adapter](../src/assembly/ur10e_step.py) reads the shared e-Series model. The [solver](../src/assembly/kinematics/tool_ik.py) computes bounded joint angles using the existing numerical stack. An [independent forward calculation](../verification/ur10e.py) checks the result. No robot controller or online service is required.
-- The [review generator](usability/publish.py) and [command browser builder](usability/build_commands.py) use the Python standard library. Rebuilding [the topic guide](usability/build_options.py) used a separate CPython 3.10.6 installation with markdown-it-py 2.2.0 and mdurl 0.1.2. These MIT-licensed tools are for documentation only. The saved reviews open locally without Python or a server.
+- The [review generator](usability/publish.py), [B0 catalog builder](usability/build_commands.py), [U8 comparison builder](usability/build_command_review.py) and [test index builder](usability/build_checks.py) produce local review pages. The [action inventory](usability/evidence/U8-actions.json) records routes and Command Finder labels. The [source map for comparisons](usability/evidence/U8-links.json) associates identifiers with reference articles. Rebuilding [the earlier topic guide](usability/build_options.py) used a separate CPython 3.10.6 installation with markdown-it-py 2.2.0 and mdurl 0.1.2. These MIT-licensed tools are for documentation only. The saved reviews open locally without Python or a server.
 
 ## What is in the stack
 
@@ -25,7 +44,7 @@ The [WPF welcome window](../bat/setup/Setup.xaml) and [PowerShell worker](../bat
 | --- | --- | --- |
 | Windows x64, Command Prompt and Windows PowerShell | Tested on Windows 11 AMD64 | [run.cmd](../run.cmd) selects the runtime, Qt plugins, isolated profile, UI and test entry points. [Setup](../runtime/setup.ps1) uses Windows tar and can use curl for a missing archive if online setup is allowed. |
 | FreeCAD portable | 26.3.0, build 20261203, revision `bdfd04f951df2520c80ef7229a83e37b1d89d4a2` | Host document, transactions, undo and redo, native FCStd container, compiled geometry and exchange modules. |
-| CPython | 3.13.18 in the portable build | Runs the application and tests. The launcher uses the private interpreter with `-Es`. The computer’s system Python is outside this runtime. |
+| CPython | 3.13.18 in the portable build | Runs the application and tests. The source launcher uses `-IB`. The installed Windows shortcut uses `-I -B -X utf8` with `pythonw.exe`. Both use the private interpreter. |
 | Open CASCADE Technology (OCCT) | 8.0.2, exposed through FreeCAD | Exact curves, surfaces and boundary representations, intersections, trimming, Booleans, topology, properties and shape checks. The STEP adapter uses product structure through XDE. |
 | Qt, PySide6 and Shiboken6 | 6.11.3 | Desktop widgets, ribbon, native event loop, selection, dialogs, dimensions and QtTest. Shiboken supports the Python bindings. |
 | NumPy | 2.5.3 | Arrays, vector and matrix operations, numerical checks, geometry analysis and display data. |
@@ -59,11 +78,11 @@ For a concrete example, [Seat Components](guides/SEAT-COMPONENTS.md) starts from
 | Specialist operations | [sheetmetal](../src/sheetmetal/), [forming](../src/forming/), [structures](../src/structures/), [routing](../src/routing/), [machining](../src/machining/), [tooling](../src/tooling/), [cam_review](../src/cam_review/), [additive](../src/additive/), [composites](../src/composites/), [pcb](../src/pcb/), [studies2d](../src/studies2d/) | Scope varies by feature. Inspect [limits by ID](COVERAGE.md) before relying on an operation. |
 | Automation and checks | [automation API](../src/automation_api/README.md), [tests](../tests/), [verification](../verification/) | Trusted local callbacks, recorded commands, reproducible fixtures, measured reports and a portable package trial. |
 
-A static inventory counted **439 Python files across 29 application packages** and 346 additional Python files in tests and verification. The total is 785 files in the main tree. The [file comparison](HANDOVER-FILES.md) treats the separate prototype independently.
+The earlier static inventory counted **439 application Python files** and 346 additional Python files in tests and verification. Those 785 files describe the earlier snapshot. Use the [C0 layout record](usability/evidence/C0.json) for the relocation and the [file comparison](HANDOVER-FILES.md) for the separate prototype. File counts do not establish command coverage.
 
 ## Host modules and file boundaries
 
-The production import scan identified ten directly imported external module roots. Five come from the FreeCAD host. `FreeCAD` supplies document and placement services, `Part` exposes OCCT, `Import` supplies structured STEP transfer, `MeshPart` tessellates shapes in [mesh conversion](../src/neutral_io/facets.py) and `TechDraw.projectEx` supplies hidden-line projection for a [model shadow curve](../src/curve_tools/kernel.py). Drawing sheets, title blocks and drawing export remain deferred. The other five are `PySide6`, `numpy`, `scipy`, `vtkmodules` and `defusedxml`. Direct imports are only one layer of the dependency inventory.
+The earlier production import scan identified ten directly imported external module roots. The host supplies `FreeCAD` for document and placement services, `Part` for OCCT, `Import` for structured STEP transfer, `MeshPart` for [mesh conversion](../src/neutral_io/facets.py) and `TechDraw.projectEx` for the [model shadow curve](../src/curve_tools/kernel.py). Drawing sheets, title blocks and drawing export remain deferred. The other five were `PySide6`, `numpy`, `scipy`, `vtkmodules` and `defusedxml`. This scan describes direct imports at that checkpoint. A shipment still needs a complete dependency and notice inventory.
 
 | File or service | Keep it for | Boundary |
 | --- | --- | --- |
@@ -71,7 +90,7 @@ The production import scan identified ten directly imported external module root
 | STEP AP214, AP203 or AP242 | Precise supported geometry, hierarchy and solved transforms in mm or inches | See the [measured subset](VALIDATION.md#independent-step-checks). Metadata, surface parameterization and grouping can change. |
 | GLB, 3MF and STL | Display or faceted geometry within the supported subset | [GLB](guides/LIGHTWEIGHT.md) is for visual review. Mesh inputs retain their faceted identity unless explicitly converted. |
 | IGES and DXF | Limited part or model curve transfer | See [other exchange paths](EXCHANGE.md#other-exchange-paths). DXF model curves are separate from future drawing exports. |
-| Siemens NX 2406.1700 | Optional, normally licensed comparison of workflow and externally translated STEP files | No NX installation, vendor asset, translator license or license server is needed by the application. Native NX part and Parasolid translators remain under review. |
+| Siemens NX 2406.1700 | Optional, normally licensed comparison of workflow and externally translated STEP files | The application runs without an NX installation, vendor assets, a translator license or a license server. STEP is the supported exchange route. No NX part or Parasolid translator is bundled. |
 
 ## Tools and release limits
 

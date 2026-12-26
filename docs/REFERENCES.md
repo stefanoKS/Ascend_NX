@@ -1,6 +1,12 @@
 # Evidence and dependency register
 
-Checked on 23 December 2026. These sources justify what to investigate. They do not establish parity with NX or validate a specific binary combination.
+The initial inventory dates from 23 December 2026. The [technology summary](TECHNOLOGY.md) and [verification record](VALIDATION.md) describe the 26 December holiday build. These references guide comparisons. Each measured result has its own scope.
+
+## Current interaction references
+
+Use the [U8 comparison](usability/COMMAND-REVIEW.html) to trace a command to its Siemens help or related article, the recorded controls and an outstanding question. The [source map](usability/evidence/U8-links.json) associates 639 entries with 500 distinct online pages. [NX-SOURCES](NX-SOURCES.md) distinguishes official help, the installed public NXOpen interface and operator observation.
+
+The [click audit](usability/NX-CLICK-AUDIT.md) and [navigator comparison](usability/NAVIGATOR-INTERACTION.md) cover left-click, context menus, selection filters, display and the three modeling and assembly navigators. Use [sketch](usability/SKETCH-INTERACTION.md), [curve](usability/CURVE-INTERACTION.md) and [assembly](usability/ASSEMBLY-OPTIONS.md) notes for command-specific limits. A matching API entry does not establish a dialog’s appearance. No live NX operator comparison is claimed for U5–U8.
 
 ## Reference machine
 

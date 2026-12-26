@@ -1,0 +1,289 @@
+{
+  "source_sha256": "333f9100be3d7aa359e7447bcee27b0131640601dea9d993a23cfb4c7cd7bd79",
+  "qt_platform": "windows",
+  "visits": [
+    {
+      "language": "en",
+      "theme": "light",
+      "window": [
+        1420,
+        890
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        1013,
+        644
+      ],
+      "scale": 9.105344630069881,
+      "heading": "#183e59",
+      "background": "#f7f9fb",
+      "contrast_lightness_delta": 192
+    },
+    {
+      "language": "ja",
+      "theme": "light",
+      "window": [
+        1420,
+        890
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        1013,
+        644
+      ],
+      "scale": 9.105344630069881,
+      "heading": "#183e59",
+      "background": "#f5f7f9",
+      "contrast_lightness_delta": 190
+    },
+    {
+      "language": "ja",
+      "theme": "dark",
+      "window": [
+        1420,
+        890
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        1013,
+        644
+      ],
+      "scale": 9.105344630069881,
+      "heading": "#e7f0f6",
+      "background": "#1f2b35",
+      "contrast_lightness_delta": 197
+    },
+    {
+      "language": "en",
+      "theme": "dark",
+      "window": [
+        1420,
+        890
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        1013,
+        644
+      ],
+      "scale": 9.105344630069881,
+      "heading": "#e7f0f6",
+      "background": "#1f2b35",
+      "contrast_lightness_delta": 197
+    },
+    {
+      "language": "en",
+      "theme": "light",
+      "window": [
+        1420,
+        890
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        1013,
+        644
+      ],
+      "scale": 9.105344630069881,
+      "heading": "#183e59",
+      "background": "#f7f9fb",
+      "contrast_lightness_delta": 192
+    },
+    {
+      "language": "en",
+      "theme": "light",
+      "window": [
+        810,
+        740
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        403,
+        494
+      ],
+      "scale": 4.5808221911650255,
+      "heading": "#183e59",
+      "background": "#f7f9fb",
+      "contrast_lightness_delta": 192
+    },
+    {
+      "language": "ja",
+      "theme": "light",
+      "window": [
+        810,
+        740
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        403,
+        494
+      ],
+      "scale": 4.5808221911650255,
+      "heading": "#183e59",
+      "background": "#f5f7f9",
+      "contrast_lightness_delta": 190
+    },
+    {
+      "language": "ja",
+      "theme": "dark",
+      "window": [
+        810,
+        740
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        403,
+        494
+      ],
+      "scale": 4.5808221911650255,
+      "heading": "#e7f0f6",
+      "background": "#1f2b35",
+      "contrast_lightness_delta": 197
+    },
+    {
+      "language": "en",
+      "theme": "dark",
+      "window": [
+        810,
+        740
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        403,
+        494
+      ],
+      "scale": 4.5808221911650255,
+      "heading": "#e7f0f6",
+      "background": "#1f2b35",
+      "contrast_lightness_delta": 197
+    },
+    {
+      "language": "en",
+      "theme": "light",
+      "window": [
+        810,
+        740
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        403,
+        494
+      ],
+      "scale": 4.5808221911650255,
+      "heading": "#183e59",
+      "background": "#f7f9fb",
+      "contrast_lightness_delta": 192
+    },
+    {
+      "language": "en",
+      "theme": "light",
+      "window": [
+        1080,
+        720
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        673,
+        474
+      ],
+      "scale": 6.233529069565465,
+      "heading": "#183e59",
+      "background": "#f7f9fb",
+      "contrast_lightness_delta": 192
+    },
+    {
+      "language": "ja",
+      "theme": "light",
+      "window": [
+        1080,
+        720
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        673,
+        474
+      ],
+      "scale": 6.233529069565465,
+      "heading": "#183e59",
+      "background": "#f5f7f9",
+      "contrast_lightness_delta": 190
+    },
+    {
+      "language": "ja",
+      "theme": "dark",
+      "window": [
+        1080,
+        720
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        673,
+        474
+      ],
+      "scale": 6.233529069565465,
+      "heading": "#e7f0f6",
+      "background": "#1f2b35",
+      "contrast_lightness_delta": 197
+    },
+    {
+      "language": "en",
+      "theme": "dark",
+      "window": [
+        1080,
+        720
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        673,
+        474
+      ],
+      "scale": 6.233529069565465,
+      "heading": "#e7f0f6",
+      "background": "#1f2b35",
+      "contrast_lightness_delta": 197
+    },
+    {
+      "language": "en",
+      "theme": "light",
+      "window": [
+        1080,
+        720
+      ],
+      "device_pixel_ratio": 1.0,
+      "viewport": [
+        673,
+        474
+      ],
+      "scale": 6.233529069565465,
+      "heading": "#183e59",
+      "background": "#f7f9fb",
+      "contrast_lightness_delta": 192
+    }
+  ],
+  "scope": "Windows Qt platform at 100%, with the desktop style and windows kept offscreen. Three sequences with four language or theme changes each. No physical monitor or operator assessment.",
+  "protocol": [
+    "For each window size, fit an empty model and start Datum Plane. Use a mixed Japanese and English name.",
+    "Switch through the recorded languages and themes. For each visit, assert the viewport size, camera, scale, focus, preview object, method, name, model and undo depth are unchanged.",
+    "Open New. Verify the heading is at least 100 Qt lightness units apart from the dialog background and the expected color ordering. Confirm the Japanese part name, then discard the dialog.",
+    "Cancel the datum. Require the initial document state and undo depth. Repeat at the next size with a new window."
+  ],
+  "limits": "The lightness delta checks the palette. WCAG contrast was not measured. Names, technical units, model data and some annotations or messages can remain in English.",
+  "images": [
+    {
+      "file": "U5-plane-en.png",
+      "sha256": "92bd2e5819250a0e2c521f4302e98bdacdd23f3b7be1ff5b9e07a4c466fcf0e1"
+    },
+    {
+      "file": "U5-plane-ja.png",
+      "sha256": "e36353c6838df22024343a911361ef97bb754b9d84d5a7dc80fbdab6463a38eb"
+    },
+    {
+      "file": "U5-new-light.png",
+      "sha256": "f790450ca51708afd89ca6f90fc4fc57ef1fd4df0e694903c5f77fd77c315b10"
+    },
+    {
+      "file": "U5-new-dark.png",
+      "sha256": "ad476e2a472da6ae0f438717d5e40d5129fe8fb70dea6184ed17926bbf0150e0"
+    }
+  ],
+  "log_sha256": "34069492246d172d2015b2d64e16ce085f3fca6432681124f328427b02c425ab",
+  "exit": 0
+}

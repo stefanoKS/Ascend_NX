@@ -120,6 +120,14 @@ def boilerplate(g, page):
 SCRIPT = r"""
 const pick=id=>document.getElementById(id);
 const key=document.body.dataset.key;
+const selected=document.querySelector('nav a[aria-current]');
+if(selected){
+ const nav=selected.closest('nav');
+ const rail=nav.closest('.rail');
+ if(nav.scrollWidth>nav.clientWidth) nav.scrollLeft=selected.offsetLeft-nav.clientWidth/2;
+ if(selected.offsetTop+selected.offsetHeight>rail.clientHeight)
+  rail.scrollTop=selected.offsetTop+selected.offsetHeight-rail.clientHeight+10;
+}
 const views=document.querySelector('.views');
 if(views){
  const tabs=[...views.querySelectorAll('button')];

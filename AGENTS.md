@@ -10,11 +10,15 @@ The lead runs ordinary verification in the approved environment where possible a
 
 ## Current handoff
 
-The owner added Windows installation (I0) and repository cleanup (C0) on 26 December. Preserve the [setup instructions](bat/README.md), [desktop icon](bat/AscendNX.ico), [single-file installer](bat/Install.bat) and working-copy shortcut. Only the lead refreshes the application revision for downloads, using the [two-commit procedure](HANDOVER.md#installation-and-updates). Installation checks must use disposable folders and desktop links. Keep local runtimes, settings, converted projects and vendor models out of Git.
+**Holiday pause · 26 December 2026 UTC.** The owner closed the current task after C0 and U5–U8. No agent is assigned to a further feature, milestone, publication or monitoring task. Resume only for a later explicit request. A holiday date, an open review question or an uncompleted backlog item never starts work.
 
-The owner resumed usability, part commands and assembly verification on 25–26 December 2026. Use the [gate criteria](docs/usability/GATES.md) and [review](docs/usability/index.html). Check base commands first and the UR10e second. Read the [handover](HANDOVER.md), [file comparison](docs/HANDOVER-FILES.md) and [evidence notes](docs/VALIDATION.md) before touching the ignored prototype or starting a new test run. The separate cross-part prototype, distribution and drafting remain outside this assignment.
+1. Read the [current handover](HANDOVER.md), [status](STATUS.md), [plan](PLAN.md), [evidence limits](docs/VALIDATION.md) and [checkpoints](docs/usability/GATES.md). The [23 December comparison](docs/HANDOVER-FILES.md) is a historical record of different paths. Keep the ignored cross-part prototype separate.
+2. For an authorized restart, reconcile `main`, its upstream, working changes and the [U8 record](docs/usability/evidence/U8.json). U8 used the program and test inputs with fingerprint `333f9100be3d`. That source passed [2,192 tests](docs/usability/U8-CHECKS.html) with no skips. A documentation commit has a different Git ID. Do not replace current paths with copies from an old worktree.
+3. Check the requested command in the [comparison](docs/usability/COMMAND-REVIEW.html), [operator checks](docs/ACCEPTANCE.md#operator-review-checks) and its source. Start with a reproducible part workflow. The UR10e is a second verification. Leave drafting, the prototype and distribution on hold unless explicitly authorized and eligible.
+4. Claim one bounded set of files. The lead owns shared contracts and the final integration. For parallel work, agree on paths, fixture, baseline, acceptance case and escalation procedure before editing. No extra agent or scheduled restart is required.
+5. For documentation-only requests, verify the edited pages, links, examples and attributions. Leave program, runtime, tests, packages and recorded measurements unchanged. Keep [FEATURES.md](docs/FEATURES.md) stable because it is a verification input. [ACTIONS.md](docs/ACTIONS.md) and [COVERAGE.md](docs/COVERAGE.md) are dated discovery records. Regenerate current review pages from [their sources](docs/usability/GATES.md#review-package).
 
-For a documentation-only request, check the written artifacts and links. Leave the program, runtime, tests, packages and recorded measurements alone. Keep [FEATURES.md](docs/FEATURES.md) stable because it contributes to the verification fingerprint. [ACTIONS.md](docs/ACTIONS.md) and [COVERAGE.md](docs/COVERAGE.md) describe the earlier generated register. See [current evidence](docs/usability/evidence/U4.json) and the [base command audit](docs/usability/BASE-COMMANDS.html) for this review.
+Preserve [setup](bat/README.md), the [icon](bat/AscendNX.ico), [single-file installer](bat/Install.bat) and the development shortcut. Only the lead refreshes downloads, using the [two-commit procedure](HANDOVER.md#installation-and-updates). Use disposable profiles, installations and desktop links. Keep vendor binaries and CAD, user settings, converted projects and raw local logs outside Git.
 
 ## Repository layout
 
@@ -26,7 +30,6 @@ The installer code lives in `bat/setup`. The three Windows setup commands remain
 
 - M0 passed G4. For authorized implementation, run `./run.cmd test` and preserve the [datum evidence](docs/M0.md) before downstream changes. A passed gate does not authorize a new milestone.
 - Follow the [ribbon design](docs/RIBBON.md) and [feature register](docs/FEATURES.md). Modeling, Curve, Surface and Assembly are ribbon tabs. Browsing them must preserve selections, caller, parameter values, preview, camera and undo history.
-
 - Follow the [NX Modeling workflow](docs/WORKFLOWS.md). Keep the displayed assembly visible when the Work Part changes. Show the edit target and affected occurrences before a shared edit.
 - Never turn agent assignments, backend workbenches or geometry types into separate user workflows. Expose shared commands through Home, dedicated tabs, search and selection menus. Never require a workspace switch, document handoff or geometry conversion.
 - Support both section-first and feature-first input. Finish Sketch returns to the calling feature with its inputs intact, or to Modeling for a standalone sketch. Extrude and Revolve each handle solid and sheet output. Prove the uninterrupted W0 to W4 sequence on one fixture before accepting UI work.
@@ -44,8 +47,10 @@ The installer code lives in `bat/setup`. The three Windows setup commands remain
 3. Preserve user work. Only touch assigned paths. Coordinate shared types and file formats with the lead first. Use small synthetic fixtures. Keep local installations, vendor binaries, private CAD files, credentials and user profiles outside versioned source.
 4. Keep the model independent of UI labels and widget state. Use explicit units and coordinate frames. Follow [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/EXCHANGE.md](docs/EXCHANGE.md). Propose changes with a failing example and a migration or rollback path.
 5. Verify the happy path, an invalid input, undo or cancellation, and save/reopen as relevant. Report exact commands, build versions and results. Mark unavailable checks **not run**. Passing an in-process round trip alone cannot establish NX compatibility.
-6. Give the lead the handoff described in [docs/ORCHESTRATION.md](docs/ORCHESTRATION.md). The lead integrates, reruns cross-module tests, updates status and records decisions. Keep the project usable by a single agent working through the same queue.
+6. Give the lead the handoff described in [docs/ORCHESTRATION.md](docs/ORCHESTRATION.md). The lead integrates authorized changes, reruns cross-module tests, updates status and records decisions. Keep the project usable by a single agent working through the same queue.
 
 ## Evidence rule
+
+In reports, distinguish Finder and menu routes, open and cancel checks, create and undo, saved edit previews, parameter changes, independent STEP returns and physical operator acceptance. Preserve measured scope and identifiers. Record failures against their original build and link the replacement result. Each HTML checkpoint must state current behavior, the next check and any user input needed.
 
 An item is complete when the specified user action works and its evidence is reproducible. A visible button, mock display or successful file write alone cannot close a task. Never mark a phase passed because the plan describes it.

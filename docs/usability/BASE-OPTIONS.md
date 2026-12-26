@@ -2,9 +2,11 @@
 
 [Design review](B0.html) · [Search all commands](BASE-COMMANDS.html) · [Five requested surface tools](BASE-COMMANDS.html#five) · [Search tests](CHECKS.html) · [Native trials](evidence/B0.json) · [NX 2406 return](evidence/B0-nx.json)
 
+**B0 snapshot.** The [current comparison](COMMAND-REVIEW.html) covers 476 commands. Its initial fixture produces 83 immediate creations because Studio Spline now waits for user points. The B0 counts below describe the earlier build.
+
 ## Read the evidence
 
-**472** is the number of distinct command IDs in this build. **459** have a route on the ribbon. File actions, examples, undo and other commands have additional ways in. The [older register](../COVERAGE.md) uses product requirements as its rows. A requirement can involve several commands and a single command can cover several requirements. Comparing these totals as percentages would be misleading.
+**472** is the number of distinct command IDs at B0. **459** have a route on the ribbon. File actions, examples, undo and other commands have additional ways in. The [older register](../COVERAGE.md) uses product requirements as its rows. A requirement can involve several commands and a single command can cover several requirements. Comparing these totals as percentages would be misleading.
 
 | Question | Measured answer | Boundary |
 | --- | --- | --- |

@@ -1,0 +1,730 @@
+[
+  {
+    "id": "add_component",
+    "source": "NX 2406 · Add Component dialog box",
+    "nx_class": "NXOpen.Assemblies.AddComponentBuilder",
+    "observed": "Assembly › Base — Place a new part, an existing definition or geometry from a file. Set the name and pose, fix it or make it the Work Part.",
+    "gap": "Compare loaded-part selection, Keep Selected and the count of repeated placements after Apply."
+  },
+  {
+    "id": "move_component",
+    "source": "NX 2406 · Move Component dialog box",
+    "nx_class": "NXOpen.Positioning.ComponentPositioner",
+    "observed": "Assembly › Position — Move one or more occurrences dynamically, point to point, by CSYS, orientation, radial distance or absolute pose. Choose a pivot, copy mode and collision checks.",
+    "gap": "Compare By Constraints, vector distance and the exact stop-on-contact behavior for a copy with mates."
+  },
+  {
+    "id": "constraint",
+    "source": "NX 2406 · Assembly Constraints",
+    "nx_class": "NXOpen.Positioning.ComponentConstraint",
+    "observed": "Assembly › Position — Select a relation from Assembly Constraints. Named pair dialogs put motion and stationary picks above the optional reference lists. Use Delay Position Update to hold the old placement until acceptance.",
+    "gap": "The general editor still exposes individual component and reference fields. Standalone NX controls and solution choices vary across relations."
+  },
+  {
+    "id": "fix",
+    "source": "NX 2406 · Fix dialog box",
+    "nx_class": "NXOpen.Assemblies.Component",
+    "observed": "Assembly › Position — Toggle the selected occurrence between fixed and free at its current pose.",
+    "gap": "Fix is an immediate occurrence flag. Compare a selectable Fix constraint row, delayed update and removal through the Constraint Navigator."
+  },
+  {
+    "id": "work_part",
+    "source": "NX 2406 · Displayed part and work part",
+    "nx_class": "NXOpen.PartCollection",
+    "observed": "Assembly › Context — Set the selected occurrence as the edit target inside the displayed assembly.",
+    "gap": "Compare de-emphasis, unit restrictions and diagnostics on an unloaded part."
+  },
+  {
+    "id": "parent_part",
+    "source": "NX 2406 · Set Work Part dialog box",
+    "nx_class": "NXOpen.PartCollection",
+    "observed": "Assembly › Context — Move the edit target up one level without crossing the displayed root.",
+    "gap": "Check an occurrence shared by two branches and compare which parent the NX dialog offers."
+  },
+  {
+    "id": "display_part",
+    "source": "NX 2406 · Work on Displayed Assembly",
+    "nx_class": "NXOpen.PartCollection",
+    "observed": "Assembly › Context — Set the current display root as the Work Part.",
+    "gap": "Compare this with Work on Displayed Assembly after making a nested subassembly the displayed part."
+  },
+  {
+    "id": "make_displayed",
+    "source": "NX 2406 · Displayed part and work part",
+    "nx_class": "NXOpen.PartCollection",
+    "observed": "Assembly › Context — Change the displayed root to a selected occurrence.",
+    "gap": "Check selection and Work Part restoration with multiple displayed windows in NX."
+  },
+  {
+    "id": "display_back",
+    "source": "NX 2406 · Displayed part and work part",
+    "nx_class": "NXOpen.PartCollection",
+    "observed": "Assembly › Context › More — Return to a previous displayed root using the display history.",
+    "gap": "This stack is Ascend-specific. Verify placement, camera and Work Part after two nested display changes."
+  },
+  {
+    "id": "load_component",
+    "source": "NX 2406 · Load states",
+    "nx_class": "NXOpen.PartLoadState",
+    "observed": "Assembly › Context › More — Load geometry for an occurrence already in the project.",
+    "gap": "Check NX minimal, partial and full loading separately. Ascend's load state has fewer levels."
+  },
+  {
+    "id": "unload_component",
+    "source": "NX 2406 · Fully, minimally or partially loaded components",
+    "nx_class": "NXOpen.PartLoadState",
+    "observed": "Assembly › Context › More — Unload a component while keeping its place in the assembly structure.",
+    "gap": "Compare dependency warnings and selection of an unloaded occurrence with active mates."
+  },
+  {
+    "id": "mirror_component",
+    "source": "NX 2406 · Reflect Component dialog box",
+    "nx_class": "NXOpen.Assemblies.ReflectComponentBuilder",
+    "observed": "Assembly › Component — Choose a reflection plane and reuse, link, copy or match an opposite hand. Optional rows control additional parts, source frames and mate remapping.",
+    "gap": "Compare the one-plane Reflect Component flow separately from the multi-step Mirror Assembly wizard and verify nested handedness."
+  },
+  {
+    "id": "component_pattern",
+    "source": "NX 2406 · Pattern Component dialog box",
+    "nx_class": "NXOpen.Assemblies.ComponentPatternBuilder",
+    "observed": "Assembly › Component — Pattern a selected seed with layout, spacing, orientation, exclusions and per-position overrides. Reference and mirror layouts are available.",
+    "gap": "Compare multiple seed selection and the associative switch on each NX layout."
+  },
+  {
+    "id": "edit_pattern",
+    "source": "NX 2406 · Common pattern component definition options",
+    "nx_class": "NXOpen.Assemblies.ComponentPattern",
+    "observed": "Assembly › Component — Choose an existing component pattern and change its layout, count, spacing, exclusions or member overrides.",
+    "gap": "Check clocking, edited members and dependent mates when an intermediate position is removed."
+  },
+  {
+    "id": "make_unique",
+    "source": "NX 2406 · Make Unique dialog box",
+    "nx_class": "NXOpen.Assemblies.MakeUniquePartBuilder",
+    "observed": "Assembly › Component — Name an independent definition for one occurrence.",
+    "gap": "NX can target multiple occurrences and name part files. Check one new shared definition versus one per occurrence."
+  },
+  {
+    "id": "replace_component",
+    "source": "NX 2406 · Replace Component dialog box",
+    "nx_class": "NXOpen.Assemblies.ReplaceComponentBuilder",
+    "observed": "Assembly › Base — Choose a project definition or file, include matching siblings, and review references, arrangements and positions before replacement.",
+    "gap": "Compare unloaded parts, part-family lookup and the Replacement Assistant on unrelated geometry."
+  },
+  {
+    "id": "subassembly",
+    "source": "NX 2406 · Create New Level dialog box",
+    "nx_class": "NXOpen.Assemblies.CreateNewComponentBuilder",
+    "observed": "Assembly › Base — Create a named subassembly from selected siblings. Specify its placement and transfer affected arrangement entries.",
+    "gap": "Compare creating a new assembly level with creating a logical component group. Their ownership differs."
+  },
+  {
+    "id": "reparent",
+    "source": "NX 2406 · Editing an assembly structure",
+    "nx_class": "NXOpen.Assemblies.ComponentAssembly",
+    "observed": "Assembly › Component — Choose a new parent, move or copy selected siblings, transfer arrangements and resolve crossing constraints.",
+    "gap": "Compare drag-and-drop restructuring from the Assembly Navigator, including rejection of a cyclic parent."
+  },
+  {
+    "id": "remove_component",
+    "source": "NX 2406 · Assembly Navigator display commands",
+    "nx_class": "NXOpen.Assemblies.ComponentAssembly",
+    "observed": "Assembly › Base — Select occurrences under one parent and review affected constraints, saved views and shared uses before removal.",
+    "gap": "Verify removal from a shared subassembly leaves the reusable definition and unrelated occurrences intact."
+  },
+  {
+    "id": "arrangements",
+    "source": "NX 2406 · Assembly Arrangements dialog box",
+    "nx_class": "NXOpen.Assemblies.ArrangementsBuilder",
+    "observed": "Assembly › Position — Save, restore, update or delete a named arrangement and choose which values and positions it captures.",
+    "gap": "Compare Set as Default, Copy and arrangement-specific constraint isolation after reopening."
+  },
+  {
+    "id": "suppression_rule",
+    "source": "NX 2406 · Suppression dialog box",
+    "nx_class": "NXOpen.Assemblies.ComponentAssembly",
+    "observed": "Assembly › Component › More — Use an expression to suppress a component in the current parent.",
+    "gap": "Compare the controlling parent and arrangement scope for an occurrence shared through two assemblies."
+  },
+  {
+    "id": "related_constraints",
+    "source": "NX 2406 · Constraint Navigator",
+    "nx_class": "NXOpen.Positioning.ComponentConstraint",
+    "observed": "Assembly › Position › More — Review direct, driving, dependent or connected relations. Filter by state, edit values, inspect motion and preview changes.",
+    "gap": "Compare constraint grouping modes and conflict review against the separate Constraint Navigator."
+  },
+  {
+    "id": "reuse_constraints",
+    "source": "NX 2406 · Remembered Constraints dialog box",
+    "nx_class": "NXOpen.Assemblies.Component",
+    "observed": "Assembly › Position › More — Select a source and destination and map references to reproduce constraints.",
+    "gap": "Compare saving remembered constraints in a component and recalling them on a later insertion."
+  },
+  {
+    "id": "fit_constraint",
+    "source": "NX 2406 · Fit dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › More — Select full cylindrical or conical walls, set radial and angular tolerances, reverse direction, lock rotation or enable size matching.",
+    "gap": "Check elliptical rims, spheres and tori. Verify a radius change invalidates a plain Fit independently of optional size matching."
+  },
+  {
+    "id": "relation_settings",
+    "source": "NX 2406 · Relation Finder dialog box",
+    "nx_class": "NXOpen.Positioning.ComponentConstraint",
+    "observed": "Assembly › Position › More — Set search tolerances, choose relation types and preview a candidate between two components.",
+    "gap": "Compare NX Relation Finder's persistent selection of maintained relations on modeling components."
+  },
+  {
+    "id": "seat_components",
+    "source": "NX 2406 · Assemble dialog box",
+    "nx_class": "NXOpen.Positioning.ComponentPositioner",
+    "observed": "Assembly › Position › More — Choose a part with bores and review proposed seating positions, clearances, rotation locks and reference fixing.",
+    "gap": "This batch seating tool is an extension. Compare drag placement and constraint creation in Assemble."
+  },
+  {
+    "id": "geometry_link",
+    "source": "NX 2406 · WAVE Geometry Linker dialog box",
+    "nx_class": "NXOpen.Features.WaveLinkBuilder",
+    "observed": "Assembly › Interpart Links — Select a source occurrence and geometry, refine a subelement, then choose construction geometry or an independent snapshot.",
+    "gap": "Compare type-specific selectors and the behavior of position-independent links after moving the source."
+  },
+  {
+    "id": "interface_linker",
+    "source": "NX 2406 · WAVE Interface Linker dialog box",
+    "nx_class": "NXOpen.Features.WaveInterfaceLinkerBuilder",
+    "observed": "Assembly › Interpart Links — Filter source inputs to published items from another part and use one as a linked reference.",
+    "gap": "Check selection of several interface objects and expression-only interfaces."
+  },
+  {
+    "id": "product_interface",
+    "source": "NX 2406 · Product Interface dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Interpart Links — Publish, update or remove a named interface exposing an item in the Work Part.",
+    "gap": "Compare the available interface types, object groups and published expressions."
+  },
+  {
+    "id": "associations",
+    "source": "NX 2406 · Wave Associativity Manager dialog box",
+    "nx_class": "NXOpen.Assemblies.WaveQuery",
+    "observed": "Assembly › Interpart Links — Inspect dependencies and source associations in the association manager.",
+    "gap": "Compare WAVE tree commands and diagnostics for stale, missing and intentionally detached sources."
+  },
+  {
+    "id": "relink",
+    "source": "NX 2406 · General Relinker dialog box",
+    "nx_class": "NXOpen.Assemblies.RelinkerBuilder",
+    "observed": "Assembly › Interpart Links › More — Pick an existing link, choose a replacement source and confirm its use.",
+    "gap": "Compare relinking a whole part, multiple objects and ambiguous topology without silently changing references."
+  },
+  {
+    "id": "synchronize",
+    "source": "NX 2406 · Synchronize Links dialog box",
+    "nx_class": "NXOpen.Assemblies.WaveQuery",
+    "observed": "Assembly › Interpart Links › More — Synchronize geometry links to changed source geometry.",
+    "gap": "Compare filtering to out-of-date links and expression-only changes."
+  },
+  {
+    "id": "load_links",
+    "source": "NX 2406 · Load Interpart Data dialog box",
+    "nx_class": "NXOpen.Assemblies.LoadInterpartDataBuilder",
+    "observed": "Assembly › Interpart Links › More — Load the source data needed by interpart links.",
+    "gap": "Check selected versus all referenced parts and whether loading updates previously deferred links."
+  },
+  {
+    "id": "assembly_cut",
+    "source": "NX 2406 · Assembly Cut dialog box",
+    "nx_class": "NXOpen.Features.AssemblyCutBuilder",
+    "observed": "Assembly › Assembly Cut — Select target occurrences and a solid cutter in the Work Part. Optionally hide the cutter and follow later source machining.",
+    "gap": "Compare several tool bodies and Model reference-set membership after hiding the cutter."
+  },
+  {
+    "id": "promote_body",
+    "source": "NX 2406 · Promotions",
+    "nx_class": "NXOpen.Features.PromotionBuilder",
+    "observed": "Assembly › Assembly Cut — Create a promoted body for one occurrence and optionally follow later source outputs.",
+    "gap": "Compare promotion visibility and identity when the same part also appears elsewhere in the assembly."
+  },
+  {
+    "id": "restore_component",
+    "source": "NX 2406 · Promotions",
+    "nx_class": "NXOpen.Features.Promotion",
+    "observed": "Assembly › Assembly Cut — Return a promoted occurrence to its master after removing dependent assembly cuts.",
+    "gap": "This is a local restoration command. Check the original body becomes visible once and every remaining dependent stays valid."
+  },
+  {
+    "id": "tube_route",
+    "source": "NX 2406 · Quick Path dialog box",
+    "nx_class": "NXOpen.Routing.PathStockBuilder",
+    "observed": "Assembly › Routing — Choose tube stock, diameter, wall, bend limits and an XYZ frame. Define endpoints with ports or coordinates.",
+    "gap": "Compare interactive Quick Path point inference and branch editing along an existing run."
+  },
+  {
+    "id": "harness_route",
+    "source": "NX 2406 · Auto-route connections between harness components",
+    "nx_class": "NXOpen.Routing.Wire",
+    "observed": "Assembly › Routing — Route a bundle between ports with conductor count, wire spacing, jacket, clocking and cut allowance.",
+    "gap": "Check electrical connection-list routing and automatic path generation independently of the geometric harness."
+  },
+  {
+    "id": "route_report",
+    "source": "NX 2406 · Bend Report dialog box",
+    "nx_class": "NXOpen.Routing.BendReportManager",
+    "observed": "Assembly › Routing — Review the project's routed runs and their calculated dimensions.",
+    "gap": "Compare machine bend coordinates, report formats and wire cut lengths against dedicated routing reports."
+  },
+  {
+    "id": "frame_member",
+    "source": "NX 2406 · Member dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Structures — Place section stock on straight edges, a connected path or XYZ points. Set section size, anchor, orientation and end treatments.",
+    "gap": "Compare stock inheritance, custom placement and member naming across a multi-segment frame."
+  },
+  {
+    "id": "frame_trim",
+    "source": "NX 2406 · Trim a structure member to a non-planar face",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Structures — Trim a structural member at a plane, face or mating body with direction and offset settings.",
+    "gap": "Check non-planar trimming, copes, and end reassociation after an upstream size edit."
+  },
+  {
+    "id": "fillet_weld",
+    "source": "NX 2406 · Fillet Weld dialog box",
+    "nx_class": "NXOpen.Weld.FilletBuilder",
+    "observed": "Assembly › Structures — Select the wall seam and support, reverse direction and optionally specify intermittent bead counts and pitch.",
+    "gap": "Compare extension of edge sets, cross-section placement and edits across several face pairs."
+  },
+  {
+    "id": "spot_weld",
+    "source": "NX 2406 · Weld Point Wizard",
+    "nx_class": "NXOpen.Weld.WeldPointBuilder",
+    "observed": "Assembly › Structures — Pick opposing lap faces and set the spot location, nugget dimensions, depth, clearance and array.",
+    "gap": "Compare guide-curve placement, mirrored points and the wizard's review and edit step."
+  },
+  {
+    "id": "cut_list",
+    "source": "NX 2406 · Assembly reports",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Structures › More — Create a cut list from structure members.",
+    "gap": "Compare grouped stock lengths, member identity and export units. An assembly component report is only a related reference."
+  },
+  {
+    "id": "simplify_assembly",
+    "source": "NX 2406 · Simplify Assembly dialog box",
+    "nx_class": "NXOpen.Assemblies.SimplifyBuilder",
+    "observed": "Assembly › Simplify — Choose components or bodies and save an omission or before-detail representation.",
+    "gap": "Compare selective face removal, retained openings and associativity after the source changes."
+  },
+  {
+    "id": "wrapped_envelope",
+    "source": "NX 2406 · Wrap Assembly dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Simplify — Choose a scope, clearance and name for a wrapped representation.",
+    "gap": "Check splitting planes, retained detail and mixed curves, sheets and solid inputs against Wrap Assembly."
+  },
+  {
+    "id": "exterior_representation",
+    "source": "NX 2406 · Linked Exterior dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Simplify — Select components or bodies for an exterior representation.",
+    "gap": "Compare candidate selection, visibility tests and excluded interior bodies after a source update."
+  },
+  {
+    "id": "component_outline",
+    "source": "NX 2406 · Define Product Outline dialog box",
+    "nx_class": "NXOpen.Assemblies.ProductOutlineBuilder",
+    "observed": "Assembly › Simplify — Create a named outline representation from selected objects.",
+    "gap": "Compare outline direction, computation options and shape fidelity after rotating a source occurrence."
+  },
+  {
+    "id": "manage_representations",
+    "source": "NX 2406 · Define Representations dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Simplify — Show, refresh or delete a saved representation, or return to full geometry.",
+    "gap": "Compare NX representation parameters and how individual instances switch representation."
+  },
+  {
+    "id": "work_context",
+    "source": "NX 2406 · Assembly Context Control",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Worksets — Save a camera, display settings and selected components in a work context. Extend the set with nearby components.",
+    "gap": "Check restoration of visibility and proximity rules when the displayed root changes."
+  },
+  {
+    "id": "inspect_context",
+    "source": "NX 2406 · Isolate selected components in a new window",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Worksets — Open selected occurrences in a separate inspection view that follows committed edits at solved positions.",
+    "gap": "Compare opening an isolated window, camera independence and behavior when a referenced occurrence disappears."
+  },
+  {
+    "id": "component_labels",
+    "source": "NX 2406 · Label Modeling Component dialog box",
+    "nx_class": "NXOpen.Assemblies.LabelModelingComponentBuilder",
+    "observed": "Assembly › Worksets — Select which visible occurrences receive transient numbered labels. Closing the panel removes them.",
+    "gap": "Compare label persistence, component scope and NX modeling-component classification. Similar titles do not prove equivalent labels."
+  },
+  {
+    "id": "parts_library",
+    "source": "NX 2406 · Reuse Library navigator",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Library — Choose a project part or size a library family. Specify quantity, pitch, anchor, orientation and initial offsets.",
+    "gap": "Compare resource-bar browsing, previews, search and drag placement from the Reuse Library."
+  },
+  {
+    "id": "part_family",
+    "source": "NX 2406 · Creating part family members",
+    "nx_class": "NXOpen.PartFamilyManager",
+    "observed": "Assembly › Library — Edit the family size table, inspect affected uses and add rows for new project definitions.",
+    "gap": "Check external spreadsheet members and per-member file creation. Ascend stores its family data in the project."
+  },
+  {
+    "id": "shape_component",
+    "source": "NX 2406 · New Component dialog box",
+    "nx_class": "NXOpen.Assemblies.CreateNewComponentBuilder",
+    "observed": "Assembly › Library — Create a provisional shape with family dimensions, quantity and initial placement.",
+    "gap": "Check how existing objects transfer into an NX New Component. A provisional volume is a different operation."
+  },
+  {
+    "id": "placeholder_component",
+    "source": "NX 2406 · Replace Component dialog box",
+    "nx_class": "NXOpen.Assemblies.ReplaceComponentBuilder",
+    "observed": "Assembly › Library — Resolve a provisional occurrence to a project definition while retaining its position and applicable constraints.",
+    "gap": "Test remapping an unavailable reference and verify that other uses of the placeholder remain unchanged."
+  },
+  {
+    "id": "insert_product",
+    "source": "NX 2406 · Add Component dialog box",
+    "nx_class": "NXOpen.Assemblies.AddComponentBuilder",
+    "observed": "Assembly › Library › More — Insert an existing definition, another native project or STEP with placement and repeat controls.",
+    "gap": "Compare nested occurrence paths and shared definitions. A STEP source does not supply original feature history."
+  },
+  {
+    "id": "deform_component",
+    "source": "NX 2406 · Deform Component dialog box",
+    "nx_class": "NXOpen.Assemblies.DeformBuilder",
+    "observed": "Assembly › Library › More — Create or add a spring and set or reset an installed dimension separately from its nominal definition.",
+    "gap": "Compare multi-level deformation and authoring beyond the supported size controls."
+  },
+  {
+    "id": "exploded_view",
+    "source": "NX 2406 · Edit Explosion dialog box",
+    "nx_class": "NXOpen.Assemblies.Explosion",
+    "observed": "Assembly › Explosions — Create named views with cumulative component moves, local or parent axes, handles and editable steps.",
+    "gap": "Compare automatic explosion, multiple component selection and tracelines."
+  },
+  {
+    "id": "assembly_sequence",
+    "source": "NX 2406 · Assembly Sequencing",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Sequence — Choose an exploded view and play through a step or return to solved positions.",
+    "gap": "NX has a sequence task environment. Compare assembly operations, duration and collision checks independently of explosion playback."
+  },
+  {
+    "id": "placement_rule",
+    "source": "NX 2406 · Move a component by CSYS",
+    "nx_class": "NXOpen.Assemblies.AbsolutePositionBuilder",
+    "observed": "Assembly › Sequence — Attach or remove expression-driven XYZ distances and rotations from a base CSYS.",
+    "gap": "This persistent rule extends a one-time CSYS move. Check rebinding after the base frame changes."
+  },
+  {
+    "id": "joint_driver",
+    "source": "NX 2406 · Limits on assembly constraints and joints",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Motion — Set a driving value and optional lower and upper limits on a Hinge or Slide. Existing drives can be removed.",
+    "gap": "Compare driving and driven switches inside each NX joint dialog and verify out-of-limit edits are rejected."
+  },
+  {
+    "id": "inverse_kinematics",
+    "source": "NX 2406 · Inverse Kinematics dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Motion — Choose a terminal link, local tool offset and Work Part target. Solve position only or include roll, pitch and yaw.",
+    "gap": "Compare one-body versus two-body paths in Animation Designer. Ascend exposes a serial tool-chain solver."
+  },
+  {
+    "id": "play_motion",
+    "source": "NX 2406 · Animation Designer complete workflow",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Motion — Play motion from a selected source over a value range with trace-point and contact options.",
+    "gap": "Compare motor timelines, adoption of assembly joints and stop-on-contact handling."
+  },
+  {
+    "id": "ur10e",
+    "source": "NX 2406 · Inverse Kinematics dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Motion — Open the UR10e fixture through a dedicated local command for robot verification.",
+    "gap": "This fixture is Ascend-specific. The IK help page is a comparison reference only. Verify the base command workflows first."
+  },
+  {
+    "id": "gear_coupler",
+    "source": "NX 2406 · Gear dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Motion › More — Couple a driven hinge to a source hinge with a ratio, starting value and reversal.",
+    "gap": "NX also permits angular cylindrical and ball joints. Test fractional ratios and whether the initial offset is inferred."
+  },
+  {
+    "id": "rack_pinion",
+    "source": "NX 2406 · Rack and Pinion dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Motion › More — Use a hinge driver, a slide follower, pitch radius, starting value and optional reversal.",
+    "gap": "Compare the NX choice of linear and angular joints, cylindrical and ball inputs, and inferred offset."
+  },
+  {
+    "id": "screw_coupler",
+    "source": "NX 2406 · Assembly coupler types",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Motion › More — Couple hinge rotation to slide travel by pitch and starts or a displacement table.",
+    "gap": "NXOpen defines a Screw enum. The NX 2406 Assemblies coupler topic lists three other UI choices. No matching dialog was verified."
+  },
+  {
+    "id": "cable_coupler",
+    "source": "NX 2406 · Cable dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Motion › More — Couple two slide relations using a ratio and starting value.",
+    "gap": "Compare cylindrical linear input, fractional ratio entry and the initial offset on edit."
+  },
+  {
+    "id": "clearance",
+    "source": "NX 2406 · Clearance Analysis dialog box",
+    "nx_class": "NXOpen.Assemblies.ClearanceAnalysisBuilder",
+    "observed": "Assembly › Clearance — List interfering component pairs in the current assembly.",
+    "gap": "Compare exact and lightweight analyses and selected sets separately from the saved clearance study."
+  },
+  {
+    "id": "clearance_studies",
+    "source": "NX 2406 · Clearance Analysis dialog box",
+    "nx_class": "NXOpen.Assemblies.ClearanceSet",
+    "observed": "Assembly › Clearance — Name, revisit or delete a clearance study with a specified minimum gap.",
+    "gap": "Compare pair exclusions, clearance zones and review of changed versus unchanged interference results."
+  },
+  {
+    "id": "parts_list",
+    "source": "NX 2406 · List Components report",
+    "nx_class": "NXOpen.Assemblies.ComponentAssembly",
+    "observed": "Assembly › Review — Report project component quantities.",
+    "gap": "Compare occurrence-level detail, subassembly counts and reference-set filtering in List Components."
+  },
+  {
+    "id": "freedom",
+    "source": "NX 2406 · Show Degrees of Freedom",
+    "nx_class": "NXOpen.Assemblies.Component",
+    "observed": "Assembly › Clearance — Review free degrees by component in a table and open its related constraints.",
+    "gap": "Compare temporary rotational and translation arrows in the viewport and counts in the status line."
+  },
+  {
+    "id": "find_component",
+    "source": "NX 2406 · Find Component dialog box",
+    "nx_class": "NXOpen.Assemblies.ComponentAssembly",
+    "observed": "Assembly › Component › More — Search by name, path or attribute and inspect matching components.",
+    "gap": "Check repeated names, unloaded occurrences and navigation to a specific match."
+  },
+  {
+    "id": "reference_sets",
+    "source": "NX 2406 · Reference Sets dialog box",
+    "nx_class": "NXOpen.ReferenceSet",
+    "observed": "Assembly › Component › More — Define and manage named sets of visible part objects.",
+    "gap": "Compare membership of built-in Model and Entire Part sets and child reference-set inheritance."
+  },
+  {
+    "id": "assign_reference_set",
+    "source": "NX 2406 · Replace Reference Set",
+    "nx_class": "NXOpen.Assemblies.ComponentAssembly",
+    "observed": "Assembly › Component › More — Assign a reference set to a chosen occurrence.",
+    "gap": "Compare replacement through multiple assembly levels while leaving sibling instances unchanged."
+  },
+  {
+    "id": "compare_assemblies",
+    "source": "NX 2406 · Compare Assemblies dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Representation — Choose two project assemblies and inspect their differences.",
+    "gap": "Compare property-selection rules, occurrence matching and the NX Assembly Compare Navigator."
+  },
+  {
+    "id": "project_revisions",
+    "source": "NX 2406 · Managing change",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Assembly › Representation — Save, compare and restore local project snapshots and inspect their change reports.",
+    "gap": "Local snapshots differ from managed revision rules. Compare a restored project's units, references and occurrence sharing."
+  },
+  {
+    "id": "csys",
+    "source": "NX 2406 · Datum CSYS dialog box",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Assembly › Datum — Create a datum CSYS in the active Work Part using an interactive frame or reference-based construction.",
+    "gap": "With an assembly displayed, confirm a selected remote reference resolves in the active parent's coordinates."
+  },
+  {
+    "id": "plane",
+    "source": "NX 2406 · Datum Plane dialog box",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Assembly › Datum — Construct a plane by inherited or explicit references, offset, angle or other supported plane methods.",
+    "gap": "Verify start and end distances on an occurrence curve and check that a reversed direction preserves the intended normal."
+  },
+  {
+    "id": "axis",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Assembly › Datum — Construct a datum axis in the Work Part from supported geometry or explicit points and directions.",
+    "gap": "Compare inferred versus explicit curved-reference axes after moving a source occurrence."
+  },
+  {
+    "id": "point",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.Features.PointFeatureBuilder",
+    "observed": "Assembly › Datum — Create a datum point from coordinates or selected references.",
+    "gap": "Compare endpoint and arc-center inference on an occurrence while the parent remains the Work Part."
+  },
+  {
+    "id": "assembly_align",
+    "source": "NX 2406 · Align dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position — Open the compact Align collector. Its flyout offers Align, Align / Lock and Auto Align.",
+    "gap": "The compact collector and the generic relation selector have different input rules. Verify creation and editing of every stored variant."
+  },
+  {
+    "id": "show_component_constraints",
+    "source": "NX 2406 · Show only selected assembly constraints",
+    "nx_class": "NXOpen.Assemblies.ConstraintDisplayBuilder",
+    "observed": "Assembly › Position — Filter the Constraint Navigator from a selected occurrence via Assembly, the Assembly Navigator or a viewport right click.",
+    "gap": "Compare the NX Show and Hide Constraints multi-component filter with the newer single-component shortcut and its viewport glyphs."
+  },
+  {
+    "id": "constraint/Coaxial",
+    "source": "NX 2406 · Cylindrical dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints — Align two axes with optional reversal and rotation lock. A free pair allows axial travel and spin.",
+    "gap": "For independent travel and angle values and limits use Cylindrical Joint. Coaxial keeps its original geometric behavior."
+  },
+  {
+    "id": "constraint/Touch",
+    "source": "NX 2406 · Touch dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints — Pick moving and stationary planes in the graphics area, reverse direction, set an offset and optionally delay the preview. Clear a pick to disable OK.",
+    "gap": "Only planar supports are accepted. Contact on curved surfaces and center preference for Touch remain open."
+  },
+  {
+    "id": "constraint/Align",
+    "source": "NX 2406 · Align dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints — Pick motion and stationary references. Two planes align, two axes become coaxial and two points become coincident. The compact window supports reverse, center preference and delayed preview.",
+    "gap": "Editing existing relations uses the general form. A curved face without center preference cannot establish an arbitrary surface contact."
+  },
+  {
+    "id": "constraint/Distance",
+    "source": "NX 2406 · Distance dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints — Enter an expression or drag a signed plane offset. Capture the current offset and direction or reverse the reference.",
+    "gap": "Compare point and edge distances, cycle through multiple solutions, driving versus driven states and independent motion limits."
+  },
+  {
+    "id": "constraint/Parallel",
+    "source": "NX 2406 · Parallel dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints — Choose a line or plane on each side, reverse direction or delay position changes. Without an explicit stationary pick, the Work Part Z axis is visible as a shortcut.",
+    "gap": "Check direction inference on skew edges in imported assemblies. The initial Work Part reference differs from an empty two-row collector."
+  },
+  {
+    "id": "constraint/Perpendicular",
+    "source": "NX 2406 · Perpendicular dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints — Choose two references whose directions must be perpendicular. The generic editor offers reversal and rotation lock.",
+    "gap": "For a 90-degree solution, compare which reversals actually change the placement and when NX hides that control."
+  },
+  {
+    "id": "constraint/Angle",
+    "source": "NX 2406 · Angle dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints — Set an unsigned 3D angle between zero and 180 degrees or choose a signed angle about a selected axis. Use direct values, formulas or a grip.",
+    "gap": "Compare full-turn oriented input, legal point and plane references, driving versus driven settings and limits."
+  },
+  {
+    "id": "constraint/Concentric",
+    "source": "NX 2406 · Concentric dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints › More Constraints — Select axis references, match origin and direction, and optionally set an offset or prevent rotation.",
+    "gap": "NX uses coincident centers and coplanar circular or elliptical edges. Test an elliptical pair and prevent a spurious axial offset."
+  },
+  {
+    "id": "constraint/Coincident",
+    "source": "NX 2406 · Assembly constraint types",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints › More Constraints — Bring reference origins together, with optional axial offset or rotation lock.",
+    "gap": "This is an extra label in Ascend. Compare point contact with NX Touch using the same references."
+  },
+  {
+    "id": "constraint/Lock rotation",
+    "source": "NX 2406 · Align/Lock dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints › More Constraints — Constrain frame clocking with an angular value. A separate Align / Lock route also aligns the axes.",
+    "gap": "Do not equate a direction-only relation with combined axis alignment and rotation locking. Compare free translation and spin."
+  },
+  {
+    "id": "constraint/Rigid",
+    "source": "NX 2406 · Bond dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints › More Constraints — Match full reference frames using an offset and a clocking angle.",
+    "gap": "This frame-matching option differs from Bond, which preserves the initial relative pose. Test both from a nonzero offset."
+  },
+  {
+    "id": "constraint/Slide",
+    "source": "NX 2406 · Slider dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints › Joints › Slider Joint — Use two axes to allow translation and constrain rotation. Set travel or limits through Joint Driver.",
+    "gap": "The name differs from Slider. Compare independent point and vector collectors and driven travel within the same dialog."
+  },
+  {
+    "id": "constraint/Hinge",
+    "source": "NX 2406 · Hinge dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints › Joints › Hinge Joint — Choose two axes and a seat offset. With free rotation, a Joint Driver sets the angular value and limits.",
+    "gap": "Compare each point and vector input and the in-dialog distinction between free, driven and driving rotation."
+  },
+  {
+    "id": "constraint/Cylindrical",
+    "source": "NX 2406 · Cylindrical dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints › Joints › Cylindrical Joint — Select a vector and an axial center on each part. Reverse the second vector, set independent driving values and upper or lower stops for travel and rotation, and optionally delay preview until Apply or OK.",
+    "gap": "NX groups this command under Joints and Couplers. Ascend uses one signed angular range of at most one turn. Coupler input and per-arrangement stop changes remain open."
+  },
+  {
+    "id": "constraint/Ball",
+    "source": "NX 2406 · Ball dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints › Joints › Ball Joint — Constrain the two frame origins while leaving rotations free by default. An offset and rotation lock are optional.",
+    "gap": "NX accepts vectors and points for each side plus an angle value. Ascend's Joint Driver accepts only Hinge and Slide."
+  },
+  {
+    "id": "constraint/Planar",
+    "source": "NX 2406 · Assembly constraint types",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints › Joints › Planar Joint — Constrain planar orientation and normal offset. Leave tangential motion free unless constrained elsewhere.",
+    "gap": "This is an additional relation label. Compare the resulting free directions to a planar NX Touch or Align."
+  },
+  {
+    "id": "constraint/Bond",
+    "source": "NX 2406 · Bond dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints › More Constraints — Hold the current relative transform of a moving occurrence to a reference occurrence or its parent. Individual anchor selectors are hidden.",
+    "gap": "NX permits multi-object selection. Verify three components can be bonded in one transaction and preserve their initial separation."
+  },
+  {
+    "id": "constraint/Center",
+    "source": "NX 2406 · Center dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints › More Constraints — Center one moving plane or a pair of moving planes between two reference boundaries. Optional offset and rotation lock remain available.",
+    "gap": "The second fixed boundary is required, so the two-to-one case needs an explicit collector or reversed workflow."
+  },
+  {
+    "id": "constraint/Auto Align",
+    "source": "NX 2406 · Auto Align dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints › More Constraints — Drag one reference onto another or use two clicks. Set center or axis preference, inspect the inferred solution and reverse its sense before applying.",
+    "gap": "Overlapping candidates require individual picks. Native records retain Auto Align and its inferred relation. Free-form contacting surfaces remain open."
+  },
+  {
+    "id": "constraint/Align/Lock",
+    "source": "NX 2406 · Align/Lock dialog box",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Assembly › Position › Assembly Constraints › More Constraints — Start the compact Align collector with rotation lock enabled. Reject a point pair and accept matching plane or axis references.",
+    "gap": "The NX dialog focuses on two axes and omits the separate center preference. Check that editing does not lose the lock or introduce an unrelated offset."
+  }
+]

@@ -1,0 +1,158 @@
+{
+  "date_utc": "2026-12-26T08:42:06+00:00",
+  "command": ".\\run.cmd walkthrough",
+  "source_sha256": "333f9100be3d7aa359e7447bcee27b0131640601dea9d993a23cfb4c7cd7bd79",
+  "qt_platform": "offscreen",
+  "system": "Windows 11",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 23 Model 49 Stepping 0, AuthenticAMD",
+  "python": "3.13.18",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "qt": "6.11.3",
+  "stages": {
+    "W0": "Assembly and Plate Work Part, expression, CSYS, offset, WCS move and reset",
+    "W1": "Preserve plane selection across tabs, sketch inside Extrude, verify blank",
+    "W2": "Section-first sheet, trim, construction, mirrored hole, new pin and revolve",
+    "W3": "Move, constrain, lock, blocked drag, release seat, cancel, resume and conflict",
+    "W4": "Mirror pin, edit linked spacing, undo, compare shared and unique head edits",
+    "W5": "Save, reopen, edit spacing, undo, export STEP, import STEP in the same application",
+    "W6": "Heal and undo, reject invalid offset, raise, enlarge, blend, reopen and revise offset"
+  },
+  "limits": "Scripted Qt command timings with geometry assertions and a viewport capture at each checkpoint. File chooser and transfer confirmations automated. Includes real STEP and native file I/O. One hidden window per sequence, warm process. Excludes application startup and operator time. Asymmetric stop and independent NX tests run separately.",
+  "start": {
+    "working_mib": 106.074,
+    "private_mib": 6098.465,
+    "peak_working_mib": 106.723,
+    "handles": 292,
+    "documents": 0
+  },
+  "warmup_ms": {
+    "W0": 508.723,
+    "W1": 2363.939,
+    "W2": 2032.835,
+    "W3": 2491.186,
+    "W4": 2292.12,
+    "W5": 1536.038,
+    "W6": 1888.371
+  },
+  "after_warmup": {
+    "working_mib": 563.512,
+    "private_mib": 6797.012,
+    "peak_working_mib": 716.578,
+    "handles": 559,
+    "documents": 0
+  },
+  "trials": [
+    {
+      "stages_ms": {
+        "W0": 363.987,
+        "W1": 834.125,
+        "W2": 1979.349,
+        "W3": 1429.59,
+        "W4": 2312.493,
+        "W5": 1253.467,
+        "W6": 2110.1
+      },
+      "total_ms": 10283.111,
+      "after": {
+        "working_mib": 594.379,
+        "private_mib": 6837.523,
+        "peak_working_mib": 742.707,
+        "handles": 559,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 391.974,
+        "W1": 833.633,
+        "W2": 2092.36,
+        "W3": 1520.246,
+        "W4": 2371.689,
+        "W5": 1290.869,
+        "W6": 2110.749
+      },
+      "total_ms": 10611.52,
+      "after": {
+        "working_mib": 624.902,
+        "private_mib": 6885.82,
+        "peak_working_mib": 758.105,
+        "handles": 559,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 402.147,
+        "W1": 1019.837,
+        "W2": 2220.208,
+        "W3": 1446.385,
+        "W4": 2277.246,
+        "W5": 1285.006,
+        "W6": 2039.661
+      },
+      "total_ms": 10690.49,
+      "after": {
+        "working_mib": 657.324,
+        "private_mib": 6769.922,
+        "peak_working_mib": 771.664,
+        "handles": 559,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 423.422,
+        "W1": 1013.5,
+        "W2": 2092.054,
+        "W3": 1351.532,
+        "W4": 2295.206,
+        "W5": 1270.973,
+        "W6": 2207.792
+      },
+      "total_ms": 10654.479,
+      "after": {
+        "working_mib": 661.52,
+        "private_mib": 6797.211,
+        "peak_working_mib": 776.402,
+        "handles": 555,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 374.862,
+        "W1": 834.101,
+        "W2": 1983.456,
+        "W3": 1425.233,
+        "W4": 2242.588,
+        "W5": 1114.773,
+        "W6": 2377.478
+      },
+      "total_ms": 10352.491,
+      "after": {
+        "working_mib": 662.309,
+        "private_mib": 6792.812,
+        "peak_working_mib": 776.402,
+        "handles": 555,
+        "documents": 0
+      }
+    }
+  ],
+  "medians_ms": {
+    "W0": 391.974,
+    "W1": 834.125,
+    "W2": 2092.054,
+    "W3": 1429.59,
+    "W4": 2295.206,
+    "W5": 1270.973,
+    "W6": 2110.749
+  },
+  "median_total_ms": 10611.52
+}

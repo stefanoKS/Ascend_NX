@@ -1,6 +1,17 @@
-# Datum settings · M0 revision 2
+# Datum settings and curve placement
 
-[Open the example](../../examples/Open%20example.cmd) · [Run a blank part](../../run.cmd) · [View the test log and full option index](../evidence/datum-settings.json)
+## Place a plane along a curve
+
+1. Create a rail from X = 0 to X = 80 mm. Open **Datum Plane → Normal to curve** and select the rail. Use the target for a view pick or the three dots for more selection choices.
+2. Choose **Distance**, select **From end** and enter **12 mm**. The plane origin is X = 68 mm. Its normal follows the tangent. **Reverse direction** changes orientation. **From end** changes the reference for the measured distance.
+3. Choose **Through point** to set the station with a selected point on the curve. **Distance from point** shifts the station. Use the closest-point option for an eligible off-curve point. Check the preview before committing.
+4. Drag the orange point to adjust the station. An out-of-range distance such as 81 mm blocks OK on this segment. Cancel restores the part.
+
+The [U7 review](../usability/U7.html) shows the menu icons and the two placement examples. The [curve interaction guide](../usability/CURVE-INTERACTION.md) lists supported orientations and selection limits. The [U8 actions](../usability/evidence/U8-actions.json) include 97 reference, geometry and WCS combinations opened and cancelled.
+
+## Earlier M0 revision 2
+
+[Open the example](../../examples/Open%20example.cmd) · [Run a blank part](../../run.cmd) · [View the M0 test log and option index](../evidence/datum-settings.json)
 
 The **Modeling** tab has separate commands for creating a derived plane and changing the placement of an existing datum. All of them keep the current part, camera and selection context. Ctrl+K also searches the individual construction methods.
 

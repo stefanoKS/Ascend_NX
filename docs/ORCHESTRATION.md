@@ -1,13 +1,24 @@
 # Orchestrating implementation
 
-**Current assignment, 26 December 2026.** The owner resumed the shared usability and modeling work after the [holiday handover](../HANDOVER.md). Keep the [prototype comparison](HANDOVER-FILES.md) separate from production verification. The [checkgates](usability/GATES.md) specify the order and reviews.
+**Holiday close · 26 December 2026 UTC.** All current specialist packets are closed. No one is assigned to work over the break. Only an explicit request starts a new packet. The [handover](../HANDOVER.md#next-checkpoint) sets the next review order. See the [U8 report](usability/U8.html), [command comparison](usability/COMMAND-REVIEW.html) and [records](VALIDATION.md).
 
-| Role | Scope |
+## Closeout and staffing
+
+| Work returned | Record for the next cycle |
 | --- | --- |
-| Agent Lead and integration | Own shared files, acceptance checks, reviews, permission requests and Git publication. |
-| Agent Frontend and command dialogs | Command windows, interactive sketch controls, Through Curves, Through Curve Mesh and their tests. |
-| Agent Backend and geometry selection | Selection rules, edge details, Swept, Sweep Along Guide and their tests. |
-| Agent Icons and visual consistency | Tool imagery, ribbon checks, Thicken, pattern options and their tests. |
+| Lead and integration | Shared interaction, selection details, QuickPick, viewport placement, catalog, setup, common tests, source identification and publication. See [U8](usability/U8.html). |
+| Navigator interactions | Sidebar width, history and suppression, occurrence and relation navigation, view gestures and operator references. See [U5](usability/U5.html) and the [mouse audit](usability/NX-CLICK-AUDIT.md). |
+| Sketch interactions | Reentry, grid, constraints, arc methods, spline input and accepted dimensions. See [U6](usability/U6.html) and [limits](usability/SKETCH-INTERACTION.md). |
+| Curve interactions | Spline and curve intent, command references, geometry and documentation checks. See [U7](usability/U7.html), [selection rules](usability/CURVE-INTERACTION.md) and [exchange](EXCHANGE.md). |
+
+For a single defect, start with the lead and add an independent verifier for sensitive selection or geometry changes. Four people including the lead is the recommended maximum for independent work. The owner’s previous role names remain useful for larger packets. No additional specialist, permanent background process or change of mode is needed. Verify available agents in the new session. A historical name or effort setting does not establish a live assignment.
+
+| Role for a future authorized packet | Responsibility |
+| --- | --- |
+| Agent Lead and integration | Own the shared window and session, contracts, tests across domains, review pages, approval requests and Git publication. |
+| Agent Frontend and command dialogs | Reproduce the operator sequence, focus and keyboard behavior in a named panel. Include appearance and cancellation tests. |
+| Agent Backend and geometry selection | Verify curve, face or occurrence references, shape results, units, persistence and rollback on named fixtures. |
+| Agent Icons and visual consistency | Check original artwork, command location, scale, contrast, language and screenshot coverage. Act as an independent visual reviewer if the front end owns the changes. |
 
 ### Lead confirmation before escalation
 
@@ -37,7 +48,7 @@ At G1 the verifier owns only tests and expected values. At M2 and M3 publish nar
 
 ## Recommended model and reasoning effort
 
-Use **GPT-6.3 Astra High** if one setting is shared. For independent settings, prioritize correctness on kernel and solver work.
+The prior plan used Astra. For any new assignment, check the available model and effort controls in that session. The owner chose Extra High for the backend. Use Extra High for the lead on integration and for difficult kernel or solver work. High is suitable for bounded interface and visual verification.
 
 | Role | Reasoning effort | When to adjust |
 | --- | --- | --- |
@@ -49,20 +60,20 @@ Use **GPT-6.3 Astra High** if one setting is shared. For independent settings, p
 
 M0 used the lead and one independent GPT-6.3 Astra High verifier. See the [G4 report](M0.md). Future assignments depend on authorization. For a difficult defect, isolate a failing example and record expected measurements. Give that example to the specialist at higher effort and have the lead independently reproduce the fix.
 
-**Starting the team.** The lead can create and supervise the three subagents in the same conversation. They inherit the lead's model and effort by default. To request specific settings, include them in the instruction to the lead. For example, “Start F0, then use one GPT-6.3 Astra High verifier for the datum foundation. Stop at G4 and report T00.” The lead supplies each agent with the current requirements, task, permitted paths and tests.
+**Starting the team.** When delegation is authorized and available, the lead verifies the roster and provides the current requirements, permitted paths and tests. Confirm the actual settings before reporting them. The owner need not create a new chat for each responsibility.
 
 ## Responsibilities and proposed paths
 
 These are code ownership boundaries. All agents deliver one [continuous Modeling workflow](WORKFLOWS.md) through a shared command controller and the same fixture. No specialist creates a separate user workspace, selection system or undo history.
 
-| Agent | Owns | Writes | Reviews |
-| --- | --- | --- | --- |
-| Lead and integrator | Delivery, contracts, persistence, builds, reference measurements, integration and release | Root files, docs, core, runtime, packaging, tests/integration, tests/fixtures | All cross-module changes and release evidence |
-| Workspace | Single viewport, commands, selection, navigators, shortcuts, contextual edit state | ui, tests/ui | Interaction and failure messages in assembly workflows |
-| Part modeling | Sketches, expressions, feature history, surfaces, direct edits, topology and mirrored geometry | modeling, tests/modeling | Shape validity and reference use in exchange and mates |
-| Assembly and exchange | Occurrences, solver, movement, mirrored placement, patterns, STEP adapters and diagnostics | assembly, exchange, tests/assembly, tests/exchange | Context changes, occurrence-aware selection and placement math |
+| Role | Typical paths | Shared boundary |
+| --- | --- | --- |
+| Lead | Root launchers, `src/core`, `src/ui/window.py`, `src/ui/workspace.py`, `src/ui/part.py`, `runtime`, `bat`, `verification` and integration reports | Command dispatch, document transactions, saved data, integration and publication |
+| Front end | A named file in `src/ui/commands`, `src/ui/shell` or `src/ui/sketch_tools` and its focused tests | Keep selection state, camera, caller and editor lifetime intact |
+| Geometry | A named module in `src/modeling`, `src/curve_tools`, `src/sketching`, `src/assembly` or `src/exchange` and its focused tests | Use exact geometry, explicit units, stable paths and atomic operations |
+| Visual review | Agreed icon or theme files under `src/ui` and tests under `tests/tool_icons` or `tests/command_windows` | Do not duplicate dispatch, solver or shared styles |
 
-Paths are proposed directories relative to the project root. Create them when code is needed. The lead owns shared contracts. Specialists can propose a change with a short example and tests. No other agent edits a shared type or project-wide dependency list concurrently.
+Use the [source map](../src/README.md) and [test guide](../tests/README.md). Paths above identify possible areas, never blanket write permission. Reserve actual files before editing. Confirm any change to a shared type, file format or dependency with the lead first.
 
 ## Coordination loop
 
@@ -76,16 +87,17 @@ For a single agent, run the same work packets in dependency order. Switch roles 
 
 ## Next integration packet
 
-For an authorized restart, assign the lead the cross-part extraction review. Use one writer for the shared assembly, history and command contracts. An independent verifier can check the analytical placements, source replacement, undo and persistence. Coordinate further parallel work only after the reviewed files have a shared baseline.
+**Queued only.** After explicit resumption, start with the first reproducible part or interaction issue from [U8](usability/U8.html). If a different priority is specified, use that request. Cross-part extraction remains an [isolated historical candidate](../HANDOVER.md#cross-part-extraction).
 
-| Review | Primary evidence | Stop condition |
+| Step | Acceptance evidence | Stop condition |
 | --- | --- | --- |
-| Identify copies | [Files and hashes](HANDOVER-FILES.md) and a read-only comparison of the two trees | A changed baseline or a missing file needs reconciliation before copying. |
-| Geometry and links | M077 and A055–A058, A062, A064, local extraction and assembly link checks | A reference moves to the wrong occurrence, a loop commits or a snapshot follows later edits. |
-| Interaction | [Shared Work Part](WORKFLOWS.md), source picker and confirmation when replacing a link | The displayed assembly disappears, the target changes silently or cancellation commits an edit. |
-| Verification and package | [Recorded scope](VALIDATION.md) and [acceptance criteria](ACCEPTANCE.md) | A stopped run, mismatched fingerprints or an unchecked package leaves the checkpoint open. |
+| Baseline | Confirm working changes, revision, runtime and [U8 source](usability/evidence/U8.json). Read the [requirements](REQUIREMENTS.md) and [operator checks](ACCEPTANCE.md#operator-review-checks). | No editing over an unknown local change or active writer. |
+| Reproduce | Identify the exact command, role, start selection, screen size, mouse and keyboard sequence, expected geometry and visible difference. Check official Siemens sources first. | A related API name cannot establish visual behavior. Keep unobserved details open. |
+| Resolve | Use a synthetic fixture. Verify normal and invalid input, cancellation, undo, save and reopen. Preserve Work Part, occurrence paths and the open caller. | Stop for unexpected mutation, ambiguity or loss of an existing reference. |
+| Integrate | Run the [appropriate checks](../verification/README.md) and complete the shared W0–W6 sequence on the same frozen input. Check the robot second if the change affects it. | A failed or interrupted run applies only to that candidate. Preserve prior results. |
+| Report | Publish a [gate review](usability/GATES.md#review-package) with what works, what remains, evidence and requested operator input. Update status, plan and handover. | No automatic release, future milestone or holiday scheduling. |
 
-Do not edit the launcher while a batch invocation is active. The snapshot covers application inputs. Windows can still reread the outer batch file after its child process returns.
+Keep live Windows launchers stable through the end of a batch invocation. Use separate source copies for measurements that generate reports. The lead alone integrates and publishes within the owner’s instructions.
 
 ## Initial work packets
 

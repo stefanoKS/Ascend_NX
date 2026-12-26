@@ -1,0 +1,541 @@
+[
+  {
+    "id": "hole",
+    "source": "NX 2406 · Hole dialog box",
+    "nx_class": "NXOpen.Features.HolePackageBuilder",
+    "observed": "Modeling › Base — Select a placement face or plane and centers. Switch between plain, recessed, tapered or stepped profiles, drill and screw sizes, start conditions and termination.",
+    "gap": "Threaded Hole is a separate command. Hole Series is an ordered target mode. Changing an existing feature to the other command and using a customer fastener catalog remain gaps."
+  },
+  {
+    "id": "threaded_hole",
+    "source": "NX 2406 · Hole Types",
+    "nx_class": "NXOpen.Features.HolePackageBuilder",
+    "observed": "Modeling › Base › More › Detail — Also on the Hole split menu. Set handedness, thread depth, pitch, starts, entry details and representation. A radial tap can follow a cylindrical entry.",
+    "gap": "The supported radial case needs one uninterrupted wall with a simple entry. Oblique multi-wall tapping and automatic conversion from Hole need coverage."
+  },
+  {
+    "id": "thread",
+    "source": "NX 2406 · Thread dialog box",
+    "nx_class": "NXOpen.Features.ThreadBuilder",
+    "observed": "Modeling › Base › More › Detail — Choose a cylindrical face, select the start and direction, then set hand, pitch, length, runout and representation.",
+    "gap": "Compare start-object picking, standard lookup and the transition between symbolic and detailed displays on both external and internal cylinders."
+  },
+  {
+    "id": "boolean",
+    "source": "NX 2406 · Unite dialog box",
+    "nx_class": "NXOpen.Features.BooleanBuilder",
+    "observed": "Modeling › Base — Unite is the main tile. Its split menu sends distinct Unite, Subtract and Intersect presets to one editor with target and tool collectors.",
+    "gap": "Compare the order of the region preview, retained inputs and per-operation defaults after changing presets mid-edit."
+  },
+  {
+    "id": "boolean/Unite",
+    "source": "NX 2406 · Unite dialog box",
+    "nx_class": "NXOpen.Features.BooleanBuilder",
+    "observed": "Modeling › Base — Pick target and tool bodies. Inspect regions, keep original inputs or separate groups, then inspect the combined result.",
+    "gap": "Check child-feature deletion choices and region highlights against NX when input bodies have later dependents."
+  },
+  {
+    "id": "boolean/Subtract",
+    "source": "NX 2406 · Subtract options",
+    "nx_class": "NXOpen.Features.BooleanBuilder",
+    "observed": "Modeling › Base — Select target solids and cutters. Reverse the material side, select common or exclusive regions and review retained tools.",
+    "gap": "A saved witness must identify one region. Test a split through that witness and clarify exactly which input needs reselection."
+  },
+  {
+    "id": "boolean/Intersect",
+    "source": "NX 2406 · Intersect options",
+    "nx_class": "NXOpen.Features.BooleanBuilder",
+    "observed": "Modeling › Base — Review the common volume, retention switches, tolerance and conversion choice before committing the intersection.",
+    "gap": "Verify the result type and warning on touching sheet and solid combinations before claiming matching sew conversion."
+  },
+  {
+    "id": "chamfer",
+    "source": "NX 2406 · Chamfer dialog box",
+    "nx_class": "NXOpen.Features.ChamferBuilder",
+    "observed": "Modeling › Base — Select edges, choose symmetric, two-distance or distance-and-angle sections, reverse orientation or shorten each end. A custom tangent angle expands explicit edge rows.",
+    "gap": "The supported analytic rim needs one planar cap with right-angle walls. An edited custom-angle selection reopens as individual edges."
+  },
+  {
+    "id": "shell",
+    "source": "NX 2406 · Shell options",
+    "nx_class": "NXOpen.Features.ShellBuilder",
+    "observed": "Modeling › Base — Open mode picks removed faces. Closed mode picks the body. Change the wall with a grip or alternate thickness sets and review the cavity.",
+    "gap": "Verify nonplanar local thickness transitions and recovery after a chosen opening splits. The command edits one source body."
+  },
+  {
+    "id": "draft_body",
+    "source": "NX 2406 · Draft Body dialog box",
+    "nx_class": "NXOpen.Features.DraftBodyBuilder",
+    "observed": "Modeling › Base — The Draft tile opens Draft Body. Its split menu includes Draft Faces. Choose a parting plane and angles on each side for eligible exterior polygonal walls.",
+    "gap": "Draft Faces is a separate entry. Compare drafted-body parting objects, stationary edges and walls that do not cross the plane."
+  },
+  {
+    "id": "pattern",
+    "source": "NX 2406 · Pattern Feature dialog box",
+    "nx_class": "NXOpen.Features.PatternFeatureBuilder",
+    "observed": "Modeling › Base — Pick the seed, reference point and layout, then inspect direction, pitch or span, skips and individual adjustments.",
+    "gap": "Changing layout or boundary can renumber instances. Verify stable overrides after a referenced pattern changes population."
+  },
+  {
+    "id": "mirror",
+    "source": "NX 2406 · Mirror Feature dialog box",
+    "nx_class": "NXOpen.Features.MirrorFeatureBuilder",
+    "observed": "Modeling › Base — Choose source features and an existing or constructed plane. Inspect handedness, inherited attributes, copies and grouping before acceptance.",
+    "gap": "Work-part mirroring is distinct from assembly Mirror Component. Cross-part timestamps and automatic replacement are not established."
+  },
+  {
+    "id": "extract_geometry",
+    "source": "NX 2406 · Extract Geometry dialog box",
+    "nx_class": "NXOpen.Features.ExtractFaceBuilder",
+    "observed": "Modeling › Base › More › Copy — Choose a body, face, bounded region or edge set. Review face growth, boundary stops, hole treatment, normal reversal and whether parents stay visible.",
+    "gap": "The NX type picker also covers point, datum and sketch extraction. These require other commands here. Edge settings affect subsequent picks."
+  },
+  {
+    "id": "move_body",
+    "source": "NX 2406 · Move Object dialog box",
+    "nx_class": "NXOpen.Features.MoveObjectBuilder",
+    "observed": "Modeling › Base › More › Copy — Pick outputs, define translation, rotation, frames or path and review the pivot, distribution, copy count and associativity.",
+    "gap": "Compare each motion method’s in-view handles, especially pivot changes and constrained movement of several selected objects."
+  },
+  {
+    "id": "body_pattern",
+    "source": "NX 2406 · Pattern Body dialog box",
+    "nx_class": "NXOpen.Features.PatternBodyBuilder",
+    "observed": "Modeling › Base › More › Copy — Pick a solid and set a layout, axis or directions, count, pitch and optional skip or adjustment list.",
+    "gap": "The current kernel starts from one solid. Compare how several distinct seed bodies share reference points and resulting body groups."
+  },
+  {
+    "id": "geometry_pattern",
+    "source": "NX 2406 · Pattern Geometry dialog box",
+    "nx_class": "NXOpen.Features.PatternGeometryBuilder",
+    "observed": "Modeling › Base › More › Copy — Choose distinct source geometry, set orientation, layouts and boundary clipping, then inspect stations and omissions.",
+    "gap": "The current limit is 1,000 stations. Second-path rows are translated. Offset paths and unrestricted three-dimensional twist require comparison."
+  },
+  {
+    "id": "isolate_geometry",
+    "source": "NX 2406 · Isolate Object of Feature dialog box",
+    "nx_class": "NXOpen.Features.IsolateFeatureBuilder",
+    "observed": "Modeling › Base › More › Copy — Choose feature outputs, keep or replace the originals, optionally separate members and group the resulting independent copies.",
+    "gap": "NX can identify an object by proximity. Ascend separates selected outputs. Faceted sources need conversion and the result loses live parent updates."
+  },
+  {
+    "id": "block",
+    "source": "NX 2406 · Block options",
+    "nx_class": "NXOpen.Features.BlockFeatureBuilder",
+    "observed": "Modeling › Base › More › Design Feature — Choose construction method, input plane, corner or end references and lengths. The command can apply a Boolean to an existing solid.",
+    "gap": "Compare corner inference, point-constructor alternatives and direction reversal after changing the placement plane."
+  },
+  {
+    "id": "cylinder",
+    "source": "NX 2406 · Cylinder options",
+    "nx_class": "NXOpen.Features.CylinderBuilder",
+    "observed": "Modeling › Base › More › Design Feature — Define an axis and dimensions or use a base arc. Review direction, height, association and Boolean target.",
+    "gap": "Verify the axis vector constructor and partial-arc selection with a displaced work coordinate system."
+  },
+  {
+    "id": "cone",
+    "source": "NX 2406 · Cone options",
+    "nx_class": "NXOpen.Features.ConeBuilder",
+    "observed": "Modeling › Base › More › Design Feature — Supply diameters, height or half angle, or use base and top arc references. Preview the axis direction and target operation.",
+    "gap": "Compare zero-radius apex handling, coaxial arc rejection and editing one diameter after changing construction method."
+  },
+  {
+    "id": "sphere",
+    "source": "NX 2406 · Sphere options",
+    "nx_class": "NXOpen.Features.SphereBuilder",
+    "observed": "Modeling › Base › More › Design Feature — Set a center and diameter or use an arc. Review placement, linkage and Boolean destination.",
+    "gap": "Confirm what happens to the arc association when switching to a typed center and then editing the source."
+  },
+  {
+    "id": "rib",
+    "source": "NX 2406 · Rib dialog box",
+    "nx_class": "NXOpen.Features.RibBuilder",
+    "observed": "Modeling › Base › More › Design Feature — Select a target and section, choose the supporting plane, side, height and thickness.",
+    "gap": "Compare the independent wall orientations and end extension on sections that terminate short of the target."
+  },
+  {
+    "id": "groove",
+    "source": "NX 2406 · Groove options",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Modeling › Base › More › Design Feature — Pick a cylindrical wall and axis. Set the station, anchor, section type, depth or diameter and floor radius.",
+    "gap": "Compare legacy rectangular, ball-end and U profiles, especially inner-wall selection and placement against an end face."
+  },
+  {
+    "id": "emboss",
+    "source": "NX 2406 · Emboss options",
+    "nx_class": "NXOpen.Features.EmbossBuilder",
+    "observed": "Modeling › Base › More › Design Feature — Select the target, planar profile and distance. Inspect the raised or recessed result on its support.",
+    "gap": "Compare face-based end caps, direction by vector and embossing a profile across adjoining faces."
+  },
+  {
+    "id": "pocket",
+    "source": "NX 2406 · General Pocket options",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Modeling › Base › More › Design Feature — Select a rectangular, round or profiled removal. Adjust location, taper, corner and floor radii before inspecting the cut.",
+    "gap": "The legacy NX general pocket separates placement and floor outlines. Test distinct outlines and projection directions."
+  },
+  {
+    "id": "slot_cut",
+    "source": "NX 2406 · Slot options",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Modeling › Base › More › Design Feature — Specify slot section and placement, direction, anchor, limit or end plane. Width, depth and head dimensions depend on the chosen form.",
+    "gap": "Check the end-condition transitions for ball-end and headed sections near the outer wall against legacy Slot."
+  },
+  {
+    "id": "boss",
+    "source": "NX 2406 · Boss dialog box options",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Modeling › Base › More › Design Feature — Choose a support plane, locate the center, then type diameter, height, taper and optional bore or root radius.",
+    "gap": "Verify placement constraints on a changed parent face. Bore and root controls need a separate comparison to the legacy NX command."
+  },
+  {
+    "id": "thin_extrude",
+    "source": "NX 2406 · Extrude dialog box",
+    "nx_class": "NXOpen.Features.ExtrudeBuilder",
+    "observed": "Modeling › Base › More › Detail — Choose a section and plane. Set wall side, thickness and extrusion height in the dedicated command.",
+    "gap": "The NX reference is Extrude with offsets. Match its start and end limits and direction controls when editing a thin wall."
+  },
+  {
+    "id": "split",
+    "source": "NX 2406 · Split Body options",
+    "nx_class": "NXOpen.Features.SplitBodyBuilder",
+    "observed": "Modeling › Base › More › Detail — Select a solid and a cutting plane or earlier tool. Set whether the cutting object remains.",
+    "gap": "Compare multiple targets, extending a short sheet and selecting an individual face as the cutting object."
+  },
+  {
+    "id": "divide_face",
+    "source": "NX 2406 · Divide Face dialog box",
+    "nx_class": "NXOpen.Features.DividefaceBuilder",
+    "observed": "Modeling › Base › More › Detail — Choose one target face and one section. Inspect the resulting face partitions.",
+    "gap": "The reference accepts multiple faces and additional dividing-tool definitions. Add visible projection direction and ambiguous crossing checks."
+  },
+  {
+    "id": "move_face",
+    "source": "NX 2406 · Move Face dialog box",
+    "nx_class": "NXOpen.Features.MoveFaceBuilder",
+    "observed": "Modeling › Synchronous Modeling — Pick faces and set translation, rotation, direction or frame. The command exposes distance, angle, end plane and original-body retention.",
+    "gap": "Compare clone detection and related-face proposals against the NX Face Finder before trying large face networks."
+  },
+  {
+    "id": "delete_face",
+    "source": "NX 2406 · Delete Face dialog box",
+    "nx_class": "NXOpen.Features.DeleteFaceBuilder",
+    "observed": "Modeling › Synchronous Modeling — Pick a face set and inspect the repaired result. Use a face rule to extend the initial pick.",
+    "gap": "Check NX hole, blend and size-based deletion modes separately. The current general collector does not establish those dedicated filters."
+  },
+  {
+    "id": "replace_face",
+    "source": "NX 2406 · Replace Face dialog box",
+    "nx_class": "NXOpen.Features.ReplaceFaceBuilder",
+    "observed": "Modeling › Synchronous Modeling — Pick the original face and a replacement face or plane. Inspect offset and reversed direction before committing.",
+    "gap": "Compare extension and trim failures for a replacement surface smaller than the original and identify the failed boundary in the view."
+  },
+  {
+    "id": "offset_region",
+    "source": "NX 2406 · Offset Region dialog box",
+    "nx_class": "NXOpen.Features.OffsetRegionBuilder",
+    "observed": "Modeling › Synchronous Modeling — Pick faces, select a growth rule and review signed distance, reversal or limiting plane.",
+    "gap": "Test related-face inference across a changing fillet and show which boundary prevents the requested offset."
+  },
+  {
+    "id": "resize_blend",
+    "source": "NX 2406 · Resize Blend dialog box",
+    "nx_class": "NXOpen.Features.ResizeBlendBuilder",
+    "observed": "Modeling › Synchronous Modeling — Pick a blend face, inspect the related set and supply the replacement radius.",
+    "gap": "Compare chain-based blend recognition, interrupted rounds and related radii. Sharing a radius alone is insufficient evidence for chain recognition."
+  },
+  {
+    "id": "resize_hole",
+    "source": "NX 2406 · Resize Hole dialog box",
+    "nx_class": "NXOpen.Features.ResizeHoleBuilder",
+    "observed": "Modeling › Synchronous Modeling › More › Resize — Select cylindrical faces and enter a new diameter for the recognized hole.",
+    "gap": "Compare the NX counterbore, countersink and threaded resizing forms. A single diameter field cannot describe their individual section sizes."
+  },
+  {
+    "id": "group",
+    "source": "NX 2406 · Feature Group dialog box",
+    "nx_class": "NXOpen.Features.FeatureGroup",
+    "observed": "Modeling › Organize — Filter members or select them in the Part Navigator. Choose floating or timestamped ordering and name the group. Groups also feed Composite Curve selection.",
+    "gap": "Check nested position and drag ordering across a dependency boundary after changing a timestamped group."
+  },
+  {
+    "id": "expressions",
+    "source": "NX 2406 · Expressions dialog box",
+    "nx_class": "NXOpen.ExpressionCollection",
+    "observed": "Modeling › Organize — Create or edit named model quantities, including variables referenced from input fields. Review the regenerated model.",
+    "gap": "Compare table filtering, expression groups, interpart references and the handling of an invalid formula entered in a batch."
+  },
+  {
+    "id": "edit",
+    "source": "NX 2406 · Edit Parameters dialog box options",
+    "nx_class": "NXOpen.Features.EditWithRollbackManager",
+    "observed": "Modeling › Edit — Select a history item and reopen its command with saved inputs. Sketch editing follows its own in-view entry route.",
+    "gap": "Verify feature-type filtering and multiple dependent selections against Edit Parameters. The public rollback API identifies edit behavior only."
+  },
+  {
+    "id": "dimension",
+    "source": "NX 2406 · Feature Dimension dialog box",
+    "nx_class": "NXOpen.Features.EditDimensionBuilder",
+    "observed": "Modeling › Edit — Choose feature dimensions for adjustment. Command-specific fields also accept values directly on the model.",
+    "gap": "Compare adding dependent features or every dimension on a body, and confirm consistent text-entry behavior across feature types."
+  },
+  {
+    "id": "renew_feature",
+    "source": "NX 2406 · Renew Feature dialog box",
+    "nx_class": "NXOpen.GeometricUtilities.RenewFeatureBuilder",
+    "observed": "Modeling › Edit › More › Update — Sort eligible native features, choose one, inspect the proposed change and optionally place the history cursor at the renewed feature.",
+    "gap": "Only supported native feature versions can be renewed. Check treatment of dependencies and simultaneous renewal of several items."
+  },
+  {
+    "id": "update_model",
+    "source": "NX 2406 · Update options",
+    "nx_class": "NXOpen.Update",
+    "observed": "Modeling › Edit › More › Update — Regenerate the active design and report the number of features updated in the prompt.",
+    "gap": "Compare delayed updates, external-change triggers and interpart update scope. The immediate command does not establish all update policies."
+  },
+  {
+    "id": "delete_body",
+    "source": "NX 2406 · Delete Body dialog box",
+    "nx_class": "NXOpen.Features.DeleteBodyBuilder",
+    "observed": "Modeling › Edit › More › Update — Choose a current solid or sheet output as the history task’s target and inspect the change before acceptance.",
+    "gap": "The reference also chooses bodies to keep. Compare inverse selection and grouped multi-body operations."
+  },
+  {
+    "id": "replay_history",
+    "source": "NX 2406 · Feature Replay dialog box",
+    "nx_class": "NXOpen.Features.FeatureReplayBuilder",
+    "observed": "Modeling › Feature Replay — Drag the slider or use Back, Play and Next. A millisecond delay controls replay. Closing restores the current model with assembly poses solved.",
+    "gap": "Playback uses current parameters. It does not reconstruct earlier saved parameter values. Check skipped and suppressed entries against the navigator."
+  },
+  {
+    "id": "draft",
+    "source": "NX 2406 · Draft dialog box",
+    "nx_class": "NXOpen.Features.DraftBuilder",
+    "observed": "Modeling › Modify — The Draft split menu also exposes Draft Faces from Modify. Set pull direction, stationary or parting references, wall sets, angle stations and opposite-side controls.",
+    "gap": "Confirm which action a direct click should launch and compare recovery from a failed variable edge draft."
+  },
+  {
+    "id": "offset_emboss",
+    "source": "NX 2406 · Offset Emboss options",
+    "nx_class": "NXOpen.Features.OffsetEmbossBuilder",
+    "observed": "Modeling › Profiles — Project a profile from a plane onto a suitable exterior support and set the relief distance.",
+    "gap": "Current supports are planar, cylindrical or spherical with one identifiable projected face. Compare the NX path, point and side-offset workflows."
+  },
+  {
+    "id": "emboss_body",
+    "source": "NX 2406 · Emboss Body dialog box",
+    "nx_class": "NXOpen.Features.EmbossBodyBuilder",
+    "observed": "Modeling › Profiles — Choose separate target and tool solids. Set clearance, minimum wall and tool retention.",
+    "gap": "The tool must enter one planar face in one connected region. Compare reverse material side, arbitrary region choice and direction switching."
+  },
+  {
+    "id": "aerospace_flange",
+    "source": "NX 2406 · Aero Flange dialog box",
+    "nx_class": "NXOpen.Features.AeroFlangeBuilder",
+    "observed": "Modeling › Structural Detail — On a support face locate a flange by coordinates and rotation. Set length, thickness, two end heights, clearance and relief.",
+    "gap": "Compare selecting an explicit guide face or datum plane and spanning a curved skin. Coordinate placement covers a narrower case."
+  },
+  {
+    "id": "aerospace_rib",
+    "source": "NX 2406 · Aero Rib dialog box",
+    "nx_class": "NXOpen.Features.AeroRibBuilder",
+    "observed": "Modeling › Structural Detail — Position a rib on a face. Set thickness, height, openings, clearance and minimum wall.",
+    "gap": "Verify skin and guide association after the guide moves. Compare NX limit selection and contours on nonplanar supports."
+  },
+  {
+    "id": "aerospace_shelf",
+    "source": "NX 2406 · Aero Shelf dialog box",
+    "nx_class": "NXOpen.Features.ShelfBuilder",
+    "observed": "Modeling › Structural Detail — Place a shelf by face coordinates, length, width, rotation, thickness and web dimensions.",
+    "gap": "NX distinguishes end and middle shelves and edge-based limits. Check selection of the limiting edges before extending the placement controls."
+  },
+  {
+    "id": "aerospace_step",
+    "source": "NX 2406 · Aero Step dialog box",
+    "nx_class": "NXOpen.Features.StepBuilder",
+    "observed": "Modeling › Structural Detail — Locate a step on the target face and set footprint, ledge, depth, floor depth, clearance and minimum wall.",
+    "gap": "The NX thick, thin, jog and chamfer methods need distinct comparisons. Verify which references control wall preservation."
+  },
+  {
+    "id": "blended_pocket",
+    "source": "NX 2406 · Blend Pocket dialog box",
+    "nx_class": "NXOpen.Features.BlendPocketBuilder",
+    "observed": "Modeling › Structural Detail › More — Choose a support and rectangular or profile-based opening. Specify depth, corner and floor radii and minimum wall.",
+    "gap": "NX Blend Pocket starts from a pocket floor and wall recognition. This command creates a cut and fillets. Compare selected-existing-pocket behavior separately."
+  },
+  {
+    "id": "tooling_box",
+    "source": "NX 2406 · Bounding Body dialog box",
+    "nx_class": "NXOpen.Features.ToolingBoxBuilder",
+    "observed": "Modeling › Structural Detail › More — Collect source bodies, choose a frame and edit six independent stock margins.",
+    "gap": "The related Bounding Body reference includes cylindrical and centered boxes. Check fit orientation and association when source bodies move."
+  },
+  {
+    "id": "pattern_face",
+    "source": "NX 2406 · Pattern Face dialog box",
+    "nx_class": "NXOpen.Features.PatternFaceBuilder",
+    "observed": "Modeling › Reuse — Pick a face set, choose a layout and reference directions, then preview count, offsets, orientation, skips and overrides.",
+    "gap": "Compare automatic face-clone finding and pattern repair after an instance loses its supporting face."
+  },
+  {
+    "id": "scale_body",
+    "source": "NX 2406 · Scale Body options",
+    "nx_class": "NXOpen.Features.ScaleBuilder",
+    "observed": "Modeling › Reuse — Choose one solid and coordinate frame. Apply a positive uniform scale about the frame origin.",
+    "gap": "Axisymmetric factors, separate XYZ scales and multiple body selection need additional controls and exact-geometry tests."
+  },
+  {
+    "id": "offset_body",
+    "source": "NX 2406 · Offset Body dialog box",
+    "nx_class": "NXOpen.Features.OffsetFacetBodyBuilder",
+    "observed": "Modeling › Reuse — Apply a signed distance to a solid. The operation rejects offsets that collapse or remove walls.",
+    "gap": "The similarly named NX reference is for facet or sheet input. This is a related command only. Compare facet and sheet workflows separately."
+  },
+  {
+    "id": "mold_split",
+    "source": "NX 2406 · Create a core and cavity using Split Body",
+    "nx_class": "NXOpen.Tooling.MWPartingManagerBuilder",
+    "observed": "Modeling › Mold Core and Cavity — Choose a part, split plane and opening direction. Set shrinkage, stock margins, core and cavity values, pins and desired output.",
+    "gap": "The Siemens workflow covers region classification and parting-surface development. Compare nonplanar parting, shut-offs and validation before claiming Mold Wizard coverage."
+  },
+  {
+    "id": "strip_layout",
+    "source": "NX 2406 · Create a strip layout",
+    "nx_class": "NXOpen.Tooling.StripLayoutBuilder",
+    "observed": "Modeling › Mold Core and Cavity — Choose the blank and feed orientation, rows, pitch, stations, carrier and pilot settings. Select output or retention options.",
+    "gap": "Compare progressive development of blank geometry at individual stations, scrap design and strip layout editing. The reference covers a wider die-design workflow."
+  },
+  {
+    "id": "stock_plan",
+    "source": "NX 2406 · Displaying IPW for tool paths",
+    "nx_class": "NXOpen.CAM.IpwAnalysisBuilder",
+    "observed": "Modeling › Mold Core and Cavity — Choose a part, stock and setup frame. Reorder stages and inspect removed volume, excess and gouges with the slider.",
+    "gap": "The comparison is geometric only. NX CAM uses operation history and machining paths. This panel provides no machine motion or accessibility check."
+  },
+  {
+    "id": "laminate",
+    "source": "NX 2406 · Laminate dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Modeling › Laminate — Choose a tool face, profile or sector and rosette. Set a side and edit the ordered stack, materials, trims and angles.",
+    "gap": "NX separates layup surface, rosette, laminate and ply definitions. Verify region changes, ply pieces and updating orientation after changing the layup surface."
+  },
+  {
+    "id": "ply_schedule",
+    "source": "NX 2406 · Composite Navigator columns",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Modeling › Laminate — Select a laminate and one ply. Reveal the stack below it, view fiber guides, copy the schedule or return to editing.",
+    "gap": "Compare per-ply columns, orientation filtering and editing from the NX Composite Navigator. No one-to-one schedule command was established."
+  },
+  {
+    "id": "pcb_layout",
+    "source": "NX 2406 · Board Attributes dialog box",
+    "nx_class": "NXOpen.PcbExchange.BoardAttributesBuilder",
+    "observed": "Modeling › Laminate — Specify the board outline, thickness, ownership, locations, holes, keepouts and clearance. The project supports an IDF workflow.",
+    "gap": "Compare board, area and component ownership fields before checking incremental ECAD updates. A local layout does not establish compatibility across IDF versions."
+  },
+  {
+    "id": "print_csys",
+    "source": "NX 2406 · 4. Create a print CSYS for additive manufacturing",
+    "nx_class": "NXOpen.Features.PrintCsysBuilder",
+    "observed": "Modeling › Print CSYS — Choose a build frame or a contact face, or optimize height or overhang. Set rotation and reverse the build direction.",
+    "gap": "Compare offset to the build plate, allowable rotation axes, angular limits and printer-specific orientation ranking on a multi-body part."
+  },
+  {
+    "id": "build_setup",
+    "source": "NX 2406 · Add Part dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Modeling › Print CSYS — Choose one solid or the work part and children. Set the print frame, tray dimensions, offsets, lift and overhang limit.",
+    "gap": "Verify selected occurrence handling, part repacking and constraints during placement in a populated tray. Ascend includes hidden solids in group placement."
+  },
+  {
+    "id": "build_support",
+    "source": "NX 2406 · Create Supports dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Modeling › Print CSYS — Select overhang candidates and choose round, square or block supports. Adjust pitch, width and contact gap.",
+    "gap": "Compare automatic, manual and region-only selection, and the ability to revise one support. Machine-specific processing and validation need separate tests."
+  },
+  {
+    "id": "tube_route",
+    "source": "NX 2406 · Stock dialog box",
+    "nx_class": "NXOpen.Routing.PathStockBuilder",
+    "observed": "Modeling › Routing — Pick end ports or type coordinates. Set leads, corners, bends, wall thickness and fittings. The editor previews the run.",
+    "gap": "Stock presets are examples. Verify routing-library parts, rule validation and automatic path alternatives before comparing against production routing."
+  },
+  {
+    "id": "harness_route",
+    "source": "NX 2406 · Auto-route connections between harness components",
+    "nx_class": "NXOpen.Routing.RouteManager",
+    "observed": "Modeling › Routing — Define one route, conductor count, wire diameter, spacing, jacket, bundle angle and reserve length per cut.",
+    "gap": "A single bundle path does not establish topology editing for branched harnesses. Compare imported electrical connectivity, connector pins and branch placement."
+  },
+  {
+    "id": "route_report",
+    "source": "NX 2406 · Bend Report dialog box",
+    "nx_class": "NXOpen.Routing.BendReportManager",
+    "observed": "Modeling › Routing — Choose a run in the displayed assembly. Inspect segments and bends, show straight cut stock or export runs to CSV.",
+    "gap": "Compare reverse direction, report format and optional characteristics with NX Bend Report. Straight stock excludes fittings and wire cuts include reserve."
+  },
+  {
+    "id": "frame_member",
+    "source": "NX 2406 · Member dialog box",
+    "nx_class": "NXOpen.Features.StructureDesign.MemberBuilder",
+    "observed": "Modeling › Structures — Pick a path or enter points. Set stock, grade, orientation, anchor, joint gap and end cuts. Turns generate matching miters.",
+    "gap": "Compare library sections, member reuse and connection updates when a parent frame path is edited."
+  },
+  {
+    "id": "frame_trim",
+    "source": "NX 2406 · Trim a structure member to a non-planar face",
+    "nx_class": "NXOpen.Features.StructureDesign.ExtendMemberBuilder",
+    "observed": "Modeling › Structures — Select a member and a plane or supporting body. Flip the retained side or cope against the actual support with clearance.",
+    "gap": "Compare trimming a member against a nonplanar support and editing multi-member corner priorities when the original support changes."
+  },
+  {
+    "id": "fillet_weld",
+    "source": "NX 2406 · Fillet Weld dialog box",
+    "nx_class": "NXOpen.Weld.FilletBuilder",
+    "observed": "Modeling › Structures — Pick the wall edge and contacting support face. Adjust both legs, setbacks, seam direction and intermittent bead pitch or count.",
+    "gap": "Compare face-set and edge-set construction, cross-section preview, roll-around behavior and multiple solutions at junctions."
+  },
+  {
+    "id": "spot_weld",
+    "source": "NX 2406 · Weld Point Wizard—Face Sets step",
+    "nx_class": "NXOpen.Weld.WeldPointBuilder",
+    "observed": "Modeling › Structures — Pick opposing lap faces in the work part. Locate the nugget in a frame, orient it and inspect both affected solids.",
+    "gap": "Compare explicit face-set pairing, guide-curve placement and mirroring with the NX Weld Point Wizard. Geometry alone cannot establish weld quality."
+  },
+  {
+    "id": "cut_list",
+    "source": "NX 2406 · Analyze the stock in a structure",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Modeling › Structures › More — Choose a stock entry, inspect lengths and end treatments, edit stock or copy the cut list.",
+    "gap": "The related NX topic analyzes stock visually. Compare grouped stock, saw allowances and repeated assembly members against a reference cut list."
+  },
+  {
+    "id": "implicit_geometry",
+    "source": "NX 2406 · General Equation dialog box",
+    "nx_class": "NXOpen.Implicit.GeneralEquationOperationBuilder",
+    "observed": "Modeling › Facets — Select a scalar field and set sampling extent, resolution and radii. Inspect the resulting boundary and grid pitch.",
+    "gap": "Ascend samples a finite field. Thin details may disappear. Compare NX field-domain controls and preservation of editable implicit operations."
+  },
+  {
+    "id": "facet_equation",
+    "source": "NX 2406 · Body by Equation dialog box",
+    "nx_class": "NXOpen.Features.BodyByEquationBuilder",
+    "observed": "Modeling › Facets — Enter a supported expression of XYZ, radius and named lengths. Choose sampling density and inspect the generated triangles.",
+    "gap": "The NX reference uses a worksheet. Ascend evaluates a limited inline expression, with no established worksheet compatibility or exact analytic result."
+  },
+  {
+    "id": "lattice",
+    "source": "NX 2406 · Body Lattice dialog box",
+    "nx_class": "NXOpen.Features.BodyLatticeBuilder",
+    "observed": "Modeling › Facets — Set a grid of square struts and clip it to an envelope. Review cell count, density and volume.",
+    "gap": "Compare custom cell definitions and conformal surface filling. The present straight struts follow grid axes."
+  },
+  {
+    "id": "mesh_repair",
+    "source": "NX 2406 · Cleanup Facet Body dialog box",
+    "nx_class": "NXOpen.Facet.CleanupFacetBodyBuilder",
+    "observed": "Modeling › Scan — Load one STL object or select a mesh. Weld vertices, orient facets and optionally close small planar loops. Review defect counts.",
+    "gap": "Nonplanar holes and multiple shells need further treatment. Verify region selection and separate analysis-only and repair workflows."
+  }
+]

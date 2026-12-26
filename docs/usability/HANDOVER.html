@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project handover · Ascend NX</title>
+<link rel="icon" href="ascend.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f44;--teal:#00667b;--line:#cedde4;--paper:#fff;--mute:#456073}
+body{margin:0;background:#f3f7f9;color:var(--ink);font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+a{color:#006576;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px;color:#004657}
+:focus-visible{outline:3px solid #da7800;outline-offset:4px}
+.container{width:min(1140px,92%);margin:auto}
+header{background:var(--ink);border-bottom:4px solid var(--teal)}
+header .container,nav,.flex,.brand{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+header .container,.flex{justify-content:space-between}
+header .container{padding:14px 0}
+.brand{font-size:20px;letter-spacing:-.4px;gap:10px;color:white}
+header a,header a:hover{color:white;font-size:14px;font-weight:600}
+h1,h2,h3,p,figure,ul{margin:0}
+h1{font-size:clamp(33px,4.1vw,56px);letter-spacing:-.045em;line-height:1.04;margin:16px 0 18px}
+h2{font-size:25px;line-height:1.25;letter-spacing:-.55px;margin-bottom:13px}
+h3{font-size:18px;margin-bottom:4px}
+p,li,figcaption{color:var(--mute)}
+.hero{display:grid;grid-template-columns:1fr 1.18fr;gap:4%;align-items:center;padding:34px 0 29px}
+.hero p{font-size:18px;max-width:45ch}
+.state,.number{color:var(--teal);font-size:13px;font-weight:700;letter-spacing:.07em}
+.state{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.state i{display:inline-block;border-left:4px solid #b05c00;border-right:4px solid #b05c00;width:11px;height:14px}
+.primary{display:inline-block;margin-top:20px;background:var(--teal);color:white;border-radius:4px;padding:11px 18px;text-decoration:none;font-weight:650}
+.primary:hover{background:#004657;color:white}
+figure a,figure img{display:block;width:100%;height:auto}
+figure img{border:1px solid #adbfca;box-shadow:0 6px 15px #19364c12}
+figcaption{font-size:13px;margin-top:6px}
+.metrics,.reviews,.next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--line);gap:1px}
+.metrics a,.reviews a,.next article{background:var(--paper);padding:17px 22px}
+.metrics a,.reviews a{text-decoration:none;color:var(--ink)}
+.metrics a:hover,.reviews a:hover{background:#ebf7f9}
+.metrics a strong{display:block;font-size:30px;line-height:1.2;letter-spacing:-.8px}
+.metrics span,.reviews span{color:var(--mute);display:block;font-size:15px}
+.metrics a:hover strong,.reviews strong{color:#006576;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.scope,footer{font-size:14px;margin-top:9px}
+.scope a{white-space:nowrap}
+section{margin-bottom:29px}
+.reviews strong{display:block;font-size:17px;margin:6px 0}
+.next{grid-template-columns:1fr 1fr}
+.next article{padding:20px 24px}
+.next article:nth-child(2){border-top:3px solid #248292}
+.next article:first-child{border-top:3px solid #d19839}
+ul{padding-left:20px}
+li+li{margin-top:7px}
+li::marker{color:var(--teal)}
+.resume{background:var(--ink);padding:20px 24px;border-left:5px solid #f8b336;color:white;margin-top:17px}
+.resume p,.resume a{color:white}
+.resume h3{font-size:19px}
+footer{border-top:1px solid var(--line);margin:20px auto 0;padding:15px 0 29px}
+footer nav{gap:8px 16px}code{overflow-wrap:anywhere;font-size:13px}
+@media(max-width:870px){.hero{grid-template-columns:1fr;gap:25px}.hero p{max-width:62ch}
+.metrics,.reviews{grid-template-columns:1fr 1fr}.next{grid-template-columns:1fr}}
+@media(max-width:540px){nav{gap:8px 17px}.hero{padding:22px 0}.hero p{font-size:16px}
+.reviews{grid-template-columns:1fr}.metrics a,.reviews a,.next article,.resume{padding:15px}.metrics a strong{font-size:25px}}
+@media print{@page{size:A4 portrait;margin:11mm}body{font-size:9.5pt;line-height:1.3;background:white}.container{width:100%}header nav,.primary,figcaption{display:none}
+header,.resume{background:white;color:var(--ink)}.brand,.resume p,.resume a{color:var(--ink)}
+header .container{padding:0 0 5pt}.hero{grid-template-columns:1fr 1fr;gap:16pt;padding:10pt 0}
+.hero p,.reviews span,.metrics span,.scope,footer{font-size:9pt}h1{font-size:25pt;margin:8pt 0}h2{font-size:14pt;margin-bottom:6pt}h3,.resume h3,.reviews strong{font-size:10.5pt}
+.metrics,.reviews{grid-template-columns:repeat(4,1fr)}.metrics a strong{font-size:16pt}
+.next{grid-template-columns:1fr 1fr}.metrics a,.reviews a,.next article,.resume{padding:8pt}
+section{margin-bottom:9pt}.resume{margin-top:8pt}section,article,footer{break-inside:avoid}footer{padding:5pt 0;margin-top:4pt}}
+</style>
+</head>
+<body>
+<header><div class="container">
+<strong class="brand"><img width="32" height="32" src="ascend.svg" alt="">Ascend NX</strong>
+<nav aria-label="Review"><a href="index.html">Design reviews</a><a href="COMMAND-REVIEW.html">Command comparison</a><a href="U8-CHECKS.html">Test results</a></nav>
+</div></header>
+<main class="container">
+<div class="hero">
+<div>
+<div class="state"><i aria-hidden="true"></i> PAUSED &nbsp; / &nbsp; 26 DEC 2026 &nbsp; / &nbsp; U8</div>
+<h1>Project handover</h1>
+<p>The latest changes to navigation, sketches and selection are integrated. No action is needed during the break. Development will resume only when you request it.</p>
+<a class="primary" href="U8.html">Review the latest changes &nbsp; →</a>
+</div>
+<figure>
+<a href="evidence/U5-assembly.png" aria-label="Open the Constraint Navigator capture at full size"><img src="evidence/U5-assembly.png" width="1450" height="820" alt="The Constraint Navigator highlights top-face alignment between two components in Ascend NX"></a>
+<figcaption>Constraint Navigator · Two linked components in the U5 example.</figcaption>
+</figure>
+</div>
+<section aria-labelledby="testing">
+<h2 id="testing">What passed on this Windows PC</h2>
+<div class="metrics">
+<a href="U8-CHECKS.html"><strong>2,192</strong><span>Tests passed, none skipped</span></a>
+<a href="evidence/U8.json"><strong>238</strong><span>Checks at each of 150% and 200% scaling</span></a>
+<a href="evidence/U8-installed-walkthrough.json"><strong>5 + 5</strong><span>Guide runs from source and after installation</span></a>
+<a href="evidence/U8-install.json"><strong>23</strong><span>Windows setup checks</span></a>
+</div>
+<p class="scope">These checks overlap. Scale tests used simulated displays. The <a href="../VALIDATION.md">verification notes</a> explain the limits and the earlier failures.</p>
+</section>
+<section aria-labelledby="changes">
+<h2 id="changes">What changed</h2>
+<div class="reviews">
+<a href="U5.html"><b class="number">U5</b><strong>Navigation</strong><span>Resize the sidebar, inspect constraints, manage history and switch language or theme.</span></a>
+<a href="U6.html"><b class="number">U6</b><strong>Sketch editing</strong><span>Double-click to edit on the grid. Set constraints, choose an arc method and press Enter to apply a dimension.</span></a>
+<a href="U7.html"><b class="number">U7</b><strong>Curves and datums</strong><span>Start an empty spline, select connected curves or locate a tangent datum by distance from an end.</span></a>
+<a href="U8.html"><b class="number">U8</b><strong>Selection and mates</strong><span>Use the three dots for more pick options. Align components or set independent travel and rotation limits.</span></a>
+</div>
+<p class="scope">The <a href="COMMAND-REVIEW.html">639 comparison entries</a> include 476 catalog commands, 120 choices and 43 other controls. Each entry distinguishes discovery from tested behavior.</p>
+</section>
+<section aria-labelledby="open">
+<h2 id="open">What remains open</h2>
+<div class="next">
+<article><h3>Start with a part command</h3><ul>
+<li>Compare one command with the operator’s NX role on a real monitor. Check pointer timing, the first selection, preview and cancellation.</li>
+<li>Review <a href="NX-SURFACE-AUDIT.md">the five surface tools</a>, multi-piece selection and remaining English text. Some NX options are missing.</li>
+</ul></article>
+<article><h3>Then check the assembly</h3><ul>
+<li>Revisit the <a href="B1.html">UR10e return</a>. Structure and pose survived the earlier STEP trial. Volume estimates, face splits and names differed. NX reported a storage correction.</li>
+<li>Operator approval, an independent clean Windows test and distribution review remain open. Drafting follows M4.</li>
+</ul></article>
+</div>
+<div class="resume"><h3>What to send when you return</h3>
+<p>Name the command and the first action that felt different in NX. A screenshot or a small reproducible example will help. You can choose a different priority.</p></div>
+</section>
+</main>
+<footer class="container">
+<div class="flex"><nav aria-label="Project"><a href="../../HANDOVER.md">Technical handover</a><a href="../../AGENTS.md">Agent instructions</a><a href="../TECHNOLOGY.md">Libraries</a><a href="../../bat/GettingStarted.html">Windows setup</a></nav>
+<a href="evidence/U8.json">Tested source <code>333f9100be3d</code></a></div>
+</footer>
+</body></html>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="676" viewBox="0 0 1040 676" role="img" aria-labelledby="title desc">
+<title id="title">Ascend NX project layout</title>
+<desc id="desc">Seven versioned directories organize startup, application code, sample models, tests and documentation. Private models, settings and generated packages stay out of Git.</desc>
+<style>
+text{font-family:Segoe UI,Arial,sans-serif;fill:#163753}
+.group{font-size:16px;letter-spacing:1.3px;font-weight:650;fill:#086c73}
+.path{font-family:Consolas,monospace;font-weight:600;font-size:23px}
+.note{fill:#32546b;font-size:20px}
+</style>
+<rect width="1040" height="676" rx="14" fill="#f1f6fa"/>
+<path d="M0 14Q0 0 14 0H1026Q1040 0 1040 14V99H0Z" fill="#102b44"/>
+<text x="34" y="44" style="fill:white;font-size:27px;font-weight:650">Ascend NX</text>
+<text x="34" y="76" style="fill:#bfd8e7;font-size:18px">Project root</text>
+<path d="M258 24V75M632 24V75" stroke="#46637b"/>
+<text x="289" y="43" style="fill:#89e7dd;font-size:16px;font-weight:700;letter-spacing:1.2px">START THE APP</text>
+<text x="289" y="75" class="path" style="fill:white">Ascend NX.cmd</text>
+<text x="663" y="43" style="fill:#89e7dd;font-size:16px;font-weight:700;letter-spacing:1.2px">RUN THE TESTS</text>
+<text x="663" y="75" class="path" style="fill:white">run.cmd test</text>
+<text class="group" x="36" y="139">FOLDER</text><text class="group" x="316" y="139">WHAT YOU WILL FIND</text>
+<g transform="translate(0,155)">
+<rect x="20" width="1000" height="57" rx="6" fill="#fff"/>
+<g transform="translate(39,16)"><path d="M0 3Q0 0 3 0H13L18 5H31Q34 5 34 8V23Q34 26 31 26H3Q0 26 0 23Z" fill="#e99924"/><path fill="#fff" opacity=".22" d="M0 10H34V23Q34 26 31 26H3Q0 26 0 23Z"/></g>
+<text x="92" y="37" class="path">bat/</text>
+<text x="316" y="36" class="note">Installers, desktop shortcut, artwork and onboarding</text></g>
+<g transform="translate(0,216)">
+<rect x="20" width="1000" height="57" rx="6" fill="#dcf4ee"/>
+<g transform="translate(39,16)"><path d="M0 3Q0 0 3 0H13L18 5H31Q34 5 34 8V23Q34 26 31 26H3Q0 26 0 23Z" fill="#199989"/><path fill="#fff" opacity=".22" d="M0 10H34V23Q34 26 31 26H3Q0 26 0 23Z"/></g>
+<text x="92" y="37" class="path">src/</text>
+<text x="316" y="36" class="note">Application code, including the shared UI and CAD operations</text></g>
+<g transform="translate(0,277)">
+<rect x="20" width="1000" height="57" rx="6" fill="#fff"/>
+<g transform="translate(39,16)"><path d="M0 3Q0 0 3 0H13L18 5H31Q34 5 34 8V23Q34 26 31 26H3Q0 26 0 23Z" fill="#237db6"/><path fill="#fff" opacity=".22" d="M0 10H34V23Q34 26 31 26H3Q0 26 0 23Z"/></g>
+<text x="92" y="37" class="path">examples/</text>
+<text x="316" y="36" class="note">Seven launchers and three public STEP examples</text></g>
+<g transform="translate(0,338)">
+<rect x="20" width="1000" height="57" rx="6" fill="#fff"/>
+<g transform="translate(39,16)"><path d="M0 3Q0 0 3 0H13L18 5H31Q34 5 34 8V23Q34 26 31 26H3Q0 26 0 23Z" fill="#237db6"/><path fill="#fff" opacity=".22" d="M0 10H34V23Q34 26 31 26H3Q0 26 0 23Z"/></g>
+<text x="92" y="37" class="path">runtime/</text>
+<text x="316" y="36" class="note">Source entry point, download script and dependency notices</text></g>
+<g transform="translate(0,399)">
+<rect x="20" width="1000" height="57" rx="6" fill="#fff"/>
+<g transform="translate(39,16)"><path d="M0 3Q0 0 3 0H13L18 5H31Q34 5 34 8V23Q34 26 31 26H3Q0 26 0 23Z" fill="#237db6"/><path fill="#fff" opacity=".22" d="M0 10H34V23Q34 26 31 26H3Q0 26 0 23Z"/></g>
+<text x="92" y="37" class="path">tests/</text>
+<text x="316" y="36" class="note">Automated checks for commands, files and workflows</text></g>
+<g transform="translate(0,460)">
+<rect x="20" width="1000" height="57" rx="6" fill="#fff"/>
+<g transform="translate(39,16)"><path d="M0 3Q0 0 3 0H13L18 5H31Q34 5 34 8V23Q34 26 31 26H3Q0 26 0 23Z" fill="#237db6"/><path fill="#fff" opacity=".22" d="M0 10H34V23Q34 26 31 26H3Q0 26 0 23Z"/></g>
+<text x="92" y="37" class="path">verification/</text>
+<text x="316" y="36" class="note">Benchmarks, snapshot checks and packaging tools</text></g>
+<g transform="translate(0,521)">
+<rect x="20" width="1000" height="57" rx="6" fill="#fff"/>
+<g transform="translate(39,16)"><path d="M0 3Q0 0 3 0H13L18 5H31Q34 5 34 8V23Q34 26 31 26H3Q0 26 0 23Z" fill="#237db6"/><path fill="#fff" opacity=".22" d="M0 10H34V23Q34 26 31 26H3Q0 26 0 23Z"/></g>
+<text x="92" y="37" class="path">docs/</text>
+<text x="316" y="36" class="note">Guides, architecture, design reviews and measured results</text></g>
+<text class="group" x="36" y="615">LOCAL ONLY</text>
+<text class="note" x="36" y="649">Private CAD in local-models/  ·  Settings and downloaded files in .runtime/  ·  Packages in dist/</text>
+</svg>

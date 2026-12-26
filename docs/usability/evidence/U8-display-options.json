@@ -1,0 +1,310 @@
+[
+  {
+    "id": "align",
+    "source": "NX 2406 · Reorient the WCS",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Pick a frame, plane or supported datum and choose Align WCS to reorient the working frame.",
+    "gap": "Only accepted datum references are valid. The active frame and a saved Datum CSYS remain distinct."
+  },
+  {
+    "id": "angled",
+    "source": "NX 2406 · Create a datum plane at an angle",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Choose At angle. Pick a plane and a rotation axis, enter an angle and compare the reverse solution.",
+    "gap": "Implicit edge inference depends on unambiguous supports. Try At angle along edge for model edges."
+  },
+  {
+    "id": "appearance",
+    "source": "NX 2406 · Edit Object Display",
+    "nx_class": "NXOpen.DisplayableObject",
+    "observed": "Choose a feature or occurrence. Set color and transparency, inspect the preview or clear the override.",
+    "gap": "Whole object overrides do not implement the full face, line width, font and layer toolset."
+  },
+  {
+    "id": "capture_scene",
+    "source": "NX 2406 · Export Image dialog box",
+    "nx_class": "NXOpen.Gateway.ImageExportBuilder",
+    "observed": "Choose a PNG destination, pixel dimensions and an optional caption. Export the current scene.",
+    "gap": "PNG is the supported capture output. Print setup and vector export are outside this workflow."
+  },
+  {
+    "id": "clip_off",
+    "source": "NX 2406 · Clip Section",
+    "nx_class": "NXOpen.Display.DynamicSectionBuilder",
+    "observed": "Remove Clip clears the display cut and restores the visible solid without editing a body.",
+    "gap": "A live command must be closed first. There is one viewport clip."
+  },
+  {
+    "id": "clip_section",
+    "source": "NX 2406 · View Section dialog box",
+    "nx_class": "NXOpen.Display.DynamicSectionBuilder",
+    "observed": "Pick a section plane. Change offset using the field or handle, reverse the kept side and highlight cut contours.",
+    "gap": "One planar cut is supported. Multiple clipping planes and persistent NX section annotations remain open."
+  },
+  {
+    "id": "command_help",
+    "source": "NX 2406 · Finding on-context Help",
+    "nx_class": "NXOpen.UI",
+    "observed": "Open Command Help with a command active or a search result highlighted. The help pane follows the selected command.",
+    "gap": "The offline hints describe Ascend and its inputs. They do not contain the NX help library."
+  },
+  {
+    "id": "favorites",
+    "source": "NX 2406 · Add commands to the Quick Access toolbar",
+    "nx_class": "NXOpen.UI",
+    "observed": "Use the top shortcut button to run favorites and customize the command list. Save dialog layouts from the separate title menu.",
+    "gap": "Command favorites and dialog favorites are separate. Site-managed NX roles and shared favorites are not imported."
+  },
+  {
+    "id": "four_bar",
+    "source": "NX 2406 · Constraint Navigator",
+    "nx_class": "NXOpen.Part",
+    "observed": "File opens a generated four-bar linkage for checking constrained motion.",
+    "gap": "This is an Ascend fixture. The linked Siemens topic describes the comparable constraint inspection workflow."
+  },
+  {
+    "id": "geometry_axis",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Choose a face axis, straight edge, circle axis, curve tangent or plane intersection. Pick an exact support in the work part.",
+    "gap": "Mixed supports must resolve to a unique analytic axis. Test seam and repeated edges after model changes."
+  },
+  {
+    "id": "geometry_csys",
+    "source": "NX 2406 · Datum CSYS dialog box",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Build a frame from a planar or tangent face, curve, face axis or plane and direction. Use the placement handle for further motion.",
+    "gap": "Full object inference, orientation alternatives and all NX angle conventions have not been matched."
+  },
+  {
+    "id": "geometry_plane",
+    "source": "NX 2406 · Datum Plane dialog box",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Use Normal to curve, At angle along edge, Planar face, Tangent to face or Two planes midway. Use the on-curve grip or enter a station.",
+    "gap": "Relative to object currently accepts plane references. Tangency to arbitrary collections of surfaces needs further comparison."
+  },
+  {
+    "id": "geometry_point",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Select an endpoint, midpoint, arc center, curve station or parameter, intersection, face point or body centroid.",
+    "gap": "A station follows a single resolved edge. No automatic multi-edge chain choice is made at branches."
+  },
+  {
+    "id": "grid",
+    "source": "NX 2406 · Datum Plane Grid options",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Select a datum plane or CSYS. Turn on its grid and set spacing. Sketch has a separate contextual grid control.",
+    "gap": "The local datum grid does not provide the entire NX plane-grid preferences dialog."
+  },
+  {
+    "id": "guide",
+    "source": "NX 2406 · Assembly Navigator",
+    "nx_class": "NXOpen.Part",
+    "observed": "File opens the supplied guide assembly for selection, placement and repeated-component checks.",
+    "gap": "This is an Ascend example. The Siemens page explains assembly inspection rather than this model."
+  },
+  {
+    "id": "hide_in_view",
+    "source": "NX 2406 · Comparing hide and show commands",
+    "nx_class": "NXOpen.DisplayableObject",
+    "observed": "Choose a displayed feature or occurrence and the current or a saved view. Hide it only in that view.",
+    "gap": "Compare nested overrides with layer and reference-set state. A hidden parent still governs its children."
+  },
+  {
+    "id": "immersive_review",
+    "source": "NX 2406 · Immersive Explorer",
+    "nx_class": "NXOpen.View",
+    "observed": "Open desktop stereo review. Select a display and style, swap eyes, orbit, pan and frame an item.",
+    "gap": "This is a desktop viewer. Headset hardware, tracked controllers and collaboration are outside it."
+  },
+  {
+    "id": "index_set",
+    "source": "NX 2406 · Assembly Navigator",
+    "nx_class": "NXOpen.Part",
+    "observed": "Open the indexed plate example from File. Inspect definitions, occurrences and assembly relationships.",
+    "gap": "Example geometry is native to Ascend. It is not a sample distributed with NX."
+  },
+  {
+    "id": "layers",
+    "source": "NX 2406 · Layer Settings dialog box",
+    "nx_class": "NXOpen.Layer.LayerManager",
+    "observed": "Assign a layer or category to the selected result and inspect its visibility and selection state.",
+    "gap": "Layer-aware hiding is respected. Check NX category rules and multi-view states separately."
+  },
+  {
+    "id": "lighting",
+    "source": "NX 2406 · Scene Lighting",
+    "nx_class": "NXOpen.Light",
+    "observed": "Choose the finish, adjust azimuth and elevation, balance key and fill lights or reset the studio.",
+    "gap": "Two camera-relative lights do not expose every NX scene light type, shadow or environment parameter."
+  },
+  {
+    "id": "linear_stage",
+    "source": "NX 2406 · Constraint Navigator",
+    "nx_class": "NXOpen.Part",
+    "observed": "Open the linear stage and inspect its sliding members and relations in the assembly resources.",
+    "gap": "This demonstration model has no corresponding Siemens template command."
+  },
+  {
+    "id": "materials",
+    "source": "NX 2406 · Assign Visual Materials",
+    "nx_class": "NXOpen.Part",
+    "observed": "Assign or clear a solid grade, or store a new local grade with a density and explicit unit. Use Appearance for color.",
+    "gap": "Physical density is separate from visualization. The Siemens visual material library, texture mapping and decals remain open."
+  },
+  {
+    "id": "named_views",
+    "source": "NX 2406 · Create a user-defined model view",
+    "nx_class": "NXOpen.ModelingViewCollection",
+    "observed": "Save, restore, update or delete a named camera state in a native project. Review unavailable display overrides when present.",
+    "gap": "One graphics viewport is supported. Multi-view layouts and arrangements are distinct."
+  },
+  {
+    "id": "offsetplane",
+    "source": "NX 2406 · Create a datum plane using offset",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Choose Offset plane. Pick a supporting plane, enter the distance and reverse it as needed. Offset instance is a separate method.",
+    "gap": "Use the geometry route for selected model faces. Verify associativity if a face later splits."
+  },
+  {
+    "id": "orient",
+    "source": "NX 2406 · Align a view to a coordinate system",
+    "nx_class": "NXOpen.ModelingView",
+    "observed": "Preselect a plane or frame, then Orient to look normal to its axes without moving the model.",
+    "gap": "Only datum planes and coordinate systems are accepted here. F8 provides a wider set of targets."
+  },
+  {
+    "id": "orthographic",
+    "source": "NX 2406 · Perspective",
+    "nx_class": "NXOpen.View",
+    "observed": "Switch to parallel projection and return to model editing.",
+    "gap": "This is a single-view display choice. Switching projection does not change part geometry."
+  },
+  {
+    "id": "perspective",
+    "source": "NX 2406 · Perspective Options",
+    "nx_class": "NXOpen.View",
+    "observed": "Turn on perspective inspection. Return to orthographic before a new modeling command.",
+    "gap": "Perspective modeling and the full NX target and lens controls are not provided."
+  },
+  {
+    "id": "pointer_controls",
+    "source": "NX 2406 · Radial toolbars and radial shortcuts",
+    "nx_class": "NXOpen.UI",
+    "observed": "Set mouse navigation and radial assignments. Hold or flick the right button to choose a direction.",
+    "gap": "The choices are local to this profile. Full role-specific toolbars and third-party device mappings remain open."
+  },
+  {
+    "id": "prior_view",
+    "source": "NX 2406 · Restore view",
+    "nx_class": "NXOpen.ModelingView",
+    "observed": "Restore an earlier framing after a fit, zoom or orientation change.",
+    "gap": "Camera history is separate from model undo. Do not expect this to restore a prior feature state."
+  },
+  {
+    "id": "recent_history",
+    "source": "NX 2406 · Open a part file using the Recently Opened Parts list",
+    "nx_class": "NXOpen.Part",
+    "observed": "Open History, filter up to 15 recent native designs, reopen an available file or clear the list.",
+    "gap": "Only successful native file operations enter the profile. Managed datasets and shared server history are excluded."
+  },
+  {
+    "id": "render_studio",
+    "source": "NX 2406 · Ray Traced Studio commands",
+    "nx_class": "NXOpen.Display.RayTracedStudioBuilder",
+    "observed": "Choose the camera mode, output width and refinements, pause and resume, denoise, freeze or erase a static result and save PNG.",
+    "gap": "The local renderer has its own shading and bilateral filter. Image quality and settings differ from the Siemens engine."
+  },
+  {
+    "id": "reset",
+    "source": "NX 2406 · Absolute coordinate system",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Reset WCS to the absolute frame. Existing captured CSYS features keep their saved transforms.",
+    "gap": "Reset changes the working frame only. It does not reposition bodies."
+  },
+  {
+    "id": "reset_view",
+    "source": "NX 2406 · Orient to a standard view",
+    "nx_class": "NXOpen.ModelingView",
+    "observed": "Choose Reset Orientation or Ctrl+F8 for the trimetric view.",
+    "gap": "Uses the Ascend trimetric default. It does not import a customized NX startup view."
+  },
+  {
+    "id": "resize",
+    "source": "NX 2406 · Size and resize datum planes",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Select an editable datum plane and change its patch dimensions and center without changing the construction inputs.",
+    "gap": "Numeric width, height and center are available. NX border dragging and fit policies require a separate comparison."
+  },
+  {
+    "id": "rotate",
+    "source": "NX 2406 · Editing datum planes",
+    "nx_class": "NXOpen.Features.DatumBuilder",
+    "observed": "Choose Rotate datum on a reference datum. Set an axis and angle and inspect the preview before accepting.",
+    "gap": "Use a placement motion on a geometry-linked datum. All NX handles, locks and mouse hints are not claimed."
+  },
+  {
+    "id": "savewcs",
+    "source": "NX 2406 · WCS options",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Capture the current WCS in a persistent Datum CSYS and give it a name.",
+    "gap": "This is a snapshot. Later WCS motion does not drive the captured datum."
+  },
+  {
+    "id": "show_body",
+    "source": "NX 2406 · Show and Hide",
+    "nx_class": "NXOpen.DisplayableObject",
+    "observed": "Select a body feature and toggle its persistent display flag. Use Undo to reverse the change.",
+    "gap": "Body visibility, temporary selection hiding and history suppression have different scopes."
+  },
+  {
+    "id": "show_hide",
+    "source": "NX 2406 · Hide and show objects by type",
+    "nx_class": "NXOpen.DisplayManager",
+    "observed": "Open the Show and Hide resource, choose object types or selected items and check component or layer visibility.",
+    "gap": "Only locally supported object types are listed. Hidden parent, layer and display overrides can still exclude a child."
+  },
+  {
+    "id": "show_in_view",
+    "source": "NX 2406 · Comparing hide and show commands",
+    "nx_class": "NXOpen.DisplayableObject",
+    "observed": "Select a target and current or saved view, then remove its view-specific hidden state.",
+    "gap": "Other visibility rules still apply. A hidden layer is not reactivated."
+  },
+  {
+    "id": "sketch_view",
+    "source": "NX 2406 · View Orient",
+    "nx_class": "NXOpen.ModelingView",
+    "observed": "Use Shift+F8 to face the edited sketch or a selected sketch. Finish returns to the invoking operation.",
+    "gap": "The camera aligns to the active plane. Custom orientations stored in external parts are not recovered."
+  },
+  {
+    "id": "snap_view",
+    "source": "NX 2406 · Orient a view",
+    "nx_class": "NXOpen.ModelingView",
+    "observed": "Use F8 to align the view to a supported selection or a nearby standard orientation.",
+    "gap": "Check flipped directions on imported geometry. The full NX interactive orientation palette is not reproduced."
+  },
+  {
+    "id": "translate",
+    "source": "NX 2406 · Editing datum planes",
+    "nx_class": "NXOpen.Features.DatumBuilder",
+    "observed": "Choose Move datum to append a translation to an editable reference. Set distances or manipulate the handle.",
+    "gap": "This edits a datum. Use Move Component or Move Body for placement of other objects."
+  },
+  {
+    "id": "visibility",
+    "source": "NX 2406 · Display style commands",
+    "nx_class": "NXOpen.View",
+    "observed": "Open the view style menu for shaded, edge, wireframe and studio styles, See-Thru, projection, clipping, support visibility and object display.",
+    "gap": "One viewport is live. Hidden-line variants, analysis shading and all custom preview preferences are not available."
+  },
+  {
+    "id": "wcs",
+    "source": "NX 2406 · WCS options",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Move and rotate the WCS, align to a plane or CSYS, reorient axes, set the origin or use the view. Infer and handles are available.",
+    "gap": "The dynamic WCS is independent of the datum history. Site-specific shortcuts and every NX orientation convention are not covered."
+  }
+]

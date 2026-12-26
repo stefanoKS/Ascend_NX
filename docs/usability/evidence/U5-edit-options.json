@@ -1,0 +1,401 @@
+[
+  {
+    "id": "sheet_preferences",
+    "source": "NX 2406 · Sheet Metal Bend dialog box",
+    "nx_class": "NXOpen.Preferences.SheetMetalPreferencesBuilder",
+    "observed": "Sheet Metal › Settings — Set project thickness, inside radius and neutral factor. Apply keeps the preferences open.",
+    "gap": "Compare defaults for angle, bend relief and material-specific overrides after changing units."
+  },
+  {
+    "id": "bend_table",
+    "source": "NX 2406 · Bend tables",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Sheet Metal › Settings — Enter measured rows of thickness, inside radius, angle and developed arc length. Unmatched bends use the neutral factor.",
+    "gap": "Compare standard material tables, neutral factor lookup and thickness interpolation. This is a modeling table for bend allowance."
+  },
+  {
+    "id": "sheet_tab",
+    "source": "NX 2406 · Tab dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.TabBuilder",
+    "observed": "Sheet Metal › Base — Start a rectangular tab or select a closed section on a support plane. Sketch Section supplies the outline. Inner loops form openings.",
+    "gap": "Compare Base and Secondary placement, material side, section offsets and geometry attachment to an existing sheet."
+  },
+  {
+    "id": "contour_flange",
+    "source": "NX 2406 · Contour Flange dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.ContourFlangeBuilder",
+    "observed": "Sheet Metal › Stock — Use an open straight-segment section or XY points, a plane and width. Corners use tangent rounds.",
+    "gap": "Check secondary attachment to an existing sheet, curved sections, projection directions and end extents."
+  },
+  {
+    "id": "sheet_convert",
+    "source": "NX 2406 · Convert to Sheet Metal dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.ConvertToSheetmetalBuilder",
+    "observed": "Sheet Metal › Stock — Pick a uniform solid plate and a parallel plane. Thickness comes from the selected stock.",
+    "gap": "NX lets the user anchor the global conversion to a base face. Check bend detection, local conversion and opening a closed body."
+  },
+  {
+    "id": "sheet_flange",
+    "source": "NX 2406 · Flange dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.FlangeBuilder",
+    "observed": "Sheet Metal › Base — Select a tab side, length basis, angle, end clearance, bend radius and start or finish miter angles.",
+    "gap": "NX offers width controls along a linear edge. Check full, centered and offset widths, with on-screen start and end handles."
+  },
+  {
+    "id": "sheet_multi_flange",
+    "source": "NX 2406 · Flange dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.MultiFlangeBuilder",
+    "observed": "Sheet Metal › Flange — Select multiple unused tab sides and give them shared flange dimensions, gap and corner treatment.",
+    "gap": "NX can collect several linear edges inside Flange. Test arbitrary adjacent edges and per-instance overrides."
+  },
+  {
+    "id": "variable_flange",
+    "source": "NX 2406 · Variational Flange dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.VariationalFlangeBuilder",
+    "observed": "Sheet Metal › Flange — Set straight lengths at both ends of a selected edge with common flange angle and radius.",
+    "gap": "Compare nonlinear length laws and reversing the edge while retaining the intended start and end dimensions."
+  },
+  {
+    "id": "sheet_corner",
+    "source": "NX 2406 · Closed Corner dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.ClosedCornerBuilder",
+    "observed": "Sheet Metal › Flange — Choose an adjacent wall pair, miter, overlap order or open seam. Enter a gap and optional web notch.",
+    "gap": "Test bends facing opposite directions, the relief-only workflow and unsupported angle combinations."
+  },
+  {
+    "id": "sheet_bend",
+    "source": "NX 2406 · Bend dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.BendBuilder",
+    "observed": "Sheet Metal › Base — Set a tab side, the fixed web length, bend angle and direction.",
+    "gap": "NX collects a bend line from a sketch. Test an oblique line on a parallel support plane and select the stationary side."
+  },
+  {
+    "id": "sheet_jog",
+    "source": "NX 2406 · Jog dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.JogBuilder",
+    "observed": "Sheet Metal › Flange — Choose a side and enter offset height, angle, return length and reversal.",
+    "gap": "Compare an existing or nested sketch line for a jog, its retained side and width independent of the tab edge."
+  },
+  {
+    "id": "sheet_hem",
+    "source": "NX 2406 · Hem Flange dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.HemFlangeBuilder",
+    "observed": "Sheet Metal › Base — Return material along a selected side. Length, clearance and reversal control the inside gap and direction.",
+    "gap": "The current gap-based return covers a subset. Compare closed, S-shaped, curled and loop forms and material inset."
+  },
+  {
+    "id": "sheet_relief",
+    "source": "NX 2406 · Sheet Metal Relief (Legacy) dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Sheet Metal › Base — Trim the start, finish or both ends of a bend. Select square, round or V profile and enter width and depth.",
+    "gap": "The comparison topic is legacy relief. Check current flange relief controls independently of the separate Bend Bulge Relief workflow."
+  },
+  {
+    "id": "sheet_rip",
+    "source": "NX 2406 · Rip dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.EdgeRipBuilder",
+    "observed": "Sheet Metal › Bend — Set a bend-end setback or adjust an existing corner seam with a specified gap.",
+    "gap": "NX accepts corner edges or a selected curve. Test a nonlinear rip away from a corner and confirm seam side and clearance."
+  },
+  {
+    "id": "sheet_cutout",
+    "source": "NX 2406 · Normal Cutout dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.NormalCutoutBuilder",
+    "observed": "Sheet Metal › Base — Choose a panel, circle, rectangle or slot. Enter location, rotation, count, pitch and edge margin.",
+    "gap": "NX accepts a sketch or connected 3D curves. Test an irregular closed profile that crosses a bend."
+  },
+  {
+    "id": "sheet_form",
+    "source": "NX 2406 · Dimple dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.DimpleBuilder",
+    "observed": "Sheet Metal › Features — Choose a dimple, bead or louver on a panel with location, sizes, direction and pattern. The flat shows unformed stock.",
+    "gap": "Compare the independent profile, bead contour and louver cut-line collectors. Shapes in this command are idealized."
+  },
+  {
+    "id": "sheet_unbend",
+    "source": "NX 2406 · Unbend dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.UnbendBuilder",
+    "observed": "Sheet Metal › Bend — Select the sheet to develop all bends and permit cuts on the developed panels.",
+    "gap": "NX lets the user retain a stationary face or edge, select individual bends and transform additional curves or points."
+  },
+  {
+    "id": "sheet_rebend",
+    "source": "NX 2406 · Rebend dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.RebendBuilder",
+    "observed": "Sheet Metal › Bend — Select a developed body to restore its bends and formed details with supported cutouts.",
+    "gap": "Verify partial rebending and the placement of a selected stationary edge after editing in the flat state."
+  },
+  {
+    "id": "flat_pattern",
+    "source": "NX 2406 · Flat Pattern dialog box",
+    "nx_class": "NXOpen.Features.SheetMetal.FlatPatternBuilder",
+    "observed": "Sheet Metal › Bend — Preview a developed body beside its source with spacing and bend centers. It is construction geometry by default.",
+    "gap": "Compare upward face selection, orientation by edge or CSYS and treatment of additional curves. Drawing output is outside this review."
+  },
+  {
+    "id": "sketch",
+    "source": "NX 2406 · Create Sketch and Reattach Sketch dialog boxes",
+    "nx_class": "NXOpen.SketchInPlaceBuilder",
+    "observed": "Sheet Metal › Features — Start the common sketch command from Sheet Metal. Supported section callers provide a Sketch Section entry.",
+    "gap": "Verify a created sketch returns to Tab or Contour Flange with the caller's values intact. Compare on-path setup separately."
+  },
+  {
+    "id": "plane",
+    "source": "NX 2406 · Datum Plane dialog box",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Sheet Metal › Features — Create a support plane in the current part before defining a sheet profile.",
+    "gap": "Check whether preselecting the new plane survives a switch back to the caller and a canceled sketch."
+  },
+  {
+    "id": "csys",
+    "source": "NX 2406 · Datum CSYS dialog box",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Sheet Metal › Features — Use the shared datum CSYS collector and placement controls without changing the Work Part.",
+    "gap": "Check a rotated frame against flat-pattern orientation. The flat-pattern form currently exposes no orientation frame."
+  },
+  {
+    "id": "measure",
+    "source": "NX 2406 · Measure dialog box",
+    "nx_class": "NXOpen.MeasureBuilder",
+    "observed": "Sheet Metal › Measure — Select two planes to read their separation and the angle between their normals.",
+    "gap": "The shared Measure entry covers two planes. Compare point, vector and object-set measurements from the same location."
+  },
+  {
+    "id": "fit",
+    "source": "NX 2406 · Fit",
+    "nx_class": "NXOpen.ModelingView",
+    "observed": "Sheet Metal › Measure — Fit the visible model. The graphics toolbar also offers Fit View to Selection.",
+    "gap": "Check whether the construction flat and folded source are both included after changing visibility."
+  },
+  {
+    "id": "standard",
+    "source": "NX 2406 · Orient to a standard view",
+    "nx_class": "NXOpen.ModelingViewCollection",
+    "observed": "Sheet Metal › Measure — Use the shared standard orientation menu.",
+    "gap": "Compare orientation to a named view and a selected bend face while preserving the current task and inputs."
+  },
+  {
+    "id": "resize_slot",
+    "source": "NX 2406 · Synchronous Modeling commands",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Direct Edit › Resize — Select the cylindrical end of a supported slot and enter its new width.",
+    "gap": "No separate Resize Slot dialog was confirmed in the NX 2406 synchronous overview. Test through slots and reject an unsupported end without modifying the body."
+  },
+  {
+    "id": "resize_chamfer",
+    "source": "NX 2406 · Resize Chamfer dialog box",
+    "nx_class": "NXOpen.Features.ResizeChamferBuilder",
+    "observed": "Direct Edit › Resize — Pick a straight exterior bevel between perpendicular walls and edit its two setbacks.",
+    "gap": "Compare symmetric, asymmetric and offset-plus-angle selectors and check that swapping walls preserves the intended dimensions."
+  },
+  {
+    "id": "replace_blend",
+    "source": "NX 2406 · Replace Blend dialog box",
+    "nx_class": "NXOpen.Features.ReplaceBlendBuilder",
+    "observed": "Direct Edit › Resize — Select a straight inside or outside quarter-round and enter a radius or expression, or inherit the radius from another round in the Work Part. Earlier two-setback features retain their bevel geometry.",
+    "gap": "Target and donor require straight cylindrical rounds on perpendicular planar supports. Shape Match and Emphasize Faces are unavailable."
+  },
+  {
+    "id": "reorder_blends",
+    "source": "NX 2406 · Reorder Blends",
+    "nx_class": "NXOpen.Features.ReorderBlendsBuilder",
+    "observed": "Direct Edit › Resize — Pick three convex quarter-rounds at one junction, two of equal radius, and choose which set rolls first.",
+    "gap": "NX switches overflow between two intersecting blends of opposite convexity. Verify that exact two-face case separately."
+  },
+  {
+    "id": "resize_pattern",
+    "source": "NX 2406 · Resize Pattern dialog box",
+    "nx_class": "NXOpen.Features.ResizePatternBuilder",
+    "observed": "Direct Edit › Resize — Select all matching bores in a straight, equally spaced row and set the axis, pitch and count.",
+    "gap": "NX starts from one repeated member and detects candidate linear or circular patterns. Compare a seed belonging to two patterns."
+  },
+  {
+    "id": "pull_face",
+    "source": "NX 2406 · Pull Face dialog box",
+    "nx_class": "NXOpen.Features.PullFaceBuilder",
+    "observed": "Direct Edit › Adjust — Select supporting faces, displacement axis and signed travel. An end plane can limit the pull with an allowance.",
+    "gap": "Compare automatic region growth, end-face behavior and propagation across adjacent blends on imported bodies."
+  },
+  {
+    "id": "radiate_face",
+    "source": "NX 2406 · Radiate Face dialog box",
+    "nx_class": "NXOpen.Features.RadiateFaceBuilder",
+    "observed": "Direct Edit › Adjust — Select a cylindrical wall, its central axis and radial displacement.",
+    "gap": "Compare several coaxial faces on different radii, imported conical walls and controlled adjacent transitions."
+  },
+  {
+    "id": "edit_cross_section",
+    "source": "NX 2406 · Edit Cross Section dialog box",
+    "nx_class": "NXOpen.Features.EditCrossSectionBuilder",
+    "observed": "Direct Edit › Adjust — Choose prismatic side planes with a common direction and apply one offset to the set.",
+    "gap": "NX creates editable section curves on a plane and opens Sketch. Compare inclusion of holes and blends and a nonuniform profile change."
+  },
+  {
+    "id": "move_edge",
+    "source": "NX 2406 · Move Edge dialog box",
+    "nx_class": "NXOpen.Features.MoveEdgeBuilder",
+    "observed": "Direct Edit › Adjust — Translate one straight edge between flat walls by an XYZ displacement perpendicular to the edge.",
+    "gap": "NX supports a connected edge chain, rotations and end-face adjustments. Verify an L-shaped chain and preserve the outside support."
+  },
+  {
+    "id": "offset_edge",
+    "source": "NX 2406 · Offset Edge dialog box",
+    "nx_class": "NXOpen.Features.OffsetEdgeBuilder",
+    "observed": "Direct Edit › Adjust › More — Offset a straight edge along the outward bisector of its walls.",
+    "gap": "Compare a connected chain, along-face and in-plane offsets, and switching the supporting face."
+  },
+  {
+    "id": "recognize_chamfers",
+    "source": "NX 2406 · Label Chamfer dialog box",
+    "nx_class": "NXOpen.Features.LabelChamferBuilder",
+    "observed": "Direct Edit › Recognize — Scan one solid for narrow planar bevel candidates, highlight a candidate and open Resize Chamfer.",
+    "gap": "NX labels and unlabels a face for subsequent synchronous operations. Check whether the label survives Move Face and reopening."
+  },
+  {
+    "id": "recognize_notch_blends",
+    "source": "NX 2406 · Label Notch Blend",
+    "nx_class": "NXOpen.Features.LabelNotchBlendBuilder",
+    "observed": "Direct Edit › Recognize — Inspect candidate concave quarter-rounds and open Resize Blend.",
+    "gap": "A candidate list does not prove persistent notch-blend recognition. Test an adjacent wall move before and after labeling."
+  },
+  {
+    "id": "optimize_face",
+    "source": "NX 2406 · Optimize Face dialog box",
+    "nx_class": "NXOpen.Features.OptimizeFaceBuilder",
+    "observed": "Direct Edit › Recognize — Set a simplification tolerance to merge redundant boundaries or recover supported planar spline faces.",
+    "gap": "NX warns that optimization removes parameterization. Preserve Ascend history and compare surface selection and deviation before accepting."
+  },
+  {
+    "id": "adaptive_shell",
+    "source": "NX 2406 · Adaptive Shell (Legacy)",
+    "nx_class": "NXOpen.Features.AdaptiveShellBuilder",
+    "observed": "Direct Edit › Shell — Open selected faces on box stock, set target and minimum thickness, and inspect adjusted walls.",
+    "gap": "The NX topic identifies this as legacy. Compare narrowing walls and reject a minimum that leaves no valid cavity."
+  },
+  {
+    "id": "shell_faces",
+    "source": "NX 2406 · Shell Face options (Legacy)",
+    "nx_class": "NXOpen.Features.ShellFaceBuilder",
+    "observed": "Direct Edit › Shell — Select planar openings, thickness and inward or outward shell direction.",
+    "gap": "NX describes a legacy history-free operation. Compare extending a shell to additional faces and connected-wall handling."
+  },
+  {
+    "id": "linear_dimension",
+    "source": "NX 2406 · Linear Dimension dialog box",
+    "nx_class": "NXOpen.Features.LinearDimensionBuilder",
+    "observed": "Direct Edit › Dimensions — Choose moving and reference faces, automatic or axial measurement, a distance and optional companion details. Use the measured value or swap faces.",
+    "gap": "Compare origin and measurement objects, direction inference and placement of the dimension in the graphics window."
+  },
+  {
+    "id": "angular_dimension",
+    "source": "NX 2406 · Angular Dimension dialog box",
+    "nx_class": "NXOpen.Features.AngularDimBuilder",
+    "observed": "Direct Edit › Dimensions — Choose rotation or angle from a reference, a rotation axis and an angle. Optionally keep the input body.",
+    "gap": "Compare the center inferred from two linear objects and the treatment of datum planes, straight edges and direction reversals."
+  },
+  {
+    "id": "radial_dimension",
+    "source": "NX 2406 · Radial Dimension dialog box",
+    "nx_class": "NXOpen.Features.RadialDimensionBuilder",
+    "observed": "Direct Edit › Dimensions — Choose radius or diameter for a complete cylindrical wall. Optionally resize companion details.",
+    "gap": "NX also accepts spherical geometry. Compare a sphere and ensure partial cylinders fail with a precise message."
+  },
+  {
+    "id": "copy_face",
+    "source": "NX 2406 · Copy Face dialog box",
+    "nx_class": "NXOpen.Features.CopyFaceBuilder",
+    "observed": "Direct Edit › Face Sets — Copy complete supported holes, bosses or slots using selected faces, discovery rules and placement controls.",
+    "gap": "Check clone discovery, connected-face selection and whether copies merge correctly where a new detail crosses a boundary."
+  },
+  {
+    "id": "group_faces",
+    "source": "NX 2406 · Group Face dialog box",
+    "nx_class": "NXOpen.Features.GroupFaceBuilder",
+    "observed": "Direct Edit › Face Sets — Move selected planar supports or relocate identified details together with an XYZ translation.",
+    "gap": "NX creates a reusable group of faces, including disconnected faces on different bodies. Test grouping alone without moving geometry."
+  },
+  {
+    "id": "mirror_face",
+    "source": "NX 2406 · Mirror Face dialog box",
+    "nx_class": "NXOpen.Features.MirrorFaceBuilder",
+    "observed": "Direct Edit › Face Sets — Choose supported face details and a mirror plane. The original details remain on the source body.",
+    "gap": "Compare disconnected face sets, clone discovery and ambiguous receiving regions."
+  },
+  {
+    "id": "classic_pattern_face",
+    "source": "NX 2406 · Pattern Face dialog box",
+    "nx_class": "NXOpen.Features.PatternFaceBuilder",
+    "observed": "Direct Edit › Face Sets — Open the classic Pattern Face preset with rectangular, circular and mirror layouts. Advanced station editing is hidden.",
+    "gap": "Verify which layout and Face Finder options belong in the current NX dialog. This separate classic preset is an Ascend route."
+  },
+  {
+    "id": "cut_face",
+    "source": "NX 2406 · Cut Face dialog box",
+    "nx_class": "NXOpen.Features.CutFaceBuilder",
+    "observed": "Direct Edit › Face Sets › More — Remove the selected bore, slot or boss details while retaining the original body as a potential donor.",
+    "gap": "Compare Face Finder and transfer of the cut region into the next Paste Face action without reselecting a donor."
+  },
+  {
+    "id": "paste_face",
+    "source": "NX 2406 · Paste Face dialog box",
+    "nx_class": "NXOpen.Features.PasteFaceBuilder",
+    "observed": "Direct Edit › Face Sets › More — Select the receiving plane and donor wall, then locate the detail with coordinates or a projected point.",
+    "gap": "Compare automatic placement, alternate paste modes and cuts that intersect the target boundary."
+  },
+  {
+    "id": "make_coplanar",
+    "source": "NX 2406 · Make Coplanar dialog box",
+    "nx_class": "NXOpen.Features.CoplanarBuilder",
+    "observed": "Direct Edit › Relate — Transform a selected planar wall onto the plane of a stationary face.",
+    "gap": "Check a datum plane as the stationary reference and behavior when the source and target are different bodies."
+  },
+  {
+    "id": "make_coaxial",
+    "source": "NX 2406 · Make Coaxial dialog box",
+    "nx_class": "NXOpen.Features.CoaxialBuilder",
+    "observed": "Direct Edit › Relate — Translate a cylindrical feature to the axis of another parallel cylindrical wall.",
+    "gap": "Compare nonparallel axes and conical or toroidal targets. The current solver requires parallel cylinders."
+  },
+  {
+    "id": "make_tangent",
+    "source": "NX 2406 · Make Tangent dialog box",
+    "nx_class": "NXOpen.Features.TangentBuilder",
+    "observed": "Direct Edit › Relate — Move a plane to touch a cylinder whose axis is parallel to that plane. Reject ambiguous side selection.",
+    "gap": "Compare sphere, cone and torus combinations, alternate tangency sides and chained transition faces."
+  },
+  {
+    "id": "make_symmetric",
+    "source": "NX 2406 · Make Symmetric dialog box",
+    "nx_class": "NXOpen.Features.SymmetricBuilder",
+    "observed": "Direct Edit › Relate — Move a planar face to the reflected position of a fixed plane across a selected symmetry plane.",
+    "gap": "Compare matching cylindrical faces and the behavior of differently typed faces."
+  },
+  {
+    "id": "make_parallel",
+    "source": "NX 2406 · Make Parallel dialog box",
+    "nx_class": "NXOpen.Features.ParallelBuilder",
+    "observed": "Direct Edit › Relate › More — Adjust the moving planar wall to the stationary plane's direction while preserving a consistent normal.",
+    "gap": "Check reversing direction, stationary datum references and attachment of neighboring rounds."
+  },
+  {
+    "id": "make_perpendicular",
+    "source": "NX 2406 · Make Perpendicular dialog box",
+    "nx_class": "NXOpen.Features.PerpendicularBuilder",
+    "observed": "Direct Edit › Relate › More — Rotate a planar wall to a perpendicular direction inferred from a second plane. Reject parallel starting normals when the result is ambiguous.",
+    "gap": "Compare explicit rotation references and the direction choices for two initially parallel faces."
+  },
+  {
+    "id": "relate_offset",
+    "source": "NX 2406 · Make Offset dialog box",
+    "nx_class": "NXOpen.Features.MakeOffsetBuilder",
+    "observed": "Direct Edit › Relate › More — Set a signed separation between two parallel planes.",
+    "gap": "Compare Save Relation availability and a later edit of the stationary face. Check sign conventions with reversed normals."
+  },
+  {
+    "id": "inspect_body",
+    "source": "NX 2406 · Measure dialog box",
+    "nx_class": "NXOpen.MeasureBodyBuilder",
+    "observed": "Direct Edit › Inspect — Report exact body extents, volume, area, centroid, mass, density and validation status in a separate window.",
+    "gap": "Compare interactive body selection, aggregated sets, display units and saved measurements in NX Measure."
+  }
+]

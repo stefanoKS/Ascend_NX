@@ -1,0 +1,391 @@
+{
+  "system": "Windows 11",
+  "machine": "AMD64",
+  "python": "3.13.18",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "qt": "6.11.3",
+  "qt_platform": "offscreen",
+  "gate": "U8",
+  "purpose": "Holiday checkpoint after integration and repair. Engineering evidence for the tested cases. Operator review and release approval remain open.",
+  "source_sha256": "333f9100be3d7aa359e7447bcee27b0131640601dea9d993a23cfb4c7cd7bd79",
+  "inputs": 1066,
+  "code_commit": "ad38c555b14a24ed6148868280de6ac591a6c2e5",
+  "bootstrap_commit": "cfc386b7716cd19b54ffe919faf4d8e2cb15839f",
+  "installer_manifest_sha256": "aefad7c7a85deb58ebed8a16f0ce0b54ad3958c9898303f48d556bd18433b04b",
+  "m0_record_sha256": "7f2bfdbd85db77e91bc33b339c7811eb358c3c1ccc37f03a4ce0e67aba3d8d31",
+  "suites": {
+    "discovery": {
+      "state": "passed",
+      "tests": 2192,
+      "seconds": 1741.138,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T08:40:53+00:00",
+      "finished_utc": "2026-12-26T09:09:58+00:00",
+      "log_sha256": "af812340044bdee00b47f0f2429cd03d277596b2106f29081872867fa1a80457",
+      "command": ".\\run.cmd test",
+      "source_modules": 329,
+      "matched_discovery_order": true,
+      "test_index_sha256": "881bf798a4d0595d8dfa4580597d4c6ec1019111d70ca09a38b4888709082782"
+    },
+    "150%": {
+      "state": "passed",
+      "tests": 238,
+      "seconds": 256.859,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T08:40:53+00:00",
+      "finished_utc": "2026-12-26T08:45:11+00:00",
+      "log_sha256": "2d147026e64d1af7e015d69701243bedd7221607f3e8e1709ecc213338c8257e",
+      "source_sha256": "333f9100be3d7aa359e7447bcee27b0131640601dea9d993a23cfb4c7cd7bd79",
+      "modules": [
+        "tests.command_windows.test_host",
+        "tests.command_windows.test_references",
+        "tests.command_windows.test_resources",
+        "tests.integration.test_ribbon",
+        "tests.integration.test_ribbon_options",
+        "tests.integration.test_graphics_bar",
+        "tests.integration.test_selection_filters",
+        "tests.integration.test_selection_gestures",
+        "tests.selection_rules.test_active_selection",
+        "tests.selection_rules.test_sweep_regions",
+        "tests.tool_icons.test_branding",
+        "tests.tool_icons.test_tools",
+        "tests.tool_icons.test_view_toolbar",
+        "tests.tool_icons.test_selection_icons",
+        "tests.integration.test_continuous",
+        "tests.extents.test_nx_cells",
+        "tests.extents.test_nx_edge_intent",
+        "tests.exchange.test_transfer_ui",
+        "tests.command_windows.test_ik_task",
+        "tests.command_windows.test_appearance",
+        "tests.command_windows.test_auto_pair",
+        "tests.command_windows.test_datum_curve",
+        "tests.command_windows.test_pick_options",
+        "tests.integration.test_quickpick_preferences",
+        "tests.integration.test_constraint_navigator",
+        "tests.integration.test_part_navigator",
+        "tests.integration.test_navigator_interaction",
+        "tests.sketch_workflow.test_sketch_appearance",
+        "tests.sketch_workflow.test_interactions",
+        "tests.curve_inputs.test_curve_interaction",
+        "tests.mate_options.test_cylindrical_ui"
+      ],
+      "qt_platform": "offscreen",
+      "scale": 1.5,
+      "pixels": [
+        2560,
+        1440
+      ],
+      "available_logical_px": [
+        1707,
+        960
+      ],
+      "matched_module_order": true,
+      "reproduction": "verification/README.md#repeat-the-display-checks",
+      "method": "Qt offscreen with a dedicated screen configuration, a fresh CAD profile and the pinned runtime. No physical display."
+    },
+    "200%": {
+      "state": "passed",
+      "tests": 238,
+      "seconds": 276.645,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T08:40:53+00:00",
+      "finished_utc": "2026-12-26T08:45:31+00:00",
+      "log_sha256": "1c0f18cad230814b27349f9c718bcaa262b015ed7127701875c0fbd28a9d278f",
+      "source_sha256": "333f9100be3d7aa359e7447bcee27b0131640601dea9d993a23cfb4c7cd7bd79",
+      "modules": [
+        "tests.command_windows.test_host",
+        "tests.command_windows.test_references",
+        "tests.command_windows.test_resources",
+        "tests.integration.test_ribbon",
+        "tests.integration.test_ribbon_options",
+        "tests.integration.test_graphics_bar",
+        "tests.integration.test_selection_filters",
+        "tests.integration.test_selection_gestures",
+        "tests.selection_rules.test_active_selection",
+        "tests.selection_rules.test_sweep_regions",
+        "tests.tool_icons.test_branding",
+        "tests.tool_icons.test_tools",
+        "tests.tool_icons.test_view_toolbar",
+        "tests.tool_icons.test_selection_icons",
+        "tests.integration.test_continuous",
+        "tests.extents.test_nx_cells",
+        "tests.extents.test_nx_edge_intent",
+        "tests.exchange.test_transfer_ui",
+        "tests.command_windows.test_ik_task",
+        "tests.command_windows.test_appearance",
+        "tests.command_windows.test_auto_pair",
+        "tests.command_windows.test_datum_curve",
+        "tests.command_windows.test_pick_options",
+        "tests.integration.test_quickpick_preferences",
+        "tests.integration.test_constraint_navigator",
+        "tests.integration.test_part_navigator",
+        "tests.integration.test_navigator_interaction",
+        "tests.sketch_workflow.test_sketch_appearance",
+        "tests.sketch_workflow.test_interactions",
+        "tests.curve_inputs.test_curve_interaction",
+        "tests.mate_options.test_cylindrical_ui"
+      ],
+      "qt_platform": "offscreen",
+      "scale": 2.0,
+      "pixels": [
+        3840,
+        2160
+      ],
+      "available_logical_px": [
+        1920,
+        1080
+      ],
+      "matched_module_order": true,
+      "reproduction": "verification/README.md#repeat-the-display-checks",
+      "method": "Qt offscreen with a dedicated screen configuration, a fresh CAD profile and the pinned runtime. No physical display."
+    }
+  },
+  "suite_overlap": "The 238 display checks at each scale are a subset of discovery. Do not sum the results.",
+  "changes_from_C0": {
+    "source_record": "C0-tests.json",
+    "names_from": "I0-tests.json",
+    "previous_cases": 2038,
+    "added": 155,
+    "removed": [
+      "tests.sketch_workflow.test_profiles.Profiles.test_dimension_trial_changes_geometry_then_escape_restores_it"
+    ],
+    "replacement": [
+      "tests.sketch_workflow.test_profiles.Profiles.test_dimension_typing_leaves_geometry_unchanged_until_enter"
+    ],
+    "reason": "Sketch dimensions now wait for Enter before solving. The former expectation of live updates was retired."
+  },
+  "actions": {
+    "commands": 476,
+    "menu": 472,
+    "finder": 476,
+    "opened": 120,
+    "entries": 641,
+    "captured_menus": 6,
+    "toolbar_routes": 22,
+    "record": "U8-actions.json",
+    "scope": "The toolbar check intercepts dispatch. Opening a command and cancelling does not test every setting."
+  },
+  "parts": {
+    "commands": 476,
+    "ribbon": 463,
+    "opened": 190,
+    "committed": 83,
+    "native": 189,
+    "independent": 1,
+    "seconds": 186.829,
+    "record": "U8-base.json",
+    "scope": "Initial commits and native edit previews use different fixtures. Cancel preserved the reopened state. Independent extraction produced a copy without a live link."
+  },
+  "comparison": {
+    "distinct_entries": 639,
+    "entries_including_repeated_contexts": 650,
+    "distinct_references": 500,
+    "reference_index": "U8-links.json",
+    "unmatched_exact_nxopen_class_ids": 59,
+    "scope": "Reference topics include related concepts. No live NX session was used in this cycle."
+  },
+  "guide": {
+    "workspace_trials": 5,
+    "installed_trials": 5,
+    "workspace_median_ms": 10611.52,
+    "installed_median_ms": 10359.295,
+    "warmups_per_run": 1,
+    "scope": "Automated W0 through W6 on Windows, including save, reload, internal STEP round trip, direct editing and undo. Concurrent activity affects timing."
+  },
+  "installation": {
+    "record": "U8-install.json",
+    "assertions": 23,
+    "source_launchers": 8,
+    "staged_build": "5b7b5ab30ef2caa7",
+    "files": 599,
+    "walkthrough_application_modules": 337,
+    "imported_in_separate_process": 591
+  },
+  "surfaces": {
+    "record": "U8-surface.json",
+    "features": 5,
+    "return_source": "B0-nx.json",
+    "scope": "Fresh AP242 generation, same measurements as B0. Read the archived NX AP214 return. No new translation."
+  },
+  "records_sha256": {
+    "U8-actions.json": "18db4bf222cd6bf898638bdceb65e9f314407a05bc7ad8143b35e8a9bbdaa0c4",
+    "U8-base.json": "a138177b6eeb52ac5c8e5bf0b176a8fa520cc034ebe52de011c331ef81a3e8d9",
+    "U8-controls-options.json": "50e08449e525228b82d69e81259cd0726c66d615c444c640e80161eb41130b3b",
+    "U8-display-options.json": "f1041f9fb737a759485b7c81ddb1d77d2c183698821c34140641de8b53f38863",
+    "U8-install.json": "87e49b007e5ea27138c6076791f62961fa51f2d04913dcd7544b7654da60954a",
+    "U8-installed-walkthrough.json": "c2b15fc8a94b9dfda939047ebe79e756899665e53565755442ab249faa5fc10f",
+    "U8-links.json": "1f557e616caa2a233001d6c0224d3209ae3e0ede7a8513855012f9141caadb1f",
+    "U8-methods-options.json": "b810d728f1f48785038bec89bac238419699394694d613bd6a4363e5fde014ed",
+    "U8-modeling-options.json": "c1b8d8c30ab87698f85f2b4b4df7bcfc0ef63ce5ea1344f4cc9b11b230c4a959",
+    "U8-surface.json": "0320b0fe48dc69eec53f8dc2cb21026211303819bf171124f791c1425a369e60",
+    "U8-walkthrough.json": "2a38114ccd8481ace3ab3f007a5f70ce32b5c832d94f6153d94e296ce1db1d99",
+    "U8-windows.json": "8a8fdcfc9aba8b658b137a7bdef3193c1d432818534d7be78ca57a7e1e8837c8",
+    "U5-assembly-options.json": "d65a6708d4a40b4bbb5c8f33f1f13ce20db77169df226864045383c59a2d887b",
+    "U5-edit-options.json": "b6e6027c1efbdf8409e1191200f46258820a2cfb215fd0c7a6e6f78b46521b2b",
+    "U6-sketch-options.json": "ab8b602dbdd96a2d2cf3a20442dac17be61f5df9aecd449acb02226336151ae3",
+    "U6-tools-options.json": "728fcdd0fba01428be634c4811f43b447d26edfb8a76954f9757dcadf4bcb872",
+    "U7-analysis-options.json": "dcd6ca2677889788606f06af5407f3863491584396ecd8c26592f18eff43d4e1",
+    "U7-curve-options.json": "e08b07b38e5e82f48711ddc626fc3c7a58857eedbc4bec0dc94a7c765541da09"
+  },
+  "native_appearance": {
+    "record": "U8-windows.json",
+    "window_sizes": 3,
+    "switches_per_window": 4,
+    "platform": "windows",
+    "device_pixel_ratio": 1.0,
+    "scope": "Hidden Windows rendering. English and Japanese. Light and dark themes."
+  },
+  "earlier_results": {
+    "scope": "Preliminary candidates only. All identified failures were retested on the final build. The focused check and earlier discovery preceded the zoom correction.",
+    "earlier_candidates": [
+      {
+        "trial": "Discovery",
+        "tests": 2190,
+        "passed": 2170,
+        "seconds": 1814.967,
+        "failures": 18,
+        "errors": 2,
+        "affected": [
+          "tests.tool_icons.test_tools.Render.test_finder_and_menu_artwork",
+          "tests.wall_options.test_window.WallWorkflow.test_shell_picks_local_formula_apply_edit_cancel_and_undo",
+          "tests.cam_review.test_window.StockWindow.test_order_collectors_fixture_pick_and_loss_comparison",
+          "tests.curve_inputs.test_panels.Panels.test_live_edge_token",
+          "tests.detail_inputs.test_window.FormWindow.test_groove_station_and_wall_picks",
+          "tests.detail_inputs.test_window.FormWindow.test_side_picks_drive_offsets_in_view",
+          "tests.edge_details.test_edge_ui.EdgeUI.test_in_view_edge_pick_variable_law_and_named_stops",
+          "tests.edge_details.test_edge_ui.EdgeUI.test_perimeter_chamfer_and_edit_after_parent_change",
+          "tests.extents.test_nx_edge_intent.Rules.test_tangent_hover_angle_formula_regrowth_and_undo",
+          "tests.face_options.test_face_ui.EditUI.test_pick_replace_default_arrow_drag_type_and_undo",
+          "tests.hole_options.test_window.Panel.test_side_reference_offset_pick_and_relocate_consumed_input",
+          "tests.pcb.test_window.BoardWindow.test_support_face_and_invalid_clearance_cancel",
+          "tests.selection_rules.test_active_selection.RuleBar.test_dismiss_move_then_remove_seed",
+          "tests.selection_rules.test_active_selection.RuleBar.test_hover_preview_select_then_cancel",
+          "tests.selection_rules.test_active_selection.RuleBar.test_studio_edge_preview_and_apply",
+          "tests.structures.test_window.StructureWorkflow.test_seam_picks_intervals_preview_cancel_edit_and_undo",
+          "tests.sweep_options.test_sweep_ui.SweepUI.test_real_edge_pick_and_variational_bore",
+          "tests.tooling.test_window.ToolingWorkflow.test_mold_body_and_face_pick_named_values_escape_tab_enter_undo",
+          "tests.wall_options.test_nx_wall_ui.WallPanel.test_picked_parting_face_and_signed_ledge",
+          "tests.wall_options.test_window.WallWorkflow.test_draft_pick_reference_edge_angles_and_named_reopen"
+        ],
+        "correction": "QuickPick controls displaced the geometry choices. The title and filters now stay outside the geometry action order. Hover and artwork checks still needed repair.",
+        "started_utc": "2026-12-26T07:47:05+00:00",
+        "finished_utc": "2026-12-26T08:17:25+00:00",
+        "log_sha256": "ab3e929b98a9d2c95ef1e3bf42a1ed98c2a5647883c5eb82a829d1b098ca38ec"
+      },
+      {
+        "trial": "Discovery",
+        "tests": 2191,
+        "passed": 2189,
+        "seconds": 1837.75,
+        "failures": 1,
+        "errors": 1,
+        "affected": [
+          "tests.tool_icons.test_tools.Render.test_finder_and_menu_artwork",
+          "tests.extents.test_nx_edge_intent.Rules.test_tangent_hover_angle_formula_regrowth_and_undo"
+        ],
+        "correction": "Initial placement and section dimensions could obstruct a central pick on a narrow screen. The menu host issue remained.",
+        "started_utc": "2026-12-26T07:54:11+00:00",
+        "finished_utc": "2026-12-26T08:24:54+00:00",
+        "log_sha256": "16643ed191331c584ec20a92dd8d834b9a4e000c055e927ec6dd7595433d0e8e"
+      },
+      {
+        "trial": "Discovery",
+        "tests": 2192,
+        "passed": 2190,
+        "seconds": 1884.065,
+        "failures": 1,
+        "errors": 1,
+        "affected": [
+          "tests.tool_icons.test_tools.Render.test_finder_and_menu_artwork",
+          "tests.command_windows.test_appearance.Appearance.test_dialog_snap_ctrl_free_position_and_saved_favorite_only_restores_layout"
+        ],
+        "correction": "The default and drag snap positions differed. The menu host issue remained.",
+        "started_utc": "2026-12-26T08:08:42+00:00",
+        "finished_utc": "2026-12-26T08:40:12+00:00",
+        "log_sha256": "0e81a535ff93b4cfda320ce9dccfa56d6dff7a3a53ec6ca2d74f13ae25aa1fc8"
+      },
+      {
+        "trial": "Discovery",
+        "tests": 2192,
+        "passed": 2191,
+        "seconds": 1880.652,
+        "failures": 0,
+        "errors": 1,
+        "affected": [
+          "tests.tool_icons.test_tools.Render.test_finder_and_menu_artwork"
+        ],
+        "correction": "A menu host without tabs raised an exception. The menu now tolerates that host, and Finder and the menu use each relation’s artwork.",
+        "started_utc": "2026-12-26T08:14:19+00:00",
+        "finished_utc": "2026-12-26T08:45:50+00:00",
+        "log_sha256": "a4a797b3ac87518cd0a890b6eabaeedab92df24802112543ec30966c46cd2120"
+      },
+      {
+        "trial": "150% display",
+        "tests": 238,
+        "passed": 237,
+        "seconds": 232.135,
+        "failures": 1,
+        "errors": 0,
+        "affected": [
+          "tests.command_windows.test_appearance.Appearance.test_preserve_preview_camera_route_and_name_when_switching_and_browsing"
+        ],
+        "correction": "The language switch changed the available height during Fit. The interface now reserves both languages’ text height.",
+        "started_utc": "2026-12-26T08:33:44+00:00",
+        "finished_utc": "2026-12-26T08:37:38+00:00",
+        "log_sha256": "f4abf180b5fb74b6cb5a9bea32807a224d83d22cc39f15406c85833cb951c478"
+      },
+      {
+        "trial": "200% display",
+        "tests": 238,
+        "passed": 237,
+        "seconds": 250.684,
+        "failures": 1,
+        "errors": 0,
+        "affected": [
+          "tests.command_windows.test_appearance.Appearance.test_preserve_preview_camera_route_and_name_when_switching_and_browsing"
+        ],
+        "correction": "The same zoom change occurred at 200%. A wide test window now exposes the regression regardless of the host screen.",
+        "started_utc": "2026-12-26T08:33:53+00:00",
+        "finished_utc": "2026-12-26T08:38:05+00:00",
+        "log_sha256": "eafe6ca591fa6fdbbda32d6818d7dd726e07a4972020ba95fa842a3ff4d5ad4d"
+      }
+    ],
+    "focused": {
+      "state": "passed",
+      "tests": 55,
+      "seconds": 68.451,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T08:18:20+00:00",
+      "finished_utc": "2026-12-26T08:19:31+00:00",
+      "log_sha256": "15881f4565070768d5fb0ff45b852ea8723e678b656c6d613c2d83c96fed3433",
+      "covers_first_candidate_failures": true
+    },
+    "pre_display_fix": {
+      "state": "passed",
+      "tests": 2192,
+      "seconds": 1823.199,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T08:18:57+00:00",
+      "finished_utc": "2026-12-26T08:49:25+00:00",
+      "log_sha256": "4e30b244d8cd77569ad1c401e1b6244752516be588358f67b1277b076c04b9e5",
+      "source_sha256": "4092d54ba0d45f26c7b1dc1fbc8c021d8d13f432ac932bc33b651c65f5a5ab72"
+    }
+  },
+  "limits": [
+    "No physical display comparison or operator acceptance.",
+    "Independent clean Windows T14 and distribution review remain open.",
+    "No new live Siemens NX session or UR10e translation. The earlier return discrepancy remains documented.",
+    "This evidence does not certify complete NX command coverage, exhaustive option behavior or a new release gate."
+  ]
+}

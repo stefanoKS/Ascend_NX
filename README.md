@@ -4,6 +4,8 @@
 
 Ascend NX runs locally without a paid CAD seat or license server. Siemens NX 2406.1700 provided a workflow reference and a separate STEP translator for the interoperability checks. Only the optional reference trials use NX.
 
+**Project paused for the holiday · 26 December 2026 UTC.** The [one-page overview](docs/usability/HANDOVER.html) and [technical handover](HANDOVER.md) cover finished work, open issues and the next checkpoint. No operator decision or restart is due. This is a development build. Independent clean-machine and release acceptance are still open.
+
 ## Install on a new PC
 
 <img src="bat/AscendNX.png" alt="The Ascend NX icon, with a gold insert over a blue and teal socket" width="82" align="right">
@@ -34,13 +36,20 @@ Keep local settings and downloaded binaries in `.runtime`, private example geome
 
 ## Review the 26 December build
 
-Open the **[design review](docs/usability/index.html)** in a browser from a local copy. Each review shows the current implementation, the next check and the feedback requested. Start with [five surface commands](docs/usability/BASE-COMMANDS.html#five), [search all 472 commands](docs/usability/BASE-COMMANDS.html), or [check specific options](docs/usability/OPTIONS.html). These offline pages include screenshots and the measured limits. Full Siemens NX equivalence remains unverified.
+Open the **[HTML review](docs/usability/index.html)** from a local checkout. Its 13 checkpoints describe what works on each build, what to test next and where operator feedback would help. The [command comparison](docs/usability/COMMAND-REVIEW.html) searches English and Japanese titles, command IDs, fields and known differences. Choose **Right-click menus** to inspect six captured contexts. Review pages work offline. Siemens references open online.
 
-The [U4 test browser](docs/usability/CHECKS.html) covers the 2,030 cases in the integrated usability run before setup was added. Search a case name and open its source to check the exact inputs. The [installation checks](docs/usability/evidence/I0.json) and [verification record](docs/VALIDATION.md) explain the newer results and remaining physical checks.
+| Task | What to try |
+| --- | --- |
+| [Navigation and themes](docs/usability/U5.html) | Resize the sidebar. Right-click a header to show columns or the timeline. Use Part Navigator for features, Assembly Navigator for occurrences and Constraint Navigator for relationships. Switch language or theme in the top bar. |
+| [Sketch editing](docs/usability/U6.html) | Double-click a saved sketch. Use Constraints on the sketch strip, try the arc choices and use Enter to apply a typed dimension. |
+| [Curves and datums](docs/usability/U7.html) | Pick points for Studio Spline, set the curve rule for Composite Curve or position a datum a measured distance from the end of a curve. |
+| [Command windows](docs/usability/U8.html) | Start Align. Use the three dots for detailed selection settings and the target to pick in the view. Inspect the QuickPick list over overlapping geometry. |
 
-The application keeps sketch, solid, sheet and assembly work together. Try the new [command windows](docs/usability/U1.html), [selection rules](docs/usability/U2.html), [ribbon customization and view tools](docs/usability/U3.html) and [continuous workflow](docs/usability/U4.html). The [robot review](docs/usability/B1.html) covers a separate assembly and inverse kinematics trial.
+The current [part trials](docs/usability/evidence/U8-base.json) cover 190 panels, 83 creations with undo, 189 native edit previews after reopen and one independent copy. These checks overlap. All 476 catalog commands have a Finder route. A route does not establish that every parameter or NX workflow is implemented. See the [current tests](docs/usability/U8-CHECKS.html), [open issues](STATUS.md#still-open) and [verification record](docs/VALIDATION.md).
 
-[Handover](HANDOVER.md) · [Technology and libraries](docs/TECHNOLOGY.md) · [All guides](docs/INDEX.md) · [Verification record](docs/VALIDATION.md) · [Printable handover](docs/reports/GPT_NX-holiday-handover-2026-12-23.pdf)
+The earlier [five surface examples](docs/usability/BASE-COMMANDS.html#five), [detailed option notes](docs/usability/OPTIONS.html) and [robot review](docs/usability/B1.html) retain their own measurement dates. Use the robot as a second check after the part commands.
+
+[Holiday handover](HANDOVER.md) · [Technology and libraries](docs/TECHNOLOGY.md) · [All guides](docs/INDEX.md) · [December 23 archive](docs/reports/GPT_NX-holiday-handover-2026-12-23.pdf)
 
 ## Start from a project folder
 
@@ -91,6 +100,7 @@ Run these examples from the project folder. `test` uses a temporary profile. A s
 .\run.cmd --index-set
 .\run.cmd --ur10e
 .\run.cmd test
+.\run.cmd check-ui .runtime\ui-report.json
 .\run.cmd benchmark-base .runtime\base-report.json
 .\run.cmd verify
 ```
@@ -99,7 +109,7 @@ Save native Ascend NX projects in FCStd to preserve history and assembly constra
 
 ### Use the offline copy
 
-The existing `dist/GPT_NX-Windows-x64-offline.zip` is an earlier private build. Extract it into a new writable folder and keep that copy separate from the workspace. Use **examples/Open Guide.cmd**, **examples/Open Four Bar.cmd** or **examples/Open Linear Stage.cmd** there. The **examples/Open STEP Guide.cmd** and **examples/Open Index Set.cmd** shortcuts belong to the newer workspace. The archive includes the pinned runtime for offline setup. See [runtime and package details](runtime/README.md).
+Use `dist/Ascend_NX-Windows-x64-offline.zip` and its companion checksum for the private offline build when present. Extract it into a new writable folder. Run [Install Offline.bat](bat/Install%20Offline.bat) from its `bat` folder or open the supplied launchers. The portable copy includes the pinned runtime archive. A Git checkout needs a local archive or a first download. Keep the older `GPT_NX` archive separate. See [installation](bat/README.md) and [package checks](docs/VALIDATION.md#offline-package).
 
 ## Project plan
 

@@ -1,6 +1,51 @@
 # Ascend NX handover
 
-**26 December 2026 · Start here.** The owner resumed development after the holiday handover. Use the [review](docs/usability/index.html), [gate definitions](docs/usability/GATES.md) and [verification record](docs/VALIDATION.md) for current decisions. The December 23 material below preserves the older evidence and recovery steps.
+**26 December 2026 UTC · Holiday pause.** The owner asked to finish the current usability work and stop. No development, monitoring, operator review or scheduled restart is outstanding during the break. A later request determines what resumes. M0 remains accepted at G4. No M1–M4 sign-off, public distribution clearance or drafting work is implied.
+
+[One-page overview](docs/usability/HANDOVER.html) · [Current status](STATUS.md) · [HTML review](docs/usability/index.html) · [Command comparison](docs/usability/COMMAND-REVIEW.html) · [Verification](docs/VALIDATION.md) · [Agent instructions](AGENTS.md) · [Technology](docs/TECHNOLOGY.md)
+
+## Holiday baseline
+
+| Item | How to identify or recover it |
+| --- | --- |
+| Repository | [Ascend_NX](https://github.com/stefanoKS/Ascend_NX) on `main`. Start with the latest documentation on that branch. Treat the next two IDs as code history. |
+| Program | Git `ad38c555b14a24ed6148868280de6ac591a6c2e5`. The [Windows download](bat/Install.bat) uses this immutable tree. It includes the command interaction, artwork and fitted-view corrections. |
+| Program and bootstrap | Git `cfc386b7716cd19b54ffe919faf4d8e2cb15839f`. [Verification inputs](verification/snapshot.py) hash to `333f9100be3d7aa359e7447bcee27b0131640601dea9d993a23cfb4c7cd7bd79`. The later handover changes are outside those inputs. |
+| Runtime | Windows x64, FreeCAD 26.3.0 build 20261203, OCCT 8.0.2, Python 3.13.18, Qt and PySide6 6.11.3, NumPy 2.5.3 and SciPy 1.18.1. See [versions and notices](docs/TECHNOLOGY.md). Ascend NX can run offline without a commercial CAD seat. |
+| Evidence | [U8 record](docs/usability/evidence/U8.json), [test browser](docs/usability/U8-CHECKS.html), [UI captures](docs/usability/evidence/U8-actions.json), [part trials](docs/usability/evidence/U8-base.json), [W0–W6](docs/usability/evidence/U8-walkthrough.json) and [installation checks](docs/usability/evidence/U8-install.json). The [installed Guide](docs/usability/evidence/U8-installed-walkthrough.json) uses the same application files as the tested source. Each record identifies its own input. |
+| Private data | Preserve `local-models`, settings, the offline runtime archive, the separate `.runtime/expand20` prototype and local evidence. A Git clone cannot recover these. Keep real vendor CAD and converted robot projects out of commits and public packages. |
+
+### What was completed
+
+1. [I0](docs/usability/I0.html) and [C0](docs/usability/C0.html) delivered setup, the letter-free logo, examples beside their launchers, consolidated guides and the seven-folder project layout.
+2. [U5](docs/usability/U5.html) added sidebar resizing, timeline and suppression controls, navigator columns and constraint inspection. It also covers click menus, view controls, the New dialog, English and Japanese, and light and dark themes. Language switching preserves the fitted preview at both simulated display scales.
+3. [U6](docs/usability/U6.html) added direct sketch reentry, a grid, constraint access, arc methods, spline end conditions and dimension updates on Enter. Esc discards the unaccepted dimension. Finish Sketch returns to the caller.
+4. [U7](docs/usability/U7.html) added empty spline input, eight Composite Curve rules and illustrated reference methods. A datum station can be measured from a curve end or tied to a point. The [curve guide](docs/usability/CURVE-INTERACTION.md) identifies the limits of each selection type.
+5. [U8](docs/usability/U8.html) covers the compact Align window, active row, ellipsis, target, advanced selection, QuickPick and per-relation artwork. Auto Align accepts a drag or two picks. Cylindrical Joint separates translation and rotation. Small-window placement protects the center while picking and supports snapping back to the default.
+
+### How to read the results
+
+The [integrated regression](docs/usability/U8-CHECKS.html) passed 2,192 cases across 329 modules with no skips. At 150% and 200% simulated scaling, the same subset of 238 cases passed at both sizes. The [Guide workflow](docs/usability/evidence/U8-walkthrough.json) completed five times from source and [five times after installation](docs/usability/evidence/U8-installed-walkthrough.json), including STEP exchange, undo and reopen. The [setup checks](docs/usability/evidence/U8-install.json) passed all 23 assertions on the development machine.
+
+The [command review](docs/usability/COMMAND-REVIEW.html) contains 476 catalog commands, 120 choices and 43 other controls. It includes 500 distinct Siemens references and the captured states of six shortcut menus. Each row pairs what works with a limitation or follow-up. Some Siemens topics are related references. The presence of a type in NXOpen cannot confirm its visual layout.
+
+The 190 part panels opened on the base fixture. Of these, 83 supported immediate creation and undo. Studio Spline now starts empty, accounting for the difference from B0’s 84. Separately, 189 saved examples reopened, restored the expected edit preview and cancelled without changing the model. The independent copy example retained no editable source. Counts overlap. Use an individual test to establish a changed parameter, preserved mate or invalid-input guarantee.
+
+### Outstanding work
+
+- Physical comparison of a real user’s NX role, menus, pointer timing, viewport rendering and monitor scaling. English remains in some annotations and diagnostics. No live side-by-side NX interaction comparison was recorded in this cycle.
+- Individual command coverage, including multi-segment selection, remaining Swept, Through Curves, Through Curve Mesh, Law Extension and Thicken settings, and restrictions on free-form contact and joint controls. Consult the [surface audit](docs/usability/NX-SURFACE-AUDIT.md) and [assembly audit](docs/usability/ASSEMBLY-OPTIONS.md).
+- Independent clean Windows qualification, operator sign-off and distribution review. The [UR10e return](docs/guides/UR10E.md#independent-nx-import-and-return) retained structure and pose but has a mass-property discrepancy, changed face partitions and labels, and one native storage correction. These are earlier results. The benchmark does not control hardware.
+- Cross-part extraction remains a separate unmerged experiment. Preserve old native files before enabling new sketch records or joint types. Older readers may reject them. FCStd retains native authoring history. STEP exchanges supported geometry and product structure without restoring feature history or assembly mates.
+
+## Next checkpoint
+
+**Wait for a new instruction.** No review or decision is needed during the break. If the next request is to resume usability, start with one named part command, the first unexpected action and a small reproducible example. Run the robot check second. A different explicit priority supersedes this order.
+
+1. Inspect `git status --short --branch`, `git log -1` and local work before edits. Compare the [source record](docs/usability/evidence/U8.json) and the pinned runtime. Read [AGENTS.md](AGENTS.md), [the plan](PLAN.md) and [orchestration](docs/ORCHESTRATION.md).
+2. Start an authorized implementation session with `.\run.cmd test` using an isolated profile. Preserve M0 and dated reports. Reproduce the requested issue against the [operator checks](docs/ACCEPTANCE.md#operator-review-checks). Record the NX version, role, starting selection, keys and visible result. Use official help first.
+3. Retest the original failing case, an invalid input, cancel, undo, save and reopen. Then repeat the [verification procedure](verification/README.md) on the integrated candidate, including the uninterrupted Guide session. Only affected external transfers require a new authorized reference session.
+4. Record verified scope, remaining questions and owner input in a new HTML review. Keep the current records available for comparison. No additional milestone follows automatically.
 
 ## Where the code moved
 
@@ -12,27 +57,33 @@ User guides moved to `docs/guides`. The two PDF reports and two spreadsheets mov
 
 ## Installation and updates
 
-Use the [Windows setup guide](bat/README.md) and [I0 review](docs/usability/I0.html). A new user needs only **Install.bat** from the repository. It checks the downloaded source and opens setup. The normal installation copies public application files into an independent folder, uses its own settings and keeps existing application versions. A development shortcut follows the working folder in place, including its private models. Both use the [letter-free Windows icon](bat/AscendNX.ico).
+Use the [Windows setup guide](bat/README.md) and [I0 review](docs/usability/I0.html). A new user needs only the current **Install.bat** from the repository. It checks the downloaded source and opens setup. The installed application includes First steps. The full engineering reviews are in the repository and private offline package. The normal installation copies public application files into an independent folder, uses its own settings and keeps existing application versions. A development shortcut follows the working folder in place, including its private models. Both use the [letter-free Windows icon](bat/AscendNX.ico).
 
 The lead owns the installer revision. For a new build, commit the reviewed application files first, then run `python -IB verification/installer_pin.py HEAD --write` and commit the updated batch file as a second change. Publish both together. The download points to the immutable first commit so it can verify itself without a circular dependency. A fresh copy of the installer is required to select a new revision. A complete checkout uses the adjacent local source.
 
-Before publication, run `.\run.cmd test` and the [offline installer checks](verification/check_installer.ps1) with `-Full`. After publication, fetch the raw file from GitHub into an empty folder. Verify the checksum, an unattended install into new paths and the shortcut after the temporary source has gone. Save results in the current review. A local test leaves T14 open until an independent offline system completes the same workflow.
+Before publication, run `.\run.cmd test` and the [offline installer checks](verification/check_installer.ps1) with `-Full`. After publication, fetch the raw file from GitHub into an empty folder. Verify the checksum, an unattended install into new paths and the shortcut after the temporary source has gone. Keep the post-publication result with the handover. A local test leaves T14 open until an independent offline system completes the same workflow.
+
+### Local offline handover
+
+On the development PC, look in `dist` for `Ascend_NX-Windows-x64-offline.zip`, its `.zip.sha256` checksum and the separate `Ascend_NX-U8-verification.json` receipt. They are local artifacts. A clone omits them. The receipt associates the archive and published installer checks with a Git revision. It is separate so verification can run against the exact archive after it is sealed.
+
+Compare the ZIP with its checksum before extracting to a new directory. Use **bat → Install Offline.bat** in the extracted `Ascend_NX` folder. Retain the earlier GPT_NX ZIP separately. The package contains the pinned runtime archive and synthetic examples. Keep it private pending the distribution review.
 
 ## Working copy
 
 1. Use [Ascend NX.cmd](Ascend%20NX.cmd) or [Open Guide.cmd](examples/Open%20Guide.cmd) with the [pinned Windows runtime](runtime/README.md). No paid CAD software is needed. Keep the old offline ZIP separate.
-2. Start with [base features](docs/usability/B0.html). Check the five illustrated tools and their [detailed limits](docs/usability/OPTIONS.html). The [catalog](docs/usability/BASE-COMMANDS.html) distinguishes editor opening, valid creation and undo, and native edit checks. It retains the older requirements as a separate filter.
-3. Follow the [Guide review](docs/usability/U4.html) from datums to a nested sketch, solid and sheet operations, components, STEP and a direct edit. Review the physical desktop before signing off positions, timing and pointer feel.
+2. Start with [base features](docs/usability/B0.html). Check the five illustrated tools and their [detailed limits](docs/usability/OPTIONS.html). The [B0 catalog](docs/usability/BASE-COMMANDS.html) distinguishes editor opening, valid creation and undo, and native edit checks. It retains the older requirements as a separate filter.
+3. Follow the [original Guide review](docs/usability/U4.html) from datums to a nested sketch, solid and sheet operations, components, STEP and a direct edit. Review the physical desktop before signing off positions, timing and pointer feel.
 4. Then open [the robot](examples/Open%20UR10e.cmd). The private `local-models` directory on the benchmark machine contains `UR10e.FCStd`, `UR10e-target.FCStd`, `UR10e-target.step` and `benchmark.json`. Keep them outside Git. A clean checkout opens an analytic arm. Use the [preparation steps](docs/guides/UR10E.md#move-the-tool) with an authorized copy of the source to reproduce the detailed arm.
 5. Report the first unexpected action, the expected behavior and a small reproducible part through the relevant review. The feedback buttons save or copy text locally. They do not send it.
 
 ## Team and next work
 
-The lead owns integration and publication. The front end, geometry and visual specialists completed their current packets. All three acknowledged [lead review before permission requests](docs/ORCHESTRATION.md#lead-confirmation-before-escalation). Keep ownership explicit and send the exact proposed action to the lead first. Each new gate needs a browser-readable report with current behavior, next test and requested input.
-
-Prioritize model changes that produce unexpected geometry or lose picks. Record each tool's settings, required picks and limitations in the [option sheets](docs/usability/BASE-OPTIONS.md). Review the [separate STEP measurements](docs/guides/UR10E.md#independent-nx-import-and-return) before accepting mass-property claims. Keep the cross-part prototype isolated. Drafting, live robot control and operator sign-off remain outside this checkpoint.
+The lead and three specialists returned their work. No active packet or escalation remains. The [role guide](docs/ORCHESTRATION.md#closeout-and-staffing) records the handoff and the front-end, geometry and visual responsibilities for a future team. A single lead can handle a small correction. A specialist must give the lead the exact proposed action before raising any permission request. Only the lead coordinates Git publication. No additional agents are needed for the pause.
 
 ## Historical holiday record
+
+Everything below records the 23 December snapshot and its former recovery plan. The [26 December baseline](#holiday-baseline) and [next checkpoint](#next-checkpoint) above supersede its working paths, priority and counts. Historical measurements remain intact.
 
 **Paused on 23 December 2026 at 20:15 UTC · Windows x64**
 
@@ -83,7 +134,7 @@ The four side faces have area `2 × (length + width) × height`. A held placemen
 
 **Evidence boundary.** Six prototype checks and nine existing checks passed in that copy only. Cross-part extraction has no completed main-tree regression or separate NX transfer sign-off. Review compatibility with existing links and older FCStd projects. Use disposable native examples for the trial. If the new inputs fail review, keep the previous source and original files together and leave this prototype isolated.
 
-## Next checkpoint
+## Historical extraction checkpoint
 
 **Proposed order after explicit authorization.** The lead owns the shared document, assembly and command changes. One independent verifier can check placements, invalid cases and saved files without editing the same paths. The [agent guide](AGENTS.md) and [orchestration plan](docs/ORCHESTRATION.md) define boundaries. A single lead can follow the same sequence.
 

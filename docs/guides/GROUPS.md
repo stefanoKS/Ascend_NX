@@ -28,6 +28,10 @@ Ctrl-select features in the Part Navigator, press **Ctrl+G**, enter a name and c
 
 Groups containing reference datums stay floating. Use view visibility for those groups. Use **Body Group** to collect eligible solid outputs with body-specific validation. A group cannot contain itself or its ancestors. No membership operation duplicates a solid, creates a component or transfers it to another part.
 
+## Navigate the history
+
+Drag the sidebar divider or use Left and Right when it has focus. Double-click the divider to reset the width. Right-click the column header to choose visible fields, **Time Stamp Order** and **Show Timeline**. The name stays visible. Show changes visibility, Now makes a feature current and Suppress changes the model. Dragging the timeline rebuilds once on release. The final arrow returns to the end of history. See the [navigator review](../usability/U5.html).
+
 ## Preview the effects of suppression
 
 Select the [Point Set example](POINT-SETS.md) centerline and choose **Suppress**. The preview lists the Point Set and the bolt holes as **Will suppress**. The plate remains visible. Clear **Include dependent features** to see whether the source can be suppressed alone. If a live dependent requires it, the command prevents acceptance. Cancel keeps all three active.

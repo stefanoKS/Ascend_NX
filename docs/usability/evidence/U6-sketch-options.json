@@ -1,0 +1,163 @@
+[
+  {
+    "id": "sketch",
+    "source": "NX 2406 · Create Sketch On Plane dialog box (Automatic)",
+    "nx_class": "NXOpen.SketchInPlaceBuilder",
+    "observed": "Home › Construction — Select a datum or face, set the origin, reference direction and normal, or double-click an existing sketch to edit it in place.",
+    "gap": "Check path-based sketch support and the exact shortcuts for editing a sketch inside another feature."
+  },
+  {
+    "id": "finish_sketch",
+    "source": "NX 2406 · Finish",
+    "nx_class": "NXOpen.Sketch.Deactivate",
+    "observed": "Sketch › Sketch — Finish Sketch and Ctrl+Q commit a valid sketch. An embedded section returns to its caller.",
+    "gap": "Compare the view transition and automatic warning prompts on the installed NX release."
+  },
+  {
+    "id": "cancel_sketch",
+    "source": "NX 2406 · Finish",
+    "nx_class": "NXOpen.Sketch.Deactivate",
+    "observed": "Sketch › Sketch — Cancel Sketch drops work since the last accepted change and restores the view. A nested section restores its caller.",
+    "gap": "NX calls this Exit Sketch. Ascend retains already applied transactions when the remaining preview is cancelled."
+  },
+  {
+    "id": "sketch_profile",
+    "source": "NX 2406 · Profile dialog box",
+    "nx_class": "NXOpen.SketchLineBuilder",
+    "observed": "Sketch › Curve — Chain connected lines and tangent arcs. Right-click or A switches the next segment. Snap to the first point to close the profile.",
+    "gap": "Compare the arc quadrant indicators and tangent direction on reversing the cursor."
+  },
+  {
+    "id": "line",
+    "source": "NX 2406 · Line dialog box",
+    "nx_class": "NXOpen.SketchLineBuilder",
+    "observed": "Sketch › Curve — Type the start XY and the length and angle, absolute end or XY increments. Middle-click toggles Chain while placing single lines.",
+    "gap": "Compare relative angles to picked edges and NX stamping behavior."
+  },
+  {
+    "id": "rectangle",
+    "source": "NX 2406 · Rectangle dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Sketch › Curve — Select opposite corners, center and corner, or an angled three-point rectangle. Enter width and height or oriented side dimensions.",
+    "gap": "Verify the full set of snap rules and construction lines for center rectangles."
+  },
+  {
+    "id": "circle",
+    "source": "NX 2406 · Circle dialog box",
+    "nx_class": "NXOpen.SketchArcBuilder.FullCircle",
+    "observed": "Sketch › Curve — Pick the center, then a diameter or radius. Alternatively, choose three distinct points. The preview rejects collinear points.",
+    "gap": "Three-point coordinates guide placement. Named drivers belong on the center or diameter. Compare diameter entry before the center and repeated copies."
+  },
+  {
+    "id": "arc",
+    "source": "NX 2406 · Arc dialog box",
+    "nx_class": "NXOpen.SketchArcBuilder",
+    "observed": "Sketch › Curve — Pick start, end and a point on the arc. Cross either circular marker to switch order. Other methods include center and endpoints, a chord and radius, and tangent continuation. Enter a sweep angle, end angle or coordinates.",
+    "gap": "The third point guides placement. Automatic tangency to arbitrary boundary curves and every alternate-solution display need further comparison."
+  },
+  {
+    "id": "slot",
+    "source": "NX 2406 · Slot dialog box",
+    "nx_class": "NXOpen.SketchSlotBuilder",
+    "observed": "Sketch › Curve — Pick two cap centers and the width. The centerline accepts length and direction or endpoint coordinates.",
+    "gap": "Compare slot length conventions, preview dimension retention and repeated placement."
+  },
+  {
+    "id": "polyline",
+    "source": "NX 2406 · Close a profile with lines",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Sketch › Curve — Pick successive straight vertices, type sizes, back up a point, end open or close into a loop.",
+    "gap": "This command creates a single polyline. Use Profile for a chain of individually editable lines and arcs."
+  },
+  {
+    "id": "spline",
+    "source": "NX 2406 · Spline dialog box",
+    "nx_class": "NXOpen.Features.SketchSplineBuilder",
+    "observed": "Sketch › Curve — Supply through points by clicking or entering coordinates. Choose endpoint continuity. Double-click, middle-click or End open finishes the curve.",
+    "gap": "Compare interior tangency, handle magnitude and reverse-direction controls. The moving preview shows the unconstrained interpolant."
+  },
+  {
+    "id": "quick_trim",
+    "source": "NX 2406 · Trim dialog box",
+    "nx_class": "NXOpen.SketchQuickTrimBuilder",
+    "observed": "Sketch › Edit — Select optional boundaries, hover to highlight the portion to remove, then click it. Undo Trim reverts the last local change.",
+    "gap": "Selected targets cover lines, arcs, circles and straight profile edges. Check compatibility with spline targets and external boundary objects."
+  },
+  {
+    "id": "quick_extend",
+    "source": "NX 2406 · Extend dialog box",
+    "nx_class": "NXOpen.SketchQuickExtendBuilder",
+    "observed": "Sketch › Edit — Select optional boundaries, preview the extension near an open endpoint, then pick. Underlying boundary extensions are optional.",
+    "gap": "Compare all virtual-intersection priorities and non-planar boundary selection."
+  },
+  {
+    "id": "sketch_point",
+    "source": "NX 2406 · Sketch Point",
+    "nx_class": "NXOpen.Sketch.AddGeometry",
+    "observed": "Sketch › Profile — Pick or type local coordinates to create a point on the active plane. Geometry and datum snaps are available.",
+    "gap": "Compare projecting arbitrary off-plane cursor selections onto the sketch."
+  },
+  {
+    "id": "polygon",
+    "source": "NX 2406 · Polygon dialog box",
+    "nx_class": "NXOpen.SketchPolygonBuilder",
+    "observed": "Sketch › Profile — Choose the center, number of sides, radius to a vertex and rotation.",
+    "gap": "Additional size choices include radius to a side and side length in NX."
+  },
+  {
+    "id": "sketch_ellipse",
+    "source": "NX 2406 · Ellipse dialog box",
+    "nx_class": "NXOpen.SketchEllipseBuilder",
+    "observed": "Sketch › Profile — Select the center and major axis, then the minor radius. Type radii and rotation in the sketch plane.",
+    "gap": "Arc limits for open ellipses and all automatic center and axis inferences need a follow-up."
+  },
+  {
+    "id": "pole_spline",
+    "source": "NX 2406 · Spline",
+    "nx_class": "NXOpen.Features.SketchSplineBuilder",
+    "observed": "Sketch › Profile — Pick poles against a dotted control polygon or provide exact coordinates. Choose Free or G0 through G3 at each end, then end the open curve.",
+    "gap": "This implementation uses one Bézier span. Arbitrary degree, multiple segments and interior handle controls need separate implementation."
+  },
+  {
+    "id": "sketch_conic",
+    "source": "NX 2406 · Conic dialog box",
+    "nx_class": "NXOpen.SketchConicBuilder",
+    "observed": "Sketch › Profile — Pick the start, tangent-intersection point and end. Edit the rational weight to change the shape.",
+    "gap": "NX asks for start, end and control point. Ascend currently asks for start, control and end. Confirm the weight-to-rho mapping before transferring values."
+  },
+  {
+    "id": "sketch_constraints",
+    "source": "NX 2406 · Make commands dialog",
+    "nx_class": "NXOpen.SketchConstraintBuilder",
+    "observed": "Sketch › Constraints — Pick a relation or dimension by icon. Automatic progression creates valid geometric constraints on the last pick. Turn it off to select each input and choose Add. Manage, suppress, resume or delete existing records.",
+    "gap": "Ascend uses an ordered collector inspired by the legacy Geometric Constraints dialog. Modern NX Make commands distinguish motion and stationary objects and support multi-object selections."
+  },
+  {
+    "id": "rapid_dimension",
+    "source": "NX 2406 · Creating dimensions",
+    "nx_class": "NXOpen.SketchRapidDimensionBuilder",
+    "observed": "Sketch › Dimension — Pick geometry or double-click it. F6 switches compatible measures. Enter commits the value. Drag a label to reposition it and mark measurements as references when needed.",
+    "gap": "Modern NX also displays candidate dimensions for selected curves. Compare automatic previews, leaders, reattachment and alternate solutions."
+  },
+  {
+    "id": "sketch_navigator",
+    "source": "NX 2406 · Sketch Navigator tabs",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Sketch › Display — Filter geometry, dimensions, relations, references and issues. Select entries to highlight geometry and edit, suppress, resume or delete available records.",
+    "gap": "Compare cross-highlighting of dense geometry and the full relation and issue columns."
+  },
+  {
+    "id": "sketch_axes",
+    "source": "NX 2406 · Create Sketch On Plane dialog box (Manual)",
+    "nx_class": "NXOpen.Sketch.Orientation",
+    "observed": "Sketch › Display — Toggle the local X and Y arrows independently of the grid. The current sketch origin and orientation determine both axes.",
+    "gap": "The Siemens reference explains placement. A matching display-toggle command and persistence policy remain unverified."
+  },
+  {
+    "id": "sketch_grid",
+    "source": "NX 2406 · Grid Preferences dialog box",
+    "nx_class": "NXOpen.SketchDragGeometryBuilder.SnapToGridOffset",
+    "observed": "Sketch › Display — Toggle the adaptive sketch grid. The viewport shortcut menu also controls optional adaptive snapping. A defined datum grid supplies its own spacing and orientation.",
+    "gap": "Adaptive spacing and initial visibility are Ascend choices. NX Grid Preferences also offers independent axis spacing and polar grids."
+  }
+]

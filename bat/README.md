@@ -2,6 +2,12 @@
 
 **[Get Install.bat](https://github.com/stefanoKS/Ascend_NX/blob/main/bat/Install.bat)** · [First steps](GettingStarted.html) · [Runtime versions and notices](../runtime/README.md)
 
+## Holiday build
+
+The 26 December bootstrap uses application commit `ad38c555b14a24ed6148868280de6ac591a6c2e5`. A copy of Install.bat downloaded earlier remains pinned to its earlier application. Download the current file for an update. A full checkout uses the adjacent source files. The installed application includes **First steps**. The [handover](../HANDOVER.md), [current review](../docs/usability/index.html) and [installation evidence](../docs/usability/evidence/U8-install.json) travel with the source and private offline package.
+
+Installation tests used separate folders on the development PC. An independent clean Windows test remains open. Keep any original FCStd models and their backups outside the installation directory.
+
 ## New PC
 
 1. On GitHub, choose **Download raw file**. Save **Install.bat** in a folder of its own. Check that the name ends in `.bat`. If you already extracted the complete project, open `bat\Install.bat` there.

@@ -1,5 +1,7 @@
 # B0 · Swept, Sweep Along Guide and solid detail
 
+**Earlier review.** The counts and examples here refer to the original usability pass. Use the [mouse and selection comparison](NX-CLICK-AUDIT.md) and [curve rules](CURVE-INTERACTION.md) for later changes and remaining limits.
+
 Engineering evidence for the [B0 review](GATES.md). The shared feature dialog, part history and native B-rep remain in use. All measurements use synthetic work-part geometry in mm, mm² and mm³. The feature tests check changes to geometry and the offscreen panel tests check interaction. Operator review is still open.
 
 ## Reference scope

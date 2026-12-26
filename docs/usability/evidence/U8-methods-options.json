@@ -1,0 +1,778 @@
+[
+  {
+    "id": "plane/principal",
+    "source": "NX 2406 · Datum Plane dialog box",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Choose a reference frame and XY, YZ or ZX.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Principal plane"
+  },
+  {
+    "id": "plane/offset",
+    "source": "NX 2406 · Create a datum plane using offset",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Pick the parent plane and type a signed offset. Check the reverse-distance option.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Offset from plane"
+  },
+  {
+    "id": "plane/mid",
+    "source": "NX 2406 · Create a datum plane midway between planar faces",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Select two parallel supports. Inspect the side and midpoint before accepting.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Midplane"
+  },
+  {
+    "id": "plane/angle",
+    "source": "NX 2406 · Create a datum plane at an angle",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Pick the base plane and a rotation axis. Enter the angle and choose its sense.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Rotate about axis"
+  },
+  {
+    "id": "plane/three",
+    "source": "NX 2406 · Create a datum plane through three points",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Pick three distinct non-collinear points in order.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Three points"
+  },
+  {
+    "id": "plane/bisector",
+    "source": "NX 2406 · Datum Plane dialog box",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Choose two intersecting planes. Compare the alternate bisector.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Bisector of two planes"
+  },
+  {
+    "id": "plane/parallel",
+    "source": "NX 2406 · Datum Plane supported combinations of geometries and constraints",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Select the orientation plane and the point the new plane must pass through.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Parallel through point"
+  },
+  {
+    "id": "plane/normal",
+    "source": "NX 2406 · Create a datum plane using a point and a direction",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Select an origin point and a direction for the normal.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Point and normal"
+  },
+  {
+    "id": "plane/two",
+    "source": "NX 2406 · Datum Plane supported combinations of geometries and constraints",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Select the segment ends. Inspect the normal plane at the midpoint.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Two points, normal to segment"
+  },
+  {
+    "id": "plane/axis_point",
+    "source": "NX 2406 · Datum Plane supported combinations of geometries and constraints",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Pick an axis and a point off that axis.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Axis and point"
+  },
+  {
+    "id": "plane/axes",
+    "source": "NX 2406 · Datum Plane supported combinations of geometries and constraints",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Pick two coplanar axes. Check a skew pair is rejected.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Through two axes"
+  },
+  {
+    "id": "plane/through",
+    "source": "NX 2406 · Datum Plane supported combinations of geometries and constraints",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Pick the reference plane and the axis for the perpendicular construction.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Perpendicular to plane at axis"
+  },
+  {
+    "id": "plane/perpendicular",
+    "source": "NX 2406 · Datum Plane supported combinations of geometries and constraints",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Select the controlling axis and the point on the new plane.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Normal to axis through point"
+  },
+  {
+    "id": "plane/coincident",
+    "source": "NX 2406 · Datum Plane dialog box",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Pick a single plane and preserve its placement, with an optional reversed normal.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Coincident plane"
+  },
+  {
+    "id": "plane/coefficients",
+    "source": "NX 2406 · Create a datum plane using coefficients",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Enter the plane coefficients and constant. A zero normal is invalid.",
+    "gap": "The placement is captured. It does not follow later changes to the original input.",
+    "title": "Equation by coefficients"
+  },
+  {
+    "id": "plane/work",
+    "source": "NX 2406 · WCS",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Capture a principal plane of the current working frame.",
+    "gap": "The placement is captured. It does not follow later changes to the original input.",
+    "title": "Fixed WCS plane"
+  },
+  {
+    "id": "plane/view",
+    "source": "NX 2406 · Datum Plane dialog box",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Capture the current view normal through the work coordinate origin.",
+    "gap": "The placement is captured. It does not follow later changes to the original input.",
+    "title": "View plane at WCS origin"
+  },
+  {
+    "id": "plane/series",
+    "source": "NX 2406 · Datum Plane dialog box",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Choose two support planes and an offset multiplier. Inspect the single resulting plane.",
+    "gap": "Check alternate solutions, display extents and parent updates for this kind of support.",
+    "title": "Offset instance"
+  },
+  {
+    "id": "plane/frozen",
+    "source": "NX 2406 · Editing datum planes",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Inspect an independent placement and adjust the display size without reattaching parents.",
+    "gap": "The placement is captured. It does not follow later changes to the original input.",
+    "title": "Fixed placement"
+  },
+  {
+    "id": "point/xyz",
+    "source": "NX 2406 · Specify a point by expression",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Type three coordinates or expressions relative to the reference basis.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Coordinates"
+  },
+  {
+    "id": "point/wcs",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Enter local coordinates in a captured working frame.",
+    "gap": "The placement is captured. It does not follow later changes to the original input.",
+    "title": "Coordinates in frozen WCS"
+  },
+  {
+    "id": "point/mirror",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Pick a source point and the plane about which to mirror it.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Mirror about plane"
+  },
+  {
+    "id": "point/existing",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Select an existing point as the source of the new point.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Existing point"
+  },
+  {
+    "id": "point/between",
+    "source": "NX 2406 · Specify a point between two points",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Choose two points and place a point at the requested fraction.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Between two points"
+  },
+  {
+    "id": "point/offset",
+    "source": "NX 2406 · Point tool Offset options",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Pick the base and enter Cartesian offsets.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Rectangular offset"
+  },
+  {
+    "id": "point/vector",
+    "source": "NX 2406 · Point tool Offset options",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Use a base point, direction and distance. Reverse the distance to switch side.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Along direction"
+  },
+  {
+    "id": "point/cylindrical",
+    "source": "NX 2406 · Point tool Offset options",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Specify the radial offset, angular coordinate and axial rise.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Cylindrical offset"
+  },
+  {
+    "id": "point/spherical",
+    "source": "NX 2406 · Point tool Offset options",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Specify radius and the two angular coordinates in the displayed reference.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Spherical offset"
+  },
+  {
+    "id": "point/rotate",
+    "source": "NX 2406 · Point tool Offset options",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Choose the source, axis and angular displacement.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Rotate about axis"
+  },
+  {
+    "id": "point/axis_plane",
+    "source": "NX 2406 · Intersection Point notes",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Choose an axis and a plane with a unique intersection.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Axis and plane intersection"
+  },
+  {
+    "id": "point/axes",
+    "source": "NX 2406 · Intersection Point notes",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Choose two crossing axes and inspect the intersection.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Two axes intersection"
+  },
+  {
+    "id": "point/planes",
+    "source": "NX 2406 · Intersection Point notes",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Choose three planes with a single common point.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Three planes intersection"
+  },
+  {
+    "id": "point/project",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Project the selected point onto a plane along its normal.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Project onto plane"
+  },
+  {
+    "id": "point/closest",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Find the perpendicular foot of a point on an axis.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Project onto axis"
+  },
+  {
+    "id": "point/on_axis",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Choose the axis and specify the distance from its origin.",
+    "gap": "Check the reference frame, point ambiguity and associativity after editing the parent.",
+    "title": "Distance along axis"
+  },
+  {
+    "id": "point/frozen",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Inspect or move the independently stored position.",
+    "gap": "The placement is captured. It does not follow later changes to the original input.",
+    "title": "Fixed placement"
+  },
+  {
+    "id": "axis/two",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Select two distinct points to define the positive axis direction.",
+    "gap": "Compare direction, reversal and degeneracy on the intended supports.",
+    "title": "Two points"
+  },
+  {
+    "id": "axis/direction",
+    "source": "NX 2406 · Create a datum axis from a point",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Pick a point and the direction that the new axis will follow.",
+    "gap": "Compare direction, reversal and degeneracy on the intended supports.",
+    "title": "Point and direction"
+  },
+  {
+    "id": "axis/principal",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Choose X, Y or Z from a reference coordinate system.",
+    "gap": "Compare direction, reversal and degeneracy on the intended supports.",
+    "title": "Principal axis"
+  },
+  {
+    "id": "axis/work",
+    "source": "NX 2406 · WCS",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Capture an axis from the active working frame.",
+    "gap": "The placement is captured. It does not follow later changes to the original input.",
+    "title": "Fixed WCS axis"
+  },
+  {
+    "id": "axis/intersection",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Pick two nonparallel planes and inspect their intersection line.",
+    "gap": "Compare direction, reversal and degeneracy on the intended supports.",
+    "title": "Intersection of two planes"
+  },
+  {
+    "id": "axis/normal",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Select a reference plane and a point for the perpendicular axis.",
+    "gap": "Compare direction, reversal and degeneracy on the intended supports.",
+    "title": "Normal to plane through point"
+  },
+  {
+    "id": "axis/parallel",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Choose an axis and a point for a parallel line.",
+    "gap": "Compare direction, reversal and degeneracy on the intended supports.",
+    "title": "Parallel through point"
+  },
+  {
+    "id": "axis/perpendicular",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Specify two independent directions. Inspect the common normal.",
+    "gap": "Compare direction, reversal and degeneracy on the intended supports.",
+    "title": "Perpendicular to two directions"
+  },
+  {
+    "id": "axis/foot",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Select a point and line to construct a perpendicular through the point.",
+    "gap": "Compare direction, reversal and degeneracy on the intended supports.",
+    "title": "Perpendicular from point to axis"
+  },
+  {
+    "id": "axis/rotate",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Choose the source axis, pivot and rotation angle.",
+    "gap": "Compare direction, reversal and degeneracy on the intended supports.",
+    "title": "Rotate about axis"
+  },
+  {
+    "id": "axis/offset",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Offset the reference axis by the entered displacement.",
+    "gap": "Compare direction, reversal and degeneracy on the intended supports.",
+    "title": "Offset an axis"
+  },
+  {
+    "id": "axis/existing",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Select a reference axis, then check direction and extent.",
+    "gap": "Compare direction, reversal and degeneracy on the intended supports.",
+    "title": "Existing axis"
+  },
+  {
+    "id": "axis/frozen",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Inspect an independent stored axis and its extent.",
+    "gap": "The placement is captured. It does not follow later changes to the original input.",
+    "title": "Fixed placement"
+  },
+  {
+    "id": "csys/offset",
+    "source": "NX 2406 · Offset CSYS options",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Specify a parent frame, translation, rotation sequence and operation order. Use the dynamic triad if desired.",
+    "gap": "Compare handedness and orientation with the intended triad before accepting.",
+    "title": "Offset and angles"
+  },
+  {
+    "id": "csys/three",
+    "source": "NX 2406 · Origin, X-point, Y-point options",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Choose an origin, a point on positive X and a point toward positive Y.",
+    "gap": "Compare handedness and orientation with the intended triad before accepting.",
+    "title": "Three points"
+  },
+  {
+    "id": "csys/directions",
+    "source": "NX 2406 · X-axis, Y-axis options",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Select the primary and secondary directions and resolve the axis order.",
+    "gap": "Compare handedness and orientation with the intended triad before accepting.",
+    "title": "Two directions"
+  },
+  {
+    "id": "csys/snapshot",
+    "source": "NX 2406 · WCS options",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Capture the live working coordinate system as a persistent datum.",
+    "gap": "The placement is captured. It does not follow later changes to the original input.",
+    "title": "Capture current WCS"
+  },
+  {
+    "id": "csys/rotate",
+    "source": "NX 2406 · CSYS dialog box",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Select a reference and pivot axis and apply the required rotation.",
+    "gap": "Compare handedness and orientation with the intended triad before accepting.",
+    "title": "Rotate about axis"
+  },
+  {
+    "id": "csys/origin_dirs",
+    "source": "NX 2406 · Axes and Origin options",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Set the origin and two reference directions. Flip senses and inspect the triad.",
+    "gap": "Compare handedness and orientation with the intended triad before accepting.",
+    "title": "Origin and two directions"
+  },
+  {
+    "id": "csys/plane_dir",
+    "source": "NX 2406 · Plane, X-axis, Point options",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Pick the reference plane, X or Y direction and origin.",
+    "gap": "Compare handedness and orientation with the intended triad before accepting.",
+    "title": "Plane, direction and point"
+  },
+  {
+    "id": "csys/planes",
+    "source": "NX 2406 · Three Planes options",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Select the three defining planes and set the sense of the axes.",
+    "gap": "Compare handedness and orientation with the intended triad before accepting.",
+    "title": "Three planes"
+  },
+  {
+    "id": "csys/copy",
+    "source": "NX 2406 · CSYS of Object",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Select a source frame and inspect its origin and orientation.",
+    "gap": "Compare handedness and orientation with the intended triad before accepting.",
+    "title": "Existing coordinate system"
+  },
+  {
+    "id": "csys/view",
+    "source": "NX 2406 · CSYS dialog box",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Capture the current viewing orientation at the WCS origin.",
+    "gap": "The placement is captured. It does not follow later changes to the original input.",
+    "title": "Current view at WCS origin"
+  },
+  {
+    "id": "csys/at_point",
+    "source": "NX 2406 · CSYS dialog box",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Choose a coordinate system and a replacement origin.",
+    "gap": "Compare handedness and orientation with the intended triad before accepting.",
+    "title": "Move origin to point"
+  },
+  {
+    "id": "csys/vector",
+    "source": "NX 2406 · CSYS dialog box",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Choose a direction and enter an offset from the selected frame.",
+    "gap": "Compare handedness and orientation with the intended triad before accepting.",
+    "title": "Offset along direction"
+  },
+  {
+    "id": "csys/frozen",
+    "source": "NX 2406 · Updating and editing a datum CSYS",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Inspect the stored transform and adjust it without original parents.",
+    "gap": "The placement is captured. It does not follow later changes to the original input.",
+    "title": "Fixed placement"
+  },
+  {
+    "id": "wcs/move",
+    "source": "NX 2406 · Position the WCS",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Set translation and rotation or move the dynamic WCS handle.",
+    "gap": "Verify the resulting working frame before using Save WCS to create an independent datum.",
+    "title": "Move and rotate"
+  },
+  {
+    "id": "wcs/align",
+    "source": "NX 2406 · Reorient the WCS",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Choose the target coordinate system and preview the alignment.",
+    "gap": "Verify the resulting working frame before using Save WCS to create an independent datum.",
+    "title": "Align to CSYS"
+  },
+  {
+    "id": "wcs/plane",
+    "source": "NX 2406 · Reorient the WCS",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Align the working frame using a target plane.",
+    "gap": "Verify the resulting working frame before using Save WCS to create an independent datum.",
+    "title": "Align to plane"
+  },
+  {
+    "id": "wcs/reset",
+    "source": "NX 2406 · Absolute coordinate system",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Restore absolute axes and origin.",
+    "gap": "Verify the resulting working frame before using Save WCS to create an independent datum.",
+    "title": "Reset to absolute"
+  },
+  {
+    "id": "wcs/rotate",
+    "source": "NX 2406 · Reorient the WCS",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Choose the axis and signed angle around which to rotate the working frame.",
+    "gap": "Verify the resulting working frame before using Save WCS to create an independent datum.",
+    "title": "Rotate about axis"
+  },
+  {
+    "id": "wcs/origin",
+    "source": "NX 2406 · Position the WCS",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Select an existing point as the new working origin.",
+    "gap": "Verify the resulting working frame before using Save WCS to create an independent datum.",
+    "title": "Set origin from point"
+  },
+  {
+    "id": "wcs/direction",
+    "source": "NX 2406 · Reorient the WCS",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Choose a side and a direction to reorient one axis.",
+    "gap": "Verify the resulting working frame before using Save WCS to create an independent datum.",
+    "title": "Change one direction"
+  },
+  {
+    "id": "wcs/three",
+    "source": "NX 2406 · Origin, X-point, Y-point options",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Specify the origin and two points that orient the axes.",
+    "gap": "Verify the resulting working frame before using Save WCS to create an independent datum.",
+    "title": "Three points"
+  },
+  {
+    "id": "wcs/orient",
+    "source": "NX 2406 · Axes and Origin options",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Choose an origin and two directions. Check the selected axis pair.",
+    "gap": "Verify the resulting working frame before using Save WCS to create an independent datum.",
+    "title": "Origin and two directions"
+  },
+  {
+    "id": "wcs/view",
+    "source": "NX 2406 · Reorient the WCS",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Orient the working axes to the current view.",
+    "gap": "The placement is captured. It does not follow later changes to the original input.",
+    "title": "Align to view"
+  },
+  {
+    "id": "wcs/local",
+    "source": "NX 2406 · Reorient the WCS",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Choose a local X, Y or Z axis and rotation.",
+    "gap": "Verify the resulting working frame before using Save WCS to create an independent datum.",
+    "title": "Rotate about local axis"
+  },
+  {
+    "id": "wcs/vector",
+    "source": "NX 2406 · Position the WCS",
+    "nx_class": "NXOpen.WCS",
+    "observed": "Choose a direction and move the origin by the entered distance.",
+    "gap": "Verify the resulting working frame before using Save WCS to create an independent datum.",
+    "title": "Offset along direction"
+  },
+  {
+    "id": "geometry_plane/Planar face",
+    "source": "NX 2406 · Datum Plane supported combinations of geometries and constraints",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Pick one planar face and set the offset and sense.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Planar face"
+  },
+  {
+    "id": "geometry_plane/Tangent to face",
+    "source": "NX 2406 · Datum Plane dialog box",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Choose a supported surface and set the surface parameters. Inspect the tangent plane and normal.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Tangent to face"
+  },
+  {
+    "id": "geometry_plane/Normal to curve",
+    "source": "NX 2406 · Datum Plane dialog box",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Pick a curve or edge. Use arc distance, percent, parameter or point, switch ends and inspect the tangent normal or another orientation.",
+    "gap": "Stations reference one exact edge. A Frenet normal needs nonzero curvature. Relative to object on a plane currently requires a planar reference.",
+    "title": "Normal to curve"
+  },
+  {
+    "id": "geometry_plane/At angle along edge",
+    "source": "NX 2406 · Create a datum plane at an angle",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Choose an edge and reference plane. Type the angle and inspect the direction.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "At angle along edge"
+  },
+  {
+    "id": "geometry_plane/Two planes midway",
+    "source": "NX 2406 · Create a datum plane midway between planar faces",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Pick both planes. Check the midpoint and resulting orientation.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Two planes midway"
+  },
+  {
+    "id": "geometry_axis/Face axis",
+    "source": "NX 2406 · Create a datum axis on the axis of a curve or face",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Pick a supported face of revolution. Inspect the analytic axis.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Face axis"
+  },
+  {
+    "id": "geometry_axis/Linear edge",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Choose a straight edge and inspect direction and extent.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Linear edge"
+  },
+  {
+    "id": "geometry_axis/Circle axis",
+    "source": "NX 2406 · Create a datum axis on the axis of a curve or face",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Select a circular edge and inspect the axis through the center.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Circle axis"
+  },
+  {
+    "id": "geometry_axis/Curve tangent",
+    "source": "NX 2406 · Create a datum axis on a curve",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Choose an edge and station, optionally measured from the end. Inspect tangent, normal and binormal alternatives.",
+    "gap": "Stations reference one exact edge. A Frenet normal needs nonzero curvature. Relative to object on a plane currently requires a planar reference.",
+    "title": "Curve tangent"
+  },
+  {
+    "id": "geometry_axis/Intersection of planes",
+    "source": "NX 2406 · Datum Axis dialog box",
+    "nx_class": "NXOpen.Features.DatumAxisBuilder",
+    "observed": "Select two nonparallel plane supports for their intersection line.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Intersection of planes"
+  },
+  {
+    "id": "geometry_point/Endpoint",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Pick the source edge and choose its start or end.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Endpoint"
+  },
+  {
+    "id": "geometry_point/Midpoint",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Select a curve or edge and preview its middle position.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Midpoint"
+  },
+  {
+    "id": "geometry_point/Arc center",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Select a circular edge and inspect its center.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Arc center"
+  },
+  {
+    "id": "geometry_point/Along curve",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Pick a source, station and end. Enter arc length or choose a point to measure a signed additional offset.",
+    "gap": "Stations reference one exact edge. A Frenet normal needs nonzero curvature. Relative to object on a plane currently requires a planar reference.",
+    "title": "Along curve"
+  },
+  {
+    "id": "geometry_point/Curve parameter",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Choose the edge and its parameter. Compare a percentage of the parameter interval with an arc-length percentage.",
+    "gap": "Stations reference one exact edge. A Frenet normal needs nonzero curvature. Relative to object on a plane currently requires a planar reference.",
+    "title": "Curve parameter"
+  },
+  {
+    "id": "geometry_point/Intersection",
+    "source": "NX 2406 · Intersection Point notes",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Choose the first and second curve references and check that the intersection is unambiguous.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Intersection"
+  },
+  {
+    "id": "geometry_point/On face",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Pick a face and set both surface coordinates.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "On face"
+  },
+  {
+    "id": "geometry_point/Body centroid",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Pick the body and inspect its center of mass.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Body centroid"
+  },
+  {
+    "id": "geometry_csys/Planar face",
+    "source": "NX 2406 · Plane, X-axis, Point options",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Choose a face for the support frame and review the placement triad.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Planar face"
+  },
+  {
+    "id": "geometry_csys/Tangent to face",
+    "source": "NX 2406 · CSYS dialog box",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Pick a surface, choose its location and inspect the frame tangent to it.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Tangent to face"
+  },
+  {
+    "id": "geometry_csys/Normal to curve",
+    "source": "NX 2406 · Point, Perpendicular Curve options",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Set an exact station on the selected edge. Inspect the Z tangent or another direction and optionally use the curve normal for X.",
+    "gap": "Stations reference one exact edge. A Frenet normal needs nonzero curvature. Relative to object on a plane currently requires a planar reference.",
+    "title": "Normal to curve"
+  },
+  {
+    "id": "geometry_csys/Face axis",
+    "source": "NX 2406 · CSYS of Object",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Align the frame with the axis of the selected analytic face.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Face axis"
+  },
+  {
+    "id": "geometry_csys/Plane and direction",
+    "source": "NX 2406 · Plane and Vector options",
+    "nx_class": "NXOpen.Features.DatumCsysBuilder",
+    "observed": "Pick a reference plane, X direction and optional origin. Adjust the triad before accepting.",
+    "gap": "The source must resolve to one supported Work Part reference. Reselect ambiguous or split topology.",
+    "title": "Plane and direction"
+  }
+]

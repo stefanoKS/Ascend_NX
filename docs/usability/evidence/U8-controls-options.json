@@ -1,0 +1,346 @@
+[
+  {
+    "id": "full_screen",
+    "source": "NX 2406 · Full Screen display",
+    "nx_class": "NXOpen.View",
+    "observed": "Toggle the full-screen display at the start of the view bar. Escape exits when no task is active.",
+    "gap": "The Ascend window has its own resource and ribbon restoration rules.",
+    "title": "Full Screen"
+  },
+  {
+    "id": "window_zoom",
+    "source": "NX 2406 · Zoom to a screen area",
+    "nx_class": "NXOpen.View",
+    "observed": "Select the zoom-window icon and drag a rectangle in the graphics area.",
+    "gap": "Check DPI and off-window drag behavior on the target workstation.",
+    "title": "Zoom Window"
+  },
+  {
+    "id": "zoom_view",
+    "source": "NX 2406 · Zoom",
+    "nx_class": "NXOpen.View",
+    "observed": "Turn on Zoom or roll the wheel over the view. Return to selection when done.",
+    "gap": "Mouse mappings can differ by saved profile and device.",
+    "title": "Zoom"
+  },
+  {
+    "id": "rotate_view",
+    "source": "NX 2406 · Rotate",
+    "nx_class": "NXOpen.View",
+    "observed": "Drag using the rotation tool or hold the middle button. The split arrow exposes axis, pivot and lock controls.",
+    "gap": "A single viewport owns the current rotation reference.",
+    "title": "Rotate View"
+  },
+  {
+    "id": "pan_view",
+    "source": "NX 2406 · Pan",
+    "nx_class": "NXOpen.View",
+    "observed": "Start Pan and drag, or use Shift and the middle mouse button.",
+    "gap": "Gesture settings and navigation devices may change the mapping.",
+    "title": "Pan"
+  },
+  {
+    "id": "fit_selection",
+    "source": "NX 2406 · Fit View to Selection",
+    "nx_class": "NXOpen.ModelingView",
+    "observed": "Select one or more results or components. Open the Fit arrow and frame the selection.",
+    "gap": "Framing uses displayed extents and excludes objects without visible results.",
+    "title": "Fit View to Selection"
+  },
+  {
+    "id": "fit_all",
+    "source": "NX 2406 · Fit All Views",
+    "nx_class": "NXOpen.ModelingView",
+    "observed": "Use the Fit arrow to bring the visible objects into frame.",
+    "gap": "There is one modeling viewport. Fit all and Fit have the same effect here.",
+    "title": "Fit All Views"
+  },
+  {
+    "id": "set_rotation_reference",
+    "source": "NX 2406 · Set Rotation Reference",
+    "nx_class": "NXOpen.ModelingView",
+    "observed": "Use the Rotate arrow and pick a persistent orbit center. Rotate twice to confirm it stays under the pointer.",
+    "gap": "The pivot belongs to the active session. It is not written into a part.",
+    "title": "Set Rotation Reference"
+  },
+  {
+    "id": "set_rotation_axis",
+    "source": "NX 2406 · Set Rotation Reference",
+    "nx_class": "NXOpen.ModelingView",
+    "observed": "Pick a compatible datum or model edge from the rotation menu and orbit about that line.",
+    "gap": "A curved source uses a local direction. Check the station for changing curvature.",
+    "title": "Set Rotation Axis"
+  },
+  {
+    "id": "clear_rotation_reference",
+    "source": "NX 2406 · Set Rotation Reference",
+    "nx_class": "NXOpen.ModelingView",
+    "observed": "Use the rotation submenu to restore free orbit.",
+    "gap": "The action appears only when a reference can be cleared.",
+    "title": "Clear Rotation Reference"
+  },
+  {
+    "id": "lock_rotations",
+    "source": "NX 2406 · Lock Rotations",
+    "nx_class": "NXOpen.ModelingView",
+    "observed": "Check Lock Rotations in the View shortcut or Rotate menu to keep the camera orientation fixed during inspection.",
+    "gap": "Lock applies to the interactive viewport. It does not constrain a part or assembly.",
+    "title": "Lock Rotations"
+  },
+  {
+    "id": "studio",
+    "source": "NX 2406 · Advanced Studio",
+    "nx_class": "NXOpen.View",
+    "observed": "Choose Studio from the display style menu or the view strip for interactive lighting and ground shadow.",
+    "gap": "This is an approximation of studio shading. Ray Traced Studio is a separate window.",
+    "title": "Studio"
+  },
+  {
+    "id": "Shaded",
+    "source": "NX 2406 · Display style commands",
+    "nx_class": "NXOpen.View",
+    "observed": "Display body faces without drawing every edge. Hovering or selecting an edge highlights it.",
+    "gap": "Face analysis shading modes remain separate.",
+    "title": "Shaded"
+  },
+  {
+    "id": "Wireframe",
+    "source": "NX 2406 · Display style commands",
+    "nx_class": "NXOpen.View",
+    "observed": "Choose the wireframe style. Pick wires using the edge or curve filter.",
+    "gap": "The full set of NX hidden-line display variants is absent.",
+    "title": "Wireframe"
+  },
+  {
+    "id": "Shaded with Edges",
+    "source": "NX 2406 · Display style commands",
+    "nx_class": "NXOpen.View",
+    "observed": "Show shaded facets with edge outlines. Use the arrow for alternative display styles.",
+    "gap": "The scene is a display mesh over the native model. Mesh quality depends on geometry and camera.",
+    "title": "Shaded with Edges"
+  },
+  {
+    "id": "see_thru/all",
+    "source": "NX 2406 · See-Thru display",
+    "nx_class": "NXOpen.View",
+    "observed": "Use Display Style, then See-Thru. Dim items outside the active feature, selected occurrence or constraint.",
+    "gap": "Session focus uses Ascend occurrence paths and command previews.",
+    "title": "See-Thru All"
+  },
+  {
+    "id": "see_thru/preview",
+    "source": "NX 2406 · See-Thru Preview",
+    "nx_class": "NXOpen.View",
+    "observed": "Turn on preview emphasis, then edit a feature. Cancel to restore the prior image.",
+    "gap": "Only previews that publish a changed display item activate this effect.",
+    "title": "See-Thru Preview"
+  },
+  {
+    "id": "see_thru/deemphasized",
+    "source": "NX 2406 · See-Thru display",
+    "nx_class": "NXOpen.View",
+    "observed": "Make a component the Work Part and dim the surrounding components.",
+    "gap": "The context derives from the current work occurrence. Unloaded geometry is not shown.",
+    "title": "See-Thru De-emphasized Objects"
+  },
+  {
+    "id": "see_thru/Shell",
+    "source": "NX 2406 · See-Thru display",
+    "nx_class": "NXOpen.View",
+    "observed": "Choose Shell in the See-Thru Style submenu. A depth buffer keeps the nearest dim facet only.",
+    "gap": "Shell opacity is capped at 30 percent. Full style-specific preferences remain open.",
+    "title": "Shell"
+  },
+  {
+    "id": "see_thru/Original Color Shell",
+    "source": "NX 2406 · See-Thru display",
+    "nx_class": "NXOpen.View",
+    "observed": "Keep the original colors on the visible translucent shell. Compare it with Shell on repeated instances.",
+    "gap": "The renderer preserves lower stored opacities and uses the current lights.",
+    "title": "Original Color Shell"
+  },
+  {
+    "id": "see_thru/Layers",
+    "source": "NX 2406 · See-Thru display",
+    "nx_class": "NXOpen.View",
+    "observed": "Use separate translucent layers for an internal inspection. Return to Shell for a single outer surface.",
+    "gap": "The renderer caps depth peeling at eight passes and opacity at 16 percent per layer. Deep stacks may differ.",
+    "title": "Layers"
+  },
+  {
+    "id": "one_pick_hide",
+    "source": "NX 2406 · Comparing hide and show commands",
+    "nx_class": "NXOpen.DisplayManager",
+    "observed": "Choose Immediate Hide in the eye menu and pick an item. End the tool with Escape.",
+    "gap": "Works on visible supported targets. Active feature dialogs restrict visibility commands.",
+    "title": "Immediate Hide"
+  },
+  {
+    "id": "hide_selected",
+    "source": "NX 2406 · Show and Hide",
+    "nx_class": "NXOpen.DisplayManager",
+    "observed": "Select several displayed features or occurrences. Right-click the group and hide it.",
+    "gap": "Hidden members retain their paths. A suppressed component is not a hidden object.",
+    "title": "Hide Selected"
+  },
+  {
+    "id": "show_selected",
+    "source": "NX 2406 · Show and Hide",
+    "nx_class": "NXOpen.DisplayManager",
+    "observed": "Select hidden entries in the navigator and show them from the visibility menu.",
+    "gap": "Layer and parent display state can still exclude a restored child.",
+    "title": "Show Selected"
+  },
+  {
+    "id": "show_all",
+    "source": "NX 2406 · Comparing hide and show commands",
+    "nx_class": "NXOpen.DisplayManager",
+    "observed": "Use the eye menu to restore hidden items and end isolation. A hidden layer stays hidden.",
+    "gap": "Only loaded unsuppressed items on visible layers are eligible.",
+    "title": "Show All"
+  },
+  {
+    "id": "navigator_part",
+    "source": "NX 2406 · Part Navigator",
+    "nx_class": "NXOpen.Features.Feature",
+    "observed": "Select the feature-tree resource, expand groups, edit or reorder features and move the current position. Right-click the header to select columns.",
+    "gap": "NX roles can include additional dates, identifiers, properties and history display conventions.",
+    "title": "Part Navigator"
+  },
+  {
+    "id": "navigator_assembly",
+    "source": "NX 2406 · Assembly Navigator",
+    "nx_class": "NXOpen.Part",
+    "observed": "Inspect paths and occurrences of parts in the displayed assembly. Use the component menu to make an occurrence the Work Part.",
+    "gap": "Managed variants and PLM status columns are outside the local document model.",
+    "title": "Assembly Navigator"
+  },
+  {
+    "id": "navigator_constraints",
+    "source": "NX 2406 · Constraint Navigator",
+    "nx_class": "NXOpen.Positioning.Constraint",
+    "observed": "Inspect mates and joints. Group by constraint, component, status, inheritance or level, filter names, and select a row to locate references.",
+    "gap": "Inherited and level views reflect the owning assembly and immediate children. Positioning overrides and arrangement-specific metadata are incomplete.",
+    "title": "Constraint Navigator"
+  },
+  {
+    "id": "select_rect",
+    "source": "NX 2406 · Select multiple objects",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Switch to rectangular selection and drag a box in the view. Review the highlighted set.",
+    "gap": "Check partial and complete inclusion on clipped bodies.",
+    "title": "Rectangle Multi-Select Gesture"
+  },
+  {
+    "id": "select_lasso",
+    "source": "NX 2406 · Select multiple objects",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Hold left and trace the desired area with the lasso.",
+    "gap": "The gesture works on projected graphics. Crossing behavior depends on display and filters.",
+    "title": "Lasso Multi-Select Gesture"
+  },
+  {
+    "id": "select_circle",
+    "source": "NX 2406 · Select multiple objects",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Choose Circle in the selection toolbar and drag out a circular area.",
+    "gap": "This selects projected geometry and is separate from sketch circle creation.",
+    "title": "Circle Multi-Select Gesture"
+  },
+  {
+    "id": "select_polygon",
+    "source": "NX 2406 · Select multiple objects",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Click successive polygon vertices. Double-click or press Enter to finish.",
+    "gap": "Self-intersection handling and edge inclusion can differ at the boundary.",
+    "title": "Select by Polygon"
+  },
+  {
+    "id": "select_box",
+    "source": "NX 2406 · 3D Box Selection dialog box",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Use the spatial selection box, adjust its bounds and review the selected items.",
+    "gap": "A spatial bounding test cannot establish exact intersection of every trimmed surface.",
+    "title": "3D Box Selection"
+  },
+  {
+    "id": "select_all",
+    "source": "NX 2406 · Selection options on the Top Border bar",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Select eligible objects with the active scope and filters.",
+    "gap": "The eligible object universe is the displayed Ascend scene.",
+    "title": "Select All"
+  },
+  {
+    "id": "deselect_all",
+    "source": "NX 2406 · Deselect objects",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Clear the active selection set or current collector.",
+    "gap": "A collector can keep defaults that do not represent a selected model object.",
+    "title": "Deselect All"
+  },
+  {
+    "id": "select_invert",
+    "source": "NX 2406 · Selection options on the Top Border bar",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Invert membership relative to the eligible objects in the active scene.",
+    "gap": "Hidden and unloaded geometry are excluded.",
+    "title": "All But Selected"
+  },
+  {
+    "id": "select_name",
+    "source": "NX 2406 · Selection options on the Top Border bar",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Open name selection and search displayed object labels. Confirm the intended occurrence.",
+    "gap": "Repeated names require path disambiguation.",
+    "title": "Name Selection"
+  },
+  {
+    "id": "select_filters",
+    "source": "NX 2406 · Selection Filters navigator options",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Open the selection resource. Narrow the type and available subtypes, scope, color, layer or opacity.",
+    "gap": "Subtype support follows the underlying geometry. All NX object families and additional applications are not available.",
+    "title": "Selection Filters"
+  },
+  {
+    "id": "reset_filters",
+    "source": "NX 2406 · Selection options on the Top Border bar",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Clear the filters and restore the default scope and priority.",
+    "gap": "A command still validates which references are appropriate.",
+    "title": "Reset Filters"
+  },
+  {
+    "id": "quick_pick",
+    "source": "NX 2406 · QuickPick dialog box",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Pause over an object and click or hold left. Search, filter and highlight candidates. Right-click and Select from List is another entry point.",
+    "gap": "List contents depend on the active collector, depth hits and filters. No separate editable pick radius.",
+    "title": "QuickPick"
+  },
+  {
+    "id": "selection_options",
+    "source": "NX 2406 · Class Selection dialog box",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Click the three dots on a reference row. Stage filters, priority, scope and available selection rules, or find a reference by name.",
+    "gap": "The panel is local to the active selector. All Class Selection and user-defined program options are not supported.",
+    "title": "Selection Options"
+  },
+  {
+    "id": "selection_target",
+    "source": "NX 2406 · Active Selection mini toolbar",
+    "nx_class": "NXOpen.Selection",
+    "observed": "Click the crosshair on a reference row. Use the floating crosshair arrow in the view to adjust a rule or filter without losing the active command.",
+    "gap": "Only compatible actions are shown. The toolbar position and grouping differ from some NX roles.",
+    "title": "Active Selection"
+  },
+  {
+    "id": "dialog_favorite",
+    "source": "NX 2406 · Save a command dialog box layout as a favorite",
+    "nx_class": "NXOpen.UI",
+    "observed": "Open the command title menu and save or restore the panel layout. Less and More change the visible groups.",
+    "gap": "The favorite stores group visibility and window size. It does not overwrite model values or import NX roles.",
+    "title": "Dialog Favorites"
+  }
+]

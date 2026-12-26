@@ -1,0 +1,821 @@
+[
+  {
+    "id": "point_set",
+    "source": "NX 2406 · Point Set options",
+    "nx_class": "NXOpen.Features.PointSetBuilder",
+    "observed": "Curve › Base — Choose a curve, spline, face or intersection. Set stations, spacing or a UV grid.",
+    "gap": "Check point isolation and the live preview when switching the distribution."
+  },
+  {
+    "id": "point_cloud",
+    "source": "NX 2406 · Reference Point Cloud dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Base › Fit — Load samples and inspect the point count and coordinate bounds.",
+    "gap": "Check deferred loading, named clipping boxes and visibility during part reopen."
+  },
+  {
+    "id": "curve_line",
+    "source": "NX 2406 · Line dialog box",
+    "nx_class": "NXOpen.Features.AssociativeLineBuilder",
+    "observed": "Curve › Base — Place endpoints or use references, tangency, an angle, an axis and endpoint limits.",
+    "gap": "Compare automatic start and end inference when users click without preselecting a mode."
+  },
+  {
+    "id": "curve_arc",
+    "source": "NX 2406 · Arc/Circle dialog box",
+    "nx_class": "NXOpen.Features.AssociativeArcBuilder",
+    "observed": "Curve › Base — Pick three points, a center or a chord. Switch radius, diameter and arc side.",
+    "gap": "NX groups Arc and Circle. Ascend exposes two command entries."
+  },
+  {
+    "id": "curve_circle",
+    "source": "NX 2406 · Arc/Circle dialog box",
+    "nx_class": "NXOpen.Features.AssociativeArcBuilder",
+    "observed": "Curve › Base — Set a center, size, contacts or three points. Optional trimming exposes arc limits.",
+    "gap": "Unify the Arc and Circle launcher while preserving both construction paths."
+  },
+  {
+    "id": "studio_spline",
+    "source": "NX 2406 · Studio Spline dialog box",
+    "nx_class": "NXOpen.Features.StudioSplineBuilderEx",
+    "observed": "Curve › Base — Start empty. Place or drag numbered points, choose either endpoint and inspect G badges and curvature comb.",
+    "gap": "NX also exposes magnitude, radius, inferred attachment and projection controls. Explicit G0 is an Ascend choice."
+  },
+  {
+    "id": "text_curve",
+    "source": "NX 2406 · Text dialog box",
+    "nx_class": "NXOpen.Features.TextBuilder",
+    "observed": "Curve › Base — Enter text, height, spacing, plane and optional path. Change writing direction.",
+    "gap": "Verify placement directly on faces, kerning and face-relative vertical orientation."
+  },
+  {
+    "id": "ellipse",
+    "source": "NX 2406 · Ellipse (Legacy)",
+    "nx_class": "NXOpen.Ellipse",
+    "observed": "Curve › Base — Place the center or axis points, set radii and rotation, then choose trim limits.",
+    "gap": "The consulted NX ellipse topic is legacy. Verify its current launcher and constraints separately."
+  },
+  {
+    "id": "curve_point",
+    "source": "NX 2406 · Point tool dialog box",
+    "nx_class": "NXOpen.PointCollection",
+    "observed": "Curve › Base — Choose a curve and a normalized parameter. Reverse the measuring direction.",
+    "gap": "Compare arc-length, parameter and endpoint inference in the NX point constructor."
+  },
+  {
+    "id": "curve_on_surface",
+    "source": "NX 2406 · Curve on Surface options",
+    "nx_class": "NXOpen.Features.CurveOnSurfaceBuilder",
+    "observed": "Curve › Advanced — Pick a face and stations. Use UV values, waypoints, radius and the seam option.",
+    "gap": "Verify on-face spline constraints and inferred directional attachments."
+  },
+  {
+    "id": "helix",
+    "source": "NX 2406 · Helix dialog box",
+    "nx_class": "NXOpen.Features.HelixBuilder",
+    "observed": "Curve › Advanced — Choose an axis or guide. Adjust pitch, size, taper, direction, turns and path limits.",
+    "gap": "Compare variable law transitions and the first-turn orientation preview."
+  },
+  {
+    "id": "conic",
+    "source": "NX 2406 · General Conic dialog box",
+    "nx_class": "NXOpen.Features.GeneralConicBuilder",
+    "observed": "Curve › Advanced › Advanced — Specify the frame, defining points and weight.",
+    "gap": "NX offers coefficient and slope combinations. Add explicit construction choices and analytic checks."
+  },
+  {
+    "id": "law_curve",
+    "source": "NX 2406 · Law Curve",
+    "nx_class": "NXOpen.Features.LawCurveBuilder",
+    "observed": "Curve › Advanced › Advanced — Enter coordinate laws, parameter bounds, sampling intervals and tolerance in a frame.",
+    "gap": "Check law-curve references and direction feedback in addition to numeric equations."
+  },
+  {
+    "id": "spine_curve",
+    "source": "NX 2406 · Spine Curve dialog box",
+    "nx_class": "NXOpen.Features.SpineCurveBuilder",
+    "observed": "Curve › Advanced › Advanced — Choose sections and a method to locate their centers.",
+    "gap": "NX also exposes a start point, through-plane ordering and alternate solutions."
+  },
+  {
+    "id": "fit_curve",
+    "source": "NX 2406 · Fit Curve dialog box",
+    "nx_class": "NXOpen.Features.FitCurveBuilder",
+    "observed": "Curve › Advanced › Advanced — Enter points in a reference frame and set a fitting tolerance.",
+    "gap": "Add explicit line, circle and ellipse targets with a preview of rejected points."
+  },
+  {
+    "id": "project_curve",
+    "source": "NX 2406 · Project Curve dialog box",
+    "nx_class": "NXOpen.Features.ProjectCurveBuilder",
+    "observed": "Curve › Derived — Select a source, a plane or face and a projection direction.",
+    "gap": "Compare point, nearest-hit, equal-arc and gap-bridging choices before claiming the full dialog."
+  },
+  {
+    "id": "intersection_curve",
+    "source": "NX 2406 · Intersection Curve dialog box",
+    "nx_class": "NXOpen.Features.IntersectionCurveBuilder",
+    "observed": "Curve › Derived — Select two supports or substitute a plane. Inspect the resulting edges.",
+    "gap": "Test grouped face collections and how each set is retained during repeated picks."
+  },
+  {
+    "id": "shadow_curve",
+    "source": "NX 2406 · Shadow Curve dialog box",
+    "nx_class": "NXOpen.Features.ShadowCurveBuilder",
+    "observed": "Curve › Derived — Select a body, plane and outline detail. Keep or consume the parent.",
+    "gap": "Verify point light, vector light and clipping masks on multiple bodies."
+  },
+  {
+    "id": "offset_curve",
+    "source": "NX 2406 · Offset Curve options",
+    "nx_class": "NXOpen.Features.OffsetCurveBuilder",
+    "observed": "Curve › Derived — Choose a planar path and enter the distance.",
+    "gap": "NX includes draft, law-driven and axial cases. Add mode-specific direction previews."
+  },
+  {
+    "id": "offset_in_face",
+    "source": "NX 2406 · Offset Curve in Face dialog box",
+    "nx_class": "NXOpen.Features.AOCSBuilder",
+    "observed": "Curve › Derived — Choose the source and supporting face, enter the distance and reverse the side.",
+    "gap": "Add per-section variable laws and an inspectable flow direction."
+  },
+  {
+    "id": "bridge",
+    "source": "NX 2406 · Bridge Curve dialog box",
+    "nx_class": "NXOpen.Features.BridgeCurveBuilderEx",
+    "observed": "Curve › Derived — Pick each support independently as one edge, a feature or a point. Edit endpoint orders and drag tangent handles.",
+    "gap": "Check surface-isoparametric directions, radius constraints, template curves and micropositioning."
+  },
+  {
+    "id": "composite",
+    "source": "NX 2406 · Composite Curve dialog box",
+    "nx_class": "NXOpen.Features.CompositeCurveBuilder",
+    "observed": "Curve › Derived — Pick a rule, highlight an ordered chain, reverse rows, inspect joins and switch between inputs and result.",
+    "gap": "Add a closed-path origin picker. Cross-part parents, timestamp locking and self-intersection policy require separate work."
+  },
+  {
+    "id": "blend_curve",
+    "source": "NX 2406 · Circular Blend Curve options",
+    "nx_class": "NXOpen.Features.CircularBlendCurveBuilder",
+    "observed": "Curve › Derived › Blend — Choose two curves, a radius and independent direction reversals.",
+    "gap": "The circular-blend reference also offers cylinder and direction controls. Verify the geometric correspondence."
+  },
+  {
+    "id": "surface_fillet_curve",
+    "source": "NX 2406 · Blend Curve on Surface dialog box",
+    "nx_class": "NXOpen.Features.BlendCurveOnSurfaceBuilder",
+    "observed": "Curve › Derived › Blend — Select a face and two curves, set radius and trim behavior.",
+    "gap": "Check locking the radius, selecting a complementary arc and locating a solution by point."
+  },
+  {
+    "id": "combined_projection",
+    "source": "NX 2406 · Combined Projection options",
+    "nx_class": "NXOpen.Features.CombinedProjectionBuilder",
+    "observed": "Curve › Derived › From Curve — Pick two sources and a projection axis for each. Choose whether to keep inputs.",
+    "gap": "Compare independently inferred normals, origins and fitting tolerances."
+  },
+  {
+    "id": "wrap_curve",
+    "source": "NX 2406 · Wrap/Unwrap Curve dialog box",
+    "nx_class": "NXOpen.Features.WrapBuilder",
+    "observed": "Curve › Derived › From Curve — Choose wrap or unwrap, a source path, face, plane, seam and station.",
+    "gap": "Confirm cut-line behavior across seams and support for projected point inputs."
+  },
+  {
+    "id": "iso_curve",
+    "source": "NX 2406 · Isoparametric Curve options",
+    "nx_class": "NXOpen.Features.IsoparametricCurvesBuilder",
+    "observed": "Curve › Derived › From Body — Choose a face, direction and parameter.",
+    "gap": "NX offers both directions and multiple placements. Add spacing and through-point controls."
+  },
+  {
+    "id": "isocline_curve",
+    "source": "NX 2406 · Isocline Curve dialog box",
+    "nx_class": "NXOpen.Features.IsoclineCurveBuilder",
+    "observed": "Curve › Derived › From Body — Choose the face, axis and a single angle or a range with intervals.",
+    "gap": "Check curve optimization and angle-deviation previews on trimmed faces."
+  },
+  {
+    "id": "section_curve",
+    "source": "NX 2406 · Section Curve dialog box",
+    "nx_class": "NXOpen.Features.SectionCurveBuilder",
+    "observed": "Curve › Derived › From Body — Set a starting plane, count and pitch to section a target.",
+    "gap": "Compare radial planes and stations normal to a selected path."
+  },
+  {
+    "id": "virtual_curve",
+    "source": "NX 2406 · Extract Virtual Curve dialog box",
+    "nx_class": "NXOpen.Features.VirtualCurveBuilder",
+    "observed": "Curve › Derived › From Body — Choose a target face and virtual-curve type.",
+    "gap": "Verify revolved, blend, tube and intersection cases independently."
+  },
+  {
+    "id": "revolve_outline",
+    "source": "NX 2406 · Revolve Outline dialog box",
+    "nx_class": "NXOpen.Features.RevolveOutlineBuilder",
+    "observed": "Curve › Derived › From Body — Identify the target, axis and plane. Reverse the side and set the fit tolerance.",
+    "gap": "Verify exclusion-face selection and multiple target bodies."
+  },
+  {
+    "id": "extract_edge",
+    "source": "NX 2406 · Extract Geometry dialog box",
+    "nx_class": "NXOpen.Features.ExtractFaceBuilder",
+    "observed": "Curve › Derived › From Body — Pick edges or a face on the target. Inspect the extracted curves.",
+    "gap": "Extract Geometry is a related command family. A dedicated NX edge builder was not established."
+  },
+  {
+    "id": "mirror_curve",
+    "source": "NX 2406 · Mirror Curve options",
+    "nx_class": "NXOpen.Features.MirrorCurveBuilder",
+    "observed": "Curve › Derived › Copy — Choose a source and mirror plane.",
+    "gap": "Check inline creation of a new plane and source-retention choices."
+  },
+  {
+    "id": "offset_3d",
+    "source": "NX 2406 · Offset 3D Curve dialog box",
+    "nx_class": "NXOpen.Features.Offset3DCurveBuilder",
+    "observed": "Curve › Derived › Offset — Set frame displacements or use an along-path distance.",
+    "gap": "Check the reference-view direction, reverse-side toggle and advanced curve fitting."
+  },
+  {
+    "id": "scale_curve",
+    "source": "NX 2406 · Scale Curve dialog box",
+    "nx_class": "NXOpen.Features.ScaleCurveBuilder",
+    "observed": "Curve › Derived › Offset — Choose a source, coordinate system and scale factor.",
+    "gap": "Add nonuniform XYZ factors, a reference point and point input where supported."
+  },
+  {
+    "id": "trim_curve",
+    "source": "NX 2406 · Trim Curve options",
+    "nx_class": "NXOpen.Features.TrimCurve2Builder",
+    "observed": "Curve › Edit — Choose the source and a boundary or limits. Pick the branch to keep.",
+    "gap": "Compare multiple boundary sets, extended intersections and a dashed-original preview."
+  },
+  {
+    "id": "arc_length",
+    "source": "NX 2406 · Curve Length options",
+    "nx_class": "NXOpen.Features.CurveLengthBuilder",
+    "observed": "Curve › Edit — Select a curve, enter a length and reverse the measuring end.",
+    "gap": "Verify incremental versus total length and symmetrical extension from both ends."
+  },
+  {
+    "id": "extend_curve",
+    "source": "NX 2406 · Trim and extend options",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Curve › Edit — Choose an end, continuation rule and distance.",
+    "gap": "Compare the NX extension methods on splines with trimmed endpoints."
+  },
+  {
+    "id": "reverse_curve",
+    "source": "NX 2406 · Selection Intent available with option and type settings",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Curve › Edit — Select a curve to reverse its orientation.",
+    "gap": "The selection reference addresses direction. A separate NX ribbon counterpart was not verified."
+  },
+  {
+    "id": "rebuild_spline",
+    "source": "NX 2406 · Fit Curve dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Curve › Edit — Adjust degree, pole count and tolerance, optionally preserving end tangents.",
+    "gap": "Fit Curve is related. Verify the exact NX rebuild command and curvature diagnostics."
+  },
+  {
+    "id": "smooth_chain",
+    "source": "NX 2406 · Smooth Curve String dialog box",
+    "nx_class": "NXOpen.Features.SmoothCurveStringBuilder",
+    "observed": "Curve › Edit › Smooth — Select an existing path and set a smoothing tolerance.",
+    "gap": "Expose protected segments, desired continuity and optional transition fillets."
+  },
+  {
+    "id": "parabola",
+    "source": "NX 2406 · Parabola",
+    "nx_class": "NXOpen.Parabola",
+    "observed": "Curve › Non-associative — Set the plane, origin, focal distance and trim interval.",
+    "gap": "Compare orientation and endpoint prompts. Ascend still retains its native feature history."
+  },
+  {
+    "id": "hyperbola",
+    "source": "NX 2406 · Hyperbola",
+    "nx_class": "NXOpen.Hyperbola",
+    "observed": "Curve › Non-associative — Set the plane, center, two size values, interval and direction.",
+    "gap": "Verify branch selection and asymptote display before claiming visual parity."
+  },
+  {
+    "id": "divide_curve",
+    "source": "NX 2406 · Divide Curve options",
+    "nx_class": "NXOpen.Features.DivideCurveBuilder",
+    "observed": "Curve › Non-associative — Pick a single edge or whole path, then choose spacing, percentages, objects, points, knots or corners. Markers locate cuts.",
+    "gap": "Check explicit two-point and point-with-vector boundary construction. Ascend keeps editable inputs."
+  },
+  {
+    "id": "shape_template",
+    "source": "NX 2406 · Shape by Template options",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Curve › Non-associative › Shape — Select the target and template. Adjust influence, twist and maximum deviation.",
+    "gap": "Check how refitting and editing a copy affect the source and its dependents."
+  },
+  {
+    "id": "smooth_spline",
+    "source": "NX 2406 · Smooth Spline options",
+    "nx_class": "NXOpen.Features.SmoothSplineBuilder",
+    "observed": "Curve › Non-associative › Smooth — Select a spline, set strength and tolerance and optionally preserve the tangents.",
+    "gap": "Compare curvature variation, limited parameter ranges and separate start and end locks."
+  },
+  {
+    "id": "simplify_curve",
+    "source": "NX 2406 · Simplify Curve",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Curve › Non-associative › Smooth — Select the source and a simplification tolerance.",
+    "gap": "Verify segment recognition, residual errors and retention of the original curve."
+  },
+  {
+    "id": "optimize_curve",
+    "source": "NX 2406 · Optimize 2D Curve dialog box",
+    "nx_class": "NXOpen.Features.OptimizeCurveBuilder",
+    "observed": "Curve › Non-associative › Smooth — Control degree, pole budget, angle and distance tolerances and tangent preservation.",
+    "gap": "The 2D optimization reference includes a destination CSYS and sketch creation. Verify that workflow separately."
+  },
+  {
+    "id": "extrude",
+    "source": "NX 2406 · Extrude dialog box",
+    "nx_class": "NXOpen.Features.ExtrudeBuilder",
+    "observed": "Surface › Base — Select a sketch, planar face or bounded region. Edit limits, direction and output without leaving the part.",
+    "gap": "Verify nested section editing and in-view direction controls when several regions share edges."
+  },
+  {
+    "id": "swept",
+    "source": "NX 2406 · Swept dialog box",
+    "nx_class": "NXOpen.Features.SweptBuilder",
+    "observed": "Surface › Base — Collect ordered sections and up to three guides. Adjust spine, orientation, laws and rebuild. Review the proposed sheet or solid.",
+    "gap": "Add a multi-segment station collector and compare explicit Add New Section and Add New Guide actions."
+  },
+  {
+    "id": "through_curves",
+    "source": "NX 2406 · Through Curves dialog box",
+    "nx_class": "NXOpen.Features.ThroughCurvesBuilder",
+    "observed": "Surface › Base — Pick individual rails or whole features in order. Reorder, reverse, choose seams, end conditions, flow, rebuild and output.",
+    "gap": "Verify a mixed curve-and-point station, precise flow glyphs and construction-specific continuity conflicts."
+  },
+  {
+    "id": "curve_mesh",
+    "source": "NX 2406 · Through Curve Mesh dialog box",
+    "nx_class": "NXOpen.Features.ThroughCurveMeshBuilder",
+    "observed": "Surface › Base — Build primary and crossing lists. Review intersection errors, four boundary conditions, emphasis and directional rebuilds.",
+    "gap": "An ambiguous crossing is rejected. Compare origin handles, per-rail visibility and boundary continuity on complex curved supports."
+  },
+  {
+    "id": "fillet",
+    "source": "NX 2406 · Edge Blend dialog box",
+    "nx_class": "NXOpen.Features.EdgeBlendBuilder",
+    "observed": "Surface › Base — Pick target edges and a rule, enter radius controls and review the blend.",
+    "gap": "Verify the NX cross-section, corner treatment and continuity matrix on branching selections."
+  },
+  {
+    "id": "face_blend",
+    "source": "NX 2406 · Face Blend dialog box",
+    "nx_class": "NXOpen.Features.FaceBlendBuilder",
+    "observed": "Surface › Base — Select support faces, blend type, radius stations and stops.",
+    "gap": "Verify two-face, three-face and feature-intersection collectors individually."
+  },
+  {
+    "id": "offset_surface",
+    "source": "NX 2406 · Offset Surface options",
+    "nx_class": "NXOpen.Features.OffsetSurfaceBuilder",
+    "observed": "Surface › Base — Choose a sheet or face target and signed distance.",
+    "gap": "NX provides several offset sets and result grouping. Verify local sets and partial failure controls."
+  },
+  {
+    "id": "thicken",
+    "source": "NX 2406 · Thicken dialog box",
+    "nx_class": "NXOpen.Features.ThickenBuilder",
+    "observed": "Surface › Base — Select sheets or faces, edit two signed offsets, assign pierce and variable regions, review failed faces and set Boolean output.",
+    "gap": "Local closed boundaries must fit one face. Verify shared-edge regions and complex gap repair separately."
+  },
+  {
+    "id": "studio_surface",
+    "source": "NX 2406 · Studio Surface options",
+    "nx_class": "NXOpen.Features.StudioSurfaceBuilderEx",
+    "observed": "Surface › Base — Choose sections, boundary edges, continuity, direction and influence.",
+    "gap": "Compare independent primary and guide collections, origin handles and guide rebuilds. Restrict equivalence claims to tested configurations."
+  },
+  {
+    "id": "law_extension",
+    "source": "NX 2406 · Law Extension dialog box",
+    "nx_class": "NXOpen.Features.LawExtensionBuilderEx",
+    "observed": "Surface › Base — Choose a curve and vector or face supports. Place stations, drag length or angle handles, control side, fit and miter.",
+    "gap": "General concave corners and singular supports remain restricted. Two-sided sewing and complex self-crossing strings require additional work."
+  },
+  {
+    "id": "styled_sweep",
+    "source": "NX 2406 · Styled Sweep options",
+    "nx_class": "NXOpen.Features.StyledSweepBuilder",
+    "observed": "Surface › Base › Sweep — Choose a guide and supporting edges. Set continuity, influence and reversal.",
+    "gap": "Verify one-guide touch and orientation modes, a second guide and inserted sections."
+  },
+  {
+    "id": "sweep",
+    "source": "NX 2406 · Sweep Along Guide dialog box",
+    "nx_class": "NXOpen.Features.SweepAlongGuideBuilder",
+    "observed": "Surface › Base — Collect a section and guide. Continue connected inputs, set offsets, tolerances, Boolean mode and output.",
+    "gap": "Compare section flow, point attachment and stopping behavior at an intersection."
+  },
+  {
+    "id": "variational_sweep",
+    "source": "NX 2406 · Variational Sweep dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Base › Sweep — Use a guide and three diameter values with orientation, range and tolerance controls.",
+    "gap": "NX can use a sketch section. The current varying diameter is a narrower construction."
+  },
+  {
+    "id": "section_surface",
+    "source": "NX 2406 · Section Surface dialog box",
+    "nx_class": "NXOpen.Features.SectionSurfaceBuilderEx",
+    "observed": "Surface › Base › Sweep — Set two sections, an axis, height and orientation.",
+    "gap": "Compare conic, circular, cubic and linear construction families and their separate controls."
+  },
+  {
+    "id": "tube",
+    "source": "NX 2406 · Tube dialog box",
+    "nx_class": "NXOpen.Features.TubeBuilder",
+    "observed": "Surface › Base — Pick a guide, then set bore, diameter or wall thickness, limits and output.",
+    "gap": "Check tolerance placement and preview of a hollow section at bends."
+  },
+  {
+    "id": "swept_volume",
+    "source": "NX 2406 · Swept Volume dialog box",
+    "nx_class": "NXOpen.Features.SweptVolumeBuilder",
+    "observed": "Surface › Base › Sweep — Choose a moving body and path to create an envelope.",
+    "gap": "Compare explicit tool reference points, orientation lock and Boolean targets."
+  },
+  {
+    "id": "ruled",
+    "source": "NX 2406 · Ruled dialog box",
+    "nx_class": "NXOpen.Features.RuledBuilder",
+    "observed": "Surface › Base › Mesh — Pick two sections. Reverse the second to change correspondence.",
+    "gap": "Check point ends, closed origins, alignment and preserve-shape choices."
+  },
+  {
+    "id": "advanced_face_blend",
+    "source": "NX 2406 · Aesthetic Face Blend options",
+    "nx_class": "NXOpen.Features.AestheticFaceBlendBuilder",
+    "observed": "Surface › Base › Blend — Choose supporting geometry, endpoint heights and influences, continuity and direction.",
+    "gap": "Aesthetic Face Blend is a comparison target. Validate rolling-ball and spine-based orientation separately."
+  },
+  {
+    "id": "styled_blend",
+    "source": "NX 2406 · Styled Blend dialog box",
+    "nx_class": "NXOpen.Features.StyledBlendBuilder",
+    "observed": "Surface › Base › Blend — Select the supporting edges and choose shoulder, height, influence and continuity.",
+    "gap": "Compare law, curve and profile controls with independent face-chain directions."
+  },
+  {
+    "id": "bridge_surface",
+    "source": "NX 2406 · Bridge Surface dialog box",
+    "nx_class": "NXOpen.Features.BridgeSurfaceBuilder",
+    "observed": "Surface › Base › Blend — Bridge two edge selections with a continuity and shape influence.",
+    "gap": "Check separate continuity at each edge, partial ranges and tangent-magnitude laws."
+  },
+  {
+    "id": "blend_corner",
+    "source": "NX 2406 · Blend Corner dialog box",
+    "nx_class": "NXOpen.Features.BlendCornerBuilder",
+    "observed": "Surface › Base › Blend — Select the target and edges and enter a radius.",
+    "gap": "Compare explicitly picked limit curves, intersection planes and center controls."
+  },
+  {
+    "id": "styled_corner",
+    "source": "NX 2406 · Styled Corner dialog box",
+    "nx_class": "NXOpen.Features.StyledCornerBuilder",
+    "observed": "Surface › Base › Blend — Choose the corner side, perimeter lock, height and continuity.",
+    "gap": "Validate three separately selected blends and the trim curves for their base faces."
+  },
+  {
+    "id": "through_points",
+    "source": "NX 2406 · Through Points and From Poles",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Base › Fill — Enter an ordered point grid and columns. Select point interpolation or pole definition.",
+    "gap": "Verify row direction indicators, duplicate stations and pole-grid editing."
+  },
+  {
+    "id": "fill",
+    "source": "NX 2406 · Fill Surface options",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Base › Fill — Choose boundary sections and preview a filling sheet.",
+    "gap": "Compare per-edge G0 to G2 constraints, shape controls and interior guide influences."
+  },
+  {
+    "id": "bounded_plane",
+    "source": "NX 2406 · Bounded Plane options",
+    "nx_class": "NXOpen.Features.BoundedPlaneBuilder",
+    "observed": "Surface › Base › Fill — Choose planar boundaries and inspect the resulting sheet.",
+    "gap": "Test disjoint outlines and nested loops with explicit region feedback."
+  },
+  {
+    "id": "patch_openings",
+    "source": "NX 2406 · Patch Openings dialog box",
+    "nx_class": "NXOpen.Features.PatchOpeningsBuilder",
+    "observed": "Surface › Base › Fill — Identify opening edges on a target and choose the output.",
+    "gap": "Compare mesh, quilt, N-sided, edge removal and notch-specific patch choices."
+  },
+  {
+    "id": "ribbon_surface",
+    "source": "NX 2406 · Ribbon Builder options",
+    "nx_class": "NXOpen.Features.RibbonBuilder",
+    "observed": "Surface › Base › Fill — Select a guide, reference axis and width.",
+    "gap": "Check angle, offset-view inference and independent direction reversals."
+  },
+  {
+    "id": "rapid_surface",
+    "source": "NX 2406 · Rapid Surfacing options",
+    "nx_class": "NXOpen.Features.RapidSurfaceBuilder",
+    "observed": "Surface › Base › Fit — Choose sampled geometry and inspect fit diagnostics in the faceted task.",
+    "gap": "The NX workflow draws network curves on a facet body. Verify comparable interactive tools before claiming parity."
+  },
+  {
+    "id": "fit_surface",
+    "source": "NX 2406 · Fit Surface dialog box",
+    "nx_class": "NXOpen.Features.FitSurfaceBuilder",
+    "observed": "Surface › Base › Fit — Enter a point grid, pole counts, frame and tolerance.",
+    "gap": "Compare analytical targets such as plane, cylinder, sphere and cone, including deviation feedback."
+  },
+  {
+    "id": "variable_offset_surface",
+    "source": "NX 2406 · Variable Offset dialog box",
+    "nx_class": "NXOpen.Features.VariableOffsetBuilder",
+    "observed": "Surface › Base › Offset — Set start, middle and end distances along the selected parameter direction.",
+    "gap": "Compare independently editable corner offsets and keeping the original parameterization."
+  },
+  {
+    "id": "variable_offset_face",
+    "source": "NX 2406 · Variable Offset Face dialog box",
+    "nx_class": "NXOpen.Features.VarOffsetFaceBuilder",
+    "observed": "Surface › Base › Offset — Pick a face and vary offset along U or V with a middle distance.",
+    "gap": "Verify panel and pad modes, boundary regions and transitions to adjacent faces."
+  },
+  {
+    "id": "extend_surface",
+    "source": "NX 2406 · Extension Surface dialog box",
+    "nx_class": "NXOpen.Features.ExtensionBuilder",
+    "observed": "Surface › Base › Flange — Pick edges, an extension mode, a distance and output behavior.",
+    "gap": "Check corner picks, percentage extension and the effect on surface parameterization."
+  },
+  {
+    "id": "surface_flange",
+    "source": "NX 2406 · Silhouette Flange options",
+    "nx_class": "NXOpen.Features.SilhouetteFlangeBuilder",
+    "observed": "Surface › Base › Flange — Choose the target edges and enter a distance and angle.",
+    "gap": "Silhouette Flange offers gap and law controls. A constant flange is a limited comparison."
+  },
+  {
+    "id": "mid_surface",
+    "source": "NX 2406 · Midsurface",
+    "nx_class": "NXOpen.Features.MidSurfaceBuilder",
+    "observed": "Surface › Base › Midsurface — Select two faces or supports, set ratio, reverse orientation or specify thickness.",
+    "gap": "Compare automatic pairing, search distance and stitched output on mixed wall thicknesses."
+  },
+  {
+    "id": "bisector_surface",
+    "source": "NX 2406 · Midsurface",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Base › Midsurface — Choose two supports and reverse the bisector when needed.",
+    "gap": "The installed ribbon registers a bisector. The linked midsurface topic only supplies related context."
+  },
+  {
+    "id": "combine_sheets",
+    "source": "NX 2406 · Combine dialog box",
+    "nx_class": "NXOpen.Features.CombineSheetsBuilder",
+    "observed": "Surface › Combine — Select sheets and regions, choose the operation, merge behavior and tolerance.",
+    "gap": "Compare connected-only filtering, volume discovery and interactive region highlighting."
+  },
+  {
+    "id": "trim_sheet",
+    "source": "NX 2406 · Trim Sheet dialog box",
+    "nx_class": "NXOpen.Features.TrimSheetBuilder",
+    "observed": "Surface › Combine — Choose a target and trimming tools. Set projection, retained regions and a witness point.",
+    "gap": "Verify projection on both sides and use of target edges as boundary tools."
+  },
+  {
+    "id": "extend_sheet",
+    "source": "NX 2406 · Extend Sheet dialog box",
+    "nx_class": "NXOpen.Features.ExtendSheetBuilder",
+    "observed": "Surface › Combine — Pick edges and enter a distance or limiting plane with offset. Review merging and output.",
+    "gap": "Check extension shape, side-edge treatment and nonplanar limits."
+  },
+  {
+    "id": "trim_extend",
+    "source": "NX 2406 · Trim and Extend options",
+    "nx_class": "NXOpen.Features.TrimAndExtendBuilder",
+    "observed": "Surface › Combine — Select target geometry and a tool, then choose trim or extension limits and combination.",
+    "gap": "Compare make-corner behavior and independent preview arrows on target and tool."
+  },
+  {
+    "id": "sew",
+    "source": "NX 2406 · Sew dialog box",
+    "nx_class": "NXOpen.Features.SewBuilder",
+    "observed": "Surface › Combine — Choose sheets and tolerance, inspect gap repair and choose sheet or solid output.",
+    "gap": "Verify common-face search, tangency checks and independent retention of target and tool."
+  },
+  {
+    "id": "snip_surface",
+    "source": "NX 2406 · Snip Surface options",
+    "nx_class": "NXOpen.Features.SnipSurfaceBuilder",
+    "observed": "Surface › Combine › Trim — Select the surface and cutting guide, then choose which side to keep.",
+    "gap": "Compare surface, plane and isoparametric tools plus two-sided projection."
+  },
+  {
+    "id": "untrim",
+    "source": "NX 2406 · Untrim dialog box",
+    "nx_class": "NXOpen.Features.UntrimBuilder",
+    "observed": "Surface › Combine › Trim — Select the target and inspect its recovered support.",
+    "gap": "Compare per-face selection, associativity and original visibility."
+  },
+  {
+    "id": "delete_edge",
+    "source": "NX 2406 · Delete Edge",
+    "nx_class": "NXOpen.Features.DeleteEdgeBuilder",
+    "observed": "Surface › Combine › Trim — The panel exposes a target selector.",
+    "gap": "Verify individual edge picking and simplification feedback on a sheet with several boundaries."
+  },
+  {
+    "id": "unsew",
+    "source": "NX 2406 · Unsew dialog box",
+    "nx_class": "NXOpen.Features.UnsewBuilder",
+    "observed": "Surface › Combine › Combine — Select a target to separate its sheet geometry.",
+    "gap": "Check selected-face versus selected-edge tools, original retention and connected-face grouping."
+  },
+  {
+    "id": "quilt",
+    "source": "NX 2406 · Quilt dialog box options",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Combine › Combine — Choose sheets, a gap policy and tolerance.",
+    "gap": "The NX reference includes driver and projection choices. Compare mesh-driven and self-refit behavior."
+  },
+  {
+    "id": "interactive_form",
+    "source": "NX 2406 · I-Form dialog box",
+    "nx_class": "NXOpen.Features.IFormBuilder",
+    "observed": "Surface › Edit — Choose a target and set the direction, center, influence radii and height.",
+    "gap": "Compare face-finder input, curve shaping and control handles with NX I-Form."
+  },
+  {
+    "id": "match_edge",
+    "source": "NX 2406 · Match Edge dialog box",
+    "nx_class": "NXOpen.Features.MatchEdgeBuilder",
+    "observed": "Surface › Edit — Select boundaries, set continuity and influence, then limit movement or extension.",
+    "gap": "Compare pole management and independent edge-range editing on curved supports."
+  },
+  {
+    "id": "edge_symmetry",
+    "source": "NX 2406 · Edge Symmetry dialog box",
+    "nx_class": "NXOpen.Features.EdgeSymmetryBuilder",
+    "observed": "Surface › Edit — Choose a target and plane, then set alignment and tolerance.",
+    "gap": "Check offset, degree, patches and endpoint locks on a single picked edge."
+  },
+  {
+    "id": "overcrown",
+    "source": "NX 2406 · Overcrown selected faces to a point",
+    "nx_class": "NXOpen.Features.OvercrownBuilder",
+    "observed": "Surface › Edit › Shape — Set a target, direction, height and continuity.",
+    "gap": "Compare a boundary section and control surface with the current height-driven shape."
+  },
+  {
+    "id": "global_deform",
+    "source": "NX 2406 · Global Deformation dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Edit › Shape — Adjust direction, displacement, fixed side and easing on a target.",
+    "gap": "NX also uses formability results and point data. Verify deformation transfer independently."
+  },
+  {
+    "id": "flatten_form",
+    "source": "NX 2406 · Flattening and Forming dialog box",
+    "nx_class": "NXOpen.Features.FlatteningAndFormingBuilderEx",
+    "observed": "Surface › Edit › Shape — Set form action, curvature radius, direction and original retention.",
+    "gap": "Compare fixed elements, cuts, reuse and a distortion map on non-developable sheets."
+  },
+  {
+    "id": "heal_surface",
+    "source": "NX 2406 · Heal Surface dialog box",
+    "nx_class": "NXOpen.Features.HealSurfaceBuilder",
+    "observed": "Surface › Edit › Shape — Select a sheet, apply a tolerance and inspect the repaired result.",
+    "gap": "Check explicit gash versus internal-edge treatment and locked faces."
+  },
+  {
+    "id": "reverse_surface",
+    "source": "NX 2406 · Reverse Normal",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Edit › Direction — Choose the target and reverse its normal.",
+    "gap": "Compare direction markers on multi-face sheets before and after reversal."
+  },
+  {
+    "id": "change_uv",
+    "source": "NX 2406 · Edit U/V Direction dialog box",
+    "nx_class": "NXOpen.SurfaceUVDirectionBuilder",
+    "observed": "Surface › Edit › Direction — Select a target and choose which parameter to reverse or exchange.",
+    "gap": "Verify on-screen U and V markers and downstream trim preservation."
+  },
+  {
+    "id": "enlarge_surface",
+    "source": "NX 2406 · Enlarge options",
+    "nx_class": "NXOpen.Features.EnlargeBuilder",
+    "observed": "Surface › Edit › Boundary — Set start and end extensions independently in U and V.",
+    "gap": "Check coordinated resizing, reset and direction feedback on a trimmed face."
+  },
+  {
+    "id": "untrim_extend",
+    "source": "NX 2406 · Untrim dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Edit › Boundary — Recover the underlying surface and extend its four parameter limits.",
+    "gap": "Untrim is a related article. Verify the combined command and its extension order independently."
+  },
+  {
+    "id": "edit_boundary",
+    "source": "NX 2406 · Replace Edge dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Edit › Boundary — Choose a boundary side or edges and set the affected fraction.",
+    "gap": "Replace Edge is related. Check curve projection, edit-copy and face-selection behavior."
+  },
+  {
+    "id": "change_edge",
+    "source": "NX 2406 · Change Edge",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Edit › Boundary — Choose boundary edges and a guide. Set direction and continuity.",
+    "gap": "Compare trim validity and endpoint behavior on a multi-edge boundary."
+  },
+  {
+    "id": "split_patches",
+    "source": "NX 2406 · Snip into Patches dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Edit › Boundary — Choose U or V and a parameter to split the surface.",
+    "gap": "NX exposes patch removal and original visibility. Check whether the same patch decomposition is available."
+  },
+  {
+    "id": "regularize_poles",
+    "source": "NX 2406 · Smooth Poles options",
+    "nx_class": "NXOpen.Features.PoleSmoothingBuilder",
+    "observed": "Surface › Edit › Smooth — Adjust regularization strength and allowed deviation.",
+    "gap": "Compare selected-pole-only smoothing, boundary constraints and a movement vector."
+  },
+  {
+    "id": "refit_face",
+    "source": "NX 2406 · Refit Face dialog box",
+    "nx_class": "NXOpen.Features.RefitFaceBuilder",
+    "observed": "Surface › Edit › Smooth — Fit the target using U and V pole counts and tolerance.",
+    "gap": "Check fit-to-target, constrained edges and independent result copies."
+  },
+  {
+    "id": "change_degree",
+    "source": "NX 2406 · Change Degree",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Edit › Smooth — Set U and V degrees and a geometric tolerance.",
+    "gap": "Check degree reduction, visual error feedback and continuity at neighboring faces."
+  },
+  {
+    "id": "change_stiffness",
+    "source": "NX 2406 · Change Stiffness",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Edit › Smooth — Choose a pole index and adjust its stiffness.",
+    "gap": "Verify how neighboring poles respond and whether a boundary can be locked."
+  },
+  {
+    "id": "subdivision_shape",
+    "source": "NX 2406 · Create Cage dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Realize Shape — The faceted task exposes a cage result with face and volume diagnostics.",
+    "gap": "NX Realize Shape is a larger environment. Compare cage subdivision, extrusion, joining and deformation separately."
+  },
+  {
+    "id": "revolve",
+    "source": "NX 2406 · Revolve dialog box",
+    "nx_class": "NXOpen.Features.RevolveBuilder",
+    "observed": "Surface › Base — Choose a section or region and axis, then edit angles, limits and solid or sheet output.",
+    "gap": "Check axis inference and region updates after changing the active section."
+  },
+  {
+    "id": "sheet_faces",
+    "source": "NX 2406 · Extract Geometry dialog box",
+    "nx_class": "NXOpen.Features.ExtractFaceBuilder",
+    "observed": "Surface › Combine › Combine — Select target faces using the current face rule to produce a sheet.",
+    "gap": "Compare source layer, parent display, body extraction and cross-part associativity."
+  },
+  {
+    "id": "reverse_engineering",
+    "source": "NX 2406 · Reverse engineering",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Surface › Base › Fit — Choose sample geometry and inspect fitted normals, radii and point-distance diagnostics.",
+    "gap": "Reverse Engineering in NX spans multiple commands. Avoid equating one fitting panel with the whole workflow."
+  },
+  {
+    "id": "surface_pole",
+    "source": "NX 2406 · X-Form dialog box",
+    "nx_class": "NXOpen.Features.StudioXformBuilderEx",
+    "observed": "Surface › Edit — Select a surface pole by row and column and change its XYZ displacement.",
+    "gap": "X-Form includes a broader graphical control net. Verify multi-pole selection and proportional motion."
+  },
+  {
+    "id": "trim",
+    "source": "NX 2406 · Trim Body dialog box",
+    "nx_class": "NXOpen.Features.TrimBody2Builder",
+    "observed": "Surface › Combine › Trim — Select the target and tool and choose the retained side. Preview the retained volume.",
+    "gap": "Compare inline plane construction, inferred limits and curved tool selection."
+  }
+]

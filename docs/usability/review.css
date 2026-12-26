@@ -19,4 +19,8 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3vw,43px);font-weight:650;letter-spa
 .views button:hover{border-color:#167266}
 .reviewready,.tested,.measured{background:#d8f1ea;color:#075749}.partial,.review,.limited{background:#fff1d8;color:#825400}
 figure[hidden]{display:none}
+@media screen and (min-width:936px){.rail{max-height:calc(100vh - 48px);overflow-y:auto;scrollbar-width:thin;padding-right:6px}nav a{padding:7px 8px}}
+@media screen and (min-width:701px) and (max-width:935px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media screen and (max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;padding:4px 0 10px}nav a{white-space:nowrap}nav a[aria-current]{background:#d7f2e9}}
+@media screen{body:is([data-key="U5"],[data-key="U6"],[data-key="U7"],[data-key="U8"]) figure img{width:auto;max-width:100%;margin:auto}}
 @media print{.quick,.views,.views:not([hidden]){display:none}figure[hidden]{display:block!important}}

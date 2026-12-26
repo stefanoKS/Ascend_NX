@@ -1,0 +1,14 @@
+{
+  "source_sha256": "97a0480ea405ce78f871eb5a251829bc0cf23c8cfd133ca1efaa4cecc70e84a8",
+  "inputs": 1009,
+  "command": ".\\run.cmd test",
+  "started_utc": "2026-12-26T05:56:23.7463262Z",
+  "finished_utc": "2026-12-26T06:21:27.0695776Z",
+  "seconds": 1497.271,
+  "status": "OK",
+  "run": 2038,
+  "source_modules": 309,
+  "log_sha256": "76bb3dae6aa10fdc74633ea511adfc9bebecb96369d095aa0e740cceebf55db9",
+  "scope": "Unique passed cases in discovery order. Compared with an independent discovery of the same source. No skips or repeated cases.",
+  "same_names_as": "I0-tests.json"
+}

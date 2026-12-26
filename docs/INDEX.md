@@ -1,21 +1,28 @@
 # Ascend NX documentation
 
-**26 December 2026 · Installation, usability and command review**
+**26 December 2026 · Project paused for the holiday**
 
-Open [the offline design review](usability/index.html) in a browser. The owner resumed part and assembly work after the holiday handover. Check [which copy to use](../STATUS.md#which-copy-to-use) before comparing results with the older Windows ZIP.
+Start with the [one-page overview](usability/HANDOVER.html), [technical handover](../HANDOVER.md), [current status](../STATUS.md) and [offline HTML review](usability/index.html). The original reports, test lists and 23 December inventory refer to their own snapshots. Review the [build comparison](../STATUS.md#which-copy-to-use) before drawing conclusions from them.
 
 | I want to | Start here | Supporting material |
 | --- | --- | --- |
+| Review the current command list | [Search 639 entries](usability/COMMAND-REVIEW.html) · [U8](usability/U8.html) | [476 command routes and selection choices](usability/evidence/U8-actions.json) · [190 part panels](usability/evidence/U8-base.json) |
+| Pick objects or change view | [U5 navigators](usability/U5.html) · [Mouse and view comparison](usability/NX-CLICK-AUDIT.md) | [History and suppression](usability/NAVIGATOR-INTERACTION.md) · [Display controls](usability/evidence/U8-display-options.json) |
+| Edit sketches | [U6](usability/U6.html) · [Reentry, arcs and constraints](usability/SKETCH-INTERACTION.md) | [Dimension entry](guides/SKETCH.md) · [Sketch options](usability/evidence/U6-sketch-options.json) |
+| Select curves or position a datum | [U7](usability/U7.html) · [Path and station guide](usability/CURVE-INTERACTION.md) | [Datum methods](usability/evidence/U8-methods-options.json) · [Surface comparison](usability/NX-SURFACE-AUDIT.md) |
+| Check assembly positioning | [Assembly options](usability/ASSEMBLY-OPTIONS.md) · [Cylindrical Joint](usability/CYLINDRICAL-JOINT.md) | [Constraints](guides/MATE-OPTIONS.md) · [Occurrence selection](usability/NAVIGATOR-INTERACTION.md) |
+| Review detailed command gaps | [Modeling](usability/NX-MODELING-AUDIT.md) · [Editing](usability/NX-EDIT-AUDIT.md) | [Analysis](usability/NX-ANALYSIS-AUDIT.md) · [Tools](usability/NX-TOOLS-AUDIT.md) |
+| Verify a current case | [U8 tests](usability/U8-CHECKS.html) · [Case list](usability/evidence/U8-tests.json) | [U8 source and verdict](usability/evidence/U8.json) · [Guide runs](usability/evidence/U8-walkthrough.json) · [Installation](usability/evidence/U8-install.json) |
 | Find or change code | [Source map](../src/README.md) · [Application entry](../src/ui/main.py) | [Tests](../tests/README.md) · [Verification tools](../verification/README.md) |
 | Run a sample model | [Examples and launchers](../examples/README.md) | [Integrated workflow](guides/INTEGRATED.md) · [Robot assembly](guides/UR10E.md) |
 | Set up a Windows PC | [Get Install.bat](https://github.com/stefanoKS/Ascend_NX/blob/main/bat/Install.bat) · [First steps](../bat/GettingStarted.html) | [Install, repair and work offline](../bat/README.md) · [Installation review](usability/I0.html) |
 | Compare command windows and selection | [Windows](usability/U1.html) · [Picking rules](usability/U2.html) | [Original baseline](usability/U0.html) · [Siemens and NXOpen references](usability/NX-REFERENCE.md) |
 | Find a tool or show a hidden command | [Ribbon and view controls](usability/U3.html) | [Icon gallery](usability/U3.html#tools) · [Ribbon locations](RIBBON.md) |
-| Try a complete modeling session | [Guide workflow](usability/U4.html) | [Measurements](usability/evidence/U4-walkthrough.json) · [Test summary](usability/evidence/U4.json) |
-| Check an individual test | [Search verified test cases](usability/CHECKS.html) | [Case inventory](usability/evidence/U4-tests.json) · [Offline launches](usability/evidence/U4-offline.json) |
-| Review base features | [Part review](usability/B0.html) · [Search commands](usability/BASE-COMMANDS.html) | [Five surface commands](usability/BASE-COMMANDS.html#five) · [Option checks](usability/OPTIONS.html) |
+| Review the earlier U4 session | [Guide workflow](usability/U4.html) | [Measurements](usability/evidence/U4-walkthrough.json) · [Test summary](usability/evidence/U4.json) |
+| Review U4 tests | [Search verified test cases](usability/CHECKS.html) | [Case inventory](usability/evidence/U4-tests.json) · [Offline launches](usability/evidence/U4-offline.json) |
+| Review the earlier B0 trial | [Part review](usability/B0.html) · [Search commands](usability/BASE-COMMANDS.html) | [Five surface commands](usability/BASE-COMMANDS.html#five) · [Option checks](usability/OPTIONS.html) |
 | Position a tool by its tip | [UR10e review](usability/B1.html) | [Prepare the assembly and solve](guides/UR10E.md) · [NX return](usability/evidence/B1-nx.json) |
-| Pick up the project | [Handover](../HANDOVER.md) | [File comparison and checksums](HANDOVER-FILES.md) · [Printable handover](reports/GPT_NX-holiday-handover-2026-12-23.pdf) |
+| Pick up the project | [Handover](../HANDOVER.md) | [23 December source comparison](HANDOVER-FILES.md) · [Archived 23 December handover](reports/GPT_NX-holiday-handover-2026-12-23.pdf) |
 | Understand the software | [Technology and libraries](TECHNOLOGY.md) | [Architecture decisions](ARCHITECTURE.md) · [Windows runtime and notices](../runtime/README.md) |
 | Use an example | [Start the application](../README.md) | [Operating guide](guides/INTEGRATED.md) · [Mouse controls](guides/NAVIGATION.md) |
 | Review progress | [Status](../STATUS.md) | [Validation](VALIDATION.md) · [Filterable workbook](reports/GPT_NX-feature-evidence-2026-12-23.xlsx) |
@@ -56,5 +63,5 @@ The earlier offline ZIP has no STEP Guide or Indexed Plates launchers. The [offl
 
 - [Product requirements](REQUIREMENTS.md) and the [acceptance plan](ACCEPTANCE.md) describe the target. A guide explains a supported path. A passing example covers the conditions it tested.
 - [NX source scope](NX-SOURCES.md) explains the 329 matches from four tabs. [References](REFERENCES.md) records the comparison environment and source material. The scope is mechanical design. Drafting remains last.
-- [FEATURES.md](FEATURES.md) participates in the program fingerprint. [COVERAGE.md](COVERAGE.md) and [ACTIONS.md](ACTIONS.md) belong to the completed run. These three files and the raw evidence are preserved. [Validation](VALIDATION.md) records later evidence separately.
-- The [original plan PDF](reports/CAD-project-plan.pdf) and [planning workbook](reports/CAD-feature-register.xlsx) remain available for historical comparisons. Use the handover and evidence workbook above for the holiday snapshot.
+- [FEATURES.md](FEATURES.md) participates in the program fingerprint. [COVERAGE.md](COVERAGE.md) and [ACTIONS.md](ACTIONS.md) belong to the earlier discovery run. These three files and the raw evidence are preserved. [Validation](VALIDATION.md) records later evidence separately.
+- The [original plan PDF](reports/CAD-project-plan.pdf) and [planning workbook](reports/CAD-feature-register.xlsx) remain available for historical comparisons. The dated handover PDF and evidence workbook refer to 23 December. The [26 December handover](../HANDOVER.md) and [U8](usability/U8.html) describe the current pause.

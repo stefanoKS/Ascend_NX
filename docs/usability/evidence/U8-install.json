@@ -1,0 +1,145 @@
+{
+  "gate": "U8",
+  "source_sha256": "333f9100be3d7aa359e7447bcee27b0131640601dea9d993a23cfb4c7cd7bd79",
+  "code_commit": "ad38c555b14a24ed6148868280de6ac591a6c2e5",
+  "bootstrap_commit": "cfc386b7716cd19b54ffe919faf4d8e2cb15839f",
+  "installer_sha256": "1b8d1ad2802a13995765c7df4e4edaf0c42e213cec0ec91c68f562112e80bfb4",
+  "installer_bytes": 5276,
+  "application_manifest_sha256": "aefad7c7a85deb58ebed8a16f0ce0b54ad3958c9898303f48d556bd18433b04b",
+  "runtime": "FreeCAD 26.3.0 Windows x64",
+  "runtime_sha256": "097f7bb05e43770583599ed9f079ae3a70649be23a776fa7c426cb33c3413a5a",
+  "runtime_bytes": 361281290,
+  "setup": {
+    "command": "powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File .\\verification\\check_installer.ps1 -Full",
+    "started_utc": "2026-12-26T08:42:26+00:00",
+    "finished_utc": "2026-12-26T08:44:27+00:00",
+    "log_sha256": "262e5bc29968e3adac76fd9985974de3d55fccf1ac3c53af2c5692da6bf3737d",
+    "exit": 0,
+    "assertions": 23,
+    "passed": [
+      "cancel before any files are written",
+      "Another shortcut",
+      "unrelated link unchanged",
+      "empty folder",
+      "unrelated destination preserved",
+      "No download was attempted",
+      "failed its checksum",
+      "bad archive leaves no launcher, extraction or partial file",
+      "onboarding opens with offline and shortcut choices",
+      "invalid path shows a recoverable message",
+      "back restores the choices",
+      "background failure reaches the welcome window",
+      "offline install in a fresh folder",
+      "console-free target, arguments, working folder and icon",
+      "Windows shortcut opens Model",
+      "Windows shortcut opens Guide",
+      "Windows shortcut opens Training arm",
+      "Windows shortcut opens STEP",
+      "launch checks isolate settings",
+      "repeat install reuses build and keeps profile",
+      "repair restores the installed icon without temporary files",
+      "only the installation-folder launcher remains when desktop creation is off",
+      "Windows shortcut opens Folder shortcut"
+    ]
+  },
+  "windows_launchers": [
+    {
+      "path": "Ascend NX.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 3.216,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open example.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 3.461,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open Four Bar.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 5.681,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open Guide.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 5.067,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open Index Set.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 5.065,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open Linear Stage.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 5.398,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open STEP Guide.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 4.869,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open UR10e.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 4.593,
+      "platform": "windows",
+      "workspace_ready": true
+    }
+  ],
+  "startup": "Each source launcher opened from a different working directory with --smoke-test. Hidden Windows platform. The private UR10e project was absent, so the arm is the analytic training example.",
+  "installed": {
+    "command": "bat\\Install.bat -Offline -Quiet -Destination <new test folder> -DesktopDirectory <temporary desktop>",
+    "exit": 0,
+    "staged_build": "5b7b5ab30ef2caa7",
+    "verified_files": 599,
+    "modules_loaded": 337,
+    "walkthrough": "U8-installed-walkthrough.json",
+    "trials": 5,
+    "median_total_ms": 10359.295
+  },
+  "limits": [
+    "Same Windows 11 development machine. T14 and physical operator testing are open.",
+    "The bootstrap checksum was verified against a Git archive of the application commit. These checks used the local pinned runtime and a clean temporary destination.",
+    "The first-use GitHub download uses an immutable application revision. The repository's engineering handover and comparisons are outside the installed program."
+  ],
+  "all_module_import": {
+    "source_sha256": "333f9100be3d7aa359e7447bcee27b0131640601dea9d993a23cfb4c7cd7bd79",
+    "staged_build": "5b7b5ab30ef2caa7",
+    "packages": 29,
+    "installed_sources": 591,
+    "assets": 8,
+    "runtime": {
+      "system": "Windows 11",
+      "python": "3.13.18",
+      "freecad": [
+        "26",
+        "3",
+        "0",
+        "20261203 (Git shallow)"
+      ],
+      "occt": "8.0.2",
+      "qt": "6.11.3",
+      "pyside6": "6.11.3",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "vtk": "9.7.0"
+    },
+    "summary": "A separate isolated process imported every installed application module and checked its source path. The installation manifest matched before and after. The checkout was not on the import path.",
+    "log_sha256": "3d03bef65decf4b71c1c35c9fbece5b3d7af575ba052d726eadd4eb16e9e5792",
+    "exit": 0
+  }
+}

@@ -2,6 +2,40 @@
 
 ## 26 December 2026 · Ascend NX
 
+### U8 · Holiday close
+
+**Status on 26 December.** Implementation is paused. The [handover](../HANDOVER.md) records the restart conditions. Engineering checks and the original M0 decision remain distinct from operator acceptance. No fresh Siemens NX interaction or translation session ran for U5–U8.
+
+The [test inputs](../verification/snapshot.py) include 1,066 files in the final snapshot. The normalized SHA-256 is `333f9100be3d7aa359e7447bcee27b0131640601dea9d993a23cfb4c7cd7bd79`. The application tree is Git `ad38c555b14a24ed6148868280de6ac591a6c2e5`. Git `cfc386b7716cd19b54ffe919faf4d8e2cb15839f` adds the download pin. Later documentation changes do not change that verification digest. The source digest, the application archive manifest, the private ZIP checksum and individual evidence hashes identify different things.
+
+| Check on the integrated source | Result | Limit |
+| --- | --- | --- |
+| [Regression record](usability/evidence/U8.json) · [case search](usability/U8-CHECKS.html) | 2,192 passed in 1,741.138 seconds across 329 test modules. Zero skips or errors. All names matched independent discovery in order. | Names overlap by feature. The suite cannot certify every setting or all of NX. |
+| [Interaction check](usability/evidence/U8-actions.json) | All 476 command IDs found through Finder. 641 Menu and File entries map to 472 IDs. Six captured menu contexts and 22 toolbar routes. 120 open and cancel cases include 97 reference methods, 20 constraint choices and three Boolean operations. | Toolbar dispatch was intercepted. An enabled action indicates the state of the fixture. It does not prove geometry. |
+| [Part trial](usability/evidence/U8-base.json) | 463 ribbon IDs and 190 part editors. The initial fixture enabled 83 commits with undo. 189 saved features reopened with equivalent edit previews and clean cancellation. One independent copy survived save and reopen. | The numbers overlap. This trial compares previews without changing a parameter. Refer to each linked case for parameter and solver tests. Studio Spline now waits for picks, explaining the one fewer initial creation than B0. |
+| [Continuous W0–W6](usability/evidence/U8-walkthrough.json) | One warm-up and five uninterrupted trials on a frozen copy. Median 10.612 s. W5 covers save, reopen and internal STEP transfer. W6 includes a rejected offset, repair, edits, undo and reopen. | Automated timing under concurrent test load. Human interaction speed, independent translation and real monitor behavior remain separate. |
+| [Five surface rechecks](usability/evidence/U8-surface.json) | Rebuilt Swept, Through Curves, Through Curve Mesh, Law Extension and Thicken. All five fixtures passed. AP242 measurements match B0. Rereading the archived independent AP214 return reproduced B0’s measurements and file hash. | A new export has different bytes. The AP214 input was retained from [B0](usability/evidence/B0-nx.json). No new NX conversion. |
+| [Installed Guide](usability/evidence/U8-installed-walkthrough.json) | Five more W0–W6 trials after warm-up, with a median of 10.359 s. All 599 staged files matched the frozen build. All 337 application modules used by this workflow came from the installed program. A separate process successfully imported all 591 installed modules across 29 packages. | The isolated verification harness and fixtures came from the same frozen source. Timing under concurrent load is descriptive only. |
+| [Display scaling](usability/evidence/U8.json) | 238 cases across 31 modules passed at 150% in 256.859 s and at 200% in 276.645 s. The simulated 2560 × 1440 and 3840 × 2160 screens reported 1707 × 960 and 1920 × 1080 logical pixels. | These tests repeat a subset of discovery. See the [repeat instructions](../verification/README.md#repeat-the-display-checks). No physical monitor assessment. |
+| [Windows appearance](usability/evidence/U8-windows.json) | The native Qt Windows platform at 100% preserved zoom, preview, typed name and undo depth through four switches at each of three window sizes. New accepted Japanese text in every state. | Hidden windows with the desktop style. The [U5 captures](usability/U5.html) show remaining English technical labels. |
+| [Installation](usability/evidence/U8-install.json) | All eight Windows launchers opened. The offline PowerShell check passed 23 assertions. It covered first use, cancellation, refusal of a bad archive, repair, protected settings, Windows shortcuts, an example training arm and STEP startup. | Temporary profile and desktop on the same PC. T14 stays open. |
+
+The [local package and post-publication receipt](../HANDOVER.md#local-offline-handover) use separate checksums. Keep those files out of the Git repository. The packaged application and first-use download are different delivery methods.
+
+The [U8 command comparison](usability/COMMAND-REVIEW.html) combines 650 observations about 639 unique entries, using 500 distinct Siemens pages. A command with two records can reflect two contexts. Reference coverage differs from case coverage. The [click notes](usability/NX-CLICK-AUDIT.md) distinguish product help, public NXOpen interfaces and checks in Ascend. The review captures use synthetic fixtures from this cycle. They illustrate behavior and are not a live NX comparison.
+
+### What changed after failed checks
+
+The first 2,190-case candidate recorded 18 failures and two errors. QuickPick controls had displaced geometry actions. Moving the title and filters outside the action list restored the candidate order. A separate 2,191-case run still caught a tangent-hover failure and the menu artwork check. An 810-pixel window could place the panel and dimension labels across the target. The placement change keeps a central area clear and preserves a user-dragged position. A further check caught snapping to the previous position. The default and drag targets now agree.
+
+Menu creation assumed every host exposed the main window’s tabs. The artwork test expected the same icon on every relation. A host without tabs now uses the light appearance. Both the menu and Finder use the relation artwork. The test verifies the appropriate individual icon. All 20 cases from the first candidate ran in a focused 55-case pass in 68.451 seconds. The [U8 record](usability/evidence/U8.json) separates earlier failures and final integrated results. It also distinguishes the intentional dimension-on-Enter behavior from the earlier live-update expectation.
+
+The first 150% and 200% runs each exposed the same problem. Japanese text needed six additional pixels across the tab row, selection bar and status bar. The reduced viewport caused Fit to change zoom during a preview. The bars now reserve room for the taller text in either language. The [regression](../tests/command_windows/test_appearance.py) uses a wide view to exercise the height limit even when the simulated screen defaults to a small square.
+
+### C0 · Source layout
+
+The [C0 record](usability/evidence/C0.json) and [case list](usability/evidence/C0-tests.json) cover the move from 37 tracked top-level folders to seven. All 29 application packages moved under `src`. The UI, modeling and assembly folders had 20, 13 and 13 direct Python files after the move. All 555 application modules imported on the C0 build. The root application and seven example launchers opened. 2,038 tests passed in 1,497.271 seconds. The older [file inventory](HANDOVER-FILES.md) preserves its original paths and hashes.
+
 ### I0 · Windows setup
 
 The [I0 measurements](usability/evidence/I0.json) cover a published installer downloaded into an otherwise empty folder on the development PC. It fetched and checked its source and the official 361,281,290-byte archive. Setup took 73.5 seconds. After the temporary source was removed, copies of the resulting Windows shortcut opened a blank design, Guide, an analytic training arm and a STEP file. The working-copy shortcut also passed. A separate wrong-checksum trial stopped before extracting the application.
@@ -31,7 +65,7 @@ To repeat the checks, run `.\run.cmd test` and the [base commands](usability/BAS
 
 **Holiday checkpoint · 23 December 2026 UTC**
 
-This review uses saved reports, local logs, file metadata and source digests. No CAD process, automated test, benchmark, package build or NX session ran for this documentation update. [Status](../STATUS.md) and the [handover](../HANDOVER.md) distinguish the available copies.
+The 23 December review used saved reports, local logs, file metadata and source digests. No CAD process, automated test, benchmark, package build or NX session ran during that earlier documentation update. [Status](../STATUS.md) and the [handover](../HANDOVER.md) distinguish the available copies.
 
 ## Which result belongs to which copy
 
@@ -97,6 +131,10 @@ Names, colors, representation grouping and surface parameterization may change. 
 
 ## Offline package
 
+The holiday copy is `dist/Ascend_NX-Windows-x64-offline.zip` with its adjacent `.sha256` file. Both remain local. Read the embedded `OFFLINE-MANIFEST.json` for the exact source hash and included files. The manifest covers the packaged source and documentation. The runtime archive has a separate digest. The same-host test cannot close T14.
+
+### Earlier GPT_NX snapshot
+
 The existing `dist/GPT_NX-Windows-x64-offline.zip` is 368,961,631 bytes. Its file SHA-256 is `cf438499a9b2e5ffc2a7094d234429e63c5c28a5cb4c52f526474e6573214f8f`. This digest identifies the ZIP itself. The source and [runtime](../runtime/README.md) digests identify different inputs.
 
 The test used a fresh directory, an isolated process environment and offline setup on the development PC. It launched blank, Guide, Four Bar, Linear Stage and the Guide STEP file, then ran selected tests. The later STEP Guide and Indexed Plates launchers are absent. No separate clean Windows host or network capture was used. T14 remains open.
@@ -116,7 +154,7 @@ The test used a fresh directory, an isolated process environment and offline set
 | T01–T07 and T17 | Recheck the continuous workflow and nested return, direct edits, reference failures, curved geometry, sweeps and sheet cases against the complete [acceptance plan](ACCEPTANCE.md). |
 | T08–T10 | Recheck placement, motion, unique and shared definitions, mirrors, patterns and structure changes. Keep prototype cases isolated pending review. |
 | T11–T13 | Confirm save, failure recovery, STEP warnings and independent returns for the release candidate. |
-| T14–T15 | The [five-run W0–W6 result](usability/evidence/U4-walkthrough.json) is now available. Obtain clean offline Windows installation results and physical operator timings. |
+| T14–T15 | The [U8 W0–W6 trials](usability/evidence/U8-walkthrough.json) cover the automated workflow. Obtain clean offline Windows installation results and physical operator timings. |
 | T16 | Resolve limited cases or document agreed release limits per row, review recovery and record explicit acceptance. |
 
 [Return to the handover](../HANDOVER.md#next-checkpoint) · [Documentation index](INDEX.md)

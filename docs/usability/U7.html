@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>Ascend NX · U7 · Curves and datums design review</title>
+<style>*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;background:#f4f6f8;color:#152c3f;font:15px/1.56 "Segoe UI",system-ui,sans-serif;--ink:#122d42;--weak:#536779;--green:#006d61;--rule:#d4dfe5;--tint:#e3f5ef;--blue:#155997}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#024344}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #e89022;outline-offset:3px}header{background:var(--ink);color:white}.top,.layout,footer{width:min(1400px,100%);margin:auto;padding-inline:clamp(20px,4vw,66px)}.top{min-height:66px;display:flex;gap:18px;align-items:center}.brand{display:flex;gap:11px;align-items:center;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.04em;font-size:18px}.brand:hover{color:white}.project{font-size:14px;border-left:1px solid #507080;color:#ccdde6;padding-left:19px}.top time{margin-left:auto;color:#bbd4de;font-size:13px}.top button{border:1px solid #5d7b8d;background:transparent;color:#fff;border-radius:5px;font-size:13px;padding:6px 13px}.top button:hover{background:#23465f}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:clamp(26px,4vw,66px);padding-block:35px 45px}.rail{align-self:start;position:sticky;top:25px}.kicker,.pill,.tag,.mini,.mon,th{font:600 11px/1.4 "Segoe UI",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em}.kicker{color:var(--green)}.rail>.kicker{margin-bottom:15px;color:var(--weak)}nav{display:grid;gap:4px}nav a{color:var(--ink);border-radius:7px;display:grid;grid-template-columns:36px 1fr;column-gap:10px;align-items:center;padding:12px 8px;text-decoration:none;font-size:14px;font-weight:600;line-height:1.4}nav a:hover{background:#e6edf1}nav a[aria-current]{background:#dcefea;color:#00594e}nav a span{font-size:12px;color:var(--weak);font-weight:400;display:block;margin-top:3px}nav a b{align-self:center;display:grid;place-items:center;font:600 13px Consolas,monospace;height:34px;border:1px solid #c8d6de;background:white;color:var(--weak);border-radius:6px}nav a[aria-current] b{background:var(--green);color:white;border-color:var(--green)}.side{border-top:1px solid var(--rule);padding-top:17px;margin-top:24px;font-size:13px;color:var(--weak)}.side p{margin:6px 0 15px}.side a{display:block;margin:5px 0}.step{display:flex;align-items:center;gap:13px;flex-wrap:wrap}.pill,.tag{color:#42586b;background:#e8edf2;border-radius:4px;display:inline-block;padding:4px 8px;letter-spacing:.055em;white-space:nowrap;font-size:10.8px}.pill{padding:5px 9px}.passed,.verified,.complete{color:#006154;background:#d7f1e7}.running,.checking,.inprogress{color:#16588a;background:#dceefd}.pending,.open,.partial,.review{color:#87500b;background:#fbeed4}.failed,.blocked{background:#ffdfdd;color:#9a261e}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3vw,43px);font-weight:650;letter-spacing:-.042em;line-height:1.16;margin:11px 0 12px;color:#102b40}h2{font-size:21px;font-weight:650;line-height:1.25;letter-spacing:-.025em}h3{font-size:16px;font-weight:650;line-height:1.34}main{min-width:0}.intro{font-size:17px;line-height:1.5;color:var(--weak);max-width:860px}.meta{display:flex;flex-wrap:wrap;gap:7px 16px;font-size:12px;color:#566e7e;margin:15px 0 22px}.meta span+span{border-left:1px solid #b2c5cf;padding-left:15px}.mon{letter-spacing:.015em;font-family:Consolas,monospace;text-transform:none;font-size:12.5px}
+.summary,.sheet,.reviewform,figure{background:white;border:1px solid var(--rule);border-radius:10px;overflow:hidden}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.summary article{padding:20px 22px}.summary article+article{border-left:1px solid var(--rule)}.summary article:last-child{background:#edf8f5}.summary h3{display:flex;align-items:center;gap:8px;margin-bottom:9px}.summary h3 svg{flex:none}.summary p{font-size:14px;color:#344f62;line-height:1.52}.summary article:last-child h3{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:21px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0}.stats div{padding-inline:22px 8px}.stats div+div{border-left:1px solid var(--rule)}.stats strong{font-variant-numeric:tabular-nums;display:block;font-weight:650;font-size:26px;line-height:1.1;letter-spacing:-.04em}.stats span{font-size:13px;color:var(--weak);display:block;margin-top:4px}.section{margin:31px 0 13px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}.section a{font-size:13px}figure{margin:0 0 16px}figure a{display:block;background:#dfebf0;padding:16px}figure img{display:block;width:100%;height:auto;max-height:600px;object-fit:contain}figcaption{padding:13px 18px;color:var(--weak);font-size:13px}.check{display:grid;grid-template-columns:104px 1fr;align-items:start;gap:16px;padding:17px 22px}.tag{justify-self:start;margin-top:1px}.check+.check{border-top:1px solid #e3eaee}.check p{font-size:14px;color:var(--weak);margin-top:4px}.run{font-family:Consolas,monospace;white-space:pre-wrap;word-break:break-word;padding:15px 20px;font-size:12.8px;margin:0;background:#eef3f6;color:#294558}.trial{margin:0;padding:8px 23px;list-style:none;counter-reset:steps}.trial li{position:relative;counter-increment:steps;display:flex;align-items:flex-start;gap:14px;padding:11px 0;font-size:14.5px}.trial li:before{content:counter(steps);font-size:13px;font-weight:650;background:#e1f2ed;border-radius:50%;min-width:24px;text-align:center;color:var(--green);line-height:24px}
+.reviewform{padding:22px;margin-top:24px;border-top:3px solid #007466}.reviewform h2{margin-bottom:12px}.reviewform fieldset{border:0;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:10px}.reviewform fieldset label,.actions button,.linkbtn{padding:7px 13px;border-radius:5px;font-weight:600;font-size:13px;border:1px solid #c4d4dc;color:#214a5c;background:white;cursor:pointer;text-decoration:none}.reviewform fieldset label:has(input:checked){background:var(--tint);border-color:var(--green);color:#005a50}input[type=radio]{accent-color:var(--green);vertical-align:middle;margin:0 5px 2px 0}textarea{display:block;width:100%;resize:vertical;padding:12px 14px;min-height:88px;border:1px solid #b4c6cf;border-radius:5px;color:var(--ink);background:#fafcfd;font-size:14px}.actions,.refs,.prevnext{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.actions{margin:12px 0 8px}.actions .primary{background:#006d61;color:#fff;border-color:#006d61}.actions button:hover,.linkbtn:hover{background:#e3f2f1;color:#065f59}.actions .primary:hover{background:#00594f;color:white}.hint,#message{color:var(--weak);font-size:12.5px}#message{font-weight:600;color:var(--green)}.refs{gap:16px;font-size:13px;margin:15px 0}.prevnext{justify-content:space-between;border-top:1px solid var(--rule);padding-top:20px;margin-top:24px}footer{font-size:12px;color:var(--weak);padding-bottom:26px}.hidden{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(114px,1fr));gap:8px;margin-top:12px}.tool{background:#fff;padding:12px 6px;font-size:12px;text-align:center;border-radius:6px;border:1px solid #d1dde3}.tool svg{display:block;margin:0 auto 6px;width:34px;height:34px}.tool small{display:block;color:var(--weak)}.tool[hidden]{display:none}.filter{width:100%;padding:10px 13px;border:1px solid #bccecf;border-radius:5px}.galleryControls{margin-top:16px}summary{cursor:pointer;font-weight:600;color:var(--green)}.wide{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th,td{padding:12px 15px;vertical-align:top}th{background:#e7eff3}tr+tr{border-top:1px solid #e1e8ed}
+@media(max-width:1120px){.layout{grid-template-columns:186px minmax(0,1fr);gap:23px}.summary article{padding:16px}.summary h3{font-size:15px}.summary h3 svg{display:none}.layout,.top,footer{padding-inline:23px}}
+@media(max-width:935px){.layout{display:block;padding-top:17px}.rail{position:static;margin-bottom:20px}.rail>.kicker,.side{display:none}nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}nav a{display:block;font-size:12.5px;padding:9px 10px}nav a b{width:27px;height:22px;margin-bottom:5px}nav a span{font-size:11px}.meta{margin-bottom:14px}}
+@media(max-width:700px){.top,.layout,footer{padding-inline:14px}.project{display:none}.top{gap:10px;min-height:57px}.brand{font-size:15px}.top time{font-size:11px}.top button{font-size:12px;padding:5px 8px}nav{display:flex;flex-wrap:wrap;gap:6px}nav a{padding:6px 8px;background:#e7edf1;font-size:12px}nav a b{display:inline;margin-right:5px;background:transparent;padding:0;border:none;font-size:11px}nav a[aria-current] b{background:transparent;color:var(--green)}nav a span{display:none}.meta{gap:4px 10px}.meta span+span{padding-left:8px}.intro{font-size:15.5px}.summary{display:block}.summary article+article{border-top:1px solid var(--rule);border-left:0}.summary h3 svg{display:block}.stats div{padding-inline:8px}.stats strong{font-size:19px}.stats span{font-size:11px}.check{display:block;padding:14px 15px}.check h3{margin-top:8px}.section{align-items:center;margin-top:23px}.section h2{font-size:19px}.section a{white-space:nowrap;font-size:12px}figure a{padding:5px}.reviewform{padding:16px}.reviewform fieldset{display:grid;gap:6px}.hint{line-height:1.5}.trial{padding:5px 14px}}
+@media print{@page{margin:14mm}body{background:white;font-size:10pt}header,.rail,.reviewform,.prevnext,footer,.section a,.refs,.galleryControls,details{display:none!important}.layout{display:block;padding:0}h1{font-size:24pt}.summary{display:grid}.summary article{padding:11px}.summary p,.trial li,.check p{font-size:9pt}.check{display:grid;padding:10px 12px}.check,.summary,figure,.trial,.stats{break-inside:avoid}.section{break-after:avoid;margin-top:15px}.sheet{overflow:visible}figure img{max-height:84mm}.step,.tag,.pill{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:inherit}}
+
+.galleryControls summary{cursor:pointer;font-size:18px;font-weight:650;color:#065978}.galleryControls p{margin:10px 0}.iconActions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.iconActions select,.iconActions input{max-width:100%;padding:9px 11px;border:1px solid #9cadbc;border-radius:4px;font:inherit;background:#fff;color:inherit}.iconActions input{flex:1;min-width:min(180px,100%)}.tool small{margin-top:4px;overflow-wrap:anywhere}.tool b{overflow-wrap:anywhere}
+.quick,.views:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.quick{margin-top:18px}.quick .linkbtn{margin:0;text-decoration:none}
+.quick .linkbtn:first-child{background:#096458;border-color:#096458;color:white}
+.quick .linkbtn:hover,.quick .linkbtn:focus-visible{text-decoration:underline}
+.views{margin-bottom:12px}.views button{font-size:13px;padding:7px 12px;color:#26485b;border:1px solid var(--rule);background:white;border-radius:6px;font-weight:600}
+.views button[aria-pressed=true]{background:#123f50;color:white;border-color:#123f50}
+.views button:hover{border-color:#167266}
+.reviewready,.tested,.measured{background:#d8f1ea;color:#075749}.partial,.review,.limited{background:#fff1d8;color:#825400}
+figure[hidden]{display:none}
+@media screen and (min-width:936px){.rail{max-height:calc(100vh - 48px);overflow-y:auto;scrollbar-width:thin;padding-right:6px}nav a{padding:7px 8px}}
+@media screen and (min-width:701px) and (max-width:935px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media screen and (max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;padding:4px 0 10px}nav a{white-space:nowrap}nav a[aria-current]{background:#d7f2e9}}
+@media screen{body:is([data-key="U5"],[data-key="U6"],[data-key="U7"],[data-key="U8"]) figure img{width:auto;max-width:100%;margin:auto}}
+@media print{.quick,.views,.views:not([hidden]){display:none}figure[hidden]{display:block!important}}
+</style></head>
+<body data-key="U7" data-rev="333f9100be3d">
+<header><div class="top">
+<a class="brand" href="index.html" aria-label="Ascend NX current review"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>Ascend NX</title>
+  <path fill="#074F91" d="M16 4 30 11.5V23.5L16 31 2 23.5V11.5Z"/>
+  <path fill="#1089CD" d="M2 11.5 16 19V31L2 23.5Z"/>
+  <path fill="#24DECF" d="M16 4 30 11.5 16 19 2 11.5Z"/>
+  <path fill="#00BEB8" d="M16 4 30 11.5 16 19Z"/>
+  <path fill="#043960" d="M16 6.6 25.2 11.5 16 16.4 6.8 11.5Z"/>
+  <path fill="#092F54" d="M16 6.6 25.2 11.5 16 16.4Z"/>
+  <path fill="#114F8F" d="M2 17 16 24.5V31L2 23.5Z"/>
+  <path fill="#083E72" d="M16 24.5 30 17V23.5L16 31Z"/>
+  <path fill="#EAFBFF" d="M2 15.3 8 18.5V20.5L16 24.8 24 20.5V18.5L30 15.3V17.9L26.4 19.8V21.8L16 27.4 5.6 21.8V19.8L2 17.9Z"/>
+  <path fill="#FF8116" d="M16 1 22.4 4.4V10.8L16 14.2 9.6 10.8V4.4Z"/>
+  <path fill="#FFAC17" d="M9.6 4.4 16 7.8V14.2L9.6 10.8Z"/>
+  <path fill="#FFDA64" d="M16 1 22.4 4.4 16 7.8 9.6 4.4Z"/>
+</svg>Ascend NX</a>
+<span class="project">Usability design review</span><time>26 Dec 2026 UTC</time><button type="button" onclick="print()">Print review</button>
+</div></header>
+<div class="layout"><aside class="rail"><div class="kicker">Review gates</div><nav aria-label="Review gates"><a href="U0.html"><b>U0</b><div>Baseline<span>Verified</span></div></a><a href="U1.html"><b>U1</b><div>Command windows<span>Review ready</span></div></a><a href="U2.html"><b>U2</b><div>Selection rules<span>Review ready</span></div></a><a href="U3.html"><b>U3</b><div>Ribbon and icons<span>Review ready</span></div></a><a href="U4.html"><b>U4</b><div>Integrated workflow<span>Review ready</span></div></a><a href="B0.html"><b>B0</b><div>Base commands<span>Partial</span></div></a><a href="B1.html"><b>B1</b><div>Robot assembly<span>Measured</span></div></a><a href="I0.html"><b>I0</b><div>Installation<span>Review ready</span></div></a><a href="C0.html"><b>C0</b><div>Codebase layout<span>Review ready</span></div></a><a href="U5.html"><b>U5</b><div>Navigators and clicks<span>Review ready</span></div></a><a href="U6.html"><b>U6</b><div>Sketch editing<span>Review ready</span></div></a><a href="U7.html" aria-current="page"><b>U7</b><div>Curves and datums<span>Review ready</span></div></a><a href="U8.html"><b>U8</b><div>Command comparison<span>Partial</span></div></a></nav>
+<section class="side"><h3>Reference</h3><p>Siemens NX 2406.1700<br>Modeling workspace</p>
+<a href="GATES.md">Gate criteria</a><a href="../INDEX.md">Operating guides</a><a href="../../STATUS.md">Project status</a></section>
+<section class="side"><h3>Review policy</h3><p>Test results describe the measured build. Operator acceptance is a separate decision.</p></section></aside>
+<main><div class="step"><span class="kicker">Gate U7 &nbsp; / &nbsp; Curves and datums</span><span class="pill reviewready">Review ready</span></div>
+<h1>Pick a path, then place a datum on it</h1><p class="intro">Studio Spline waits for points. Composite Curve exposes the rule for expanding a pick. A datum can be located by distance along a curve or by a selected reference point.</p>
+<p class="meta"><span>Geometry and curve selection</span><span class="mon">Source 333f9100be3d</span><span>Windows 11 x64 · FreeCAD 26.3 · Qt 6.11.3</span></p>
+<div class="summary"><article><h3><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3z M3 9h18 M9 9v11"/></svg>Current implementation</h3><p>Use the three dots to inspect a curve input. Choose a rule, adjust the applicable options and preview the result. Datum methods have individual illustrations. Along a curve, the start or end defines where distance is measured.</p></article><article><h3><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>Next step</h3><p>When work resumes, compare ambiguous chains and station direction at a cusp or seam. Keep the measured surface cases separate from settings that have only been reviewed.</p></article><article><h3><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l4-1 12-12-4-4L5 14z M13 6l4 4 M3 22h17"/></svg>Your input</h3><p>No action is needed during the break. A later example should include the picked edge, measuring end, distance, intended tangent and whether the source curve may change.</p></article></div><div class="stats"><div><strong>8</strong><span>Composite Curve rules</span></div><div><strong>97</strong><span>Datum, geometry and WCS choices opened</span></div><div><strong>68 mm</strong><span>Station 12 mm from an 80 mm rail’s end</span></div></div><div class="quick"><a class="linkbtn" href="COMMAND-REVIEW.html">Compare commands ↗</a><a class="linkbtn" href="CURVE-INTERACTION.md">Curve and datum guide ↗</a><a class="linkbtn" href="NX-SURFACE-AUDIT.md">Surface audit ↗</a><a class="linkbtn" href="evidence/U8-surface.json">Surface recheck ↗</a><a class="linkbtn" href="evidence/U8-methods-options.json">Datum choices ↗</a></div>
+<div class="section"><h2>Workspace view</h2><a id="enlarge" href="evidence/U7-distance.png" target="_blank" rel="noopener">Full size ↗</a></div>
+<div class="views" role="group" aria-label="Workspace examples" hidden><button type="button" data-image="0" aria-pressed="true" aria-controls="photo0">From end</button><button type="button" data-image="1" aria-pressed="false" aria-controls="photo1">Through point</button><button type="button" data-image="2" aria-pressed="false" aria-controls="photo2">Methods</button><button type="button" data-image="3" aria-pressed="false" aria-controls="photo3">Composite Curve</button><button type="button" data-image="4" aria-pressed="false" aria-controls="photo4">Studio Spline</button></div><figure id="photo0"><a href="evidence/U7-distance.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size"><img src="evidence/U7-distance.png" alt="On an 80 mm rail, 12 mm from the end puts the plane origin at X = 68 mm. The normal follows the tangent."></a><figcaption>On an 80 mm rail, 12 mm from the end puts the plane origin at X = 68 mm. The normal follows the tangent.</figcaption></figure><figure id="photo1"><a href="evidence/U7-point.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size"><img src="evidence/U7-point.png" alt="A through point sets the station. Adjust Distance from point to move along the curve."></a><figcaption>A through point sets the station. Adjust Distance from point to move along the curve.</figcaption></figure><figure id="photo2"><a href="evidence/U7-planes.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size"><img src="evidence/U7-planes.png" alt="The Datum Plane method list uses original illustrations for its construction choices."></a><figcaption>The Datum Plane method list uses original illustrations for its construction choices.</figcaption></figure><figure id="photo3"><a href="evidence/U7-composite.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size"><img src="evidence/U7-composite.png" alt="The floating rule control applies to the active curve input."></a><figcaption>The floating rule control applies to the active curve input.</figcaption></figure><figure id="photo4"><a href="evidence/U7-studio.png" target="_blank" rel="noopener" aria-label="Open screenshot at full size"><img src="evidence/U7-studio.png" alt="The Studio Spline workspace keeps the curve and its construction controls together."></a><figcaption>The Studio Spline workspace keeps the curve and its construction controls together.</figcaption></figure>
+<div class="section"><h2>Checks and evidence</h2></div><div class="sheet"><article class="check"><span class="tag verified">Verified</span><div><h3>Exact curve location</h3><p>A point on the curve, a closest point, a parameter or an arc length can locate a station on supported curves. From end changes the measuring end. Reverse direction changes the orientation. Invalid stations block acceptance.</p></div></article><article class="check"><span class="tag verified">Verified</span><div><h3>Spline input</h3><p>Start with an empty point list. Set the continuity at either end, use the numbered grips and inspect the preview. Incompatible support or degree combinations require correction.</p></div></article><article class="check"><span class="tag verified">Verified</span><div><h3>Selection intent</h3><p>Composite Curve includes single, connected, tangent, between, feature, group, face edges and outer loop. Cancel in the options window restores the previous choices.</p></div></article><article class="check"><span class="tag partial">Partial</span><div><h3>Limits on reuse</h3><p>Swept, Through Curves and Through Curve Mesh take one supported input per section or guide, with Single Curve and Feature Curves. Build a composite path for a multi-piece station. A choice opening does not prove every geometry case.</p></div></article><pre class="run">.\run.cmd test tests.command_windows.test_datum_curve tests.curve_inputs.test_curve_interaction tests.curve_inputs.test_curve_modifiers</pre></div>
+<div class="refs"><a href="evidence/U8-actions.json">Recorded actions</a><a href="evidence/U8-base.json">Part trials</a><a href="U8-CHECKS.html">Search tests</a><a href="evidence/U8.json">Integrated record</a><a href="evidence/U8-install.json">Windows setup</a><a href="evidence/U8-walkthrough.json">Guide walkthrough</a><a href="../VALIDATION.md">Verification record</a><a href="HANDOVER.html">Holiday handover</a><a href="../../HANDOVER.md">Technical handover</a></div>
+<div class="section"><h2>Try it yourself</h2></div><ol class="sheet trial"><li>Create a straight rail from the origin to X = 80 mm. Open Datum Plane and select Normal to curve. Pick the rail.</li><li>Choose Distance, enable From end and enter 12 mm. Confirm X = 68 mm. Change the number to 81 mm and check that OK is unavailable.</li><li>Try Through point and pick a point on the curve. Inspect the normal. Cancel, reopen and compare the direction controls.</li><li>Open Composite Curve on adjacent segments. Try Connected Curves, then change the options and cancel. Start Studio Spline and verify there are no points until you add one.</li></ol>
+<section class="reviewform" aria-labelledby="feedback-title"><h2 id="feedback-title">Your review</h2>
+<label id="question" for="notes">Did the rule choose the expected path, station and direction?</label>
+<fieldset><legend class="hidden">Your assessment</legend>
+<label><input type="radio" name="result" value="Accept">Accept</label>
+<label><input type="radio" name="result" value="Request changes">Request changes</label>
+<label><input type="radio" name="result" value="Need to try it">Need to try it</label></fieldset>
+<textarea id="notes" rows="3" placeholder="Command, action, what you expected and what happened"></textarea>
+<div class="actions"><button class="primary" id="copy" type="button">Copy feedback</button><button id="save" type="button">Save feedback</button><span id="message" role="status"></span></div>
+<p class="hint">Copy the feedback into chat or save it as a text file. Nothing is submitted automatically. Save before leaving this page.</p></section>
+<div class="prevnext"><a class="linkbtn" href="U6.html">← U6 · Sketch editing</a><a class="linkbtn" href="U8.html">U8 · Command comparison →</a></div></main></div>
+<footer>Ascend NX &nbsp; / &nbsp; Offline project review &nbsp; · &nbsp; Gate U7 &nbsp; · &nbsp; Source identifiers are SHA-256 prefixes.</footer>
+<script>
+const pick=id=>document.getElementById(id);
+const key=document.body.dataset.key;
+const selected=document.querySelector('nav a[aria-current]');
+if(selected){
+ const nav=selected.closest('nav');
+ const rail=nav.closest('.rail');
+ if(nav.scrollWidth>nav.clientWidth) nav.scrollLeft=selected.offsetLeft-nav.clientWidth/2;
+ if(selected.offsetTop+selected.offsetHeight>rail.clientHeight)
+  rail.scrollTop=selected.offsetTop+selected.offsetHeight-rail.clientHeight+10;
+}
+const views=document.querySelector('.views');
+if(views){
+ const tabs=[...views.querySelectorAll('button')];
+ const select=tab=>{
+  for(const other of tabs){
+   other.setAttribute('aria-pressed',String(other===tab));
+   pick('photo'+other.dataset.image).hidden=other!==tab;
+  }
+  pick('enlarge').href=pick('photo'+tab.dataset.image).querySelector('a').href;
+ };
+ for(const tab of tabs)tab.onclick=()=>select(tab);
+ views.hidden=false;
+ select(tabs[0]);
+}
+function feedback(){
+ const verdict=document.querySelector('[name=result]:checked');
+ const scene=views?.querySelector('[aria-pressed=true]')?.textContent;
+ return ['Ascend NX · '+key+' · '+document.querySelector('h1').textContent,
+ 'Source '+document.body.dataset.rev+(scene?' · '+scene:''),
+ 'Decision — '+(verdict?.value||'No decision yet'),pick('question').textContent,pick('notes').value.trim()||'No notes'].join('\n');
+}
+pick('save').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([feedback()],{type:'text/plain;charset=UTF-8'}));
+ link.download='Ascend_NX-'+key+'-feedback.txt';
+ document.body.appendChild(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),2500);
+ pick('message').textContent='Text file requested.';
+};
+pick('copy').onclick=async()=>{
+ try{
+  const value=feedback();
+  if(!navigator.clipboard?.writeText)throw new Error();
+  await navigator.clipboard.writeText(value);
+  pick('message').textContent='Copied. Paste it into chat.';
+ }catch{
+  const t=document.createElement('textarea');t.value=feedback();document.body.appendChild(t);t.select();
+  const ok=document.execCommand('copy');t.remove();
+  pick('message').textContent=ok?'Copied. Paste it into chat.':'Clipboard unavailable. Use Save feedback.';
+ }
+};
+const input=pick('iconFilter');
+function revealTools(){
+ if(input && location.hash==='#tools'){
+  const gallery=pick('tools');
+  gallery.open=true;
+  gallery.scrollIntoView({block:'start'});
+ }
+}
+addEventListener('hashchange',revealTools);
+revealTools();
+if(input)input.oninput=pick('iconArea').onchange=()=>{
+ const search=input.value.toLowerCase().trim();
+ const area=pick('iconArea').value;
+ let count=0;
+ for(const x of document.querySelectorAll('.tool')){
+  x.hidden=(area && area!==x.dataset.area)||!(x.title+' '+x.textContent).toLowerCase().includes(search);if(!x.hidden)count++;
+ }
+ pick('iconCount').textContent=count+' results';
+};
+</script></body></html>

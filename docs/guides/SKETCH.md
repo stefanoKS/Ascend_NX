@@ -2,6 +2,16 @@
 
 Use **Sketch**, or choose **Sketch Section** inside a feature such as Extrude or Revolve. The current Work Part owns the sketch. **Finish Sketch** returns a nested section to its caller. Changes to a provisional section stay in the open task until the outer command commits.
 
+## Reopen and constrain a sketch
+
+Double-click the feature in the Part Navigator or one of its visible curves in the graphics view. This enters Sketch directly and faces the support. The grid, axes and strip at the bottom distinguish the session. Open **Sketch parameters** when you need the support or origin. **Finish Sketch** or **Ctrl+Q** returns to the calling feature or to Modeling. **Cancel** discards the pending sketch edits.
+
+Open **Constraints** on the ribbon, the sketch strip or the right-click menu. For Parallel, pick two different lines. With automatic progression on, the second valid pick creates the relation. With it off, use each Pick control, then Add. **Sketch Navigator** lists geometry and relations and can suppress a relation. Assembly constraints belong to the [Constraint Navigator](../usability/NAVIGATOR-INTERACTION.md).
+
+**Arc** offers three points, center and endpoints, and two endpoints with a radius. In the three-point method the default order is start, end, through. Cross a circular marker to change the second point to the through point. For a center-based arc, enter a radius or diameter and starting angle. Use F6 after the start to switch among end angle, sweep and end coordinates.
+
+**Spline** and **Pole spline** wait for your input. Choose Free, G0 position, G1 tangent, G2 curvature or G3 curvature rate independently for supported endpoints. End an open path by double-clicking the last point, middle-clicking or choosing **End open**. See [examples and limits](../usability/SKETCH-INTERACTION.md) and the [U6 screenshots](../usability/U6.html). Keep a backup for older readers before saving new continuity or sweep constraints.
+
 ## Place a sketch
 
 Select a plane or planar face before starting Sketch, or use **Plane** and **Face** in the panel. The default orientation and origin come from the support. To customize it, project an axis and a point with **Axis** and **Origin**, then open **Orient and offset plane**.
@@ -26,7 +36,7 @@ Pick a starting point. Choose a mode on the bar above the sketch or press **F6**
 |---|---|
 | Line, Polyline, slot centerline | **Length ∠** uses length and direction from local +X. **End XY** measures the endpoint from the sketch origin. **ΔX ΔY** uses signed travel from the previous point. |
 | Circle | Choose Diameter or Radius after picking the center. |
-| Center-based arc | Choose Radius or Diameter with start direction, then enter the end direction. Changing the radial convention keeps the start angle. |
+| Center-based arc | Choose Radius or Diameter with start direction, then choose the end angle, sweep or end coordinates. Changing the radial convention keeps the start angle. |
 
 Switching modes keeps each mode's pending values for this pick. Only the displayed locks are added to the sketch when you place the point. An entered zero component takes precedence over an inferred horizontal or vertical relation on the same direction. This permits changing that component later.
 
@@ -43,6 +53,8 @@ With **Line** and **Chain** on, select **Repeat** to carry locked lengths, angle
 Canceling the nested edit restores the previous provisional section. Canceling the outer feature discards its new section and all pending names. One undo after confirmation removes the feature, section and declarations together. The native file stores each named formula in the expression table. Sketch inputs retain references such as `Width`.
 
 ## Edit a dimension
+
+For an **existing sketch dimension**, double-click its callout. Typing changes only the pending text. Press **Enter** to solve and update the geometry. **Esc** or moving focus away before acceptance restores the prior value. Invalid input keeps the previous geometry. Finish Sketch commits the session. This behavior is separate from the live pointer preview when placing new geometry.
 
 | Input | Result |
 | --- | --- |

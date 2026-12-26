@@ -1,5 +1,18 @@
 # Usability review gates
 
+**Holiday pause · 26 December 2026 UTC.** This file preserves criteria and review questions. The [current handover](../../HANDOVER.md) takes priority. No active assignment or owner response is due. A new instruction is needed to resume. The [13 offline reviews](index.html) distinguish engineering results from acceptance. The [one-page overview](HANDOVER.html) summarizes the pause.
+
+## U5–U8 · Operator feedback from 26 December
+
+The operator identified a mixed-color New dialog, method menus without icons and missing in-context controls while trying the UR10e example. Use official Siemens guidance first, then public NXOpen descriptions from the installed release. Keep observed behavior, supported scope and gaps separate. Each gate has its own HTML review, next action and operator prompt.
+
+| Gate | User action | Verification and requested input |
+| --- | --- | --- |
+| U5 · Window and navigators | Resize the sidebar. Change language and appearance. Inspect Part, Assembly and Constraint navigators, history, suppression, selectable headers and viewport menus. | Check the New dialog and popups in both themes and languages, persistence, shared parts, resume and undo. Ask whether controls and column choices match the operator’s role. |
+| U6 · Sketch | Double-click an existing sketch, inspect constraints, create arcs by different methods and enter a dimension before pressing Enter. | Verify sketch grid, draft values, constraint effects, cancellation and return to the original feature. Ask which arc and dimension gestures feel unfamiliar. |
+| U7 · Curves and datums | Start Spline or Studio Spline without generated points. Pick continuity and section intent. Use a curve and station or reference point for a datum. Inspect the method icons. | Verify selected geometry, path direction, distance units, associative edits, preview, cancellation, undo and native persistence. Ask for any important missing boundary case. |
+| U8 · Command comparison | Review each command and the individual settings checked against Siemens guidance or the installed public reference. | Tie claims to the exact release, actions and evidence. Distinguish automated checks from desktop comparisons. Rerun the shared workflow, installed build and regression suite. Request the first remaining mismatch. |
+
 ## C0 · Repository layout
 
 The owner requested a clearer codebase after I0. A change in folder layout must preserve the installed user experience.
@@ -20,7 +33,7 @@ The owner added a Windows installation entry point and a letter-free logo on 26 
 
 ## Usability and modeling gates
 
-The owner restarted usability work on 25 December 2026 UTC. On 26 December the owner added base command verification, the UR10e assembly benchmark and Windows installation. The lead may publish the integrated Ascend NX source to the requested repository. Drafting, the separate cross-part extraction prototype and distribution of third-party binaries remain outside this work. This sequence takes priority over the older [holiday handover](../../HANDOVER.md). Use the [HTML review](index.html) for evidence and decisions.
+The owner resumed usability work on 25 December 2026 UTC. The next day added part verification, a robot benchmark, installation, source reorganization and further usability work before the holiday pause. The role and task descriptions below record those earlier assignments. The [agent guide](../../AGENTS.md) and [orchestration notes](../ORCHESTRATION.md) cover the next cycle.
 
 The U numbers here identify usability review gates. The [product requirements](../REQUIREMENTS.md) and [acceptance tests](../ACCEPTANCE.md) retain their own IDs. The lead owns verification, integration and this review. Every gate records the current implementation, the next action, and any input needed from the owner. An engineering result does not record operator approval.
 
@@ -50,6 +63,8 @@ U1, U2 and U3 can proceed concurrently on separate files once U0 is recorded. On
 
 ## Coordination
 
+The following assignments describe U0–U4. See the [specialist returns](../ORCHESTRATION.md#closeout-and-staffing) for U5–U8.
+
 All three specialists confirmed the [lead review rule](../ORCHESTRATION.md#lead-confirmation-before-escalation). A specialist reports the exact command and expected effects to the lead before requesting escalation. Only the lead coordinates necessary owner approvals or repository publication.
 
 For B1 use the [official UR10e/UR12e STEP assembly](https://www.universal-robots.com/download/mechanical-e-series/ur10eur12e/robot-step-file-ur10eur12e-e-series/) and compare with the [manufacturer’s nominal DH parameters](https://www.universal-robots.com/developer/hardware-and-motion/robot-motion-dh-parameters/). Use the seven original CAD occurrences. Preserve the imported exact solids and keep every constraint in the native project. Expose the tool frame in the UR base coordinate system. Retain attribution and make the check reproducible offline. Record the exact geometry type, operating limits and unsolved cases. The owner provided the signed-in download. Keep the vendor STEP, native derivative and any screen captures of it local. Publish only the recipe, original tests and measurements.
@@ -66,17 +81,25 @@ The installed NX 2406.1700 public API descriptions for BlockDialog, FaceCollecto
 
 ## Review package
 
+Start with the current [command and selection review](U8.html) and [searchable comparison](COMMAND-REVIEW.html). The current interaction series also includes [U5 navigation](U5.html), [U6 sketch](U6.html) and [U7 curve placement](U7.html). For the distribution workflow and folder changes see [I0 setup](I0.html) and [C0 layout](C0.html). Each report identifies its own source.
+
+The comparison uses ten option files under `evidence`. They contain 650 rows across 639 distinct IDs. Eleven shared IDs have two observations each. The [topic map](evidence/U8-links.json), [interaction check](evidence/U8-actions.json) and [base trial](evidence/U8-base.json) must agree. [Current checks](U8-CHECKS.html) use the [U8 case record](evidence/U8-tests.json). The comparison lists the tested Finder query for all 476 catalog commands and 97 datum and WCS choices. It keeps the ribbon title separate when the actual query differs. The 20 relation and three Boolean choices were opened from menus. Historical pages retain their original scope.
+
 Use [U0](U0.html) for the original baseline, [U1](U1.html) for windows, [U2](U2.html) for selection, [U3](U3.html) for icons and [U4](U4.html) for the integrated run. Start functional review with [B0](B0.html), then [B1](B1.html). The deliberate **Partial** label identifies open settings and geometry cases. **Review ready** means that operator input is still welcome.
 
-Edit the gate content in [reviews.json](reviews.json). Run the following commands from the project root with a documentation interpreter. Only the first needs [additional documentation libraries](../TECHNOLOGY.md#usability-and-assembly-changes). The generated HTML, images, style and evidence folders travel together. Opening `index.html` from a local copy requires no server.
+Edit the gate content in [reviews.json](reviews.json). Run the following commands from the project root with a documentation interpreter. Use Python 3.10 or newer. Only the first needs [additional documentation libraries](../TECHNOLOGY.md#command-translation-and-review-services). The generated HTML, images, style and evidence folders travel together. Opening `index.html` from a local copy requires no server.
 
 ```powershell
 python -IB docs/usability/build_options.py
 python -IB docs/usability/build_commands.py
 python -IB docs/usability/build_checks.py
+python -IB docs/usability/build_checks.py --u8
+python -IB docs/usability/build_command_review.py
 python -IB docs/usability/publish.py
 ```
 
-The [test index](CHECKS.html) reads the [complete case list](evidence/U4-tests.json). The generator checks its digest and counts against [the integrated result](evidence/U4.json). It will reject missing sources and mismatched runs.
+The [historical U4 test index](CHECKS.html) reads the [complete case list](evidence/U4-tests.json). The generator checks its digest and counts against [the integrated result](evidence/U4.json). It will reject missing sources and mismatched runs.
 
-Check every page at wide and narrow widths. Verify screenshot buttons and full-size links, icon search, all command filters, each topic, feedback download and copy. Check the [first steps page](../../bat/GettingStarted.html) in an installed build. Restore a script or figure if it fails before publishing the review.
+The [U8 test browser](U8-CHECKS.html) reads the [U8 case list](evidence/U8-tests.json) and [U8 result](evidence/U8.json) using the same checks. The [one-page overview](HANDOVER.html) is a dated, standalone HTML page. If the tested build changes, update its links, counts and source prefix, and verify its print layout separately.
+
+Keep `reviews.json`, the page generator and the generated pages synchronized. `focus` selects the page copied to `index.html`. The service-free comparison does not load data over the network. The linked Siemens references require internet access. Check every page at wide and narrow widths. Verify screenshot buttons and full-size links, icon search, all command filters, each topic, feedback download and copy. Check the [first steps page](../../bat/GettingStarted.html) in an installed build. Restore a script or figure if it fails before publishing the review.

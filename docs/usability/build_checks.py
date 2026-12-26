@@ -5,12 +5,14 @@ from html import escape as h
 import json
 from pathlib import Path
 import re
+import sys
 
 base = Path(__file__).resolve().parent
 evidence = base / "evidence"
-summary = json.loads((evidence / "U4.json").read_text(encoding="utf8"))
+gate = "U8" if "--u8" in sys.argv[1:] else "U4"
+summary = json.loads((evidence / (gate+".json")).read_text(encoding="utf8"))
 suite = summary["suites"]["discovery"]
-raw = (evidence / "U4-tests.json").read_bytes()
+raw = (evidence / (gate+"-tests.json")).read_bytes()
 data = json.loads(raw)
 cases = data["passed"]
 if (suite["state"] != "passed" or data["status"] != "OK"
@@ -118,5 +120,13 @@ expand.onclick=()=>openAll(expand.textContent==='Expand results');
 q.value=new URLSearchParams(location.search).get('find')||'';
 update();
 </script></body></html>"""
-(base/"CHECKS.html").write_text(page, encoding="utf8", newline="\n")
+output = "CHECKS.html"
+if gate == "U8":
+    output = "U8-CHECKS.html"
+    page = page.replace("U4-offline.json", "U8-install.json").replace("U4", "U8")
+    page = page.replace("BASE-COMMANDS.html", "COMMAND-REVIEW.html")
+    page = page.replace("Workflow review", "Command review")
+    page = page.replace("OPTIONS.html", "COMMAND-REVIEW.html")
+    page = page.replace("option notes", "command comparison")
+(base/output).write_text(page, encoding="utf8", newline="\n")
 print("Test browser", len(cases), "verified cases in", len(modules), "files")

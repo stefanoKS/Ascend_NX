@@ -1,7 +1,7 @@
 {
   "date": "26 Dec 2026",
   "revision": "6d79615871d0",
-  "focus": 7,
+  "focus": 12,
   "environment": "Windows 11 x64 · FreeCAD 26.3 · Qt 6.11.3",
   "gates": [
     {
@@ -908,6 +908,758 @@
         "Open Ascend NX from the desktop. Use First steps to make a 60 × 36 × 16 mm block. Save it in Documents and reopen it."
       ],
       "run": "powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File .\\verification\\check_installer.ps1 -Full"
+    },
+    {
+      "key": "C0",
+      "label": "Codebase layout",
+      "title": "Find the code for a command",
+      "owner": "Integration and verification",
+      "date": "26 Dec 2026",
+      "rev": "97a0480ea405",
+      "state": "Review ready",
+      "intro": "The project now has seven main folders. Start the app from the root, use bat for setup, and follow the source map to find a panel, geometric operation or test.",
+      "now": "The 29 application packages live under src. Command panels, selection, numeric input and view controls have dedicated folders. Examples include their launchers. The guides and reports sit together under docs.",
+      "next": "Use the source map with the next change. Run its affected tests first, then repeat the full workflow. Keep older installation files available when validating an update.",
+      "input": "No changes to your models or preferences are needed. Update any personal scripts that point to an old example launcher or import a moved internal module. Flag any path you still rely on.",
+      "question": "Which command or file was hard to locate after the move?",
+      "metrics": [
+        [
+          "37 → 7",
+          "Tracked root folders"
+        ],
+        [
+          "170 → 20",
+          "Files directly in the UI folder"
+        ],
+        [
+          "8 / 8",
+          "Windows entry points opened"
+        ]
+      ],
+      "shot": "evidence/C0-layout.svg",
+      "caption": "The folders tracked in Git. Local data and downloaded dependencies stay on your machine.",
+      "links": [
+        [
+          "Source map",
+          "../../src/README.md"
+        ],
+        [
+          "Example models",
+          "../../examples/README.md"
+        ],
+        [
+          "Test guide",
+          "../../tests/README.md"
+        ]
+      ],
+      "checks": [
+        [
+          "Verified",
+          "Application modules",
+          "All 555 Python modules loaded from their expected source locations. The command panels are grouped by responsibility while the user works in one shared design."
+        ],
+        [
+          "Verified",
+          "Windows launchers",
+          "The root application and all seven example launchers opened from an unrelated working directory. Windows shortcuts use the existing launcher and icon paths."
+        ],
+        [
+          "Verified",
+          "Models and records",
+          "File comparisons cover the public example geometry, dated CAD evidence, private models and previously published reports. Historical checksums refer to the paths in use on their own dates."
+        ],
+        [
+          "Verified",
+          "Workflow",
+          "The same automated case list ran before and after the move. The checks include native document reopen, STEP import, selection, undo, linked components and assemblies."
+        ],
+        [
+          "Open",
+          "Independent Windows trial",
+          "The development computer already has CAD software. T14 requires a separate clean system."
+        ]
+      ],
+      "refs": [
+        [
+          "Verification details",
+          "evidence/C0.json"
+        ],
+        [
+          "Previous install",
+          "I0.html"
+        ],
+        [
+          "First steps",
+          "../../bat/GettingStarted.html"
+        ],
+        [
+          "Release checks",
+          "../../verification/README.md"
+        ],
+        [
+          "Handover",
+          "../../HANDOVER.md"
+        ]
+      ],
+      "trial": [
+        "Use Ascend NX.cmd in the project root to start a design. The desktop shortcut points at the same working copy on the development PC.",
+        "Open examples, then Open Guide.cmd. Change HalfSpacing and undo. Open STEP Guide.cmd for the exchange example.",
+        "For a feature change, start at the source map. Inspect src/ui/commands for the panel and src/modeling or src/assembly for the operation.",
+        "Use run.cmd test from the project root to run the suite. The bat folder contains the three setup choices."
+      ],
+      "run": ".\\run.cmd test tests.test_installation tests.integration.test_continuous"
+    },
+    {
+      "key": "U5",
+      "label": "Navigators and clicks",
+      "title": "Select the right object in a shared assembly",
+      "owner": "Workspace and interaction",
+      "date": "26 Dec 2026",
+      "rev": "333f9100be3d",
+      "state": "Review ready",
+      "intro": "The Part Navigator lists work features. The Assembly Navigator shows occurrences. The Constraint Navigator helps identify the components and references involved in each relationship.",
+      "now": "Drag the sidebar or reset it with a double-click. Right-click a heading to choose columns, history order and the timeline. The top-right buttons switch language and appearance. A right-click over geometry, empty space or an active tool opens different menus.",
+      "next": "On resumption, compare the same model and mouse gestures in the operator’s NX role. Check the view controls, hidden items, high-DPI display, Japanese prompts and right-button timing.",
+      "input": "No action during the pause. For a later review, identify a missing column or menu entry, the object under the pointer and any modifier key. Include the screen scale and language for display issues.",
+      "question": "Which click, column or display state should be compared first?",
+      "metrics": [
+        [
+          "3",
+          "Model and assembly navigators"
+        ],
+        [
+          "6",
+          "Right-click contexts captured"
+        ],
+        [
+          "22",
+          "Toolbar buttons routed"
+        ]
+      ],
+      "shot": "evidence/U5-assembly.png",
+      "caption": "The Constraint Navigator shows a solved top-face alignment and its two components.",
+      "views": [
+        "Assembly",
+        "Header menu",
+        "Body",
+        "Background",
+        "Light · EN",
+        "Dark · 日本語",
+        "Datum · EN",
+        "Datum · 日本語"
+      ],
+      "extra": [
+        [
+          "evidence/U5-columns.png",
+          "The Part Navigator heading controls columns, history order and the timeline."
+        ],
+        [
+          "evidence/U5-body.png",
+          "A short right-click over a body includes object operations."
+        ],
+        [
+          "evidence/U5-background.png",
+          "The background opens view controls. Compare this with the body menu."
+        ],
+        [
+          "evidence/U5-new-light.png",
+          "Windows capture of the English New dialog with a Japanese part name."
+        ],
+        [
+          "evidence/U5-new-dark.png",
+          "The same New dialog in the Japanese dark theme."
+        ],
+        [
+          "evidence/U5-plane-en.png",
+          "A fitted datum preview with a typed name. The ellipsis and the target sit beside the active reference."
+        ],
+        [
+          "evidence/U5-plane-ja.png",
+          "The same preview in dark mode. The command title changes language and the typed name stays intact. Some unit labels and the feedback annotation remain in English."
+        ]
+      ],
+      "links": [
+        [
+          "Compare commands",
+          "COMMAND-REVIEW.html"
+        ],
+        [
+          "Navigator guide",
+          "NAVIGATOR-INTERACTION.md"
+        ],
+        [
+          "Click comparison",
+          "NX-CLICK-AUDIT.md"
+        ],
+        [
+          "Assembly settings",
+          "ASSEMBLY-OPTIONS.md"
+        ]
+      ],
+      "checks": [
+        [
+          "Verified",
+          "Timeline and suppression",
+          "Show controls visibility, Now changes the history position and Suppress changes the model. Release the slider to rebuild. Review dependent features before accepting suppression."
+        ],
+        [
+          "Verified",
+          "Language and theme during a preview",
+          "On the Windows Qt platform, the fitted view, name and preview survived four consecutive switches at three window sizes. The New dialog accepted a Japanese part name throughout. Windows were kept offscreen."
+        ],
+        [
+          "Verified",
+          "References",
+          "Choose Show Constraints of Component, select a relation and inspect both participants. A nested edit requires the appropriate Work Part."
+        ],
+        [
+          "Verified",
+          "Mouse and view",
+          "The toolbar includes fit, pan, rotate, projection, display and materials. Ctrl plus a right-click exposes the view menu. A selection can remain active while the background menu is open."
+        ],
+        [
+          "Partial",
+          "Visual comparison",
+          "The interactive checks cover themes and specific Japanese controls. Some diagnostics and viewport annotations retain English. Physical display scaling, personalized roles, layer selection and exact image quality remain open."
+        ]
+      ],
+      "refs": [
+        [
+          "Recorded actions",
+          "evidence/U8-actions.json"
+        ],
+        [
+          "Part trials",
+          "evidence/U8-base.json"
+        ],
+        [
+          "Search tests",
+          "U8-CHECKS.html"
+        ],
+        [
+          "Integrated record",
+          "evidence/U8.json"
+        ],
+        [
+          "Windows setup",
+          "evidence/U8-install.json"
+        ],
+        [
+          "Guide walkthrough",
+          "evidence/U8-walkthrough.json"
+        ],
+        [
+          "Verification record",
+          "../VALIDATION.md"
+        ],
+        [
+          "Holiday handover",
+          "HANDOVER.html"
+        ],
+        [
+          "Technical handover",
+          "../../HANDOVER.md"
+        ],
+        [
+          "Windows theme transitions",
+          "evidence/U8-windows.json"
+        ]
+      ],
+      "trial": [
+        "Open the Guide assembly and drag the right edge of the navigator. Double-click the edge to reset.",
+        "Right-click the Part Navigator header. Turn on Parents, Children and the timeline. Compare hiding an item with making it current. Return to the last feature.",
+        "Open Assembly Navigator, choose a pin, then Show Constraints of Component. Select a relation and inspect its references in the graphics area.",
+        "Right-click a body, then empty space. Hold Ctrl and right-click. Compare the three menus. Switch language and appearance and open New without saving."
+      ],
+      "run": ".\\run.cmd test tests.integration.test_navigator_interaction tests.integration.test_constraint_navigator tests.integration.test_part_navigator"
+    },
+    {
+      "key": "U6",
+      "label": "Sketch editing",
+      "title": "Reopen a sketch and change a dimension",
+      "owner": "Sketch interaction",
+      "date": "26 Dec 2026",
+      "rev": "333f9100be3d",
+      "state": "Review ready",
+      "intro": "Double-click the saved sketch in the Part Navigator or double-click one of its visible curves. The sketch opens on its plane with a grid and editing controls.",
+      "now": "Dimensions wait for Enter. The Sketch strip and ribbon expose constraints, the grid and Finish. Arc offers multiple construction methods. Splines start empty and let you choose the condition at each end.",
+      "next": "After the break, compare one nested section, a constrained arc and a supported spline join with the corresponding NX steps. Review the first mismatch before changing the interaction.",
+      "input": "No review is due during the holiday. Later, record the picking order, typed value, pressed key and result. State whether the sketch was opened alone or from a feature.",
+      "question": "Did you need an unexpected click to enter, constrain or finish the sketch?",
+      "metrics": [
+        [
+          "23",
+          "Sketch commands reviewed"
+        ],
+        [
+          "3",
+          "Arc construction families"
+        ],
+        [
+          "G0–G3",
+          "Supported endpoint conditions"
+        ]
+      ],
+      "shot": "evidence/U6-sketch.png",
+      "caption": "A line in progress with its length and angle. The bottom strip identifies the active sketch.",
+      "views": [
+        "Sketch",
+        "Arc",
+        "Arc · 日本語",
+        "Constraints",
+        "Right-click",
+        "Spline"
+      ],
+      "extra": [
+        [
+          "evidence/U6-arc.png",
+          "Arc input on the sketch plane. The grid and axes distinguish the active edit."
+        ],
+        [
+          "evidence/U6-arc-ja.png",
+          "Japanese prompts during arc construction."
+        ],
+        [
+          "evidence/U6-constraints.png",
+          "Constraint selection in the active sketch."
+        ],
+        [
+          "evidence/U6-menu.png",
+          "The sketch context menu includes commands specific to the editing session."
+        ],
+        [
+          "evidence/U6-spline-options.png",
+          "Spline construction options in the active sketch."
+        ]
+      ],
+      "links": [
+        [
+          "Compare commands",
+          "COMMAND-REVIEW.html"
+        ],
+        [
+          "Sketch comparison",
+          "SKETCH-INTERACTION.md"
+        ],
+        [
+          "Sketch settings",
+          "evidence/U6-sketch-options.json"
+        ],
+        [
+          "Operator checks",
+          "../ACCEPTANCE.md#operator-review-checks"
+        ]
+      ],
+      "checks": [
+        [
+          "Verified",
+          "Entering and leaving",
+          "The editing session opens directly. Finish returns to the calling feature when present. Cancel restores the prior state."
+        ],
+        [
+          "Verified",
+          "Dimension entry",
+          "Type a value, then press Enter to solve. Escape or leaving an unaccepted field restores its previous value. Invalid input preserves the preceding geometry."
+        ],
+        [
+          "Verified",
+          "Arcs and relations",
+          "Use three points, a center and endpoints, or endpoints and a radius. The Constraints menu and Sketch Navigator expose relation creation and inspection."
+        ],
+        [
+          "Partial",
+          "Supported geometry",
+          "Continuity applies to supported regular open endpoints. Some cases are rejected. Older readers may reject new curvature, curvature-rate and sweep records. Back up original projects before editing."
+        ]
+      ],
+      "refs": [
+        [
+          "Recorded actions",
+          "evidence/U8-actions.json"
+        ],
+        [
+          "Part trials",
+          "evidence/U8-base.json"
+        ],
+        [
+          "Search tests",
+          "U8-CHECKS.html"
+        ],
+        [
+          "Integrated record",
+          "evidence/U8.json"
+        ],
+        [
+          "Windows setup",
+          "evidence/U8-install.json"
+        ],
+        [
+          "Guide walkthrough",
+          "evidence/U8-walkthrough.json"
+        ],
+        [
+          "Verification record",
+          "../VALIDATION.md"
+        ],
+        [
+          "Holiday handover",
+          "HANDOVER.html"
+        ],
+        [
+          "Technical handover",
+          "../../HANDOVER.md"
+        ]
+      ],
+      "trial": [
+        "Finish a rectangle, then double-click its saved sketch. Check the grid and the edit target.",
+        "Double-click the width and type a new value. Pause before Enter. Try Escape, then repeat with Enter.",
+        "Open Arc and try the three-point and center methods. Use Constraints to make two lines parallel. Inspect the relation in Sketch Navigator.",
+        "Finish or cancel and check that the original caller, selection and view return. Reopen the saved feature."
+      ],
+      "run": ".\\run.cmd test tests.sketch_workflow.test_interactions tests.sketch_workflow.test_continuity tests.sketch_workflow.test_sketch_appearance"
+    },
+    {
+      "key": "U7",
+      "label": "Curves and datums",
+      "title": "Pick a path, then place a datum on it",
+      "owner": "Geometry and curve selection",
+      "date": "26 Dec 2026",
+      "rev": "333f9100be3d",
+      "state": "Review ready",
+      "intro": "Studio Spline waits for points. Composite Curve exposes the rule for expanding a pick. A datum can be located by distance along a curve or by a selected reference point.",
+      "now": "Use the three dots to inspect a curve input. Choose a rule, adjust the applicable options and preview the result. Datum methods have individual illustrations. Along a curve, the start or end defines where distance is measured.",
+      "next": "When work resumes, compare ambiguous chains and station direction at a cusp or seam. Keep the measured surface cases separate from settings that have only been reviewed.",
+      "input": "No action is needed during the break. A later example should include the picked edge, measuring end, distance, intended tangent and whether the source curve may change.",
+      "question": "Did the rule choose the expected path, station and direction?",
+      "metrics": [
+        [
+          "8",
+          "Composite Curve rules"
+        ],
+        [
+          "97",
+          "Datum, geometry and WCS choices opened"
+        ],
+        [
+          "68 mm",
+          "Station 12 mm from an 80 mm rail’s end"
+        ]
+      ],
+      "shot": "evidence/U7-distance.png",
+      "caption": "On an 80 mm rail, 12 mm from the end puts the plane origin at X = 68 mm. The normal follows the tangent.",
+      "views": [
+        "From end",
+        "Through point",
+        "Methods",
+        "Composite Curve",
+        "Studio Spline"
+      ],
+      "extra": [
+        [
+          "evidence/U7-point.png",
+          "A through point sets the station. Adjust Distance from point to move along the curve."
+        ],
+        [
+          "evidence/U7-planes.png",
+          "The Datum Plane method list uses original illustrations for its construction choices."
+        ],
+        [
+          "evidence/U7-composite.png",
+          "The floating rule control applies to the active curve input."
+        ],
+        [
+          "evidence/U7-studio.png",
+          "The Studio Spline workspace keeps the curve and its construction controls together."
+        ]
+      ],
+      "links": [
+        [
+          "Compare commands",
+          "COMMAND-REVIEW.html"
+        ],
+        [
+          "Curve and datum guide",
+          "CURVE-INTERACTION.md"
+        ],
+        [
+          "Surface audit",
+          "NX-SURFACE-AUDIT.md"
+        ],
+        [
+          "Surface recheck",
+          "evidence/U8-surface.json"
+        ],
+        [
+          "Datum choices",
+          "evidence/U8-methods-options.json"
+        ]
+      ],
+      "checks": [
+        [
+          "Verified",
+          "Exact curve location",
+          "A point on the curve, a closest point, a parameter or an arc length can locate a station on supported curves. From end changes the measuring end. Reverse direction changes the orientation. Invalid stations block acceptance."
+        ],
+        [
+          "Verified",
+          "Spline input",
+          "Start with an empty point list. Set the continuity at either end, use the numbered grips and inspect the preview. Incompatible support or degree combinations require correction."
+        ],
+        [
+          "Verified",
+          "Selection intent",
+          "Composite Curve includes single, connected, tangent, between, feature, group, face edges and outer loop. Cancel in the options window restores the previous choices."
+        ],
+        [
+          "Partial",
+          "Limits on reuse",
+          "Swept, Through Curves and Through Curve Mesh take one supported input per section or guide, with Single Curve and Feature Curves. Build a composite path for a multi-piece station. A choice opening does not prove every geometry case."
+        ]
+      ],
+      "refs": [
+        [
+          "Recorded actions",
+          "evidence/U8-actions.json"
+        ],
+        [
+          "Part trials",
+          "evidence/U8-base.json"
+        ],
+        [
+          "Search tests",
+          "U8-CHECKS.html"
+        ],
+        [
+          "Integrated record",
+          "evidence/U8.json"
+        ],
+        [
+          "Windows setup",
+          "evidence/U8-install.json"
+        ],
+        [
+          "Guide walkthrough",
+          "evidence/U8-walkthrough.json"
+        ],
+        [
+          "Verification record",
+          "../VALIDATION.md"
+        ],
+        [
+          "Holiday handover",
+          "HANDOVER.html"
+        ],
+        [
+          "Technical handover",
+          "../../HANDOVER.md"
+        ]
+      ],
+      "trial": [
+        "Create a straight rail from the origin to X = 80 mm. Open Datum Plane and select Normal to curve. Pick the rail.",
+        "Choose Distance, enable From end and enter 12 mm. Confirm X = 68 mm. Change the number to 81 mm and check that OK is unavailable.",
+        "Try Through point and pick a point on the curve. Inspect the normal. Cancel, reopen and compare the direction controls.",
+        "Open Composite Curve on adjacent segments. Try Connected Curves, then change the options and cancel. Start Studio Spline and verify there are no points until you add one."
+      ],
+      "run": ".\\run.cmd test tests.command_windows.test_datum_curve tests.curve_inputs.test_curve_interaction tests.curve_inputs.test_curve_modifiers"
+    },
+    {
+      "key": "U8",
+      "label": "Command comparison",
+      "title": "Review selections and command behavior",
+      "owner": "Integration and verification",
+      "date": "26 Dec 2026",
+      "rev": "333f9100be3d",
+      "state": "Partial",
+      "intro": "The project is paused for the holiday. Use the offline comparison to find a tool, inspect the evidence for its settings and see what still differs from Siemens NX 2406.",
+      "now": "Align opens a compact panel with two pick rows. The active row turns yellow. Use its three dots for more options or the target for graphics input. The comparison covers 476 commands, 120 choices and 43 other controls.",
+      "next": "After an explicit restart, compare the first reproducible discrepancy on the operator’s display. Keep part commands first and the robot benchmark second. Verify the offline build on an independent Windows machine before release.",
+      "input": "Nothing is required during the pause. When ready to resume, name the first command to revisit and the expected click or visible result. A short sequence on a small part is enough.",
+      "question": "Which command, option or click differs most from the NX workflow you use?",
+      "metrics": [
+        [
+          "476 / 476",
+          "Command Finder routes"
+        ],
+        [
+          "189",
+          "Reopened native edit previews"
+        ],
+        [
+          "5 / 5",
+          "Continuous Guide walkthroughs"
+        ]
+      ],
+      "shot": "evidence/U8-first.png",
+      "caption": "The moving reference is set. The stationary row is active and OK remains disabled.",
+      "views": [
+        "First pick",
+        "More options",
+        "Two picks",
+        "In the view",
+        "QuickPick",
+        "Cylindrical",
+        "Narrow view"
+      ],
+      "extra": [
+        [
+          "evidence/U8-options.png",
+          "The ellipsis opens selection type, subtype, scope, priority, a reference list and more filters."
+        ],
+        [
+          "evidence/U8-second.png",
+          "Both picks are valid. Reverse Direction, Apply and OK are available."
+        ],
+        [
+          "evidence/U8-workspace.png",
+          "The small target above the model gives access to the active pick type. The command panel is a separate floating window."
+        ],
+        [
+          "evidence/U8-quickpick.png",
+          "Filter or search overlapping objects. The title and filter controls stay outside the geometry choices."
+        ],
+        [
+          "evidence/U8-joint.png",
+          "The two axes each take a vector and center. Distance and Angle have separate drives and limits."
+        ],
+        [
+          "evidence/U8-tangent.png",
+          "Automatic dimension labels move away from the central edge while selecting an Extrude section."
+        ]
+      ],
+      "links": [
+        [
+          "Project handover",
+          "HANDOVER.html"
+        ],
+        [
+          "Compare commands",
+          "COMMAND-REVIEW.html"
+        ],
+        [
+          "Search tests",
+          "U8-CHECKS.html"
+        ],
+        [
+          "Selection behavior",
+          "NX-CLICK-AUDIT.md"
+        ],
+        [
+          "Assembly options",
+          "ASSEMBLY-OPTIONS.md"
+        ],
+        [
+          "Cylindrical Joint",
+          "CYLINDRICAL-JOINT.md"
+        ],
+        [
+          "Status",
+          "../../STATUS.md"
+        ]
+      ],
+      "checks": [
+        [
+          "Verified",
+          "Integrated regression",
+          "2,192 tests passed across 329 modules in 1,741.138 seconds. No skips. The case list matches an independent discovery run. The test browser links to every source module."
+        ],
+        [
+          "Verified",
+          "Routes and choices",
+          "641 Menu and File entries resolve to 472 commands. The remaining four are Undo, Redo, Favorites and Show Body. All 476 appear in Command Finder. Tests opened and cancelled 97 reference methods, 20 relation choices and three Booleans."
+        ],
+        [
+          "Verified",
+          "Part geometry",
+          "190 part editors opened. The initial fixture supported 83 create-and-undo checks. Studio Spline now waits for points. On saved examples, 189 editors restored the measured preview and cancelled cleanly. One extraction produced an independent copy. These counts overlap."
+        ],
+        [
+          "Verified",
+          "Picking and recovery",
+          "A title and filter once interfered with QuickPick. A narrow window also obscured a tangent edge. The corrected menu and initial window placement passed the targeted regression checks, including hover, preview, undo and native reopen."
+        ],
+        [
+          "Verified",
+          "Assembly interactions",
+          "Auto Align supports a drag or two picks for compatible references. Cylindrical Joint separates axial travel and rotation. Direction and delayed update appear where supported. Editing existing constraints can use the general window."
+        ],
+        [
+          "Verified",
+          "Five surface examples",
+          "Rebuilt all five test features. The fresh AP242 measurements match B0. The archived NX AP214 file reproduced its original measurements. This recheck did not run another translation."
+        ],
+        [
+          "Verified",
+          "Display and installed workflow",
+          "238 cases passed at each of two simulated display scales. Switching language during a fitted preview now preserves zoom. The Guide completed W0 to W6 five times from source and five times from a fresh installation on this PC."
+        ],
+        [
+          "Partial",
+          "NX comparison",
+          "The comparison links to 500 Siemens pages. A route, option list or public NXOpen type does not establish visual equivalence. Free-form contact, some surface settings, translation coverage and live role-specific gesture checks remain open."
+        ],
+        [
+          "Open",
+          "Release qualification",
+          "The holiday handover preserves original M0 results, the separate exchange reports and the UR10e discrepancy. Clean-machine testing, operator approval, distribution review and M1 through M4 sign-off are outstanding. Drafting stays deferred."
+        ]
+      ],
+      "refs": [
+        [
+          "Recorded actions",
+          "evidence/U8-actions.json"
+        ],
+        [
+          "Part trials",
+          "evidence/U8-base.json"
+        ],
+        [
+          "Search tests",
+          "U8-CHECKS.html"
+        ],
+        [
+          "Integrated record",
+          "evidence/U8.json"
+        ],
+        [
+          "Windows setup",
+          "evidence/U8-install.json"
+        ],
+        [
+          "Guide walkthrough",
+          "evidence/U8-walkthrough.json"
+        ],
+        [
+          "Verification record",
+          "../VALIDATION.md"
+        ],
+        [
+          "Holiday handover",
+          "HANDOVER.html"
+        ],
+        [
+          "Technical handover",
+          "../../HANDOVER.md"
+        ],
+        [
+          "Surface details",
+          "evidence/U8-surface.json"
+        ],
+        [
+          "Agent guide",
+          "../../AGENTS.md"
+        ],
+        [
+          "Installed Guide",
+          "evidence/U8-installed-walkthrough.json"
+        ]
+      ],
+      "trial": [
+        "Search the comparison for your command or a term such as Tangent. Expand the row for the recorded inputs, test and open questions. Switch to Right-click menus to inspect a context.",
+        "Open the Guide assembly. Start Align on two suitable references from different components. Use the three dots to inspect the selection options. Try the target in the view.",
+        "Select the first object and check the active row. Try a valid second reference. Reverse the direction and cancel. Check that the original assembly remains unchanged.",
+        "After reviewing the part commands, use the earlier B1 robot review to inspect the independent STEP comparison and its open discrepancy."
+      ],
+      "run": ".\\run.cmd check-ui .runtime\\review-ui.json\n.\\run.cmd benchmark-base .runtime\\review-base.json\n.\\run.cmd test"
     }
   ]
 }

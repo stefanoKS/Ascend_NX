@@ -1,0 +1,184 @@
+[
+  {
+    "id": "measure_geometry",
+    "source": "NX 2406 · Measure dialog box",
+    "nx_class": "NXOpen.MeasureBuilder",
+    "observed": "Analysis › Measure — Select an object or reuse a preselection. Filter bodies, faces, edges, curves, components or points. Review its readout in displayed coordinates and copy the result.",
+    "gap": "The panel is read only. Compare mixed selections, saved measurement features, object sets and the in-view annotation of a measured quantity."
+  },
+  {
+    "id": "minimum_distance",
+    "source": "NX 2406 · Measure using methods and filters",
+    "nx_class": "NXOpen.MeasureDistanceBuilder",
+    "observed": "Analysis › Measure — Pick A and B. The panel advances to the second input, marks one nearest pair and displays the separation and component vector. Swap reverses the roles.",
+    "gap": "When several closest pairs exist, one is shown. Compare projected distance, alternative witnesses and extremum direction with NX Measure."
+  },
+  {
+    "id": "mass_properties",
+    "source": "NX 2406 · Mass Properties panel",
+    "nx_class": "NXOpen.MassPropertiesBuilder",
+    "observed": "Analysis › Measure — Select a body or component or choose Whole assembly. Try a temporary density. Hidden solids count in a rollup while suppressed and construction items stay out.",
+    "gap": "Compare per-part material overrides and assembly updates. A temporary density and copied results do not provide a managed mass budget or property report."
+  },
+  {
+    "id": "examine_geometry",
+    "source": "NX 2406 · Examine Geometry dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Analysis › Inspect — Select geometry and inspect invalid edges and faces, open shells, free boundaries and orientation problems. The view traces suspect boundaries.",
+    "gap": "Compare the selectable NX checklist and highlighting of individual failures. Explicit self-intersection and tiny-object tests need separate evidence."
+  },
+  {
+    "id": "compare_bodies",
+    "source": "NX 2406 · Compare Body dialog box",
+    "nx_class": "NXOpen.GeometricUtilities.BodyCompareBuilder",
+    "observed": "Analysis › Inspect — Choose two solids at their displayed placements. Teal identifies added material and rose identifies removed material. Swap A and B to reverse the comparison.",
+    "gap": "The command compares material using Boolean differences. Compare method and tolerance selection, sheet comparison and reporting of matching regions."
+  },
+  {
+    "id": "section_analysis",
+    "source": "NX 2406 · Section Analysis dialog box",
+    "nx_class": "NXOpen.GeometricAnalysis.SectionAnalysis.SectionAnalysisExBuilder",
+    "observed": "Analysis › Inspect — Choose a solid or sheet, a work-part plane and signed offset. The view traces the section. Closed regions also report area and centroid.",
+    "gap": "One cutting plane is active. Verify uniform multi-section spacing, per-section analysis display and changes to target scope."
+  },
+  {
+    "id": "plane_stress",
+    "source": "NX 2406 · Study dialog box",
+    "nx_class": "NXOpen.DesignSimulation.StudyBuilder",
+    "observed": "Analysis › 2D Static Study — Choose a rectangular face and local X direction. Assign thickness, material constants, support and loaded sides, force interval and mesh. Green marks supports and red arrows mark applied loads.",
+    "gap": "This is a linear, isotropic plane-stress example. The reference covers a wider study workflow. No contact, out-of-plane loading or physical safety assessment is established."
+  },
+  {
+    "id": "material_layout",
+    "source": "NX 2406 · Optimization Constraint dialog box",
+    "nx_class": "NXOpen.Features.TopologyOptimizationFeature",
+    "observed": "Analysis › 2D Static Study — Set material fraction, filter radius, iterations and a cutoff for the planar study. Select protected cells and review the optional separate solid snapshot.",
+    "gap": "The planar grid is narrower than NX topology optimization. Compare independent mass, stress and displacement constraints and preservation regions."
+  },
+  {
+    "id": "curve_comb",
+    "source": "NX 2406 · Curve Analysis dialog box",
+    "nx_class": "NXOpen.GeometricAnalysis.CurveCurvatureAnalysisBuilder",
+    "observed": "Analysis › Surface Checks — Pick a curve edge and choose the sample count to inspect its curvature comb in the view.",
+    "gap": "Compare projection, scale, comb controls and the linked curve graph. A sampled peak can miss a tighter local bend."
+  },
+  {
+    "id": "surface_curvature",
+    "source": "NX 2406 · Face Curvature Analysis dialog box",
+    "nx_class": "NXOpen.GeometricAnalysis.FaceCurvatureAnalysisBuilder",
+    "observed": "Analysis › Surface Checks — Select a trimmed face and grid density. Colored points identify flat, convex, concave and saddle samples. The readout reports sampled principal extrema.",
+    "gap": "Compare Gaussian and absolute display modes, adjustable ranges and continuous color plots. Grid samples cannot establish global extrema."
+  },
+  {
+    "id": "face_continuity",
+    "source": "NX 2406 · Surface Continuity options",
+    "nx_class": "NXOpen.GeometricAnalysis.SurfaceContinuityAnalysisBuilder",
+    "observed": "Analysis › Surface Checks — Pick two adjacent faces. The tool chooses corresponding boundary edges, highlights both and samples gap, normal angle and principal-curvature jump.",
+    "gap": "The measurements do not certify G2 continuity along a complete seam. Compare explicit edge-to-edge, edge-to-face and multiface selectors."
+  },
+  {
+    "id": "draft_analysis",
+    "source": "NX 2406 · Draft Analysis options",
+    "nx_class": "NXOpen.GeometricAnalysis.DraftAnalysisBuilder",
+    "observed": "Analysis › Surface Checks — Pick a face, choose the pull axis and reverse it when needed. Signed draft samples are marked in three colors.",
+    "gap": "Compare multiple targets, individual normal reversals, angular tolerance ranges and facet inputs. The current panel analyzes one trimmed face."
+  },
+  {
+    "id": "deviation_analysis",
+    "source": "NX 2406 · Deviation Checking dialog box",
+    "nx_class": "NXOpen.GeometricAnalysis.DeviationGaugeBuilder",
+    "observed": "Analysis › Surface Checks › More — Select two curve edges. Samples project onto the opposite edge in both directions. Inspect the highlighted peak and mean distance.",
+    "gap": "Curve-to-face and edge-to-face checks need distinct inputs. The present result is a sampled maximum and can miss a peak between samples."
+  },
+  {
+    "id": "reflection_lines",
+    "source": "NX 2406 · Reflection Analysis dialog box",
+    "nx_class": "NXOpen.GeometricAnalysis.ReflectionAnalysisBuilder",
+    "observed": "Analysis › Surface Checks › More — Pick a face, sheet or body. Change stripe angle and band count, then orbit the view to inspect reflected stripes across seams.",
+    "gap": "Compare image-based reflections, source movement and target-specific scene controls. The current display uses 2 to 32 generated bands."
+  },
+  {
+    "id": "wall_thickness",
+    "source": "NX 2406 · Check Wall Thickness — Calculate tab",
+    "nx_class": "NXOpen.Tooling.WallThicknessCheckerBuilder",
+    "observed": "Analysis › Surface Checks › More — Pick a closed solid or one face. Set a thin-wall threshold and sample count. Inspect highlighted thin areas and the shortest sampled exit ray.",
+    "gap": "Compare the NX inspection tabs, rolling-ball method and range-area reports. A sampled ray minimum cannot establish the absolute minimum wall."
+  },
+  {
+    "id": "convert",
+    "source": "NX 2406 · Coordinate systems",
+    "nx_class": "NXOpen.CoordinateSystem",
+    "observed": "Analysis › Coordinates — Choose Point or Vector and source and destination frames. Enter XYZ or a direction. The readout changes frame without modifying the model.",
+    "gap": "The reference defines coordinate frames. Verify any matching command shortcut and point-constructor entry. Direction conversion must ignore frame translation."
+  },
+  {
+    "id": "annotation_note",
+    "source": "NX 2406 · Note dialog box and General tab",
+    "nx_class": "NXOpen.Annotations.PmiNoteBuilder",
+    "observed": "PMI › Annotation — Choose a body or face, enter text and optionally include the feature name or occurrence path. Set the plane, activate placement and click a label position in the view.",
+    "gap": "Compare origin inference, leader attachment, rich-text formatting and object associations. Placement here stores two label offsets in pixels."
+  },
+  {
+    "id": "annotation_dimension",
+    "source": "NX 2406 · Rapid Dimension dialog box",
+    "nx_class": "NXOpen.Annotations.PmiRapidDimensionBuilder",
+    "observed": "PMI › Annotation — Choose an extent, radius, diameter, distance or angle. Select a second reference for distances and angles. Supply deviations and an optional fit label.",
+    "gap": "Compare inferred measurement methods and selection of edges and centers. Fit labels are typed locally. Semantic tolerance exchange requires independent checks."
+  },
+  {
+    "id": "inspection_datum",
+    "source": "NX 2406 · Datum Feature Symbol dialog box",
+    "nx_class": "NXOpen.Annotations.PmiDatumFeatureSymbolBuilder",
+    "observed": "PMI › Annotation — Choose the occurrence face and enter a datum label. Place it in a selected annotation plane. Feature controls can refer to this symbol.",
+    "gap": "Check leader terminators, composite identifiers, symbol attachment to another PMI object and the response to a changed face."
+  },
+  {
+    "id": "feature_control",
+    "source": "NX 2406 · Feature Control Frame dialog box and General tab",
+    "nx_class": "NXOpen.Annotations.PmiFeatureControlFrameBuilder",
+    "observed": "PMI › Annotation — Choose one of six controls and enter a positive tolerance. Referenced datums must be distinct and in sequence. Form controls reject datum references.",
+    "gap": "The current control is one row. Verify composite frames, modifiers, material conditions and the NX scene menu for editing individual segments."
+  },
+  {
+    "id": "surface_finish",
+    "source": "NX 2406 · Surface Finish dialog box",
+    "nx_class": "NXOpen.Annotations.PmiSurfaceFinishSymbolBuilder",
+    "observed": "PMI › Annotation — Attach text to a face, choose a plane and style, then place the surface-finish label in the view.",
+    "gap": "The input is textual. Compare the standard-specific symbol fields, machining allowance, lay direction and semantic representation."
+  },
+  {
+    "id": "linked_annotation",
+    "source": "NX 2406 · WAVE PMI Linker dialog box",
+    "nx_class": "NXOpen.Annotations.PmiWaveLinkBuilder",
+    "observed": "PMI › Associativity — Select an annotation as the source and include its current value in a label attached to another target. Detached sources produce an issue.",
+    "gap": "The local reference substitutes source text. NX WAVE links PMI between parts. Cross-part update policy, association scope and occurrence selection require separate work."
+  },
+  {
+    "id": "annotation_views",
+    "source": "NX 2406 · PMI visibility in model views",
+    "nx_class": "NXOpen.Annotations.PmiFilterByView",
+    "observed": "PMI › Associativity — Save, restore, update or remove a named model view. Assign a label to one named view or to all orientations.",
+    "gap": "Verify display in several specific views and independent control of each display instance. The current selector holds one view or all views."
+  },
+  {
+    "id": "annotation_rules",
+    "source": "NX 2406 · PMI preferences",
+    "nx_class": "NXOpen.Annotations.PmiPreferencesBuilder",
+    "observed": "PMI › Associativity — Choose style, decimal precision, mm or inches. Flag dimensions without deviations or replace local style overrides.",
+    "gap": "These are document preferences. NX MBD automation rules can select geometry and create annotations. That rule-authoring workflow needs separate comparison."
+  },
+  {
+    "id": "manage_annotations",
+    "source": "NX 2406 · MBD Navigator shortcut menu commands",
+    "nx_class": "NXOpen.Annotations.PmiManager",
+    "observed": "PMI › Inspect — Select an existing annotation to edit, show, hide or delete. Review it against its saved occurrence and view.",
+    "gap": "Compare the MBD Navigator tree, context filtering, display instances and shortcut actions for multi-selection."
+  },
+  {
+    "id": "check_annotations",
+    "source": "NX 2406 · PMI Advisor",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "PMI › Inspect — Review affected annotations and open a selected item for repair. Checks include missing dependencies, removed views, style overrides and missing deviations.",
+    "gap": "PMI Advisor offers advisory and enforced validation with configurable checks. The current local checks cannot establish compliance with a GD&T standard."
+  }
+]

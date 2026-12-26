@@ -1,35 +1,51 @@
 # Ascend NX status
 
-**26 December 2026 UTC · Windows installation.** The [HTML review](docs/usability/index.html) has eight gates. Each includes the current implementation, next test and requested operator input. Full NX equivalence, distribution and M1–M4 release approval remain open. Drafting stays last.
+**Holiday pause · 26 December 2026 UTC.** This cycle closed after the repository move and interaction review. M0 remains the only accepted milestone. M1–M4 still need release evidence. There is no ongoing assignment, scheduled restart or review due from the owner. Resume only when asked.
 
-- **First use.** [Install.bat](https://github.com/stefanoKS/Ascend_NX/blob/main/bat/Install.bat) downloads the application and runtime for a new PC. A complete project supports [offline installation and direct links to a working copy](bat/README.md). Try the [illustrated first steps](bat/GettingStarted.html) and [I0 review](docs/usability/I0.html).
+[Holiday overview](docs/usability/HANDOVER.html) · [Technical handover](HANDOVER.md) · [HTML design review](docs/usability/index.html) · [Command comparison](docs/usability/COMMAND-REVIEW.html) · [Verification](docs/VALIDATION.md) · [Technology](docs/TECHNOLOGY.md) · [Guides](docs/INDEX.md)
 
-- **Start with the part.** Use the [five surface commands](docs/usability/BASE-COMMANDS.html#five), [option notes](docs/usability/OPTIONS.html) and [searchable catalog](docs/usability/BASE-COMMANDS.html). Of 472 commands, the audit opened 190 part editors, committed and undid 84 operations and checked 189 native edit previews after reopen. The counts overlap. One independent extraction has no editable source link.
-- **Check the interface.** Review [command windows](docs/usability/U1.html), [selection and region intent](docs/usability/U2.html), [customization, icons and view tools](docs/usability/U3.html) and the [shared Guide session](docs/usability/U4.html). The five recorded W0–W6 runs passed. A physical operator comparison remains open.
-- **Then check the assembly.** The [UR10e trial](docs/usability/B1.html) measured seven components, six driven hinges and three tool-position trials. NX 2406.1700 loaded the solved AP242 file. Review the [AP214 return](docs/guides/UR10E.md#independent-nx-import-and-return) for volume differences, changed labels and one reported correction for native storage.
+## Finished in this cycle
 
-[Handover](HANDOVER.md) · [Verification record](docs/VALIDATION.md) · [Technology](docs/TECHNOLOGY.md) · [All guides](docs/INDEX.md) · [Feature workbook](docs/reports/GPT_NX-feature-evidence-2026-12-23.xlsx)
+| Area | What works on the reviewed examples | Evidence |
+| --- | --- | --- |
+| Windows and layout | One-file setup, verified runtime download, offline setup, desktop shortcut and original icon. Seven tracked root folders. All 29 application packages are under `src`. | [I0 installation](docs/usability/I0.html) · [C0 move](docs/usability/C0.html) · [source map](src/README.md) |
+| Navigation | Resize the sidebar. Show columns through the header menu. Use the timeline, suppression and the Part, Assembly and Constraint navigators. Switch language and appearance. View commands and background, body, active command and sketch menus respond to context. | [U5](docs/usability/U5.html) · [click guide](docs/usability/NX-CLICK-AUDIT.md) |
+| Sketch | Double-click to edit. A grid and sketch controls identify the session. Constraints, three arc construction families and editable spline end conditions are available. Type a dimension and press Enter to solve. | [U6](docs/usability/U6.html) · [instructions](docs/usability/SKETCH-INTERACTION.md) |
+| Curves and datums | Studio Spline starts without points. Composite Curve offers eight selection rules. Curve-relative datums support points and measured stations, including distance from the end and tangent orientation. | [U7](docs/usability/U7.html) · [examples and limits](docs/usability/CURVE-INTERACTION.md) |
+| Selection and assembly | Compact paired inputs, ellipsis options, targets and a searchable QuickPick list. Initial panel and section label placement protect the central pick area on narrow windows. Auto Align supports a drag or two picks. Cylindrical Joint has independent distance and angle drives and limits. | [U8](docs/usability/U8.html) · [assembly comparison](docs/usability/ASSEMBLY-OPTIONS.md) · [joint](docs/usability/CYLINDRICAL-JOINT.md) |
+
+**Verification scope.** [2,192 tests](docs/usability/U8-CHECKS.html) passed with no skips. The 238 display cases passed again at each of 150% and 200% simulated scaling. The Guide ran five times from source and five times after installation. The [639 comparison entries](docs/usability/COMMAND-REVIEW.html) cover 476 catalog commands, 120 choices and 43 additional controls. The 476 Finder routes, 190 part panels, 83 immediate creates with undo, 189 native reopen previews and one independent copy measure different actions. These sets overlap. The [earlier B0 review](docs/usability/B0.html) counted 84 immediate creations because Studio Spline then supplied points on launch.
+
+## Still open
+
+- Check the operator’s NX role, mouse timing, selection feedback, dialog placement and physical display scaling. Japanese command titles and selected workflows work, with some English prompts and annotations remaining. Layer selection, rendering and some geometry filters still differ.
+- Exercise remaining command options individually, including the [five surface tools](docs/usability/BASE-COMMANDS.html#five), multi-piece section selection, free-form contacts and the limits in the [comparison](docs/usability/COMMAND-REVIEW.html). No percentage of NX equivalence is established.
+- Keep the [UR10e](docs/usability/B1.html) as the second benchmark. Seven components and six driven hinges were tested earlier. The [NX return](docs/guides/UR10E.md#independent-nx-import-and-return) has differences in volume estimates, labels and face partitioning and one reported storage correction. No new independent NX session is claimed for U8.
+- T14 still requires an independent clean offline Windows environment. Operator acceptance, distribution and dependency review, the isolated cross-part prototype and M1–M4 sign-off remain open. Drafting waits for M4.
 
 ## Which copy to use
 
 | Copy | Evidence | Limit |
 | --- | --- | --- |
+| U8 holiday baseline | [Regression](docs/usability/U8-CHECKS.html), [five Guide runs](docs/usability/evidence/U8-walkthrough.json), [five installed runs](docs/usability/evidence/U8-installed-walkthrough.json), [interaction checks](docs/usability/evidence/U8-actions.json), [part checks](docs/usability/evidence/U8-base.json) and [installation](docs/usability/evidence/U8-install.json) | Use `main` with the [U8 source record](docs/usability/evidence/U8.json), prefix `333f9100be3d`. Independent qualification remains open. |
+| C0 reorganization | [2,038 tests on the reorganized source](docs/usability/evidence/C0.json), full module import and eight launchers | Predates U5–U8. |
 | I0 regression | [2,038 distinct tests](docs/usability/evidence/I0-tests.json) passed in 1,544.023 s on source `40940a363306`. | 309 modules. No skips. |
 | I0 installation | [Verified online and offline setup](docs/usability/evidence/I0.json), including the desktop shortcut and [five W0–W6 workflows on the installed build](docs/usability/evidence/I0-walkthrough.json). | Isolated installation on this PC. Clean Windows qualification is still open. |
-| Ascend NX source | [Integrated tests](docs/usability/evidence/U4.json), [W0–W6](docs/usability/evidence/U4-walkthrough.json) and [base measurements](docs/usability/evidence/B0.json) | Use the pinned runtime. The robot and independent NX measurements identify their own inputs. |
+| U4 and B0 source | [Integrated tests](docs/usability/evidence/U4.json), [W0–W6](docs/usability/evidence/U4-walkthrough.json) and [base measurements](docs/usability/evidence/B0.json) | Use the pinned runtime. The robot and independent NX measurements identify their own inputs. |
 | U4 regression | [2,030 distinct tests passed](docs/usability/CHECKS.html) in 1,494.151 s on source `6d79615871d0`. No skips. | This run predates the installer. |
 | Offline source checkout | [Eight hidden Windows launches and 28 focused tests](docs/usability/evidence/U4-offline.json) passed on repeat | Same PC. A first Guide check failed after reporting ready. The exact cause is unresolved. |
 | Start of usability work | [1,521 pre-change passes](docs/usability/evidence/U0.json) on 25 December | Baseline only |
+| Current offline package | See the [local archive and receipt](HANDOVER.md#local-offline-handover) on the development PC. | Local only. The published installer downloads its own verified files. |
 | Prior Windows offline ZIP | [Private launch and selected tests](docs/evidence/offline.json) from an isolated folder on the same PC | Older than the latest workspace, with no clean-machine sign-off |
 | 23 December regression | [1,508 passes in 955.109 seconds](docs/evidence/regression.json), including on-model dimensions and pin seating | Earlier than the local extraction expansion |
-| Workspace at the pause | [Local extraction](docs/guides/EXTRACTION.md), STEP trim checks, two focused runs of 46 and 29 tests and [three external sheet returns](docs/evidence/nx2406-extract.json) | The following full run was stopped on request after 868 successful test lines. It produced no final verdict. |
+| Workspace at the 23 December pause | [Local extraction](docs/guides/EXTRACTION.md), STEP trim checks, two focused runs of 46 and 29 tests and [three external sheet returns](docs/evidence/nx2406-extract.json) | The following full run was stopped on request after 868 successful test lines. It produced no final verdict. |
 | Separate prototype | [Cross-part extraction handover](HANDOVER.md#cross-part-extraction) with six new and nine existing checks run separately | Stored in the ignored `.runtime/expand20` folder. It has not been merged into the application. |
 
-**Local material.** Git excludes the runtime, local profiles, robot CAD, converted files, trial logs and separate prototype. Keep those private copies. The historical [file comparison](docs/HANDOVER-FILES.md) identifies the nine prototype files that differed at the holiday pause.
+**Local material.** Git excludes the runtime, local profiles, robot CAD, converted files, trial logs and separate prototype. Keep those private copies. The historical [file comparison](docs/HANDOVER-FILES.md) identifies the nine prototype files that differed on 23 December.
 
 ## Verified scope
 
-The [planning register](docs/FEATURES.md) has 556 rows. The [published command index](docs/COVERAGE.md) classifies 39 G4, 131 exercised, 361 limited, two under review and 23 deferred. There are [individual examples](docs/ACTIONS.md) for all 306 M1–M4 rows. These examples cover specified inputs. M1–M4 still require sign-off.
+The [planning register](docs/FEATURES.md) has 556 rows. The [historical command index](docs/COVERAGE.md) classifies 39 G4, 131 exercised, 361 limited, two under review and 23 deferred. There are [individual examples](docs/ACTIONS.md) for all 306 M1–M4 rows. These examples cover specified inputs. M1–M4 still require sign-off.
 
 The [23 December STEP evidence](docs/VALIDATION.md#independent-step-checks) comprises 37 returns in eight report families and nine separate NX-authored inputs. The six edited returns reuse the first six Guide returns. See the [five surface results](docs/usability/evidence/B0-nx.json) and [robot comparison](docs/usability/evidence/B1-nx.json) for the additional independent checks. Some labels, display colors and surface parameterizations changed. Save an FCStd project for authoring and a STEP copy for exchange.
 
@@ -56,11 +72,11 @@ The [delivery plan](PLAN.md) records the order and dependencies. Working example
 | --- | --- | --- |
 | Planning | Updated | [556 planning rows](docs/FEATURES.md), [source scope](docs/NX-SOURCES.md), [ribbon](docs/RIBBON.md) and implementation decisions |
 | M0 | Passed | F0 and G1 to G4 complete. All 39 rows and T00 passed. |
-| M1 | In progress | F1–F4 platform selected, V5 continuous case exercised. All 39 M1 rows have worked examples. |
-| M2 | In progress | Editable parts, imported edits, curves, sweeps, surface and regeneration tests |
-| M3 | Assembly core active | Nested, constrained, handed and linked design tests |
-| M4 | Exchange verification active | Independent STEP checks passed on Guide. Clean-machine release checks remain open |
-| Extended and Review | Selected families active | Kinematic joints, reusable modules, display contexts, representation management and advanced surfacing |
+| M1 | Paused | F1–F4 platform selected, V5 continuous case exercised. All 39 M1 rows have worked examples. |
+| M2 | Paused | Editable parts, imported edits, curves, sweeps, surface and regeneration tests |
+| M3 | Paused | Nested, constrained, handed and linked design tests |
+| M4 | Paused | Independent STEP checks passed on Guide. Clean-machine release checks remain open |
+| Extended and Review | Paused | Kinematic joints, reusable modules, display contexts, representation management and advanced surfacing |
 | M5 | Last | Associative drafting and output tests |
 
 ## Decisions to carry forward
@@ -78,4 +94,4 @@ The earlier inspection identified NX 2406.1700 from metadata. The 329 command ma
 
 ## Next checkpoint
 
-Record the first unexpected action in the [part review](docs/usability/B0.html), then check the [tool target](docs/usability/B1.html). Compare command placement, pick feedback and window position against the intended NX role on a physical display. Capture hard geometry cases separately. The older [prototype sequence](HANDOVER.md#next-checkpoint), new offline archive, clean-machine installation and distribution review await separate work.
+Wait for a new request. The proposed sequence is in [the handover](HANDOVER.md#next-checkpoint). Compare the first unexpected part command, then the relevant assembly behavior. Use one reproducible example and the [operator checks](docs/ACCEPTANCE.md#operator-review-checks). Keep any changes separate from the unmerged [cross-part experiment](HANDOVER.md#cross-part-extraction).

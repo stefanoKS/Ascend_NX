@@ -1,0 +1,436 @@
+[
+  {
+    "id": "new",
+    "source": "NX 2406 · New dialog box",
+    "nx_class": "NXOpen.FileNew",
+    "observed": "File — Ctrl+N opens the Model, Assembly and Blank templates with a name and units. Model creates an editable datum CSYS. Blank starts on the absolute frame.",
+    "gap": "There is no managed-mode template catalog. Verify the first focus target and the default units against the operator’s NX role."
+  },
+  {
+    "id": "open",
+    "source": "NX 2406 · Open dialog box",
+    "nx_class": "NXOpen.PartCollection.OpenActiveDisplay",
+    "observed": "File — Ctrl+O opens an Ascend .FCStd project or sends a .step or .stp file to the STEP import report.",
+    "gap": "Native NX .prt files and arbitrary FreeCAD documents are outside the supported project format."
+  },
+  {
+    "id": "save",
+    "source": "NX 2406 · Save",
+    "nx_class": "NXOpen.BasePart.Save",
+    "observed": "File — Ctrl+S saves the current native project. The first save asks for a destination and appends .FCStd if needed.",
+    "gap": "The complete embedded project is saved together. Per-component and Teamcenter save options have different semantics."
+  },
+  {
+    "id": "saveas",
+    "source": "NX 2406 · Save As",
+    "nx_class": "NXOpen.BasePart.SaveAs",
+    "observed": "File — Ctrl+Shift+S opens a destination chooser and saves the project under a new filename.",
+    "gap": "Compare assembly reference naming with NX Save As. Ascend stores the definitions together in one file."
+  },
+  {
+    "id": "new_assembly",
+    "source": "NX 2406 · Create a new file in native NX",
+    "nx_class": "NXOpen.FileNewTemplate",
+    "observed": "File — New Assembly opens the shared New dialog with the Assembly template selected. The same canvas supports components and local modeling.",
+    "gap": "This is a template shortcut. NX site-specific assembly naming and database rules are outside the local workflow."
+  },
+  {
+    "id": "undo",
+    "source": "NX 2406 · Undo and Redo",
+    "nx_class": "NXOpen.Session.UndoToLastVisibleMark",
+    "observed": "Quick Access — Ctrl+Z restores the previous accepted document change.",
+    "gap": "Compare local command undo and multiple visible undo marks with NX, especially inside an active task."
+  },
+  {
+    "id": "redo",
+    "source": "NX 2406 · Undo and Redo",
+    "nx_class": "NXOpen.Session.Redo",
+    "observed": "Quick Access — Ctrl+Y or Ctrl+Shift+Z reapplies an undone document change.",
+    "gap": "Compare redo availability after a new branch of edits and while a task holds staged values."
+  },
+  {
+    "id": "rename",
+    "source": "NX 2406 · Assign a name to one or more objects",
+    "nx_class": "NXOpen.NXObject.SetName",
+    "observed": "Tools › Organize — F2 edits the selected name. For multiple records, preview prefix, suffix, numbering or text replacement before accepting.",
+    "gap": "Occurrence names and definition names are separate. Compare renaming of linked objects and duplicate name policy."
+  },
+  {
+    "id": "ungroup",
+    "source": "NX 2406 · Remove features from a feature group",
+    "nx_class": "NXOpen.Features.FeatureGroup.RemoveAllMembers",
+    "observed": "Tools › Organize — Dissolve the selected feature group or release a selected member while retaining the underlying entries.",
+    "gap": "Verify nested and timestamped group membership after dissolving the outer group."
+  },
+  {
+    "id": "suppress",
+    "source": "NX 2406 · Suppress Feature",
+    "nx_class": "NXOpen.Features.Feature.Suppress",
+    "observed": "Tools › History — Turn a feature or group off or resume it. Review dependent features when the operation affects children. Assembly constraints use their own suppression command.",
+    "gap": "Compare descendant closure, parent-child warnings and the exact state after resuming a partially suppressed group."
+  },
+  {
+    "id": "earlier",
+    "source": "NX 2406 · Reorder Feature dialog box",
+    "nx_class": "NXOpen.Features.FeatureCollection.ReorderFeature",
+    "observed": "Tools › History — Move a selected entry or contiguous group one place earlier. Feature reordering requires leaving rollback first.",
+    "gap": "NX Reorder Feature supports explicit target positioning. This action is an incremental step."
+  },
+  {
+    "id": "later",
+    "source": "NX 2406 · Reorder Feature dialog box",
+    "nx_class": "NXOpen.Features.FeatureCollection.ReorderFeature",
+    "observed": "Tools › History — Move the selected entry or contiguous group one place later and validate the resulting order.",
+    "gap": "Check movement across dependent features and separated group members. The action does not expose every NX placement choice."
+  },
+  {
+    "id": "rollback",
+    "source": "NX 2406 · Edit with Rollback",
+    "nx_class": "NXOpen.Features.EditWithRollbackManager",
+    "observed": "Tools › History — Set the end of active history at the selected feature. Later features keep their prior suppression states for restoration.",
+    "gap": "This current-feature operation includes the chosen result. NX Edit with Rollback opens a feature edit at an earlier model state."
+  },
+  {
+    "id": "rollforward",
+    "source": "NX 2406 · Part Navigator feature shortcut menu options",
+    "nx_class": "NXOpen.Features.Feature.MakeCurrentFeature",
+    "observed": "Tools › History › More — Restore the end of history and each later feature’s previous suppression state.",
+    "gap": "This Ascend command returns directly to the end. Compare stopping at the first invalid restored feature in NX."
+  },
+  {
+    "id": "properties",
+    "source": "NX 2406 · Object properties and attributes",
+    "nx_class": "NXOpen.FeatureGeneralPropertiesBuilder",
+    "observed": "Tools › Properties — Inspect or change a selected feature’s name, visibility, construction status, density and display color. View its parents and children.",
+    "gap": "The panel focuses on feature data. Part-file metadata, mass options and all NX property tabs are separate concerns."
+  },
+  {
+    "id": "construction",
+    "source": "NX 2406 · Related topic · Construction Body",
+    "nx_class": "NXOpen.Features.ConstructionFeatureData",
+    "observed": "Tools › Properties — Toggle a feature’s construction flag so reference geometry is excluded from normal product output.",
+    "gap": "This Ascend flag changes output eligibility. The related Siemens Construction Body command supports a different design-space workflow."
+  },
+  {
+    "id": "remove",
+    "source": "NX 2406 · Cut and Delete",
+    "nx_class": "NXOpen.Update.AddObjectsToDeleteList",
+    "observed": "Tools › Properties — Delete the selected feature after a confirmation, or review removal of a component in the assembly dialog.",
+    "gap": "Compare the effects on dependencies and selection sets. Delete Body has its own history-preserving workflow."
+  },
+  {
+    "id": "replace_feature",
+    "source": "NX 2406 · Replace Feature dialog box",
+    "nx_class": "NXOpen.Features.ReplaceFeatureBuilder",
+    "observed": "Tools › Edit Features — Choose an existing substitute for a feature. The preview removes the original and checks support references on the replacement.",
+    "gap": "Check face and edge mapping ambiguity during a replacement with topology changes."
+  },
+  {
+    "id": "repair_references",
+    "source": "NX 2406 · Related topic · Reparenting and time stamps",
+    "nx_class": "NXOpen.Features.Feature.GetParents",
+    "observed": "Tools › Edit Features — Select the affected input slot, pick a replacement support and optionally resume the feature or suppress its former parent.",
+    "gap": "This is a native support-repair tool. The related NX reparenting article covers references and time stamps."
+  },
+  {
+    "id": "feature_rule",
+    "source": "NX 2406 · Suppress by Expression options",
+    "nx_class": "NXOpen.SuppressByExpressionBuilder",
+    "observed": "Tools › Edit Features — Enter a comparison to control feature suppression. Clear it to restore manual control.",
+    "gap": "Compare the allowed expression grammar and the state of suppressed parents when a rule becomes false."
+  },
+  {
+    "id": "remove_parameters",
+    "source": "NX 2406 · Remove Parameters options",
+    "nx_class": "NXOpen.Features.RemoveParametersBuilder",
+    "observed": "Tools › Edit Features › More — Preview a supported body as explicit, exact geometry. Its identity remains but it stops following the original inputs.",
+    "gap": "Compare multi-body scope and handling of downstream references. Keep a native copy before detaching design intent."
+  },
+  {
+    "id": "independent_sketch",
+    "source": "NX 2406 · Related topic · Replace with independent sketch",
+    "nx_class": "NXOpen.Features.FeatureCollection.ReplaceWithIndependentSketch",
+    "observed": "Tools › Edit Features › More — Create an independent sketch copy and select which consumers should follow it. The original remains available to other consumers.",
+    "gap": "The named NX command replaces a linked curve feature. Ascend duplicates an existing sketch and retains its support geometry."
+  },
+  {
+    "id": "first_feature",
+    "source": "NX 2406 · Feature Replay dialog box",
+    "nx_class": "NXOpen.Features.FeatureReplayBuilder",
+    "observed": "Tools › Timeline — Set the first feature current and roll back the later entries.",
+    "gap": "Ascend changes document history. The related NX control is part of Feature Replay."
+  },
+  {
+    "id": "previous_feature",
+    "source": "NX 2406 · Feature Replay dialog box",
+    "nx_class": "NXOpen.Features.FeatureReplayBuilder",
+    "observed": "Tools › Timeline — Move the current history position back one entry while preserving inactive suppression states.",
+    "gap": "Compare the treatment of grouped and skipped features. The Ascend action is an undoable rollback step."
+  },
+  {
+    "id": "next_feature",
+    "source": "NX 2406 · Feature Replay dialog box",
+    "nx_class": "NXOpen.Features.FeatureReplayBuilder",
+    "observed": "Tools › Timeline — Restore one later entry and display the remaining count.",
+    "gap": "Check behavior when the next entry had already been suppressed before rollback."
+  },
+  {
+    "id": "last_feature",
+    "source": "NX 2406 · Feature Replay dialog box",
+    "nx_class": "NXOpen.Features.FeatureReplayBuilder",
+    "observed": "Tools › Timeline — Move the current position to the last feature and restore prior suppression states.",
+    "gap": "Compare error handling with the End control in NX Feature Replay."
+  },
+  {
+    "id": "next_boolean",
+    "source": "NX 2406 · Feature Replay dialog box",
+    "nx_class": "NXOpen.Features.FeatureReplayBuilder",
+    "observed": "Tools › Timeline › More — Jump forward to the next recognized material operation, including supported boolean features, holes or cuts.",
+    "gap": "The native material-operation list is broader than explicit Boolean features. Verify the stopping set against NX."
+  },
+  {
+    "id": "edge_group",
+    "source": "NX 2406 · Related topic · Selection intent rules and options on the scene toolbar",
+    "nx_class": "NXOpen.Features.GroupEdgeBuilder",
+    "observed": "Tools › Collections — Store an edge rule by name for a selected body. Filter all, straight, circular or parallel-to-axis edges and review the matching geometry.",
+    "gap": "NX selection intent has more propagation and chain rules. This command saves a narrower body-based rule."
+  },
+  {
+    "id": "body_group",
+    "source": "NX 2406 · Related topic · Group options",
+    "nx_class": "NXOpen.Features.GroupBodyBuilder",
+    "observed": "Tools › Collections — Name a group of selected solid or sheet features and edit its membership.",
+    "gap": "The selected entries are feature IDs in a native group. Compare downstream body selection and replacement with NX Group Body."
+  },
+  {
+    "id": "tolerance_browser",
+    "source": "NX 2406 · Related topic · Modeling tolerance values",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Tools › Collections — Read each feature’s input tolerances and maximum Open CASCADE shape tolerance in millimeters. Click a row to select its feature.",
+    "gap": "This diagnostic is specific to Ascend and Open CASCADE. Siemens modeling tolerance guidance is a related reference only."
+  },
+  {
+    "id": "attributes",
+    "source": "NX 2406 · Properties—Attributes tab",
+    "nx_class": "NXOpen.AttributePropertiesBuilder",
+    "observed": "Tools › Part Tools — Search all parts by title, value or name. Set or delete a typed attribute on a local part, feature or occurrence.",
+    "gap": "Compare inherited and locked attributes and bulk templates. Editing another definition requires making it the Work Part."
+  },
+  {
+    "id": "dependencies",
+    "source": "NX 2406 · Dependencies panel options",
+    "nx_class": "NXOpen.Features.Feature.GetParents",
+    "observed": "Tools › Part Tools — Trace direct or recursive upstream and downstream references. Select a result to start another trace.",
+    "gap": "Compare root selection, interpart relations and the columns offered by the NX Dependencies panel."
+  },
+  {
+    "id": "selection_sets",
+    "source": "NX 2406 · Related topic · Selection Program",
+    "nx_class": "NXOpen.Features.SelectionProgramMainBuilder",
+    "observed": "Tools › Part Tools — Save, recall, update or delete named sets of selected local records and occurrences.",
+    "gap": "Membership is explicitly stored. The related NX Selection Program can choose objects from rules."
+  },
+  {
+    "id": "model_check",
+    "source": "NX 2406 · Related topic · Check-Mate dialog box tabs",
+    "nx_class": "NXOpen.Validate.RuleCheckerManager",
+    "observed": "Tools › Part Tools › More — Run selected checks for geometry and closure, names, references and metadata. Click a result to locate the object.",
+    "gap": "This is a fixed Ascend checker set. It does not execute Siemens Check-Mate profiles or site-authored rules."
+  },
+  {
+    "id": "customize",
+    "source": "NX 2406 · Related topic · Customize dialog box — Commands tab",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Tools › Part Tools › More — Open Customize Favorites to change pinned commands. The lower-right ribbon control separately manages tab and command visibility.",
+    "gap": "This command edits favorites. Compare the full NX Customize command tabs, keyboard assignments and role persistence."
+  },
+  {
+    "id": "feature_template",
+    "source": "NX 2406 · Related topic · Add a feature template from the Reuse Library to a design component",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Tools › Part Modules — Choose a supported feature, expose dimensions with names and limits, then save or reload a portable template and map references.",
+    "gap": "Templates use Ascend’s data format. The related Siemens page shows retrieval of a feature template from the Reuse Library."
+  },
+  {
+    "id": "publish_module",
+    "source": "NX 2406 · New Part Module",
+    "nx_class": "NXOpen.Features.PartModuleBuilder",
+    "observed": "Tools › Part Modules — Choose a contiguous feature range, name the module and define exposed dimensions, inclusive limits and named results.",
+    "gap": "This publishes inside the native project. Compare explicit input and output scope and cross-part linking with NX Part Modules."
+  },
+  {
+    "id": "insert_module",
+    "source": "NX 2406 · Create and edit an external part module",
+    "nx_class": "NXOpen.Features.PartModule",
+    "observed": "Tools › Part Modules — Choose a publication in the project, supply an instance name, map Work Part references and optionally override dimensions.",
+    "gap": "Ascend sources published definitions from its own project graph. Siemens external module files have a different lifecycle."
+  },
+  {
+    "id": "module_inputs",
+    "source": "NX 2406 · Define Part Module Input dialog box",
+    "nx_class": "NXOpen.GeometricUtilities.PartModuleInputBuilder",
+    "observed": "Tools › Part Modules — Select an instance to rebind geometry and override named dimensions. Clearing an override restores its published value.",
+    "gap": "The native interface is typed and limited to supported inputs. Verify compatibility with NX input-object filters."
+  },
+  {
+    "id": "module_outputs",
+    "source": "NX 2406 · Define Part Module Output dialog box",
+    "nx_class": "NXOpen.GeometricUtilities.PartModuleOutputBuilder",
+    "observed": "Tools › Part Modules › More — Inspect a named result on the selected instance and rename it without changing existing references.",
+    "gap": "Publisher output membership is chosen during publication. The related NX dialog also defines output objects."
+  },
+  {
+    "id": "update_modules",
+    "source": "NX 2406 · Controlling part module updates",
+    "nx_class": "NXOpen.GeometricUtilities.PartModuleRelationshipBuilder",
+    "observed": "Tools › Part Modules › More — Regenerate linked instances, reset an instance’s overrides or detach it while retaining ordinary features and results.",
+    "gap": "Ascend propagates linked changes automatically. Compare NX delayed-update and external reference options."
+  },
+  {
+    "id": "algorithmic_modeling",
+    "source": "NX 2406 · Related topic · Algorithmic Feature",
+    "nx_class": "NXOpen.Features.AlgorithmicFeatureBuilder",
+    "observed": "Tools › Part Modules › More — Generate a drilled rail from a plane, name prefix, hole count and dimensions. Edit its five named expressions to rebuild.",
+    "gap": "This command is one built-in rail generator. NX Algorithmic Feature supports authoring rules and a wider range of procedural models."
+  },
+  {
+    "id": "scripting_api",
+    "source": "NX 2406 · Related topic · Create a journal in an editor",
+    "nx_class": "NXOpen.Session",
+    "observed": "Tools › Automation — Adjust the width and review a built-in trusted Python example staged on a disposable document. The listing is read-only.",
+    "gap": "Ascend exposes its own callback API. The panel does not load external scripts or execute Siemens journals."
+  },
+  {
+    "id": "record_commands",
+    "source": "NX 2406 · Related topic · Record a journal",
+    "nx_class": "NXOpen.JournalManager.RecordJournal",
+    "observed": "Tools › Automation — Begin recording accepted new datums and features in the Work Part. A recording indicator remains visible.",
+    "gap": "The native recorder captures a replayable subset of design data. Arbitrary mouse events, edits and NXOpen source generation are outside that scope."
+  },
+  {
+    "id": "stop_recording",
+    "source": "NX 2406 · Related topic · Record a journal",
+    "nx_class": "NXOpen.JournalManager.StopRecordingJournal",
+    "observed": "Tools › Automation — Review captured records and parameter counts. Save a JSON command file, discard it or close the review to continue recording.",
+    "gap": "A saved Ascend recording is a data recipe. It cannot be executed as an NX journal."
+  },
+  {
+    "id": "replay_commands",
+    "source": "NX 2406 · Related topic · Play a journal",
+    "nx_class": "NXOpen.JournalManager.PlayDotNetJournal",
+    "observed": "Tools › Automation — Open an Ascend JSON recording, choose a prefix, remap required references and adjust values before committing the preview.",
+    "gap": "Replay accepts the supported recipe schema. It does not interpret arbitrary Python, .NET or NXOpen journal code."
+  },
+  {
+    "id": "batch_validate",
+    "source": "NX 2406 · Related topic · Check-Mate from a command line",
+    "nx_class": "NXOpen.Validate.Validator",
+    "observed": "Tools › Automation › More — Scan a folder of native Ascend and STEP files, optionally include subfolders, stop between files and copy a JSON report.",
+    "gap": "This is a local file-validation queue. The related Check-Mate command-line topic describes a different test framework."
+  },
+  {
+    "id": "import_step",
+    "source": "NX 2406 · Import STEP File dialog box",
+    "nx_class": "NXOpen.Step242Importer",
+    "observed": "Tools › Exchange — Choose STEP or open a .stp or .step file. Review imported geometry, occurrences and warnings before replacing the displayed project.",
+    "gap": "STEP transfers geometry and supported product structure. The originating feature history and native assembly constraints are unavailable."
+  },
+  {
+    "id": "export_step",
+    "source": "NX 2406 · Export STEP File dialog box",
+    "nx_class": "NXOpen.StepCreator",
+    "observed": "Tools › Exchange — Choose displayed assembly, Work Part or selection, then AP203, AP214 or AP242 and millimeters or inches. Filter visible geometry and optional model curves. Reopen for verification and optionally save a report.",
+    "gap": "Check each protocol with an independent receiving application. An in-process read-back cannot establish NX interoperability or complete AP242 semantic coverage."
+  },
+  {
+    "id": "package_project",
+    "source": "NX 2406 · Related topic · Clone Assembly dialog box",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Tools › Exchange — Choose a new folder for Project.FCStd, a manifest and associated definition data. The native package includes hidden parts, parameters, mates and history.",
+    "gap": "This is Ascend’s self-contained package format. NX Clone Assembly is a related workflow with its own part naming and reference rules."
+  },
+  {
+    "id": "import_package",
+    "source": "NX 2406 · Related topic · Add Component dialog box",
+    "nx_class": "NXOpen.Assemblies.AddComponentBuilder",
+    "observed": "Tools › Exchange — Validate an Ascend manifest, review or relink a revision, then insert shared occurrences by frame, offsets, count, pitch and optional fixation.",
+    "gap": "The manifest is specific to Ascend. The related NX Add Component dialog works with NX parts and assemblies."
+  },
+  {
+    "id": "import_iges",
+    "source": "NX 2406 · Import IGES File dialog box",
+    "nx_class": "NXOpen.IgesImporter",
+    "observed": "Tools › Other Formats — Import single-part IGES geometry and optionally join coincident boundaries. Inspect the staged transfer report.",
+    "gap": "Use STEP when product structure matters. Full NX filtering, layer maps and drawing translation are outside this workflow."
+  },
+  {
+    "id": "export_iges",
+    "source": "NX 2406 · Export IGES File dialog box",
+    "nx_class": "NXOpen.IgesCreator",
+    "observed": "Tools › Other Formats — Choose one Work Part geometry feature and export its surfaces through the Open CASCADE writer with a read-back check.",
+    "gap": "This path transfers a single geometric result. Verify sew tolerances and receiving-system topology separately."
+  },
+  {
+    "id": "import_stl",
+    "source": "NX 2406 · STL Import dialog box",
+    "nx_class": "NXOpen.STLImporter",
+    "observed": "Tools › Other Formats — Choose binary or ASCII STL, assign units and optionally require watertight edges. Import one reference mesh.",
+    "gap": "The importer limits each mesh to 20,000 triangles. A reference mesh remains separate from an exact CAD body."
+  },
+  {
+    "id": "export_stl",
+    "source": "NX 2406 · STL Export dialog box",
+    "nx_class": "NXOpen.STLCreator",
+    "observed": "Tools › Other Formats — Select a single feature, set units, deflection, facet angle and closure policy. Existing mesh coordinates transfer directly.",
+    "gap": "STL has no embedded unit declaration or assembly graph. Confirm units with the recipient."
+  },
+  {
+    "id": "import_3mf",
+    "source": "NX 2406 · 3MF Import dialog box",
+    "nx_class": "NXOpen.Importer3MF",
+    "observed": "Tools › Other Formats › More — Load 3MF reference meshes with build placements and shared resources. The report lists definitions, instances and triangle counts.",
+    "gap": "The importer limits each mesh to 20,000 triangles and each file to 50,000 distinct triangles. Compare supported extensions separately."
+  },
+  {
+    "id": "export_3mf",
+    "source": "NX 2406 · Export 3MF File dialog box",
+    "nx_class": "NXOpen.Creator3MF",
+    "observed": "Tools › Other Formats › More — Export one geometry result, the Work Part and children, or the displayed product. Choose a unit and tessellation controls. Product scope includes hidden bodies and shared placements.",
+    "gap": "The geometry is tessellated. Check material, color and extension behavior with the target application."
+  },
+  {
+    "id": "import_glb",
+    "source": "Siemens Designcenter · Related topic · NX Extended Reality export",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Tools › Other Formats › More — Insert a binary glTF 2.0 scene as facet references with an XYZ offset. Convert meters and Y-up coordinates to millimeters and Z-up, retaining supported rigid placements.",
+    "gap": "The linked Siemens article documents GLB export. A matching native NX import command remains unverified."
+  },
+  {
+    "id": "export_glb",
+    "source": "Siemens Designcenter · NX Extended Reality export",
+    "nx_class": "No exact NXOpen class verified",
+    "observed": "Tools › Other Formats › More — Choose a root, visibility policy, chord deviation and angular limit. Review triangle counts and export a GLB visualization with solved rigid placements.",
+    "gap": "Visual output omits wire curves, sketches and datums. Siemens XR export also covers cameras, materials and other presentation content."
+  },
+  {
+    "id": "import_dxf",
+    "source": "NX 2406 · Import AutoCAD DXF/DWG File dialog box",
+    "nx_class": "NXOpen.DxfdwgImporter",
+    "observed": "Tools › Other Formats › More — Read an ASCII DXF profile, select a model plane and use file-header or explicit units. Review the staged curves.",
+    "gap": "This is planar model-space curve exchange. Layouts, drawing sheets and DWG conversion are outside the scope."
+  },
+  {
+    "id": "export_dxf",
+    "source": "NX 2406 · Export AutoCAD DXF/DWG File dialog box",
+    "nx_class": "NXOpen.DxfdwgCreator",
+    "observed": "Tools › Other Formats › More — Choose one planar model profile, the containing plane and units, then export ASCII DXF geometry.",
+    "gap": "Only supported planar curve entities transfer. The NX article also covers drawing and DWG choices outside this modeling command."
+  },
+  {
+    "id": "convert_mesh",
+    "source": "NX 2406 · Convert Facet Body dialog box",
+    "nx_class": "NXOpen.Facet.ConvertFacetBodyBuilder",
+    "observed": "Tools › Other Formats › More — Check one reference mesh for closure, intersections and positive volume, then create a faceted solid.",
+    "gap": "The resulting solid retains planar facets. Smooth design surfaces, original features and NX convergent modeling semantics are unavailable."
+  }
+]

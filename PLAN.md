@@ -1,20 +1,30 @@
 # Ascend NX delivery plan
 
-**26 December 2026 UTC.** M0 passed G4 and F4 selected the integrated desktop runtime. The owner authorized usability, modeling and Windows installation work after the holiday pause. Use [the eight review gates](docs/usability/GATES.md) and [their HTML reports](docs/usability/index.html). Keep the modeling session continuous across ribbon tabs.
+**26 December 2026 UTC · Holiday pause.** M0 passed G4. F4 selected the integrated desktop runtime. The owner asked to finish the current task and leave the next cycle on hold. The [13 HTML reviews](docs/usability/index.html) are engineering records. Open items below are proposals for a future request.
 
 ## Current checkpoint
 
-1. Compare the [starting point](docs/usability/U0.html) with the [window](docs/usability/U1.html), [selection](docs/usability/U2.html) and [ribbon](docs/usability/U3.html) changes. Review [integration](docs/usability/U4.html) against one identified source.
-2. Check the [base commands](docs/usability/B0.html) first. Preserve per-setting evidence and documented limits. A command name, visible control or successful translation alone cannot establish feature parity.
-3. Review the [UR10e benchmark](docs/usability/B1.html) second. Compare the tip, six joints, undo and native reopen, then inspect assembly structure and STEP return measurements. Exclude vendor CAD from the repository.
-4. Collect operator input on the first unexpected command, selection or placement. Close each limitation with a reproducible fixture. Keep release approval separate.
-5. Review [I0 installation](docs/usability/I0.html). Verify the single download, local archive, update, launch and recovery paths. The remaining T14 trial needs a separate Windows x64 environment with networking off, no previous CAD software and a standard account. Repeat W0–W5 there and reopen the result.
+| Completed work | Next decision after resumption |
+| --- | --- |
+| [U0–U4](docs/usability/U4.html) introduced command windows, selection, artwork and the shared modeling sequence. [B0](docs/usability/B0.html) and [B1](docs/usability/B1.html) established the part-first and robot-second benchmarks. | Keep their measurements with the original builds. Recheck an affected example when a change touches that workflow. |
+| [I0](docs/usability/I0.html) delivered Windows setup. [C0](docs/usability/C0.html) grouped application packages, tools, guides and examples. | Use an independent Windows x64 system for T14, under a standard account with no previous CAD software. Work offline, run W0–W5 and reopen the model. |
+| [U5](docs/usability/U5.html) covers navigation, mouse menus and themes. [U6](docs/usability/U6.html) covers sketch entry, relations, arcs and dimension acceptance. | Record one repeatable difference from the intended NX role on the actual display. Preserve the caller, undo history and Work Part. |
+| [U7](docs/usability/U7.html) covers path rules, spline input and datum stations. [U8](docs/usability/U8.html) covers pick windows, constraints and the [command comparison](docs/usability/COMMAND-REVIEW.html). | Check remaining settings for the chosen part command, including ambiguous and invalid input. Review assembly effects second. A menu entry alone does not close any requirement. |
+
+### Proposed restart order
+
+1. Wait for explicit direction. Reconcile the [holiday baseline](HANDOVER.md), local changes and [U8 evidence](docs/usability/evidence/U8.json). Preserve the owner’s files, prior reports and the unmerged prototype.
+2. Reproduce the first user-visible discrepancy against official Siemens documentation and the intended role. Verify the actual mouse sequence and measured output. Use the [operator checks](docs/ACCEPTANCE.md#operator-review-checks).
+3. On an authorized candidate, exercise valid and invalid picks, cancellation, undo, native reopen and the continuous session. Recheck affected STEP transfers independently. Avoid substituting a local export and import for external acceptance.
+4. Record the first unresolved difference, update the HTML gate, and leave distribution and M1–M4 open until the [release criteria](docs/VALIDATION.md#acceptance-still-open) are met. Drafting is last.
 
 ## Earlier holiday recovery plan
 
+This was the 23 December sequence. The current checkpoint above supersedes that priority order. Keep it for a separately authorized cross-part review.
+
 The [verification record](docs/VALIDATION.md) separates the completed 1,508-test snapshot from the later local extraction and trim changes, the paused run and the unmerged prototype. The [feature workbook](docs/reports/GPT_NX-feature-evidence-2026-12-23.xlsx) compares the 556 planned rows with their recorded evidence. The [handover](HANDOVER.md) holds the recovery instructions.
 
-| Priority on resumption | Work already available | Exit condition |
+| Earlier proposal | Work already available | Exit condition |
 | --- | --- | --- |
 | 1. Preserve the two source trees | Main workspace and nine differing prototype files | Verify the [file comparison](docs/HANDOVER-FILES.md). Keep a recoverable baseline before integration. |
 | 2. Review M077 and A055–A058 | Local extraction and a separate cross-part trial | Preserve the displayed assembly, shared targets and placement semantics. Reproduce replacement, cycle rejection, undo and reopen. |

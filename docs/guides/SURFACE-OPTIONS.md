@@ -1,5 +1,7 @@
 # Sheet regions, midwalls and joint controls
 
+For control-by-control limits, use the [surface comparison](../usability/NX-SURFACE-AUDIT.md) and [command search](../usability/COMMAND-REVIEW.html). The [earlier five examples](../usability/BASE-COMMANDS.html#five) include Law Extension and Thicken. They measure specific input geometry and do not establish every law or offset case.
+
 [Siemens' freeform modeling walkthrough](https://blogs.sw.siemens.com/designcenter/freeform-modeling-walk-through/) demonstrates building a surface from several patches, sewing it and thickening the resulting sheet. These controls work in the same modeling session as the surrounding part. Geometry comes from OCCT. The links below to public NX Open API references explain the choice of settings. The implemented limits are specific to Ascend NX.
 
 ## Combine Sheets and Trim Sheet

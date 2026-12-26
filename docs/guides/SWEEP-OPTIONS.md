@@ -1,5 +1,7 @@
 # Sweep controls and verification
 
+**Current section selection.** In Swept, Through Curves and Through Curve Mesh, open the active section or guide row and use the ellipsis. Choose **Single Curve** or **Feature Curves**. One pick supplies one station. Use Composite Curve first for a path made of several connected pieces. See [curve rules](../usability/CURVE-INTERACTION.md#curve-selection-options), the [surface audit](../usability/NX-SURFACE-AUDIT.md) and [five earlier NX returns](../usability/BASE-COMMANDS.html#five).
+
 These controls extend Sweep Along Guide, Swept, Tube, Through Curves, Through Curve Mesh and Variational Sweep in the current part. They cover M149–150, S011–013, S031, S032 and S034. Styled Sweep, Section Surface and Swept Volume keep their existing builders and their own tests.
 
 The [NX Open C++ SweptBuilder reference](https://www.ugapi.com/doc/nxopen/a03410.html) describes the lists of sections and guides, location, orientation, alignment, scaling, interpolation and spine options. The [SC2306 SweptBuilder API](https://nxopencsdocumentation.thescriptingengineer.com/SC2306/NXOpen.Features.SweptBuilder.html) provides another public reference for those controls. This implementation uses Open CASCADE and has its own interpolation rules and limits.
