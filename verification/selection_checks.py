@@ -3,13 +3,13 @@
 The report records the startup configuration. Hidden rows and commands outside
 PART_COMMANDS remain untested by this check. It carries no private model data.
 """
+import FreeCAD  # The host resets __main__ on first import. Initialize it first.
+import Part
 from collections import Counter
 import json
 from pathlib import Path
 import sys
 
-import FreeCAD
-import Part
 from PySide6.QtCore import QCoreApplication, QEvent, qVersion
 from PySide6.QtWidgets import QApplication, QPushButton
 
