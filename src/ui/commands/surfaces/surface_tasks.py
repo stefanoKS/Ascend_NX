@@ -282,4 +282,7 @@ def status(p, c):
         return _residual(built, p.proposed, c.result.quantities, result)
     if result.Solids:
         return f"Closed solid · {result.Volume / scale**3:.7g} {u}³"
-    return f"{len(result.Faces)} faces · {len(free_edges(result))} free edges · {result.Area / scale**2:.7g} {u}²"
+    faces, edges = len(result.Faces), len(free_edges(result))
+    face_count = "1 face" if faces == 1 else f"{faces} faces"
+    edge_count = "1 free edge" if edges == 1 else f"{edges} free edges"
+    return f"{face_count} · {edge_count} · {result.Area / scale**2:.7g} {u}²"

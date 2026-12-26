@@ -2,7 +2,7 @@
 import re
 
 from .captions_ja import COMMANDS
-from .dialogs_ja import DIALOGS
+from .dialogs_ja import DIALOGS, SHEET_ERRORS
 from .navigator_options import NAVIGATOR_JA
 from .sketch_ja import SKETCH, sketch_phrase
 from ..commands.assembly.assembly_ja import ASSEMBLY_JA
@@ -22,7 +22,7 @@ LABELS = {
     "All free edges":"すべての自由エッジ",
     "Swap the two sides":"両側を入れ替え", "Reverse Face Normal":"面の法線を反転",
     "Add location":"位置を追加", "Pick new location":"新しい位置を選択",
-    "End plane":"終了平面", "Select end plane":"終了平面を選択",
+    "End plane":"終了平面", "Select end plane":"平面を選択",
     "Add or remove cell":"領域を追加・削除", "Remove cell":"領域を削除",
     "Cancel region pick":"領域選択をキャンセル", "Pick inside region":"領域の内部を選択",
     **ASSEMBLY_JA,
@@ -77,6 +77,9 @@ LABELS = {
     "Selection Options":"選択オプション", "Selection Options…":"選択オプション…",
     "Selection Filters":"選択フィルタ", "Selection Filters…":"選択フィルタ…", "More Filters…":"詳細フィルタ…",
     "Selection Scope":"選択範囲", "Selection Priority":"選択の優先順位", "Priority":"優先順位",
+    "All Objects":"すべてのオブジェクト", "Search":"検索", "Newer":"新しい", "Older":"古い",
+    "Solid Body":"ソリッドボディ", "Sheet Body":"シートボディ", "Annotations":"注記",
+    "QuickPick category":"クイックピックのカテゴリ", "Search QuickPick":"クイックピックで検索",
     "Feature Priority":"フィーチャ優先", "Body Priority":"ボディ優先", "Face Priority":"面優先",
     "Edge Priority":"エッジ優先", "Component Priority":"構成部品優先", "Entire Assembly":"アセンブリ全体",
     "Within Work Part Only":"作業パートのみ", "Work Part and Components":"作業パートと構成部品",
@@ -284,6 +287,8 @@ _FOLDED = {text.casefold(): value for text,value in LABELS.items()}
 def japanese(text):
     if not text:
         return text
+    if count := re.fullmatch(r"(All )?(\d+) free edges?", text):
+        return f"自由エッジ {'全' if count[1] else ''}{count[2]}個"
     if count := re.fullmatch(r"(\d+) (edges?|faces?|inputs?)", text):
         unit = {"edge": "エッジ", "face": "面", "input": "入力"}[count[2].rstrip("s")]
         return f"{unit} {count[1]} 個"
@@ -297,6 +302,10 @@ def japanese(text):
         return text[:len(text)-len(text.lstrip())]+japanese(text.strip())+text[len(text.rstrip()):]
     if (caption := sketch_phrase(text)) is not None:
         return caption
+    # A feature error can start with user-defined part and feature names.
+    prefix, sep, message = text.rpartition(" · ")
+    if sep and message in SHEET_ERRORS:
+        return prefix + sep + SHEET_ERRORS[message]
     for split in ("\n", " · ", " / ", "\t"):
         if split in text:
             return split.join(japanese(item) for item in text.split(split))

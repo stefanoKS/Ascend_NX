@@ -1,6 +1,20 @@
 """Original Japanese captions for shared controls, modeling and selection."""
 
+SHEET_ERRORS = {
+    "Select a free boundary edge": "境界の自由エッジを選択してください",
+    "Select a face with a free boundary edge": "自由エッジのある面を選択してください",
+    "Select a straight boundary on a planar sheet": "平面シートの直線境界を選択してください",
+    "This face loop crosses a seam. Use Connected Curves for the sheet rim.":
+        "この面のループは継ぎ目を横切ります。シートの外周には「連結曲線」を使用してください。",
+    "Choose an end plane": "終了平面を選択してください",
+    "Boundary extension runs parallel to the end plane": "境界の延長方向が終了平面と平行です",
+    "The end plane must lie beyond the entire boundary": "終了平面を境界全体よりも先に配置してください",
+    "The extension does not produce a separate strip": "延長部を個別に作成できません",
+    "Choose Joined or Strip only": "「結合」または「延長部のみ」を選択してください",
+}
+
 DIALOGS = {
+    **SHEET_ERRORS,
     "Normal to vector": "ベクトルに垂直",
     "Parallel to vector": "ベクトルに平行",
     "Through axis": "軸を通過",
@@ -322,6 +336,22 @@ DIALOGS = {
     "End (%)": "終了（%）",
     "Face rule": "面規則",
     "Pick sheet": "シートを選択",
+    "Result": "結果",
+    "Joined": "結合",
+    "Strip only": "延長部のみ",
+    "Plane offset": "平面オフセット",
+    "Merge compatible faces": "結合可能な面を統合",
+    "Keep input bodies": "入力ボディを保持",
+    "All free edges selected. Pick a side to extend only that side.":
+        "すべての自由エッジを選択中です。特定の辺だけを延長するには、その辺を選択してください。",
+    "Pick straight free edges on a planar sheet. Shift-click to remove.":
+        "平面シートの直線状の自由エッジを選択します。Shift キーを押しながらクリックすると選択を解除します。",
+    "Choose Select Input to change the boundary.": "境界を変更するには「入力を選択」をクリックしてください。",
+    "Select a face supporting the requested boundary.": "目的の境界を含む面を選択してください。",
+    "Pick the last edge of the chain.": "チェーンの最後のエッジを選択してください。",
+    "Pick edges. Expanded chains are saved as explicit edge selections.":
+        "エッジを選択します。展開したチェーンは個々のエッジの選択として保存されます。",
+    "Complete the edge selection before continuing": "エッジの選択を完了してから続行してください",
     "Pick face": "面を選択",
     "Faces and sheets": "面とシート",
     "Offset 1": "オフセット 1",

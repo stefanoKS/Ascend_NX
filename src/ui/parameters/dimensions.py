@@ -1,6 +1,6 @@
 """Editable dimension callouts anchored in part coordinates."""
 
-from PySide6.QtCore import QPointF
+from PySide6.QtCore import QPointF, QRect
 from PySide6.QtGui import QColor, QPen, QPolygonF
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QWidget
 from .callout_controls import Caption, DimensionEdit, Result
@@ -199,6 +199,9 @@ class Dimensions:
                     y = 33
                 else:
                     y += h + 5
+            place = getattr(self.panel, "position_callout", None)
+            if place and key not in self.manual:
+                x, y = place(key, QRect(x, y, w, h)).toTuple()
             box.move(x, y)
             box.show()
             rects.append((x, y, w))

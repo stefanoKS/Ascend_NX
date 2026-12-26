@@ -1,7 +1,7 @@
 """Collect only free sheet boundaries. An untouched empty list means every rim."""
 
-from PySide6.QtCore import QEvent, QLineF, QPointF, QSignalBlocker, Qt
-from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF
+from PySide6.QtCore import QEvent, QLineF, QPoint, QPointF, QRect, QRectF, QSignalBlocker, Qt
+from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF, QRegion
 from PySide6.QtWidgets import QWidget
 
 from core.selection_rules import FACE_EDGE_RULES, SelectionResult
@@ -9,6 +9,7 @@ from modeling.curve.path_selection import DEFAULT_TANGENT_ANGLE, ordered_picks
 from modeling.surface.patches import _straight_boundary
 from modeling.surface.surface_options import build
 from modeling.surfaces import free_edges
+from ui.editor import row
 from ui.selection.collectors import PICK_ERRORS
 from ui.selection.explicit_edges import ExplicitEdges
 from ui.selection.input_geometry import restore_inputs
@@ -76,6 +77,15 @@ class _Directions(QWidget):
 class ExtendSheetPicks(ExplicitEdges):
     def __init__(self, p):
         super().__init__(p, False)
+        # Give the illustrated rule its own label column. The target row's
+        # pick controls otherwise leave room for only the first few letters.
+        index, _ = p.form.getWidgetPosition(p.edge_rule)
+        title = p.form.takeRow(p.edge_rule).labelItem.widget()
+        line = row(title, p.edge_rule)
+        line.layout().setStretch(1, 1)
+        p.form.insertRow(index, line)
+        p.fields["edges"].setTabChangesFocus(True)
+        p.position_callout = self.position_callout
         self.directions = _Directions(p)
         self.show_result = False
         self.rims = {}
@@ -89,6 +99,61 @@ class ExtendSheetPicks(ExplicitEdges):
             except PICK_ERRORS:
                 with QSignalBlocker(p.fields["edges"]):
                     p.set_value("edges", [])
+
+    def position_callout(self, key, rect):
+        """Keep Distance editable without intercepting clicks on the free rim."""
+        start = rect.topLeft()
+        if key != "distance":
+            return start
+        v = self.w.view
+        w, h = rect.width(), rect.height()
+        # Work with legal positions for the top left of the entire label.
+        space = v.rect().adjusted(6, 32, -w - 5, -h - 5)
+        if space.isEmpty():
+            return start
+        free = QRegion(space)
+
+        def blocked(box, margin):
+            return box.adjusted(1 - w - margin, 1 - h - margin, margin, margin)
+
+        for control in (self.w.command_host, self.w.intent, self.w.intent.pointer, self.w.active_selection):
+            if control.isVisible():
+                origin = v.mapFromGlobal(control.mapToGlobal(QPoint()))
+                free -= blocked(QRect(origin, control.size()), 4)
+        if not self.show_result:
+            owner = self.panel.value("target")
+            for item, pixels in v.scene.pick_geometry(v):
+                if item.uid != owner or not len(pixels):
+                    continue
+                low = QPointF(*pixels[:, :2].min(axis=0))
+                high = QPointF(*pixels[:, :2].max(axis=0))
+                # Include the 18-pixel arrows and their outline.
+                outside = free - blocked(QRectF(low, high).toAlignedRect(), 22)
+                if not outside.isEmpty():
+                    free = outside
+                    break
+                # At high zoom the sheet may fill the view. Protect the
+                # individual visible edges instead of the whole footprint.
+                available = QRegion(free)
+                for a, b in item.mesh.segments:
+                    edge = QLineF(*pixels[a, :2], *pixels[b, :2])
+                    # A long diagonal's bounding box can cover the entire
+                    # screen. Bound short spans separately in that case.
+                    spans = min(32, 1 + int(min(abs(edge.dx()), abs(edge.dy())) / 32))
+                    for i in range(spans):
+                        piece = QRectF(edge.pointAt(i / spans), edge.pointAt((i + 1) / spans))
+                        available -= blocked(piece.normalized().toAlignedRect(), 22)
+                    if available.isEmpty():
+                        break
+                if not available.isEmpty():
+                    free = available
+                break
+
+        if free.contains(start):
+            return start
+        points = (QPoint(max(r.left(), min(r.right(), start.x())),
+                         max(r.top(), min(r.bottom(), start.y()))) for r in free)
+        return min(points, key=lambda pt: (pt - start).manhattanLength(), default=start)
 
     def restore_edit_inputs(self, sources):
         p = self.panel
