@@ -169,9 +169,11 @@ def _member_actions(p, menu, match, valid):
     dark = w.tabs.dark
     owner, _, edge = uid.partition(":")
     icon = rule_icon(row["rule"], dark, family="section")
-    branch = menu.addMenu(icon, f"Edit Selection · {p.entries[owner]['name']} · {edge} ({index+1})")
+    menu.setProperty("memberRules", True)
+    title = w.tabs.caption("Edit Selection")
+    branch = menu.addMenu(icon, f"{title} · {p.entries[owner]['name']} · {edge} ({index+1})")
     branch.setObjectName("section_member")
-    branch.addSection(f"{dict(SECTIONS)[row['rule']]} ({len(members)})")
+    branch.addSection(f"{w.tabs.caption(dict(SECTIONS)[row['rule']])} ({len(members)})")
     shape = p.d.active.shapes[owner]
     choices = {"Single", "Tangent", "Connected", "Loop"}
     if shape.Faces:

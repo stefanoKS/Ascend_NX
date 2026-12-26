@@ -364,6 +364,54 @@ class NavigatorInteraction(unittest.TestCase):
         self.assertIsNone(QApplication.activePopupWidget())
         self.assertEqual(before,(self.d.state(),self.d.depth))
 
+    def test_preview_and_projection_move_below_selection_controls(self):
+        self.stock()
+        w, v = self.w, self.v
+        w.command("chamfer")
+        self.pump()
+        w.editor.edge_step.select.click()
+        self.pump()
+        bar = w.intent
+        self.assertTrue(bar.isVisible())
+        x = v.width()-106
+        bar.move(v.width()-bar.width()-3, 7)
+        self.assertGreater(v.status_baseline(x, 92, 16)-16, bar.geometry().bottom())
+        self.assertEqual(v.status_baseline(16, 106, 16), 25)
+        bar.move(4, 7)
+        bar.pointer.place()
+        self.assertGreater(v.status_baseline(16, 106, 16)-16, bar.geometry().bottom())
+        self.assertEqual(v.status_baseline(x, 92, 16), 25)
+        w.cancel()
+        self.assertEqual(v.status_baseline(16, 106, 16), 25)
+
+    def test_navigation_menu_distinguishes_fit_all_rotate_and_filter_types(self):
+        self.stock()
+        w, v = self.w, self.v
+        before = self.d.state(), self.d.depth
+        blank = QPoint(v.width()-9, 20)
+        for theme in ("light", "dark"):
+            w.appearance.apply("en", theme)
+            self.pump()
+            QTest.mouseClick(v, Qt.RightButton, pos=blank)
+            self.pump()
+            actions = {a.text(): a for a in w.popup.actions()}
+            art = [actions[k].icon() for k in ("View", "Rotate", "Fit", "Fit All")]
+            self.assertTrue(all(not x.isNull() for x in art))
+            self.assertEqual(len({x.cacheKey() for x in art}), 4)
+            w.popup.close()
+            w.navigation.shortcut_menu(v.mapToGlobal(blank))
+            self.pump()
+            actions = {a.text(): a for a in w.popup.actions()}
+            for title in ("Fit All", "Fit View to Selection", "Orientation", "Display", "Selection filter"):
+                self.assertFalse(actions[title].icon().isNull(), title)
+            choices = actions["Selection filter"].menu().actions()
+            self.assertEqual(len(choices), w.filter.count())
+            for i, item in enumerate(choices):
+                self.assertFalse(item.icon().isNull(), item.text())
+                self.assertEqual(item.isChecked(), i == w.filter.currentIndex())
+            w.popup.close()
+        self.assertEqual(before, (self.d.state(), self.d.depth))
+
     def test_middle_drag_chord_pan_zoom_rotation_lock_and_idle_click(self):
         self.stock()
         w,v = self.w,self.v

@@ -61,6 +61,7 @@ class MemberEdits(base.Panel):
         p = self.start(extra=True)
         self.assertAlmostEqual(self.preview(p).Area, 48)
         menu, tangent = self.local(p, "replace_Tangent")
+        self.assertIsNone(menu.findChild(QMenu, "extrude_rules"))
         tangent.hover()
         self.app.processEvents()
         self.assertEqual(p.edge_hover.count, 4)

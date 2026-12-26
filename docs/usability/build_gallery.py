@@ -15,13 +15,15 @@ from ui.shell.view_toolbar import gallery_data as view_gallery
 
 
 def render():
-    if "--u12" not in sys.argv:
-        raise SystemExit("Use --u12 to refresh the current icon library. U3 stays archived.")
+    gate = "U16" if "--u16" in sys.argv else "U12"
+    art = "U16" if gate=="U16" else "U11"
+    if "--u12" not in sys.argv and "--u16" not in sys.argv:
+        raise SystemExit("Use --u16 to refresh the current icon library. U3 stays archived.")
     from verification.snapshot import fingerprint
     from build_command_review import load, symbol, titles
-    actions, choices = load("U12-actions.json"), load("U12-rules.json")
+    actions, choices = load(gate+"-actions.json"), load(gate+"-rules.json")
     source = fingerprint(ROOT.parent.parent)
-    optional = load("U12-optional.json")
+    optional = load(gate+"-optional.json")
     if any(row["source_sha256"] != source for row in (actions, choices, optional)):
         raise ValueError("Choose the application build that produced the command evidence")
     routes = paths(TABS,NAMES)
@@ -88,7 +90,7 @@ def render():
     parts.append("</div></details>")
     result = dict(source_sha256=source, total=total, groups={k:len(v) for k,v in groups},
                   html="\n".join(parts))
-    (ROOT/"evidence"/"U11-gallery.json").write_text(
+    (ROOT/"evidence"/(art+"-gallery.json")).write_text(
         json.dumps(result, indent=2, ensure_ascii=False)+"\n", encoding="utf-8",newline="\n")
     print("Gallery",[(title,len(rows)) for title,rows in groups])
 

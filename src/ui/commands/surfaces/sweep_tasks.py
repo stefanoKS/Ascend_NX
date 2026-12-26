@@ -247,9 +247,9 @@ def mount(p):
         decorate_rules(p.guide_rule, p.window.tabs.dark, family="edge")
         p.pick_guide = button("Pick edge", lambda: _arm(p))
         decorate_rule_button(p.pick_guide, "Single", p.window.tabs.dark)
-        p.form.addRow(
-            row(p.guide_rule, p.pick_guide, button("Clear", lambda: p.set_value("guide_edges", [])))
-        )
+        guide_row = row(p.guide_rule, p.pick_guide, button("Clear", lambda: p.set_value("guide_edges", [])))
+        guide_row.layout().setStretch(0, 1)
+        p.form.addRow(guide_row)
         add("guide_edges", "Edge points")
     if p.kind == "tube":
         add("size_by", "Inside", ("Bore", "Wall"))

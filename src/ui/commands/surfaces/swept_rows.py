@@ -1,11 +1,12 @@
 """Selection steps and field order shared with the native sweep panels."""
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QSize
 from PySide6.QtWidgets import QApplication, QPushButton, QToolButton
 
 from core.geometry_datums import edge_token
 from ui.editor import combo
 from ui.selection.intent_bar import SelectRow
+from ui.selection.selection_art import decorate_rule_button, decorate_station, refresh_artwork
 from ui.selection.selections import ObjectList
 from .sweep_tasks import _network_key
 
@@ -61,8 +62,9 @@ def _clear(p, key):
 def _row(p, key, title, original=None, show=True):
     row = SelectRow(p, key, title, lambda: _arm(p, key), button=original)
     if key in ("guide", "guides"):
-        from ui.selection.selection_art import decorate_station
         decorate_station(row.select, "guide", p.window.tabs.dark)
+    elif key in ("section", "sections"):
+        decorate_rule_button(row.select, "Feature", p.window.tabs.dark)
     if original:
         original.clicked.connect(lambda: _arm(p, key))
     row.clear.clicked.disconnect()
@@ -227,6 +229,10 @@ def mount(p):
             toggle.setText("Chain")
             toggle.setAccessibleName("Chain more " + key + " curves")
             toggle.setToolTip("Add connected curves to the current " + key)
+            toggle.setToolButtonStyle(Qt.ToolButtonIconOnly)
+            toggle.setFixedSize(25, 23)
+            toggle.setIconSize(QSize(18, 18))
+            decorate_rule_button(toggle, "Connected", p.window.tabs.dark)
             toggle.setCheckable(True)
             toggle.setChecked(bool(ids))
             p.swept_chains[key] = toggle
@@ -288,7 +294,6 @@ def _chain_mode(p, key):
 
 
 def sync(p):
-    from ui.selection.selection_art import refresh_artwork
     from ui.selection.station_art import decorate_controls
 
     for key, row in p.swept_rows.items():
@@ -302,8 +307,6 @@ def sync(p):
         if key in p.swept_chains and p.swept_chains[key].isChecked():
             count += len(p.value("chain_" + key))
         row.update_step(key == p.active, count)
-        if key in ("guide", "guides"):
-            refresh_artwork(row.select, p.window.tabs.dark)
         row.details.setText("−" if row.details.isChecked() else "+")
         p.form.setRowVisible(row, visible)
         p.show_field(key, visible and row.details.isChecked())
@@ -315,9 +318,11 @@ def sync(p):
             active = key == p.active
             if toggle.property("keepContrast") != active:
                 toggle.setProperty("keepContrast", active)
-                toggle.setStyleSheet("QToolButton {color:#162933;}"
+                refresh_artwork(toggle, p.window.tabs.dark)
+                toggle.setStyleSheet("QToolButton {color:#162933; padding:0;}"
                                      "QToolButton:checked {background:#ffeb9b; border:1px solid #947200;}"
-                                     if active else "")
+                                     if active else "QToolButton {padding:0;}"
+                                     "QToolButton:checked {border:2px solid #00958d;}")
             p.show_field("chain_" + key, toggle.isChecked())
         if key in ("sections", "guides"):
             order = getattr(p, key[:-1] + "_order")

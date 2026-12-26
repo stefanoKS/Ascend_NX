@@ -84,7 +84,7 @@ RULES = {
     # Highlight just the bounded cell. The untrimmed curves extend past it.
     "Region Boundary": (wire("M2 6H30M26 2 22 30M7 2V30M2 26H30"),
                         Layer("M7 6H25.43L22.57 26H7Z", "orange", "rim", 2.4),
-                        _ring(15.5,16,3.8)),
+                        _ring(15.5,16,5.7)),
     "section": (_band("M3 9H16L26 18 19 28H3Z"), active("M3 9H16L26 18 19 28H3Z"),
                 line("M4 17 12 9M4 25 18 11M10 28 23 15","blue",1.6)),
     "section_face": (Layer("M2 27 10 13H30L22 27Z", "orange", "rim", 2.4),
@@ -390,6 +390,14 @@ _SHORTCUT_GROUPS = {
 _SHORTCUT_ART = {label: route for route, captions in _SHORTCUT_GROUPS.items() for label in captions}
 
 
+def decorate_shortcut(button, family, key, dark=False):
+    """Keep a role attached when the visible caption shortens or changes language."""
+    button.setProperty("selectionFamily", family)
+    button.setProperty("artKey", key)
+    button.setProperty("selectionArtwork", "shortcut")
+    refresh_artwork(button, dark)
+
+
 def decorate_shortcuts(panel, dark=False):
     """Supply missing pick artwork without replacing explicit command actions."""
     from .selections import ObjectList
@@ -412,11 +420,7 @@ def decorate_shortcuts(panel, dark=False):
             continue
         route = _SHORTCUT_ART.get(button.property("sourceCaption") or button.text())
         if route:
-            family, key = route
-            button.setProperty("selectionFamily",family)
-            button.setProperty("artKey",key)
-            button.setProperty("selectionArtwork","shortcut")
-            button.setIcon(QIcon(_art(family,key,bool(dark))))
+            decorate_shortcut(button, *route, dark)
 
 
 def filter_icon(kind, dark=False, *, subtype=""):
@@ -502,7 +506,7 @@ def decorate_rule_button(button, key, dark=False, *, family="curve"):
     button.setProperty("selectionArtwork","ruleButton")
     button.setProperty("artKey",key)
     button.setProperty("selectionFamily",family)
-    button.setIcon(rule_icon(key,dark,family=family))
+    refresh_artwork(button, dark)
 
 
 def decorate_station(button, key, dark=False):
@@ -529,13 +533,17 @@ def decorate_filters(box, dark=False, *, subtype_of="", scope=False):
 
 def refresh_artwork(widget, dark):
     mode = widget.property("selectionArtwork")
+    # The active collector keeps its yellow background in both themes.
+    # Region actions retain the two-tone plate used by the matching toolbar.
+    if (mode in ("stationButton", "shortcut", "ruleButton") and widget.property("keepContrast")
+            and widget.property("artKey") not in ("region_pick", "region_toggle")):
+        dark = False
     if mode == "panel":
         widget.refresh_artwork(dark)
     elif mode == "stationList":
         widget.station_art.refresh(dark)
     elif mode == "stationButton":
-        light_ink = bool(dark and not widget.property("keepContrast"))
-        plate = _art("shortcut", widget.property("artKey"), light_ink)
+        plate = _art("shortcut", widget.property("artKey"), bool(dark))
         if widget.icon().cacheKey() != plate.cacheKey():
             widget.setIcon(QIcon(plate))
     elif mode == "shortcut":

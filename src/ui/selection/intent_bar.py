@@ -5,7 +5,7 @@ from PySide6.QtWidgets import (
 )
 from ui.editor import combo
 from .pick_controls import add_controls, recolor, show_options, TypeSelector
-from .selection_art import decorate_rules, option_icon
+from .selection_art import decorate_rules, option_icon, refresh_artwork
 
 
 class SelectRow(QFrame):
@@ -68,6 +68,7 @@ class SelectRow(QFrame):
         self.panel.window.intent.pointer.bind(self)
 
     def update_step(self, active, count, required=True):
+        changed = self.select.property("keepContrast") != active
         for widget in (self.indicator,self.select,self.count,self.details,self.clear):
             widget.setProperty("keepContrast",active)
             if not hasattr(widget,"_normal_style"):
@@ -77,6 +78,8 @@ class SelectRow(QFrame):
                 css += widget.metaObject().className()+" {color:#162933;}"
             if widget.styleSheet() != css:
                 widget.setStyleSheet(css)
+        if changed and self.select.property("selectionArtwork"):
+            refresh_artwork(self.select, self.panel.window.tabs.dark)
         self.indicator.setText("✓" if count else "✱" if required else "")
         self.indicator.setStyleSheet(
             "color:#007347; font-weight:700;" if count else "color:#a82d00;"

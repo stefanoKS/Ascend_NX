@@ -10,6 +10,30 @@ from ui.selection.intent_bar import SelectRow
 from ui.selection.selection_art import decorate_rules
 
 
+class _FacePicks(ObjectList):
+    def __init__(self, panel, key, opts, values):
+        self.panel, self.key = panel, key
+        self.staged = None
+        super().__init__(opts, values)
+
+    def validate_order(self, order, rule, angle):
+        self.panel.collector.validate_order(self.key, order, rule)
+        if self.key == "face" and rule and rule != self.panel.value("extract"):
+            # The dialog applies the rule before writing its checked names.
+            # Validate that pair once, without retesting the old seed.
+            self.staged = rule, tuple(order)
+
+    def add(self, uid):
+        # The expanded row and the scene use the same source and stop rules.
+        if self.key == "boundary_faces" and not self.signalsBlocked():
+            try:
+                self.validate_order([*self.value(), uid], None, None)
+            except (ValueError, RuntimeError, KeyError) as exc:
+                self.panel.window.prompt.setText(str(exc))
+                return False
+        return super().add(uid)
+
+
 def defaults(p, preset):
     method = mode(p.args)
     if not p.uid:
@@ -64,6 +88,7 @@ def _mirror(p):
 
 def mount(p):
     from ui.selection import face_region_pick
+    from ui.selection.collectors import EDGES
     data = p.extraction
     p.setFixedWidth(363)
     captions = {"Faces": "Face", "Region": "Region of Faces", "Edges": "Composite Curve",
@@ -92,7 +117,8 @@ def mount(p):
         else:
             p.boundary_step, p.stop_button = step, step.select
         p.form.addRow(step)
-        picks = ObjectList(opts, data[key])
+        picks = _FacePicks(p, key, opts, data[key])
+        step.ordered_box = picks
         picks.list.setFixedHeight(51)
         p.field(key, data[key], widget=picks, text=text)
     face_region_pick.mount(p)
@@ -105,7 +131,7 @@ def mount(p):
     p.edge_step = SelectRow(p, "edges", "Select Curve", p.arm_edges)
     p.form.addRow(p.edge_step)
     p.field("edges", data["edges"])
-    p.edge_rule = combo([(k, k) for k in ("Single", "Tangent", "Connected", "Feature")])
+    p.edge_rule = combo(EDGES)
     p.extract_edges = row(label("Curve Rule"), p.edge_rule)
     p.form.addRow(p.extract_edges)
     p.field("associative", True, text="Associative").setEnabled(not p.uid)
@@ -183,8 +209,13 @@ def arguments(p):
     p.extract_edges.setVisible(edges)
     p.show_dims.hide()
     if p.last_extract != method:
+        if p.last_extract == "Edges":
+            p.collector.reset_chain()
         p.active = "face" if seeds else "edges" if edges else "target"
-        p.window.set_filter("face" if seeds else "edge" if edges else "all")
+        if method == "Region" and len(p.value("face")) == 1 and not p.value("boundary_faces"):
+            p.active = "boundary_faces"
+        face_pick = seeds or edges and p.collector.needs_face()
+        p.window.set_filter("face" if face_pick else "edge" if edges else "all")
         p.last_extract = method
     hint = {
         "Body": "Copy the whole source as one result.",

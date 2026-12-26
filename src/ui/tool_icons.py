@@ -149,6 +149,9 @@ _REFLECT = line("M16 2V30", "rose", 2.3)
 _CIRCLES = line(oval(11,16,9)+oval(21,16,9), "ink", 1.8)
 _VIEW_CUBE = (*box(16,16,12,11),)
 _ACTION_ART = {
+    "view_menu": (glass("M2 4H30V24H2Z"), *box(16,14,8,7,hot),
+                  line("M16 25V29M8 29H24","ink",2.8)),
+    "fit_all": (_CORNERS, *box(10,12,6,6), *box(22,20,6,6,hot)),
     "fit_selection": (_CORNERS, *box(16,16,8,8,hot)),
     "set_rotation_reference": (*_ORBIT, line("M16 3V29M5 14H27"), points((16,14),r=4)),
     "set_rotation_axis": (*_ORBIT, active("M16 29V3M11 8 16 3 21 8"), points((16,19),r=2.4)),

@@ -29,7 +29,9 @@ def add_selection_actions(w, menu):
 
     if target and target.family not in ("composite", "path_input"):
         box = bar.rule
-        if box.count() > 1:
+        # An explicit member menu retargets its seed to the pointed geometry.
+        # A duplicate global submenu here would retain the previous seed.
+        if box.count() > 1 and not menu.property("memberRules"):
             rules = menu.addMenu(box.itemIcon(box.currentIndex()), bar.kind.text())
             rules.setObjectName(p.kind + "_rules")
             for i in range(box.count()):

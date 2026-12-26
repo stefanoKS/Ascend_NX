@@ -10,6 +10,8 @@ from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+GATE = "U16" if "--u16" in sys.argv else "U12"
+ART = "U16" if GATE == "U16" else "U11"
 sys.path[:0] = [str(HERE),str(ROOT/"src"), str(ROOT)]
 from ui.tool_icons import svg_for
 
@@ -72,19 +74,19 @@ def capture():
     from verification.snapshot import fingerprint
     from ui.selection.selection_art import RULES, _stack, rule_key, svg_layers
 
-    data = read("U12-picks.json")
+    data = read(GATE+"-picks.json")
     if fingerprint(ROOT) != data["source_sha256"]:
         raise ValueError("The active artwork and input checks must use the same source.")
     drawings = {}
-    extra = read("U12-optional.json")
+    extra = read(GATE+"-optional.json")
     if data["source_sha256"] != extra["source_sha256"]:
         raise ValueError("Alternate input checks disagree with the current startup snapshot")
     additional = {k for group in extra["commands"].values() for row in group["inputs"] for k in row["rules"]}
     for key in sorted(set(data["summary"]["rules"]) | additional | {"Feature edges"}):
         drawings[key] = svg_layers(_stack(RULES[rule_key(key)]))
     from ui.shell.language import japanese
-    actions = read("U12-actions.json")
-    art = read("U11-art.json")
+    actions = read(GATE+"-actions.json")
+    art = read(ART+"-art.json")
     if not (art["source_sha256"] == actions["source_sha256"] == data["source_sha256"]):
         raise ValueError("Match the live Japanese labels to the command check")
     names = {key:japanese(item["title"]) for key,item in actions["opened"].items()
@@ -100,7 +102,7 @@ def capture():
     labels = {k:actions["commands"][k.partition("/")[0]]["ja"]+" / "+v for k,v in names.items()}
     result = {"source_sha256":data["source_sha256"], "rules":drawings, "labels":capture_labels(data),
               "method_titles_ja":labels}
-    (HERE/"evidence"/"U12-rules.json").write_text(
+    (HERE/"evidence"/(GATE+"-rules.json")).write_text(
         json.dumps(result, indent=2, ensure_ascii=False)+"\n", encoding="utf-8", newline="\n")
 
 
@@ -170,10 +172,10 @@ def display_steps(command, group):
 
 
 def render():
-    picks, actions, rules, base, extra, switches = [read(f"U12-{name}.json") for name in (
+    picks, actions, rules, base, extra, switches = [read(f"{GATE}-{name}.json") for name in (
         "picks", "actions", "rules", "base", "optional", "switches")]
     if len({row["source_sha256"] for row in (picks, actions, rules, base, extra, switches)}) != 1:
-        raise ValueError("Use the same snapshot for every U12 measurement.")
+        raise ValueError(f"Use the same snapshot for every {GATE} measurement.")
     routes = {}
     for trial in switches["checks"]:
         route = trial["command"], trial["field"], trial["rule"]
@@ -182,21 +184,21 @@ def render():
         routes[route] = trial["active_field"]
     if len(routes) != switches["summary"]["accepted_and_reopened"]:
         raise ValueError("Mismatch in rule acceptance totals.")
-    direct = read("U12-direct.json")
+    direct = read(GATE+"-direct.json")
     if direct["source_sha256"] != picks["source_sha256"]:
         raise ValueError("Use the two-bore measurements from the reviewed source.")
     for case in direct["cases"]:
         if not (case["committed"] and case["undo_redo"]
                 and (case["command"], "face", case["rule"]) in routes):
             raise ValueError("Incomplete direct edit trial")
-    curves = read("U12-curves.json")
+    curves = read(GATE+"-curves.json")
     if curves["source_sha256"] != picks["source_sha256"]:
         raise ValueError("Use curve measurements from the reviewed source.")
     for case in curves["cases"]:
         if not (case["undo_redo"] and abs(case["preview"] - case["reopened"]) < 1e-5
                 and (case["command"], case["field"], case["rule"]) in routes):
             raise ValueError("Incomplete curve pick trial")
-    datums, assembly = read("U12-datums.json"), read("U12-assembly.json")
+    datums, assembly = read(GATE+"-datums.json"), read(GATE+"-assembly.json")
     if not (picks["source_sha256"] == datums["source_sha256"] == assembly["source_sha256"]):
         raise ValueError("The reference and assembly checks must use this build")
     topics = read("U8-links.json")
@@ -256,7 +258,8 @@ def render():
                   curves=curves["cases"], segments=curves["segments_xy_mm"], assembly_types=sheets,
                   datum_types=datums["subtypes"], subtypes={**picks["subtypes"], **extra["subtypes"]})
     source = json.dumps(values, ensure_ascii=False, separators=(",",":")).replace("</", r"<\/")
-    content = PAGE.replace("{{data}}",source).replace("{{rev}}",escape(picks["source_sha256"][:12]))
+    page = PAGE.replace("U12", GATE).replace("U11.html", ART+".html")
+    content = page.replace("{{data}}",source).replace("{{rev}}",escape(picks["source_sha256"][:12]))
     (HERE/"SELECTION-REVIEW.html").write_text(content, encoding="utf-8", newline="\n")
     print("Selection review",len(rows),"entries",stats["total"],"inputs opened across startup and alternate modes")
 

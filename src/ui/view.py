@@ -497,6 +497,19 @@ class View(QWidget):
         self.pen(ink)
         self.p.drawText(box, Qt.AlignmentFlag.AlignCenter, text)
 
+    def status_baseline(self, x, width, height, baseline=25):
+        """Keep the camera and preview labels clear of the selection strip."""
+        strip = getattr(self.window(), "intent", None)
+        if strip is None:
+            return baseline
+        for control in (strip, strip.pointer):
+            if control.parentWidget() is not self or not control.isVisibleTo(self):
+                continue
+            text = QRectF(x, baseline-height, width, height+4)
+            if text.intersects(QRectF(control.geometry())):
+                baseline = control.geometry().bottom() + height + 3
+        return baseline
+
     def paintEvent(self, event):
         self.p = QPainter(self)
         try:
@@ -647,7 +660,14 @@ class View(QWidget):
         self.pen("#546d81")
         p.setFont(QFont("Segoe UI", 9))
         mode = "PERSPECTIVE" if self.perspective else "ORTHOGRAPHIC"
-        p.drawText(16, 25, mode + ("   ·   SECTION" if self.clip else ""))
+        camera = mode + ("   ·   SECTION" if self.clip else "")
+        metrics = p.fontMetrics()
+        height = metrics.height()
+        left = self.status_baseline(16, metrics.horizontalAdvance(camera), height)
+        p.drawText(16, left, camera)
         if self.highlight:
             self.pen(TEAL)
-            p.drawText(self.width() - 106, 25, "●   Preview")
+            message = "●   Preview"
+            x = max(16, self.width()-106)
+            top = left + height + 3 if x < 26 + metrics.horizontalAdvance(camera) else 25
+            p.drawText(x, self.status_baseline(x, metrics.horizontalAdvance(message), height, top), message)

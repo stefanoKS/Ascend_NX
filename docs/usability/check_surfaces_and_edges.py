@@ -150,5 +150,69 @@ def detail(out, folder):
         return commit(w, before, folder, "Volume", one, inspect)
 
 
+def extend(out, folder):
+    from modeling.surfaces import _sew
+    d = Document()
+    shape = _sew([Part.makePlane(10, 10), Part.makePlane(10, 10, Vector(10, 0, 0))])
+    sheet = d.create("imported", "Joined plates", brep=packed_shape(shape))
+    before = d.state(), d.depth
+    with workspace(d, "extend_sheet", selected=sheet) as (w, p):
+        assert p.active == "edges" and p.edge_step.count.text() == "(6)"
+        measure(preview(w), "Area", 500)
+        capture(w, out, "U15-extend")
+        capture(w.command_host, out, "U15-rim-row")
+        point(w, (0, 5, 0))
+        one = measure(preview(w), "Area", 250)
+        valid = p.change
+        point(w, (10, 5, 0))
+        assert p.change is valid and "free boundary" in w.prompt.text()
+        click(p.edge_step.clear)
+        assert not p.ok.isEnabled()
+        point(w, (0, 5, 0))
+        click(w.active_selection.buttons["Connected"])
+        assert set(p.collector.chosen) == {"Edge1", "Edge2", "Edge4", "Edge5", "Edge6", "Edge7"}
+        return dict(free_sides=6, single_side=one, seam_rejected=True,
+                    **commit(w, before, folder, "Area", 500))
+
+
+def extract(out, folder):
+    from core.frames import Frame
+    d = Document()
+    stock = d.create("block", "Stock", length=30, width=20, height=10)
+    owner = d.create("hole", "Bore", target=stock, x=15, y=10, diameter=6)
+    shape = d.active.shapes[owner]
+    before = d.state(), d.depth
+    cap = 600 - 9*pi
+    top = (4, 5, 10)
+    bottom = (4, 5, 0)
+    def face(at):
+        return next(f"Face{i}" for i, f in enumerate(shape.Faces, 1)
+                    if f.distToShape(Part.Vertex(*at))[0] < 1e-7)
+    with workspace(d, "extract_geometry/Connected faces", selected=owner) as (w, p):
+        hit(w, top, owner + ":" + face(top))
+        connected = measure(preview(w), "Area", 2*cap + 1000 + 60*pi)
+        assert len(preview(w).Faces) == 7
+        w.view.orient(Frame(y=(0, -1, 0), z=(0, 0, -1)))
+        w.view.fit()
+        flush()
+        point(w, bottom, button=Qt.RightButton)
+        menu = w.popup
+        assert menu.findChild(QMenu, "extract_geometry_rules") is None
+        sub = next(m for m in menu.findChildren(QMenu, "extract_member") if face(bottom) in m.title())
+        action = next(a for a in sub.actions() if a.objectName() == "replace_Faces")
+        for _ in menu.actions():
+            if menu.activeAction() is sub.menuAction():
+                break
+            QTest.keyClick(menu, Qt.Key_Down)
+        QTest.keyClick(menu, Qt.Key_Right)
+        flush()
+        sub.setActiveAction(action)
+        capture(sub, out, "U15-extract")
+        QTest.mouseClick(sub, Qt.LeftButton, pos=sub.actionGeometry(action).center())
+        flush()
+        assert p.value("face") == ["Bottom"] and abs(preview(w).CenterOfMass.z) < 1e-7
+        return dict(connected=connected, chosen="Bottom", **commit(w, before, folder, "Area", cap))
+
+
 if __name__ == "__main__":
-    run(Path(sys.argv[1]), (wall, inner, outer, detail))
+    run(Path(sys.argv[1]), (wall, inner, outer, detail, extend, extract))

@@ -1,11 +1,14 @@
 """Law Extension controls for the shared, floating part command window."""
 
+from PySide6.QtWidgets import QPlainTextEdit
+
 from core.geometry_datums import choices, face_token
 from modeling.surface.extension_fit import METHODS
 from modeling.surface.extension_law import TYPES
 from modeling.surface.law_extension import OPTIONS
 from ui.editor import button
 from ui.selection.selections import ObjectList
+from .law_art import LawChoice
 from .law_stations import Stations
 from .surface_picks import pick_row
 
@@ -61,7 +64,7 @@ def _mount_law(p,prefix):
     def field(suffix,default,text,options=None,widget=None):
         k = prefix+"_"+suffix
         return p.field(k,v.get(k,default),options,text=text,widget=widget)
-    field("law",None,"Law Type",TYPES)
+    field("law",None,"Law Type",widget=LawChoice(TYPES,v[prefix+"_law"],p.window.tabs.dark))
     p.field(start,v[start],text="Start")
     p.field(end,v.get(end+"_unlocked",v[end]),text="End")
     field("variable","t","Parameter").setToolTip("Local station from 0 to 1 along the selected curve")
@@ -154,6 +157,8 @@ def mount(p):
     p.law_picking=""
     v = p.law_options
     def field(k,text,choices=None):
+        if k in ("reference", "side"):
+            return p.field(k, v[k], text=text, widget=LawChoice(choices, v[k], p.window.tabs.dark))
         return p.field(k,v[k],choices,text=text)
     if p.legacy_extension:
         p.field("legacy_fit",True,text="Keep original boundary fit")
@@ -163,6 +168,8 @@ def mount(p):
     form.insertRow(form.getWidgetPosition(p.fields["target"])[0],type_row.labelItem.widget(),reference)
     form.labelForField(p.fields["target"]).setText("Base Curve")
     p.fields["edges"].setFixedHeight(50)
+    if isinstance(p.fields["edges"], QPlainTextEdit):
+        p.fields["edges"].setTabChangesFocus(True)
     p.fields["edges"].setPlaceholderText("Pick edges, or leave blank for a free curve")
     p.fields["edges"].setToolTip("Use a side name or an XYZ point on each selected edge")
     p.law_curve_button = button("Select Curve",lambda:_arms(p,"target"))

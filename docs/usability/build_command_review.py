@@ -114,16 +114,16 @@ def locations(key, actions):
 
 
 def build():
-    current = "--u12" in sys.argv[1:]
-    gate = "U12" if current else "U8"
+    gate = "U16" if "--u16" in sys.argv else "U12" if "--u12" in sys.argv else "U8"
+    current = gate != "U8"
     actions = load(gate+"-actions.json")
     links = load("U8-links.json")
     base = load(gate+"-base.json")
-    picks = load("U12-picks.json") if current else {}
-    optional = load("U12-optional.json") if current else {}
-    datums = load("U12-datums.json") if current else {}
-    assemblies = load("U12-assembly.json") if current else {}
-    method_labels = load("U12-rules.json") if current else {}
+    picks = load(gate+"-picks.json") if current else {}
+    optional = load(gate+"-optional.json") if current else {}
+    datums = load(gate+"-datums.json") if current else {}
+    assemblies = load(gate+"-assembly.json") if current else {}
+    method_labels = load(gate+"-rules.json") if current else {}
     if current and not (optional["source_sha256"] == picks["source_sha256"] == actions["source_sha256"]
                         == datums["source_sha256"] == assemblies["source_sha256"]
                         == method_labels["source_sha256"]):
@@ -233,9 +233,11 @@ def build():
             "onchange=draw;$('query').value=new URLSearchParams(location.search).get('find')||'';draw();")
         template = template.replace("cell('In Ascend NX',now)", "cell('U8 comparison',now)")
         template = template.replace("cell('Limit or follow-up',gap", "cell('U8 follow-up',gap")
+    if current:
+        template = template.replace("U12", gate).replace("U11.html", ("U16" if gate=="U16" else "U11") + ".html")
     data = json.dumps(model,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     html = template.replace("<!-- RECORDS -->",data)
-    (HERE/("U12-COMMANDS.html" if current else "COMMAND-REVIEW.html")).write_text(html,encoding="utf8",newline="\n")
+    (HERE/(gate+"-COMMANDS.html" if current else "COMMAND-REVIEW.html")).write_text(html,encoding="utf8",newline="\n")
     print(len(core),"commands,",len(output),"entries,",model["urls"],"source pages")
 
 

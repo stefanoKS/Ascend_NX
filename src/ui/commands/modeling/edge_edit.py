@@ -43,10 +43,12 @@ def _member(c, menu, index, name, stamp):
     dark = w.tabs.dark
     rule = c.groups[index][0]
     members = c.memberships[index]
+    menu.setProperty("memberRules", True)
+    title = w.tabs.caption("Edit Selection")
     sub = menu.addMenu(rule_icon(rule, dark, family="edge"),
-                       f"Edit Selection · {name} ({index+1})")
+                       f"{title} · {name} ({index+1})")
     sub.setObjectName("edge_member")
-    sub.addSection(f"{dict(EDGES)[rule]} ({len(members)})")
+    sub.addSection(f"{w.tabs.caption(dict(EDGES)[rule])} ({len(members)})")
 
     def show(names):
         if w.popup is menu and stamp == pick_context(w):

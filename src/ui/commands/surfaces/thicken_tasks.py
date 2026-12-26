@@ -432,6 +432,8 @@ def mount(p):
     p.wall_sources.list.currentRowChanged.connect(lambda *_: _selected_rule(p))
     p.field("angle", a.get("angle", "0.5 deg"), text="Tangent angle (°)")
     p.pick_sheet = button("Pick sheet", lambda: _arm(p, "source"))
+    # Share the row with the face picker without pushing its target offscreen.
+    p.pick_sheet.setStyleSheet("QPushButton {padding:3px 2px; font-size:12px;}")
     p.pick_face = button("Pick face", lambda: _arm(p, "face"))
     p.wall_step = pick_row(p, "wall", "Select Face or Sheet", p.pick_face,
                            lambda: _arm(p,"source" if p.wall_pick == "source" else "face"),

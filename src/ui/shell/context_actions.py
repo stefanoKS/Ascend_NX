@@ -88,10 +88,10 @@ def open_context(w,pos,graphics,*,at_pointer=True):
             action("visibility","Refresh",w.view.update,bind=False,art="refresh")
         action("fit",bind=False)
         if not target and not editor:
-            action("fit","Fit All",bind=False)
+            action("fit","Fit All",bind=False,art="fit_all")
         if targets and not editor:
             action("fit","Fit View to Selection",lambda:w.navigation.fit_selection(targets),bind=False,art="fit_selection")
-        view = menu.addMenu(route_icon("rotate_view", dark),"View")
+        view = menu.addMenu(route_icon("view_menu", dark),"View")
         navigation = menu if not target or editor else view
         for key,title in (("zoom_view","Zoom"), ("pan_view","Pan"), ("rotate_view","Rotate")):
             item = action(key,title,bind=False,parent=navigation)

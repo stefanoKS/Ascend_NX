@@ -68,6 +68,7 @@ class EdgeIntent(Panel):
         title = f"{self.edge(at)} ({index})"
         sub = next((s for s in menu.findChildren(QMenu, "edge_member") if title in s.title()), None)
         self.assertTrue(sub, [a.text() for a in menu.actions()])
+        self.assertIsNone(menu.findChild(QMenu, self.w.editor.kind + "_rules"))
         self.assertFalse(sub.icon().isNull())
         action = next(a for a in sub.actions() if a.objectName() == key)
         self.assertFalse(action.icon().isNull())

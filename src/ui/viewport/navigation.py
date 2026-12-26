@@ -217,33 +217,37 @@ class Navigation(QObject):
 
     def shortcut_menu(self, pos):
         from ui.window import menu_item
+        from ui.selection.selection_art import filter_icon
+        from ui.shell.ribbon import route_icon
 
         w = self.window
+        dark = w.tabs.dark
         menu = QMenu(w)
         w.popup = menu
         if w.editor and hasattr(w.editor,"curve_context"):
             w.editor.curve_context(menu, QPointF(w.view.mapFromGlobal(pos)))
         for key in ("fit", "snap_view", "prior_view", "sketch_view"):
-            action = menu_item(menu, self.names[key], lambda k=key: w.command(k))
+            action = menu_item(menu, self.names[key], lambda k=key: w.command(k), art=key, dark=dark)
             if key=="fit":
-                menu_item(menu,"Fit All",lambda:w.command("fit"))
-                menu_item(menu,"Fit View to Selection",self.fit_selection)
+                menu_item(menu,"Fit All",lambda:w.command("fit"),art="fit_all",dark=dark)
+                menu_item(menu,"Fit View to Selection",self.fit_selection,art="fit_selection",dark=dark)
             if key == "prior_view":
                 action.setEnabled(
                     self.previous is not None and self.previous[:2] == self.snapshot()[:2]
                 )
-        w.view_menu(menu.addMenu("Orientation"), "standard")
-        w.view_menu(menu.addMenu("Display"), "visibility")
+        w.view_menu(menu.addMenu(route_icon("standard", dark), "Orientation"), "standard")
+        w.view_menu(menu.addMenu(route_icon("visibility", dark), "Display"), "visibility")
         self.rotation.menu(menu)
-        filters = menu.addMenu("Selection filter")
+        filters = menu.addMenu(route_icon("select_filters", dark), "Selection filter")
         for i in range(w.filter.count()):
             action = menu_item(
                 filters, w.filter.itemText(i), lambda j=i: w.filter.setCurrentIndex(j)
             )
+            action.setIcon(filter_icon(w.filter.itemData(i), dark))
             action.setCheckable(True)
             action.setChecked(i == w.filter.currentIndex())
         menu.addSeparator()
-        menu_item(menu, self.names["pointer_controls"], self.edit)
+        menu_item(menu, self.names["pointer_controls"], self.edit, dark=dark)
         menu.popup(pos)
 
     def abort(self):

@@ -97,15 +97,14 @@ def mount(p):
         from ui.commands.extents.section_bar import SectionCollector
         return SectionCollector(p)
     if p.kind == "extract_geometry":
-        kind = "extract"
-    elif p.kind in EDGE_OPERATIONS:
+        from ui.commands.modeling.extract_selection import ExtractCollector
+        return ExtractCollector(p)
+    if p.kind in EDGE_OPERATIONS:
         from ui.commands.modeling.edge_selection import EdgeCollector
         return EdgeCollector(p)
-    elif p.kind in DIRECT and isinstance(p.fields.get("face"), ObjectList):
-        kind = "direct"
-    else:
-        return None
-    return Collector(p, kind)
+    if p.kind in DIRECT and isinstance(p.fields.get("face"), ObjectList):
+        return Collector(p, "direct")
+    return None
 
 
 class Collector:

@@ -287,7 +287,9 @@ draw("groove",
      drum(16, 14, 7, 6, face),
      hot("M9 13v7q7 6 14 0v-7Z"),
      drum(16, 7, 11, 6, face))
-draw("emboss", PLATE, metal("M7 18v-5l9-5 9 5v5l-9 5Z"), tile(16, 13, 9))
+draw("emboss", PLATE, metal("M5 11 16 17V23L5 17Z"),
+     back("M16 17 22 14V20L16 23ZM16 11 22 8V14L16 17Z"),
+     hot("M5 11 16 5 22 8 16 11 22 14 16 17Z"))
 draw("pocket", metal("M2 12 11 5H30V19L21 27H2Z"), face("M2 12 11 5H30L21 13H2Z"),
      back("M5 14 12 8H26L19 18H5Z"), hot("M5 18 12 12H23L18 18Z"), line("M21 20v7"))
 draw("slot_cut",
@@ -793,7 +795,10 @@ draw("sheet_relief",
      line("M16 12V25H19V12", "red", 1.5))
 draw("sheet_rip", metal("M2 6 12 12V26L2 20Z"), hot("M30 6 20 12V26L30 20Z"), wire("M16 4V28M13 7l3-3 3 3"))
 draw("sheet_cutout", PLATE, back(oval(16, 17, 6, 3)), DOWN)
-draw("sheet_form", PLATE, hot("M8 17a8 8 0 0 1 16 0Q16 24 8 17Z"), line("M12 14q2-4 5-4", "paper"))
+draw("sheet_form",
+     metal("M2 16H7L12 5H20L25 16H30V20H22L17 9H15L10 20H2Z"),
+     hot("M7 16L12 5H20L25 16H20L17 9H15L12 16Z"),
+     wire("M16 30V18L11 23M16 18L21 23"))
 draw("sheet_unbend",
      metal("M2 21 12 16 30 20 20 26Z"),
      hot("M2 21 12 16 9 10 2 14Z"),

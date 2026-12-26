@@ -359,7 +359,11 @@ class PartTask(Task):
         if "edges" in self.args and self.kind not in ("fillet","chamfer","law_extension","extract_geometry"):
             from .selection.explicit_edges import ExplicitEdges
             self.face_inputs = self.collector
-            self.explicit_edges = ExplicitEdges(self, self.kind in SUPPORT_PAIR)
+            if kind == "extend_sheet":
+                from .commands.surfaces.extend_sheet_picks import ExtendSheetPicks
+                self.explicit_edges = ExtendSheetPicks(self)
+            else:
+                self.explicit_edges = ExplicitEdges(self, self.kind in SUPPORT_PAIR)
             self.collector = self.face_inputs or self.explicit_edges
 
     def group_inputs(self):

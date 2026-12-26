@@ -1,11 +1,13 @@
 """Panel controls for edge selection, variable blend sections and chamfer definitions."""
 
+from PySide6.QtWidgets import QPlainTextEdit
+
 from core.cad_values import bounds, center
 from core.selection_rules import resolve
 from core.units import UNITS
 from modeling.detail.edge_details import OPERATIONS as OPERATIONS, BLEND, CHAMFER, CHOICES
 from modeling.detail.edge_selections import midpoint, seed_rules
-from ui.editor import label, button
+from ui.editor import label, button, row
 from ui.selection.selection_art import decorate_rule_button
 from .edge_art import EdgeMethod
 
@@ -21,10 +23,25 @@ def split(p):
     p.initial_rule = p.args.pop("edge_rule", p.edge_intents[-1] if p.edge_intents else default_rule)
 
 
+def _method_row(p, box):
+    # The target collector includes its own options and pick buttons. Give
+    # each illustrated menu the space beside its actual caption instead of
+    # inheriting the target's wide label column.
+    position, _ = p.form.getWidgetPosition(box)
+    title = p.form.takeRow(box).labelItem.widget()
+    line = row(title, box)
+    line.layout().setStretch(1, 1)
+    p.form.insertRow(position, line)
+    return line
+
+
 def mount(p):
     old = p.edge_options
     if p.kind != "face_blend":
+        if isinstance(p.fields["edges"], QPlainTextEdit):
+            p.fields["edges"].setTabChangesFocus(True)
         p.edge_rule.setCurrentIndex(p.edge_rule.findData(p.initial_rule))
+        _method_row(p, p.edge_rule)
         p.pick_loop = button("Pick outer loop of a face", lambda: p.collector.choose_rule("Perimeter"))
         decorate_rule_button(p.pick_loop, "Perimeter", p.window.tabs.dark, family="edge")
         p.form.addRow(p.pick_loop)
@@ -41,7 +58,11 @@ def mount(p):
             options=CHOICES.get(k),
             text={"distance2": "Second distance", "radius_points": "Interior radii"}.get(k),
         )
+        if isinstance(box, EdgeMethod):
+            p.rows[k] = _method_row(p, box)
         if k == "radius_points":
+            if isinstance(box, QPlainTextEdit):
+                box.setTabChangesFocus(True)
             box.setPlaceholderText("Percent, radius\n35, 2 mm\n70, 4 mm")
             box.setToolTip(
                 "Locations are percentages of the active edge length, measured after stop distances."

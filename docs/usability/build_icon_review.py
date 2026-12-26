@@ -7,6 +7,7 @@ from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+GATE = "U16" if "--u16" in sys.argv else "U12"
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 
 from ui.tool_icons import svg_for
@@ -23,11 +24,11 @@ PAIRS = (
 
 
 def command_data():
-    snapshot = json.loads((HERE / "evidence/U12-actions.json").read_text(encoding="utf-8"))
+    snapshot = json.loads((HERE / f"evidence/{GATE}-actions.json").read_text(encoding="utf-8"))
     if snapshot["source_sha256"] != fingerprint(ROOT):
-        raise ValueError("Use the checkout that produced U12-actions.json")
+        raise ValueError(f"Use the checkout that produced {GATE}-actions.json")
     commands = snapshot["commands"]
-    rows = json.loads((HERE / "evidence/U12-picks.json").read_text(encoding="utf-8"))
+    rows = json.loads((HERE / f"evidence/{GATE}-picks.json").read_text(encoding="utf-8"))
     if rows["source_sha256"] != snapshot["source_sha256"]:
         raise ValueError("Use the pick rows captured on the same build")
     result = []
@@ -36,7 +37,7 @@ def command_data():
         for key in pair:
             cmd = commands[key]
             page = ("SELECTION-REVIEW.html#" + key if key in rows["commands"]
-                    else "U12-COMMANDS.html?find=" + quote(cmd["title"]))
+                    else GATE+"-COMMANDS.html?find=" + quote(cmd["title"]))
             items.append(dict(key=key, name=cmd["title"], ja=cmd["ja"],
                               route=" › ".join(cmd["paths"][0]), page=page,
                               light=svg_for(key), dark=svg_for(key, light=True)))
@@ -220,5 +221,6 @@ reset(false);
 
 
 if __name__ == "__main__":
-    page = PAGE.replace("__PAIRS__", command_data())
+    palette = "U16" if GATE == "U16" else "U11"
+    page = PAGE.replace("U11", palette).replace("__PAIRS__", command_data())
     (HERE / "ICON-REVIEW.html").write_text(page + "\n", encoding="utf-8", newline="\n")

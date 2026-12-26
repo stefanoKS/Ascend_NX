@@ -15,7 +15,21 @@ from modeling.extents.revolution_limits import _radial, _turn, axis_frame
 from . import extent_options, extent_sections
 from ui.editor import button
 from ui.selection.intent_bar import SelectRow
-from ui.selection.selection_art import rule_icon
+from ui.selection.selection_art import decorate_shortcut, refresh_artwork
+
+
+_ROLES = {
+    "direction": ("type", "direction", "Direction"),
+    "axis": ("type", "axis", "Axis"),
+    "origin": ("type", "point", "Origin"),
+    "position": ("shortcut", "face_point", "Inside point"),
+    "start_ref": ("shortcut", "start", "Start"),
+    "end_plane": ("shortcut", "end", "End"),
+    "target": ("type", "body", "Body"),
+    "tools": ("solid", "multiple", "Bodies"),
+    "point_refs": ("curve", "Line", "Two points"),
+    "targets": ("solid", "multiple", "Pick more bodies"),
+}
 
 
 def _message(p, text):
@@ -51,18 +65,22 @@ class _SectionCaption(QObject):
             short = "Pick region" if picker.running else "Select Curve"
         elif row.key == "section_keys":
             rule, short = p.value("extent_rule"), "Pick edges"
+        elif row.key == "sections":
+            rule, short = "Feature", "Feature Curves"
         else:
-            rule, short = None, "Curves"
+            rule, short = None, _ROLES[row.key][2]
         if rule and rule != button.property("artKey"):
             # Keep the row's transparent button style even for the cell toggle,
             # whose standalone shortcut has different padding and font metrics.
             button.setProperty("selectionArtwork", "ruleButton")
             button.setProperty("selectionFamily", "section")
             button.setProperty("artKey", rule)
-            button.setIcon(rule_icon(rule, tabs.dark, family="section"))
-        space = button.width() - 8 - (button.iconSize().width() + 4 if rule else 0)
+            refresh_artwork(button, tabs.dark)
+        space = button.width() - 8 - button.iconSize().width() - 4
         if button.fontMetrics().horizontalAdvance(tabs.caption(caption)) > space:
             caption = short
+            if row.key == "sections" and button.fontMetrics().horizontalAdvance(tabs.caption(short)) > space:
+                caption = "Curves"
         button.setProperty("sourceCaption", caption)
         button.setText(tabs.caption(caption))
         button.setProperty("sourceTip", row.title)
@@ -153,8 +171,10 @@ def remove(p, uid):
 
 def _step(p, key, title, *, detail=True):
     step = SelectRow(p, key, title, lambda: arm(p, key))
-    if key in ("section", "sections", "section_keys"):
-        step.section_caption = _SectionCaption(step)
+    if key in _ROLES:
+        family, symbol, _ = _ROLES[key]
+        decorate_shortcut(step.select, family, symbol, p.window.tabs.dark)
+    step.section_caption = _SectionCaption(step)
     step.clear.clicked.disconnect()
     step.clear.clicked.connect(lambda: p.collector.clear(key))
     step.details.toggled.disconnect()
@@ -353,6 +373,8 @@ def mount(p, linear):
     p.extent_rows = {}
     p.snap_start = button("Snap Start to Object", lambda: arm(p, "snap_start"))
     p.snap_end = button("Snap End to Object", lambda: arm(p, "snap_end"))
+    decorate_shortcut(p.snap_start, "shortcut", "start", p.window.tabs.dark)
+    decorate_shortcut(p.snap_end, "shortcut", "end", p.window.tabs.dark)
     p.form.addRow(p.snap_start)
     p.form.addRow(p.snap_end)
     curve = _step(p, "section", "Select Curve")
