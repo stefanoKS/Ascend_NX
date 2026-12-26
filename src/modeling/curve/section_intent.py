@@ -15,7 +15,7 @@ from core.selection_rules import resolve
 from modeling.extents.limits_edges import edge_names, section_token
 from modeling.sections import TOL
 from .path_selection import DEFAULT_TANGENT_ANGLE, ordered_picks, tangent_limit
-from .section_intersections import Intersections, fraction
+from .section_intersections import Boundary, Intersections, fraction
 
 
 RULES = ("Infer", "Single", "Connected", "Tangent", "Feature", "Loop", "Chain", "Group",
@@ -235,7 +235,7 @@ def resolve_intent(shapes, selection, rule, *, visible=(), group=(), end="", rev
     pairs, result, guards = _evaluate(shapes, row, scope, tangent_angle)
     # Keep the relevant owners only. New visible neighbors must not become parents.
     touched = {item.partition(":")[0] for item, _ in pairs}
-    touched.update(source for side in guards for source, _ in side)
+    touched.update(ref.source for side in guards for ref in side)
     required = [key for key in scope if key in touched]
     if len(required) > 101:
         raise ValueError("Choose up to 101 section sources")
@@ -244,7 +244,8 @@ def resolve_intent(shapes, selection, rule, *, visible=(), group=(), end="", rev
     if stop_at_intersection:
         row["stops"] = _stop_owners(required, guards)
         row["stop_edges"] = [
-            sorted([required.index(key), _token(shapes[key], edge)] for key, edge in side)
+            sorted([required.index(ref.source), _token(shapes[ref.source], ref.edge),
+                    ref.crossing, ref.count] for ref in side)
             for side in guards
         ]
     row["owners"] = list(range(len(required)))
@@ -265,7 +266,7 @@ def _slot(value, size):
 
 
 def _stop_owners(scope, boundaries):
-    return [sorted({scope.index(source) for source, _ in side}) for side in boundaries]
+    return [sorted({scope.index(ref.source) for ref in side}) for side in boundaries]
 
 
 def _same_stops(row, shapes, scope, boundaries):
@@ -276,22 +277,23 @@ def _same_stops(row, shapes, scope, boundaries):
             or [[_slot(i, len(scope)) for i in side] for side in refs]
             != _stop_owners(scope, boundaries)):
         return False
-    if "stop_edges" not in row:
-        # An older, owner-only record is safe only for a single candidate edge.
-        return all(len(shapes[key].Edges) == 1 for side in boundaries for key, _ in side)
-    saved = row["stop_edges"]
+    # The owner's current edge count cannot prove it had only one edge at pick time.
+    saved = row.get("stop_edges")
     if not isinstance(saved, (list, tuple)) or len(saved) != 2:
         return False
     for entries, actual in zip(saved, boundaries):
         if not isinstance(entries, (list, tuple)) or len(entries) != len(actual):
             return False
         restored = set()
-        for pair in entries:
-            if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+        for entry in entries:
+            if not isinstance(entry, (list, tuple)) or len(entry) != 4:
                 return False
-            source = scope[_slot(pair[0], len(scope))]
+            slot, token, crossing, count = entry
+            if type(count) is not int or type(crossing) is not int or not 0 <= crossing < count:
+                return False
+            source = scope[_slot(slot, len(scope))]
             try:
-                restored.add((source, _name(shapes[source], pair[1])))
+                restored.add(Boundary(source, _name(shapes[source], token), crossing, count))
             except ValueError:
                 return False
         if restored != actual:

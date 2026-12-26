@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from math import isfinite
+from typing import NamedTuple
 
 import Part
 
@@ -34,6 +35,14 @@ def _overlap(a, b):
     ))
 
 
+class Boundary(NamedTuple):
+    """One of possibly several contacts with the same cutting edge."""
+    source: str
+    edge: str
+    crossing: int
+    count: int
+
+
 class Intersections:
     """Cut each side at the nearest real crossing, never at a screen projection."""
 
@@ -54,7 +63,7 @@ class Intersections:
 
     def _contacts(self, edge):
         box = edge.BoundBox
-        points = []
+        points = defaultdict(list)
         tips = defaultdict(list)
         for ref, other, bounds in self.candidates:
             if not _overlap(box, bounds) or edge.isSame(other):
@@ -65,7 +74,7 @@ class Intersections:
             for vertex in hit.Vertexes:
                 s = _station(edge, vertex.Point)
                 if TOL < s < edge.Length - TOL:
-                    points.append((s, ref))
+                    points[ref].append(s)
                     continue
                 # A joint between exactly two endpoints is not a crossing.
                 at_tip = not other.isClosed() and any(
@@ -74,8 +83,13 @@ class Intersections:
                 tips[int(s > edge.Length / 2)].append((ref, at_tip))
         for side, paths in tips.items():
             if edge.isClosed() or len(paths) > 1 or any(not joint for _, joint in paths):
-                points.extend((side * edge.Length, ref) for ref, _ in paths)
-        return sorted(points)
+                for ref, _ in paths:
+                    points[ref].append(side * edge.Length)
+        # Rank the contacts before copying a closed curve around its seam.
+        # A shifted spline can offer a different span of exactly the same length.
+        return sorted((s, Boundary(*ref, rank, len(values)))
+                      for ref, values in points.items()
+                      for rank, s in enumerate(sorted(values)))
 
     def start(self, graph, seed):
         self.seed = seed

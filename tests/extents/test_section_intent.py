@@ -157,6 +157,25 @@ class SectionRules(TestCase):
         with self.assertRaisesRegex(ValueError, "intersection boundary"):
             profile_source(pick.args, shapes)
 
+    def test_a_spline_crossing_cannot_swap_for_an_equal_length_interval(self):
+        # This one Bezier crosses the rail at 2.4, 6 and 9.6 mm.
+        def wave(dx):
+            curve = Part.BezierCurve()
+            curve.setPoles([Vector(dx + k * 4, y, 0) for k, y in enumerate((-8, 14, -14, 8))])
+            return curve.toShape()
+
+        shapes = {"rail": line((0, 0), (12, 0)), "wave": wave(0)}
+        pick = resolve_intent(shapes, "rail", "Connected", visible=shapes,
+                              stop_at_intersection=True, pick=(5, 0, 0))
+        for shift in (0, 0.4):
+            span = profile_source(pick.args, dict(shapes, wave=wave(shift)))
+            self.assertAlmostEqual(span.Length, 3.6)
+            self.assertAlmostEqual(span.BoundBox.XMin, 2.4 + shift)
+            self.assertAlmostEqual(span.BoundBox.XMax, 6 + shift)
+        # The next interval now contains the pick at X=5. Its length is also 3.6.
+        with self.assertRaisesRegex(ValueError, "intersection boundary"):
+            profile_source(pick.args, dict(shapes, wave=wave(-2)))
+
     def test_boundary_witnesses_survive_batch_remap_and_reject_invalid_references(self):
         shapes = {"rail": line((0, 0), (12, 0)), "cuts": line((8, -2), (8, 2)),
                   "other": line((0, 5), (12, 5))}
@@ -165,14 +184,17 @@ class SectionRules(TestCase):
         combined = combine_intents([resolve_intent(shapes, "other", "Single").args, pick.args])
         self.assertAlmostEqual(profile_source(combined, shapes).Length, 20)
         row = combined["section_intents"][1]
-        for bad in ([], None, [[], []], [[], [True]], [[], [[2, "bad"]]],
-                    [[], [[True, "bad"]]], [[], [[1, "bad"]]]):
+        ref = row["stop_edges"][1][0][1]
+        for bad in ([], None, [[], []], [[], [True]], [[], [[2, "bad", 0, 1]]],
+                    [[], [[True, ref, 0, 1]]], [[], [[1, "bad", 0, 1]]],
+                    [[], [[1, ref, 0, True]]], [[], [[1, ref, 1, 1]]]):
             row["stop_edges"] = bad
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 profile_source(combined, shapes)
         del row["stop_edges"]
-        # Owner-only records are unambiguous on a single-edge cutter.
-        self.assertAlmostEqual(profile_source(combined, shapes).Length, 20)
+        # The parent may have lost a second cutter since the pick was made.
+        with self.assertRaisesRegex(ValueError, "intersection boundary"):
+            profile_source(combined, shapes)
 
     def test_same_sketch_midpoint_crossing_and_missing_return_portion(self):
         shape = Part.makeCompound([line((0, 0), (12, 0)), line((6, -3), (6, 3))])
