@@ -36,22 +36,27 @@ Keep local settings and downloaded binaries in `.runtime`, private example geome
 
 ## Review the 26 December build
 
-Open the **[HTML review](docs/usability/index.html)** locally. Its 22 checkpoints describe the measured builds, next steps and useful operator feedback. [Find a command](docs/usability/U16-COMMANDS.html) by English or Japanese name, command ID or field. [Compare inputs](docs/usability/SELECTION-REVIEW.html) or follow the [selection guide](docs/usability/SELECTION-GUIDE.md). The review works offline. The Siemens links require internet access.
+Open the **[HTML review](docs/usability/index.html)** locally. Its 25 checkpoints describe the measured builds, next steps and useful operator feedback. [Find a command](docs/usability/U20-COMMANDS.html) by English or Japanese name, command ID or field. [Compare inputs](docs/usability/SELECTION-REVIEW.html) or follow the [selection guide](docs/usability/SELECTION-GUIDE.md). The review works offline. The Siemens links require internet access.
 
 | Try this | What to look for |
 | --- | --- |
 | [Restore a consumed sketch](docs/usability/U16.html) | Ctrl-click a timeline position or Time Stamp. Return to the latest feature. Right-click the extrusion, choose Show Sketch and double-click the profile. |
+| [Edit part of a curve](docs/usability/U18.html) | Use the right-click rule menu on a picked segment. Shift-click an end segment to remove it. Pause before clicking to narrow an overlap in QuickPick. |
+| [Set the start of a surface](docs/usability/U19.html) | Pick an existing Origin rail in Through Curve Mesh. In Swept, change Seam % and move that section to verify which start follows the move. |
+| [Reach a crowded edge](docs/usability/U20.html) | Use Extend Sheet and change Distance in the view. The floating tools adjust around a moved panel. |
 | [Choose a region](docs/usability/U13.html) | Hover in a divided sketch. Confirm the opening and the source before clicking. Use a member’s right-click menu to change just one set. |
 | [Join separate curves](docs/usability/U14.html) | Select Chain Between. Pick two ends, inspect the section order, then replace one row. |
 | [Select faces and rims](docs/usability/U15.html) | Compare Tangent Faces in Thicken and Loop versus Perimeter in Law Extension. |
-| [Inspect symbols](docs/usability/ICON-REVIEW.html) | Compare small command icons, both palettes and active selections. The [gallery](docs/usability/U16.html#tools) also accepts Japanese search text. |
+| [Inspect symbols](docs/usability/ICON-REVIEW.html) | Compare small command icons, both palettes and active selections. The [gallery](docs/usability/U20.html#tools) also accepts Japanese search text. |
 | [Constrain and mirror](docs/usability/U17.html) | Seat a pin, map it to the opposite bore, edit the plate in the assembly and inspect the four mates. |
 
-The [part benchmark](docs/usability/evidence/U16-base.json) opened 190 tools. It recorded 82 immediate creations with undo, 189 native edit checks and one independent copy. Thicken now requires an explicit source in mixed stock. The [input review](docs/usability/SELECTION-REVIEW.html) covers 887 windows across those commands, 97 datum and WCS methods and 20 constraint types. A visible option still needs a geometry check for the intended part.
+The [part benchmark](docs/usability/evidence/U20-base.json) opened 190 tools. It recorded 82 immediate creations with undo, 189 native edit checks and one independent copy. Thicken now requires an explicit source in mixed stock. The [input review](docs/usability/SELECTION-REVIEW.html) covers 887 opened input rows across those commands, 97 datum and WCS methods and 20 constraint types. A visible option still needs a geometry check for the intended part.
 
-All [2,469 tests in 358 modules](docs/usability/U16-CHECKS.html) passed with no skips. The [verification guide](docs/VALIDATION.md) separates display checks, fresh STEP exchanges through NX, installed workflow runs and the private robot benchmark. The robot geometry stays local. The public examples work without it.
+All [2,501 tests in 364 modules](docs/usability/U20-CHECKS.html) passed with no skips. The [verification guide](docs/VALIDATION.md) separates display checks, earlier U17 STEP exchanges through NX, installed workflow runs and the private robot benchmark. The robot geometry stays local. The public examples work without it.
 
 [Project handover](HANDOVER.md) · [Technology and libraries](docs/TECHNOLOGY.md) · [All guides](docs/INDEX.md) · [December 23 archive](docs/reports/GPT_NX-holiday-handover-2026-12-23.pdf)
+
+With the pinned runtime ready, run `python -IB -X utf8 docs/usability/replay_selection.py --display` from the project root to repeat nine comparisons. They include a separate kernel process for reopening the curve. Each run writes to a new directory under `.runtime/checks`.
 
 ## Start from a project folder
 

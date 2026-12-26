@@ -24,11 +24,24 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3vw,43px);font-weight:650;letter-spa
 .views button:hover{border-color:#167266}
 .reviewready,.tested,.measured{background:#d8f1ea;color:#075749}.partial,.review,.limited{background:#fff1d8;color:#825400}
 figure[hidden]{display:none}
-@media screen and (min-width:936px){.rail{max-height:calc(100vh - 48px);overflow-y:auto;scrollbar-width:thin;padding-right:6px}nav a{padding:7px 8px}}
-@media screen and (min-width:701px) and (max-width:935px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media screen and (max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;padding:4px 0 10px}nav a{white-space:nowrap}nav a[aria-current]{background:#d7f2e9}}
-@media screen{body:is([data-key="U5"],[data-key="U6"],[data-key="U7"],[data-key="U8"]) figure img{width:auto;max-width:100%;margin:auto}}
+@media screen and (min-width:936px){.rail{max-height:calc(100vh - 122px);overflow-y:auto;scrollbar-width:thin;padding-right:6px}nav a{padding:7px 8px}}
+@media screen{figure img{width:auto;max-width:100%;margin:auto}}
 @media print{.quick,.views,.views:not([hidden]){display:none}figure[hidden]{display:block!important}}
+.stats:has(>div:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats:has(>div:nth-child(4)) div{padding-inline:15px 6px}
+@media screen and (min-width:701px) and (max-width:1120px){
+ .stats:has(>div:nth-child(4)) strong{font-size:21px}
+}
+@media screen and (max-width:935px){
+ nav{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:4px 0 10px}
+ nav a{flex:none;white-space:nowrap}
+ nav a[aria-current]{background:#d7f2e9}
+}
+@media screen and (max-width:700px){
+ .stats:has(>div:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+ .stats:has(>div:nth-child(4)) div{padding-inline:10px 5px}
+ .stats:has(>div:nth-child(4)) div:nth-child(3){border-left:0}
+}
 </style></head>
 <body data-key="U3" data-rev="6d79615871d0">
 <header><div class="top">
@@ -49,7 +62,7 @@ figure[hidden]{display:none}
 </svg>Ascend NX</a>
 <span class="project">Usability design review</span><time>26 Dec 2026 UTC</time><button type="button" onclick="print()">Print review</button>
 </div></header>
-<div class="layout"><aside class="rail"><div class="kicker">Review gates</div><nav aria-label="Review gates"><a href="U0.html"><b>U0</b><div>Baseline<span>Verified</span></div></a><a href="U1.html"><b>U1</b><div>Command windows<span>Review ready</span></div></a><a href="U2.html"><b>U2</b><div>Selection rules<span>Review ready</span></div></a><a href="U3.html" aria-current="page"><b>U3</b><div>Ribbon and icons<span>Review ready</span></div></a><a href="U4.html"><b>U4</b><div>Integrated workflow<span>Review ready</span></div></a><a href="B0.html"><b>B0</b><div>Base commands<span>Partial</span></div></a><a href="B1.html"><b>B1</b><div>Robot assembly<span>Measured</span></div></a><a href="I0.html"><b>I0</b><div>Installation<span>Review ready</span></div></a><a href="C0.html"><b>C0</b><div>Codebase layout<span>Review ready</span></div></a><a href="U5.html"><b>U5</b><div>Navigators and clicks<span>Review ready</span></div></a><a href="U6.html"><b>U6</b><div>Sketch editing<span>Review ready</span></div></a><a href="U7.html"><b>U7</b><div>Curves and datums<span>Review ready</span></div></a><a href="U8.html"><b>U8</b><div>Command comparison<span>Partial</span></div></a><a href="U9.html"><b>U9</b><div>History and visibility<span>Review ready</span></div></a><a href="U10.html"><b>U10</b><div>Curve selection<span>Review ready</span></div></a><a href="U11.html"><b>U11</b><div>Icons and controls<span>Review ready</span></div></a><a href="U12.html"><b>U12</b><div>Integrated review<span>Review ready</span></div></a><a href="U13.html"><b>U13</b><div>Section selection<span>Review ready</span></div></a><a href="U14.html"><b>U14</b><div>Sections and guides<span>Review ready</span></div></a><a href="U15.html"><b>U15</b><div>Faces and edges<span>Review ready</span></div></a><a href="U16.html"><b>U16</b><div>Tools and feedback<span>Review ready</span></div></a><a href="U17.html"><b>U17</b><div>Assembly and STEP<span>Review ready</span></div></a></nav>
+<div class="layout"><aside class="rail"><div class="kicker">Review gates</div><nav aria-label="Review gates"><a href="U0.html"><b>U0</b><div>Baseline<span>Verified</span></div></a><a href="U1.html"><b>U1</b><div>Command windows<span>Review ready</span></div></a><a href="U2.html"><b>U2</b><div>Selection rules<span>Review ready</span></div></a><a href="U3.html" aria-current="page"><b>U3</b><div>Ribbon and icons<span>Review ready</span></div></a><a href="U4.html"><b>U4</b><div>Integrated workflow<span>Review ready</span></div></a><a href="B0.html"><b>B0</b><div>Base commands<span>Partial</span></div></a><a href="B1.html"><b>B1</b><div>Robot assembly<span>Measured</span></div></a><a href="I0.html"><b>I0</b><div>Installation<span>Review ready</span></div></a><a href="C0.html"><b>C0</b><div>Codebase layout<span>Review ready</span></div></a><a href="U5.html"><b>U5</b><div>Navigators and clicks<span>Review ready</span></div></a><a href="U6.html"><b>U6</b><div>Sketch editing<span>Review ready</span></div></a><a href="U7.html"><b>U7</b><div>Curves and datums<span>Review ready</span></div></a><a href="U8.html"><b>U8</b><div>Command comparison<span>Partial</span></div></a><a href="U9.html"><b>U9</b><div>History and visibility<span>Review ready</span></div></a><a href="U10.html"><b>U10</b><div>Curve selection<span>Review ready</span></div></a><a href="U11.html"><b>U11</b><div>Icons and controls<span>Review ready</span></div></a><a href="U12.html"><b>U12</b><div>Integrated review<span>Review ready</span></div></a><a href="U13.html"><b>U13</b><div>Section selection<span>Review ready</span></div></a><a href="U14.html"><b>U14</b><div>Sections and guides<span>Review ready</span></div></a><a href="U15.html"><b>U15</b><div>Faces and edges<span>Review ready</span></div></a><a href="U16.html"><b>U16</b><div>Tools and feedback<span>Review ready</span></div></a><a href="U17.html"><b>U17</b><div>Assembly and STEP<span>Review ready</span></div></a><a href="U18.html"><b>U18</b><div>Curve members<span>Review ready</span></div></a><a href="U19.html"><b>U19</b><div>Surface inputs<span>Review ready</span></div></a><a href="U20.html"><b>U20</b><div>Selection and layout<span>Review ready</span></div></a></nav>
 <section class="side"><h3>Reference</h3><p>Siemens NX 2406.1700<br>Modeling workspace</p>
 <a href="GATES.md">Gate criteria</a><a href="../INDEX.md">Operating guides</a><a href="../../STATUS.md">Project status</a></section>
 <section class="side"><h3>Review policy</h3><p>Test results describe the measured build. Operator acceptance is a separate decision.</p></section></aside>

@@ -1,0 +1,925 @@
+{
+  "source_sha256": "a3ec0e67a38586dfef958601562e7a731cdb3e59359731ef5d44f819de6ae7da",
+  "scope": "Extend Sheet. Offscreen input targets on a 20 × 10 mm sewn pair. Areas in mm². The additional view stress trials were collected by the visual agent with the final control changes.",
+  "layouts": [
+    {
+      "tag": "en-light-376",
+      "dpr": 1.0,
+      "panel": [
+        -382,
+        6,
+        376,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 242,
+      "outer_need": 148,
+      "longest_need": 148,
+      "horizontal_scroll": 0,
+      "dimension": [
+        284,
+        173,
+        135,
+        29
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "All 6 free edges",
+      "result": "Show Result"
+    },
+    {
+      "tag": "en-light-330",
+      "dpr": 1.0,
+      "panel": [
+        -382,
+        6,
+        330,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 196,
+      "outer_need": 148,
+      "longest_need": 148,
+      "horizontal_scroll": 0,
+      "dimension": [
+        284,
+        173,
+        135,
+        29
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "All 6 free edges",
+      "result": "Show Result"
+    },
+    {
+      "tag": "ja-dark-376",
+      "dpr": 1.0,
+      "panel": [
+        -382,
+        6,
+        376,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 252,
+      "outer_need": 114,
+      "longest_need": 127,
+      "horizontal_scroll": 0,
+      "dimension": [
+        295,
+        170,
+        113,
+        32
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "自由エッジ 全6個",
+      "result": "結果を表示"
+    },
+    {
+      "tag": "ja-dark-330",
+      "dpr": 1.0,
+      "panel": [
+        -382,
+        6,
+        330,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 206,
+      "outer_need": 114,
+      "longest_need": 127,
+      "horizontal_scroll": 0,
+      "dimension": [
+        295,
+        170,
+        113,
+        32
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "自由エッジ 全6個",
+      "result": "結果を表示"
+    },
+    {
+      "tag": "en-dark-376",
+      "dpr": 1.0,
+      "panel": [
+        -382,
+        6,
+        376,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 242,
+      "outer_need": 148,
+      "longest_need": 148,
+      "horizontal_scroll": 0,
+      "dimension": [
+        284,
+        173,
+        135,
+        29
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "All 6 free edges",
+      "result": "Show Result"
+    },
+    {
+      "tag": "en-dark-330",
+      "dpr": 1.0,
+      "panel": [
+        -382,
+        6,
+        330,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 196,
+      "outer_need": 148,
+      "longest_need": 148,
+      "horizontal_scroll": 0,
+      "dimension": [
+        284,
+        173,
+        135,
+        29
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "All 6 free edges",
+      "result": "Show Result"
+    },
+    {
+      "tag": "ja-light-376",
+      "dpr": 1.0,
+      "panel": [
+        -382,
+        6,
+        376,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 252,
+      "outer_need": 114,
+      "longest_need": 127,
+      "horizontal_scroll": 0,
+      "dimension": [
+        295,
+        170,
+        113,
+        32
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "自由エッジ 全6個",
+      "result": "結果を表示"
+    },
+    {
+      "tag": "ja-light-330",
+      "dpr": 1.0,
+      "panel": [
+        -382,
+        6,
+        330,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 206,
+      "outer_need": 114,
+      "longest_need": 127,
+      "horizontal_scroll": 0,
+      "dimension": [
+        295,
+        170,
+        113,
+        32
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "自由エッジ 全6個",
+      "result": "結果を表示"
+    },
+    {
+      "tag": "en-light-376",
+      "dpr": 1.5,
+      "panel": [
+        -382,
+        6,
+        376,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 242,
+      "outer_need": 148,
+      "longest_need": 148,
+      "horizontal_scroll": 0,
+      "dimension": [
+        284,
+        173,
+        135,
+        29
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "All 6 free edges",
+      "result": "Show Result"
+    },
+    {
+      "tag": "en-light-330",
+      "dpr": 1.5,
+      "panel": [
+        -382,
+        6,
+        330,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 196,
+      "outer_need": 148,
+      "longest_need": 148,
+      "horizontal_scroll": 0,
+      "dimension": [
+        284,
+        173,
+        135,
+        29
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "All 6 free edges",
+      "result": "Show Result"
+    },
+    {
+      "tag": "ja-dark-376",
+      "dpr": 1.5,
+      "panel": [
+        -382,
+        6,
+        376,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 252,
+      "outer_need": 114,
+      "longest_need": 127,
+      "horizontal_scroll": 0,
+      "dimension": [
+        295,
+        170,
+        113,
+        32
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "自由エッジ 全6個",
+      "result": "結果を表示"
+    },
+    {
+      "tag": "ja-dark-330",
+      "dpr": 1.5,
+      "panel": [
+        -382,
+        6,
+        330,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 206,
+      "outer_need": 114,
+      "longest_need": 127,
+      "horizontal_scroll": 0,
+      "dimension": [
+        295,
+        170,
+        113,
+        32
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "自由エッジ 全6個",
+      "result": "結果を表示"
+    },
+    {
+      "tag": "en-dark-376",
+      "dpr": 1.5,
+      "panel": [
+        -382,
+        6,
+        376,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 242,
+      "outer_need": 148,
+      "longest_need": 148,
+      "horizontal_scroll": 0,
+      "dimension": [
+        284,
+        173,
+        135,
+        29
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "All 6 free edges",
+      "result": "Show Result"
+    },
+    {
+      "tag": "en-dark-330",
+      "dpr": 1.5,
+      "panel": [
+        -382,
+        6,
+        330,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 196,
+      "outer_need": 148,
+      "longest_need": 148,
+      "horizontal_scroll": 0,
+      "dimension": [
+        284,
+        173,
+        135,
+        29
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "All 6 free edges",
+      "result": "Show Result"
+    },
+    {
+      "tag": "ja-light-376",
+      "dpr": 1.5,
+      "panel": [
+        -382,
+        6,
+        376,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 252,
+      "outer_need": 114,
+      "longest_need": 127,
+      "horizontal_scroll": 0,
+      "dimension": [
+        295,
+        170,
+        113,
+        32
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "自由エッジ 全6個",
+      "result": "結果を表示"
+    },
+    {
+      "tag": "ja-light-330",
+      "dpr": 1.5,
+      "panel": [
+        -382,
+        6,
+        330,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 206,
+      "outer_need": 114,
+      "longest_need": 127,
+      "horizontal_scroll": 0,
+      "dimension": [
+        295,
+        170,
+        113,
+        32
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "自由エッジ 全6個",
+      "result": "結果を表示"
+    },
+    {
+      "tag": "en-light-376",
+      "dpr": 2.0,
+      "panel": [
+        -382,
+        6,
+        376,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 242,
+      "outer_need": 148,
+      "longest_need": 148,
+      "horizontal_scroll": 0,
+      "dimension": [
+        284,
+        173,
+        135,
+        29
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "All 6 free edges",
+      "result": "Show Result"
+    },
+    {
+      "tag": "en-light-330",
+      "dpr": 2.0,
+      "panel": [
+        -382,
+        6,
+        330,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 196,
+      "outer_need": 148,
+      "longest_need": 148,
+      "horizontal_scroll": 0,
+      "dimension": [
+        284,
+        173,
+        135,
+        29
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "All 6 free edges",
+      "result": "Show Result"
+    },
+    {
+      "tag": "ja-dark-376",
+      "dpr": 2.0,
+      "panel": [
+        -382,
+        6,
+        376,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 252,
+      "outer_need": 114,
+      "longest_need": 127,
+      "horizontal_scroll": 0,
+      "dimension": [
+        295,
+        170,
+        113,
+        32
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "自由エッジ 全6個",
+      "result": "結果を表示"
+    },
+    {
+      "tag": "ja-dark-330",
+      "dpr": 2.0,
+      "panel": [
+        -382,
+        6,
+        330,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 206,
+      "outer_need": 114,
+      "longest_need": 127,
+      "horizontal_scroll": 0,
+      "dimension": [
+        295,
+        170,
+        113,
+        32
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "自由エッジ 全6個",
+      "result": "結果を表示"
+    },
+    {
+      "tag": "en-dark-376",
+      "dpr": 2.0,
+      "panel": [
+        -382,
+        6,
+        376,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 242,
+      "outer_need": 148,
+      "longest_need": 148,
+      "horizontal_scroll": 0,
+      "dimension": [
+        284,
+        173,
+        135,
+        29
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "All 6 free edges",
+      "result": "Show Result"
+    },
+    {
+      "tag": "en-dark-330",
+      "dpr": 2.0,
+      "panel": [
+        -382,
+        6,
+        330,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 196,
+      "outer_need": 148,
+      "longest_need": 148,
+      "horizontal_scroll": 0,
+      "dimension": [
+        284,
+        173,
+        135,
+        29
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "All 6 free edges",
+      "result": "Show Result"
+    },
+    {
+      "tag": "ja-light-376",
+      "dpr": 2.0,
+      "panel": [
+        -382,
+        6,
+        376,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 252,
+      "outer_need": 114,
+      "longest_need": 127,
+      "horizontal_scroll": 0,
+      "dimension": [
+        295,
+        170,
+        113,
+        32
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "自由エッジ 全6個",
+      "result": "結果を表示"
+    },
+    {
+      "tag": "ja-light-330",
+      "dpr": 2.0,
+      "panel": [
+        -382,
+        6,
+        330,
+        560
+      ],
+      "view": [
+        0,
+        0,
+        993,
+        604
+      ],
+      "rule_room": 206,
+      "outer_need": 114,
+      "longest_need": 127,
+      "horizontal_scroll": 0,
+      "dimension": [
+        295,
+        170,
+        113,
+        32
+      ],
+      "distance_hit": "DimensionEdit",
+      "left_hit": "View",
+      "right_hit": "View",
+      "count": "自由エッジ 全6個",
+      "result": "結果を表示"
+    }
+  ],
+  "trials": [
+    {
+      "scale": 100,
+      "setting": "en-light",
+      "areas_and_checks": [
+        500,
+        250,
+        "seam unchanged",
+        250,
+        260,
+        320,
+        380,
+        "cancel ok"
+      ]
+    },
+    {
+      "scale": 100,
+      "setting": "ja-dark",
+      "areas_and_checks": [
+        500,
+        250,
+        "seam unchanged",
+        250,
+        260,
+        320,
+        380,
+        "cancel ok"
+      ]
+    },
+    {
+      "scale": 100,
+      "setting": "en-dark",
+      "areas_and_checks": [
+        500,
+        250,
+        "seam unchanged",
+        250,
+        260,
+        320,
+        380,
+        "cancel ok"
+      ]
+    },
+    {
+      "scale": 100,
+      "setting": "ja-light",
+      "areas_and_checks": [
+        500,
+        250,
+        "seam unchanged",
+        250,
+        260,
+        320,
+        380,
+        "cancel ok"
+      ]
+    },
+    {
+      "scale": 150,
+      "setting": "en-light",
+      "areas_and_checks": [
+        500,
+        250,
+        "seam unchanged",
+        250,
+        260,
+        320,
+        380,
+        "cancel ok"
+      ]
+    },
+    {
+      "scale": 150,
+      "setting": "ja-dark",
+      "areas_and_checks": [
+        500,
+        250,
+        "seam unchanged",
+        250,
+        260,
+        320,
+        380,
+        "cancel ok"
+      ]
+    },
+    {
+      "scale": 150,
+      "setting": "en-dark",
+      "areas_and_checks": [
+        500,
+        250,
+        "seam unchanged",
+        250,
+        260,
+        320,
+        380,
+        "cancel ok"
+      ]
+    },
+    {
+      "scale": 150,
+      "setting": "ja-light",
+      "areas_and_checks": [
+        500,
+        250,
+        "seam unchanged",
+        250,
+        260,
+        320,
+        380,
+        "cancel ok"
+      ]
+    },
+    {
+      "scale": 200,
+      "setting": "en-light",
+      "areas_and_checks": [
+        500,
+        250,
+        "seam unchanged",
+        250,
+        260,
+        320,
+        380,
+        "cancel ok"
+      ]
+    },
+    {
+      "scale": 200,
+      "setting": "ja-dark",
+      "areas_and_checks": [
+        500,
+        250,
+        "seam unchanged",
+        250,
+        260,
+        320,
+        380,
+        "cancel ok"
+      ]
+    },
+    {
+      "scale": 200,
+      "setting": "en-dark",
+      "areas_and_checks": [
+        500,
+        250,
+        "seam unchanged",
+        250,
+        260,
+        320,
+        380,
+        "cancel ok"
+      ]
+    },
+    {
+      "scale": 200,
+      "setting": "ja-light",
+      "areas_and_checks": [
+        500,
+        250,
+        "seam unchanged",
+        250,
+        260,
+        320,
+        380,
+        "cancel ok"
+      ]
+    }
+  ],
+  "view_samples": {
+    "straight": 144,
+    "rotated": 144,
+    "reported_collisions": 0
+  }
+}

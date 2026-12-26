@@ -1,0 +1,587 @@
+{
+  "unit": "mm",
+  "owned_sha256": {
+    "src/ui/commands/curves/composite_path.py": "7ab4573bdb47c5f103131e83b6a86c14c412ad7e115da3bc7cf1e0c8733c2c82",
+    "src/ui/commands/curves/composite_selection.py": "a6179bf3944d15a2610e8e37ecaf28397a455ab3c8ac3fd77f26ed23c64f52a3",
+    "src/ui/commands/curves/composite_edit.py": "0affad7adf440831bd88c76c23d74f03c11d0208fecdeb9ede8a73c1f83906d1",
+    "src/ui/commands/curves/curve_context.py": "6fc43996620bc988dfc2cfc26b8266c1089e5c11339ca2d01309f41bedea8018",
+    "tests/curve_inputs/test_composite_members.py": "38c119c4c851ffafb34825b894a26832894ef7f1f690b8272447d30ee9bdbe14"
+  },
+  "python": "3.13.18 | packaged by conda-forge | (main, Oct 26 2026, 11:30:40) [MSC v.1944 64 bit (AMD64)]",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "qt": "6.11.3",
+  "events": [
+    {
+      "name": "overlap",
+      "point_mm": [
+        10,
+        3,
+        0
+      ],
+      "view_xy": [
+        567,
+        337
+      ],
+      "primary": "",
+      "field": "sections",
+      "filter": "edge",
+      "rule": "Connected",
+      "prompt": "Pick a curve or edge. Shift-click removes a selected segment.",
+      "depth": 3,
+      "members": [],
+      "marks": [],
+      "review": false,
+      "titles": [],
+      "preview_edges": 0,
+      "length_mm": null,
+      "valid": false,
+      "arguments": {
+        "sections": [],
+        "auto_orient": false,
+        "reverse": false,
+        "close_path": false,
+        "bridge_gaps": false,
+        "join_option": "Keep segments",
+        "keep_inputs": false
+      },
+      "choices": [
+        {
+          "text": "Candidates",
+          "uid": null
+        },
+        {
+          "text": "Rail  ·  Edge2  ·  Line",
+          "uid": "Faa838be2b1ca4eab8220ca507292c6c0:Edge2"
+        },
+        {
+          "text": "Seam  ·  Edge4  ·  Line",
+          "uid": "Fa4dabea8b63141bb9d3d1382aa649cde:Edge4"
+        },
+        {
+          "text": "Seam  ·  Edge2  ·  Line",
+          "uid": "Fa4dabea8b63141bb9d3d1382aa649cde:Edge2"
+        }
+      ]
+    },
+    {
+      "name": "command first, reject fork",
+      "point_mm": [
+        10,
+        3,
+        0
+      ],
+      "view_xy": [
+        567,
+        337
+      ],
+      "primary": "Faa838be2b1ca4eab8220ca507292c6c0:Edge2",
+      "field": "sections",
+      "filter": "edge",
+      "rule": "Connected",
+      "prompt": "Branch in the path. Select a shorter chain or individual curves",
+      "depth": 3,
+      "members": [],
+      "marks": [],
+      "review": false,
+      "titles": [],
+      "preview_edges": 0,
+      "length_mm": null,
+      "valid": false,
+      "arguments": {
+        "sections": [],
+        "auto_orient": false,
+        "reverse": false,
+        "close_path": false,
+        "bridge_gaps": false,
+        "join_option": "Keep segments",
+        "keep_inputs": false
+      }
+    },
+    {
+      "name": "overlap",
+      "point_mm": [
+        10,
+        3,
+        0
+      ],
+      "view_xy": [
+        567,
+        337
+      ],
+      "primary": "",
+      "field": "",
+      "filter": "edge",
+      "rule": "",
+      "prompt": "Select a reference",
+      "depth": 3,
+      "members": [],
+      "marks": [],
+      "review": false,
+      "titles": [],
+      "preview_edges": 0,
+      "length_mm": null,
+      "valid": false,
+      "arguments": null,
+      "choices": [
+        {
+          "text": "Candidates",
+          "uid": null
+        },
+        {
+          "text": "Rail  ·  Edge2  ·  Line",
+          "uid": "Faa838be2b1ca4eab8220ca507292c6c0:Edge2"
+        },
+        {
+          "text": "Seam  ·  Edge4  ·  Line",
+          "uid": "Fa4dabea8b63141bb9d3d1382aa649cde:Edge4"
+        },
+        {
+          "text": "Seam  ·  Edge2  ·  Line",
+          "uid": "Fa4dabea8b63141bb9d3d1382aa649cde:Edge2"
+        }
+      ]
+    },
+    {
+      "name": "selection first",
+      "point_mm": [
+        10,
+        3,
+        0
+      ],
+      "view_xy": [
+        567,
+        337
+      ],
+      "primary": "Faa838be2b1ca4eab8220ca507292c6c0:Edge2",
+      "field": "",
+      "filter": "edge",
+      "rule": "",
+      "prompt": "Rail  ·  Edge2",
+      "depth": 3,
+      "members": [],
+      "marks": [],
+      "review": false,
+      "titles": [],
+      "preview_edges": 0,
+      "length_mm": null,
+      "valid": false,
+      "arguments": null
+    },
+    {
+      "name": "open single",
+      "point_mm": [
+        10,
+        3,
+        0
+      ],
+      "view_xy": [
+        567,
+        337
+      ],
+      "primary": "Faa838be2b1ca4eab8220ca507292c6c0:Edge2",
+      "field": "sections",
+      "filter": "edge",
+      "rule": "Single",
+      "prompt": "Pick a curve or edge. Shift-click removes a selected segment.",
+      "depth": 3,
+      "members": [
+        [
+          "Faa838be2b1ca4eab8220ca507292c6c0:Edge2"
+        ]
+      ],
+      "marks": [
+        [
+          "Faa838be2b1ca4eab8220ca507292c6c0",
+          "seed",
+          [],
+          [
+            2
+          ]
+        ]
+      ],
+      "review": false,
+      "titles": [
+        "Rail  ·  Edge2"
+      ],
+      "preview_edges": 1,
+      "length_mm": 6.0,
+      "valid": true,
+      "arguments": {
+        "sections": [
+          "Faa838be2b1ca4eab8220ca507292c6c0"
+        ],
+        "auto_orient": false,
+        "reverse": false,
+        "close_path": false,
+        "bridge_gaps": false,
+        "join_option": "Keep segments",
+        "section_keys": [
+          "{\"point_mm\":[10.0,3.0,0.0]}"
+        ],
+        "keep_inputs": true
+      }
+    },
+    {
+      "name": "hover Feature Curves",
+      "point_mm": [
+        10,
+        3,
+        0
+      ],
+      "view_xy": [
+        567,
+        337
+      ],
+      "primary": "Faa838be2b1ca4eab8220ca507292c6c0:Edge2",
+      "field": "sections",
+      "filter": "edge",
+      "rule": "Single",
+      "prompt": "Pick a curve or edge. Shift-click removes a selected segment.",
+      "depth": 3,
+      "members": [
+        [
+          "Faa838be2b1ca4eab8220ca507292c6c0:Edge2"
+        ]
+      ],
+      "marks": [
+        [
+          "Faa838be2b1ca4eab8220ca507292c6c0",
+          "candidate",
+          [],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "review": false,
+      "titles": [
+        "Rail  ·  Edge2"
+      ],
+      "preview_edges": 1,
+      "length_mm": 6.0,
+      "valid": true,
+      "arguments": {
+        "sections": [
+          "Faa838be2b1ca4eab8220ca507292c6c0"
+        ],
+        "auto_orient": false,
+        "reverse": false,
+        "close_path": false,
+        "bridge_gaps": false,
+        "join_option": "Keep segments",
+        "section_keys": [
+          "{\"point_mm\":[10.0,3.0,0.0]}"
+        ],
+        "keep_inputs": true
+      },
+      "choices": [
+        {
+          "text": "Single Curve (1)",
+          "uid": null
+        },
+        {
+          "text": "Single Curve",
+          "uid": null
+        },
+        {
+          "text": "Tangent Curves",
+          "uid": null
+        },
+        {
+          "text": "Feature Curves",
+          "uid": null
+        },
+        {
+          "text": "Remove Collection",
+          "uid": null
+        }
+      ]
+    },
+    {
+      "name": "Feature Curves",
+      "point_mm": [
+        10,
+        3,
+        0
+      ],
+      "view_xy": [
+        567,
+        337
+      ],
+      "primary": "Faa838be2b1ca4eab8220ca507292c6c0:Edge2",
+      "field": "sections",
+      "filter": "all",
+      "rule": "Feature",
+      "prompt": "Pick a curve feature or a sketch with one connected path.",
+      "depth": 3,
+      "members": [
+        [
+          "Faa838be2b1ca4eab8220ca507292c6c0:Edge1",
+          "Faa838be2b1ca4eab8220ca507292c6c0:Edge2",
+          "Faa838be2b1ca4eab8220ca507292c6c0:Edge3"
+        ]
+      ],
+      "marks": [
+        [
+          "Faa838be2b1ca4eab8220ca507292c6c0",
+          "seed",
+          [],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "review": false,
+      "titles": [
+        "Rail"
+      ],
+      "preview_edges": 3,
+      "length_mm": 20.0,
+      "valid": true,
+      "arguments": {
+        "sections": [
+          "Faa838be2b1ca4eab8220ca507292c6c0"
+        ],
+        "auto_orient": false,
+        "reverse": false,
+        "close_path": false,
+        "bridge_gaps": false,
+        "join_option": "Keep segments",
+        "keep_inputs": false
+      }
+    },
+    {
+      "name": "Shift removes third",
+      "point_mm": [
+        7,
+        6,
+        0
+      ],
+      "view_xy": [
+        514,
+        284
+      ],
+      "primary": "Faa838be2b1ca4eab8220ca507292c6c0:Edge2",
+      "field": "sections",
+      "filter": "edge",
+      "rule": "Single",
+      "prompt": "Pick a curve or edge. Shift-click removes a selected segment.",
+      "depth": 3,
+      "members": [
+        [
+          "Faa838be2b1ca4eab8220ca507292c6c0:Edge1"
+        ],
+        [
+          "Faa838be2b1ca4eab8220ca507292c6c0:Edge2"
+        ]
+      ],
+      "marks": [
+        [
+          "Faa838be2b1ca4eab8220ca507292c6c0",
+          "seed",
+          [],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "review": false,
+      "titles": [
+        "Rail  ·  Edge1",
+        "Rail  ·  Edge2"
+      ],
+      "preview_edges": 2,
+      "length_mm": 14.0,
+      "valid": true,
+      "arguments": {
+        "sections": [
+          "Faa838be2b1ca4eab8220ca507292c6c0",
+          "Faa838be2b1ca4eab8220ca507292c6c0"
+        ],
+        "auto_orient": false,
+        "reverse": false,
+        "close_path": false,
+        "bridge_gaps": false,
+        "join_option": "Keep segments",
+        "section_keys": [
+          "{\"point_mm\":[6.0,0.0,0.0]}",
+          "{\"point_mm\":[10.0,3.0,0.0]}"
+        ],
+        "keep_inputs": true
+      }
+    },
+    {
+      "name": "review blocks Shift",
+      "point_mm": [
+        6,
+        0,
+        0
+      ],
+      "view_xy": [
+        496,
+        390
+      ],
+      "primary": "Faa838be2b1ca4eab8220ca507292c6c0:Edge2",
+      "field": "sections",
+      "filter": "edge",
+      "rule": "Single",
+      "prompt": "Review the composite curve. Choose Select Input to change the path.",
+      "depth": 3,
+      "members": [
+        [
+          "Faa838be2b1ca4eab8220ca507292c6c0:Edge1"
+        ],
+        [
+          "Faa838be2b1ca4eab8220ca507292c6c0:Edge2"
+        ]
+      ],
+      "marks": [],
+      "review": true,
+      "titles": [
+        "Rail  ·  Edge1",
+        "Rail  ·  Edge2"
+      ],
+      "preview_edges": 2,
+      "length_mm": 14.0,
+      "valid": true,
+      "arguments": {
+        "sections": [
+          "Faa838be2b1ca4eab8220ca507292c6c0",
+          "Faa838be2b1ca4eab8220ca507292c6c0"
+        ],
+        "auto_orient": false,
+        "reverse": false,
+        "close_path": false,
+        "bridge_gaps": false,
+        "join_option": "Keep segments",
+        "section_keys": [
+          "{\"point_mm\":[6.0,0.0,0.0]}",
+          "{\"point_mm\":[10.0,3.0,0.0]}"
+        ],
+        "keep_inputs": true
+      }
+    },
+    {
+      "name": "commit",
+      "point_mm": null,
+      "view_xy": null,
+      "primary": "F66de0a63985247a09d6713fa60aa861a",
+      "field": "",
+      "filter": "edge",
+      "rule": "",
+      "prompt": "Select a reference",
+      "depth": 4,
+      "members": [],
+      "marks": [],
+      "review": false,
+      "titles": [],
+      "preview_edges": 0,
+      "length_mm": null,
+      "valid": false,
+      "arguments": null
+    },
+    {
+      "name": "undo",
+      "point_mm": null,
+      "view_xy": null,
+      "primary": "F66de0a63985247a09d6713fa60aa861a",
+      "field": "",
+      "filter": "edge",
+      "rule": "",
+      "prompt": "Select a reference",
+      "depth": 3,
+      "members": [],
+      "marks": [],
+      "review": false,
+      "titles": [],
+      "preview_edges": 0,
+      "length_mm": null,
+      "valid": false,
+      "arguments": null
+    },
+    {
+      "name": "redo",
+      "point_mm": null,
+      "view_xy": null,
+      "primary": "F66de0a63985247a09d6713fa60aa861a",
+      "field": "",
+      "filter": "edge",
+      "rule": "",
+      "prompt": "Select a reference",
+      "depth": 4,
+      "members": [],
+      "marks": [],
+      "review": false,
+      "titles": [],
+      "preview_edges": 0,
+      "length_mm": null,
+      "valid": false,
+      "arguments": null
+    }
+  ],
+  "scale": 1.0,
+  "theme": "light",
+  "language": "en",
+  "platform": "offscreen",
+  "rail": "Faa838be2b1ca4eab8220ca507292c6c0",
+  "seam": "Fa4dabea8b63141bb9d3d1382aa649cde",
+  "fork": "Fbd4b2674253f4c57897abd1bdbfaf00f",
+  "feature": "F66de0a63985247a09d6713fa60aa861a",
+  "accepted_mm": 14.0,
+  "accepted_args": {
+    "sections": [
+      "Faa838be2b1ca4eab8220ca507292c6c0",
+      "Faa838be2b1ca4eab8220ca507292c6c0"
+    ],
+    "auto_orient": false,
+    "reverse": false,
+    "close_path": false,
+    "bridge_gaps": false,
+    "join_option": "Keep segments",
+    "section_keys": [
+      "{\"point_mm\":[6.0,0.0,0.0]}",
+      "{\"point_mm\":[10.0,3.0,0.0]}"
+    ],
+    "keep_inputs": true
+  },
+  "source_sha256": "a3ec0e67a38586dfef958601562e7a731cdb3e59359731ef5d44f819de6ae7da",
+  "reopen": {
+    "opened_mm": 14.0,
+    "changed_mm": 15.0,
+    "indices": 2,
+    "rejected": "Untitled · Composite Curve 1 · Segment 1 has a missing or ambiguous edge",
+    "invalid_unchanged": true,
+    "feature": "F66de0a63985247a09d6713fa60aa861a",
+    "section_keys": [
+      "{\"point_mm\":[6.0,0.0,0.0]}",
+      "{\"point_mm\":[10.0,3.0,0.0]}"
+    ],
+    "source_sha256": "a3ec0e67a38586dfef958601562e7a731cdb3e59359731ef5d44f819de6ae7da"
+  },
+  "scope": "Synthetic three-edge rail. The reopen and parent edit used a separate process. IDs are unique to this run.",
+  "checks": {
+    "lengths_mm": [
+      6.0,
+      20.0,
+      14.0
+    ],
+    "reopened_mm": 14.0,
+    "revised_mm": 15.0,
+    "unchanged_on_rejection": true,
+    "section_keys": [
+      "{\"point_mm\":[6.0,0.0,0.0]}",
+      "{\"point_mm\":[10.0,3.0,0.0]}"
+    ]
+  }
+}

@@ -9,7 +9,7 @@ import sys
 
 base = Path(__file__).resolve().parent
 evidence = base / "evidence"
-gate = "U16" if "--u16" in sys.argv else "U12" if "--u12" in sys.argv[1:] else "U8" if "--u8" in sys.argv[1:] else "U4"
+gate = "U20" if "--u20" in sys.argv else "U16" if "--u16" in sys.argv else "U12" if "--u12" in sys.argv[1:] else "U8" if "--u8" in sys.argv[1:] else "U4"
 summary = json.loads((evidence / (gate+".json")).read_text(encoding="utf8"))
 suite = summary["suites"]["discovery"]
 raw = (evidence / (gate+"-tests.json")).read_bytes()
@@ -121,14 +121,14 @@ q.value=new URLSearchParams(location.search).get('find')||'';
 update();
 </script></body></html>"""
 output = "CHECKS.html"
-if gate in ("U8", "U12", "U16"):
+if gate in ("U8", "U12", "U16", "U20"):
     output = gate+"-CHECKS.html"
     page = page.replace("U4-offline.json", gate+"-install.json").replace("U4", gate)
     page = page.replace("BASE-COMMANDS.html", "COMMAND-REVIEW.html")
     page = page.replace("Workflow review", "Command review")
     page = page.replace("OPTIONS.html", "COMMAND-REVIEW.html")
     page = page.replace("option notes", "command comparison")
-    if gate in ("U12", "U16"):
+    if gate in ("U12", "U16", "U20"):
         page = page.replace('href="COMMAND-REVIEW.html"', f'href="{gate}-COMMANDS.html"')
         page = page.replace('Find a command', 'Check a command')
 (base/output).write_text(page, encoding="utf8", newline="\n")

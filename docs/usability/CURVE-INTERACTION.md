@@ -2,7 +2,11 @@
 
 **U13 and U14 update.** See [inside picks](U13.html) and [joined sections](U14.html). The [current procedure](SELECTION-GUIDE.md#sections-and-guides) extends the earlier single-owner workflow below. In the [interactive browser](SELECTION-REVIEW.html?rule=Chain#through_curves/sections) compare the three-segment path with the four-parent elbow fixture. Their geometry and expected values differ.
 
-26 December 2026 · [U10 design review](U10.html) · [Selection by tool](SELECTION-REVIEW.html) · [U7 review](U7.html) · [Gate order](GATES.md) · [Command comparison](U16-COMMANDS.html) · [Current evidence](../../STATUS.md)
+26 December 2026 · [U10 design review](U10.html) · [Selection by tool](SELECTION-REVIEW.html) · [U7 review](U7.html) · [Gate order](GATES.md) · [Command comparison](U20-COMMANDS.html) · [Current evidence](../../STATUS.md)
+
+## U18 and U19 follow-up
+
+Open the [member menu example](U18.html) or the [mesh and sweep comparison](U19.html). Follow the [operator steps](SELECTION-GUIDE.md#edit-the-selected-path) to test Shift-click, the delayed choice, rule replacement and the protected result. Direct selection of an overlapping owner and the resulting member references are checked separately. Editing a closed circuit can keep a continuous remainder across the old start. An unresolved open gap still needs repair. The [fresh-process test](check_rail.py) checks order, parent edits and rejection of a lost edge. The [network test](check_network.py) checks which quadrant starts the wrap and which section keeps its seam.
 
 This review covers modeling Studio Spline, curve inputs, section rules in Extrude and Revolve, and the placement of datums along a curve. [Sketch Spline and Spline by Poles](SKETCH-INTERACTION.md#choosing-a-construction-method) use the active sketch plane in the same workspace. Ascend runs the checks without an NX license, library or exported NX session.
 
@@ -48,7 +52,7 @@ Draw three connected lines in a single XY sketch. Use (0, 0) → (16, 0) → (32
 
 Use a sheet output for the open profile. Extrude by 2 mm. For the two sweep commands use a straight 2 mm guide along Z and keep the section in place. For Through Curves, repeat the picks on an identical sketch 2 mm above the first. For Revolve use a 90° turn about the Y axis. The first two segments form a quarter disk. The third adds a cylindrical wall.
 
-[Thirty trials](evidence/U16-curves.json) checked the preview, OK, undo, redo, native reopen and the resulting extents. Sweep Along Guide also preserved the picks after Solid rejected the open section and the output changed to Sheet. **On guide** can center a section, so use **In place** to compare the original coordinates. The equal answers in each row depend on this simple path. A branch, another feature or a different chain endpoint can separate them. See the [replay](check_curve_picks.py) and [isolated setup](../../verification/README.md#conditional-selection-checks).
+[Thirty trials](evidence/U20-curves.json) checked the preview, OK, undo, redo, native reopen and the resulting extents. Sweep Along Guide also preserved the picks after Solid rejected the open section and the output changed to Sheet. **On guide** can center a section, so use **In place** to compare the original coordinates. The equal answers in each row depend on this simple path. A branch, another feature or a different chain endpoint can separate them. See the [replay](check_curve_picks.py) and [isolated setup](../../verification/README.md#conditional-selection-checks).
 
 ## Picking and checking the result
 

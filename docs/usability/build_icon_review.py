@@ -7,7 +7,7 @@ from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-GATE = "U16" if "--u16" in sys.argv else "U12"
+GATE = "U20" if "--u20" in sys.argv else "U16" if "--u16" in sys.argv else "U12"
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 
 from ui.tool_icons import svg_for
@@ -221,6 +221,6 @@ reset(false);
 
 
 if __name__ == "__main__":
-    palette = "U16" if GATE == "U16" else "U11"
+    palette = GATE if GATE in ("U16", "U20") else "U11"
     page = PAGE.replace("U11", palette).replace("__PAIRS__", command_data())
     (HERE / "ICON-REVIEW.html").write_text(page + "\n", encoding="utf-8", newline="\n")

@@ -1,7 +1,7 @@
 {
   "date": "26 Dec 2026",
   "revision": "6d79615871d0",
-  "focus": 20,
+  "focus": 24,
   "environment": "Windows 11 x64 · FreeCAD 26.3 · Qt 6.11.3",
   "gates": [
     {
@@ -3088,6 +3088,554 @@
         [
           "evidence/U17-work.png",
           "With Plate-1 active and the Guide still displayed, the two pins follow the spacing change from 35 to 40 mm on either side."
+        ]
+      ]
+    },
+    {
+      "key": "U18",
+      "label": "Curve members",
+      "title": "Edit a single segment in a selected path",
+      "owner": "Curve selection and command dialogs",
+      "intro": "Select a whole curve feature, then remove only its last edge. Use QuickPick to tell overlapping geometry apart before changing the path.",
+      "now": "In Composite Curve, right-click a selected member to edit its rule. Shift-click removes that segment. A delayed pick at an overlap offers the candidates with geometry icons. The search field accepts names such as Guide & bore.",
+      "next": "Try an imported spline that shares an endpoint with a trimmed edge. Check the order after a parent edit, then repeat with a deliberate gap. Compare the candidates and direction with NX.",
+      "input": "Try your usual chain on a duplicate part. Send the command, rule and first segment you expected to remain selected. A marked screenshot is enough.",
+      "question": "Where did the path first differ from the one you intended to keep?",
+      "metrics": [
+        [
+          "20 → 14 mm",
+          "Last edge removed"
+        ],
+        [
+          "14 → 15 mm",
+          "Parent edited after reopen"
+        ],
+        [
+          "13 → 2",
+          "Overlaps filtered to rims"
+        ],
+        [
+          "11",
+          "Choices in this filter"
+        ]
+      ],
+      "links": [
+        [
+          "Composite Curve",
+          "SELECTION-REVIEW.html#composite"
+        ],
+        [
+          "Selection guide",
+          "SELECTION-GUIDE.md"
+        ],
+        [
+          "QuickPick icons",
+          "ICON-REVIEW.html"
+        ],
+        [
+          "Curve tests",
+          "U20-CHECKS.html?find=composite_members"
+        ]
+      ],
+      "checks": [
+        [
+          "Tested",
+          "Gesture and order",
+          "One overlapping pick offered three choices. Connected stopped at the fork. Selecting the rail first opened a single 6 mm edge. Changing to Feature Curves selected all 20 mm."
+        ],
+        [
+          "Tested",
+          "Shift and Show Result",
+          "Shift-click left the first two edges. Show Result protected that preview from another removal. Accept created one undo step. Redo brought back the same path."
+        ],
+        [
+          "Tested",
+          "Native reopen",
+          "Another process opened the two retained edges and followed a valid parent change. A lost or ambiguous reference stopped the next edit without changing the model."
+        ],
+        [
+          "Tested",
+          "QuickPick",
+          "The crowded example exposed 13 candidates. Filtering to circular edges kept two bore rims. Name search selected the same construction item in English and Japanese."
+        ],
+        [
+          "Open",
+          "Limits",
+          "An individual removal can turn a rule into explicit members. The native file retains order and references. Temporary selection groups need not reappear. A branch or gap still needs a deliberate choice."
+        ]
+      ],
+      "refs": [
+        [
+          "Rail measurements",
+          "evidence/U18-composite.json"
+        ],
+        [
+          "QuickPick results",
+          "evidence/U20-feedback.json"
+        ],
+        [
+          "Reopen check",
+          "check_rail.py"
+        ],
+        [
+          "NX Composite Curve",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid863171/id651596/id651976/ext_cur_op.html"
+        ],
+        [
+          "NX Edit Selection",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654176/feat_sel_intent_modify.html"
+        ],
+        [
+          "NX QuickPick",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/selecting_objects/xid602442/uiu_sel_qck_pck_cat.html"
+        ],
+        [
+          "NX selection filters",
+          "https://blogs.sw.siemens.com/designcenter/nx-tips-and-tricks-general-selection-filtering-ui/"
+        ]
+      ],
+      "trial": [
+        "Draw three connected lines measuring 8, 6 and 6 mm. Start Composite Curve and choose Feature Curves. Pick a segment to select the full path.",
+        "Shift-click the final 6 mm edge. Check the two names and the 14 mm result. Right-click a retained member to inspect Edit Selection. Cancel to keep your original model.",
+        "Pause over overlapping edges, then click and narrow QuickPick by type. Compare the highlight with the chosen name before accepting."
+      ],
+      "run": ".\\run.cmd test tests.curve_inputs.test_composite_members tests.integration.test_quickpick_geometry",
+      "date": "26 Dec 2026",
+      "rev": "a3ec0e67a385",
+      "state": "Review ready",
+      "shot": "evidence/U18-partial.png",
+      "caption": "Shift-click removed the last segment. The remaining connected path is 14 mm long.",
+      "views": [
+        "Kept path",
+        "Two edges",
+        "Overlapping rail",
+        "Rule on a member",
+        "Hover",
+        "Whole feature",
+        "Group",
+        "Review",
+        "QuickPick",
+        "Two rims",
+        "名前検索",
+        "English search",
+        "日本語",
+        "円形エッジ"
+      ],
+      "extra": [
+        [
+          "evidence/U18-partial-panel.png",
+          "The two retained edge references appear as separate rows in path order."
+        ],
+        [
+          "evidence/U18-overlap.png",
+          "Three choices meet at the cursor. The first belongs to the rail."
+        ],
+        [
+          "evidence/U18-member.png",
+          "Open Edit Selection on a picked member. The available alternatives depend on that member."
+        ],
+        [
+          "evidence/U18-hover.png",
+          "Inspect the proposed collection while the original single pick remains editable."
+        ],
+        [
+          "evidence/U18-whole.png",
+          "Feature Curves expands to all three segments."
+        ],
+        [
+          "evidence/U18-whole-panel.png",
+          "One feature can supply several edges. Check the preview length before subdividing it."
+        ],
+        [
+          "evidence/U18-review.png",
+          "Show Result hides input marks and protects the preview from pick changes."
+        ],
+        [
+          "evidence/U18-overlap-en.png",
+          "A crowded bore has 13 candidates. Inspect the icon and the geometry label together."
+        ],
+        [
+          "evidence/U18-rims-en.png",
+          "The circular edge filter keeps two rims on this fixture."
+        ],
+        [
+          "evidence/U18-search-ja.png",
+          "The Japanese dialog finds the literal ampersand in Guide & bore. User names are preserved."
+        ],
+        [
+          "evidence/U18-search-en.png",
+          "The same name remains searchable after switching languages."
+        ],
+        [
+          "evidence/U18-overlap-ja.png",
+          "A detailed list on a dark background with the same overlapping geometry."
+        ],
+        [
+          "evidence/U18-rims-ja.png",
+          "The filtered set contains the same two circular edges."
+        ]
+      ]
+    },
+    {
+      "key": "U19",
+      "label": "Surface inputs",
+      "title": "Choose the origin rail and keep the sweep seam",
+      "owner": "Geometry selection and surfaces",
+      "intro": "The same pair of 10 mm radius circles illustrates two different controls. Origin rail changes where a wrapped network starts. Seam % changes how the two circles correspond in a sweep.",
+      "now": "Through Curve Mesh resolves the rail you click, including a reversed or Connected input. Reopening exposes the original guides for editing. In Swept, moving a section carries its seam value with it.",
+      "next": "Check imported multi-edge guides, periodic splines and networks with several possible crossings. Compare the highlighted start, the patch order and the rebuilt solid with NX.",
+      "input": "Mark the intended starting rail or point and describe which section you moved. Include the direction of the arrows if a guide is reversed.",
+      "question": "Does the highlighted start agree with the patch order or sweep you expected?",
+      "metrics": [
+        [
+          "2 × 4",
+          "Sections and guides"
+        ],
+        [
+          "6,283.185 mm³",
+          "Wrapped solid"
+        ],
+        [
+          "25%",
+          "Seam on moved section"
+        ],
+        [
+          "4,188.790 mm³",
+          "Sweep after seam edit"
+        ]
+      ],
+      "links": [
+        [
+          "Through Curve Mesh",
+          "SELECTION-REVIEW.html#curve_mesh"
+        ],
+        [
+          "Swept",
+          "SELECTION-REVIEW.html#swept"
+        ],
+        [
+          "Earlier section checks",
+          "U14.html"
+        ],
+        [
+          "Run the checks",
+          "replay_selection.py"
+        ]
+      ],
+      "checks": [
+        [
+          "Tested",
+          "Rail identity",
+          "A Connected selection and a reversed input resolved to the stored rail. A single owner can supply distinct references. Off-span and ambiguous replacements are refused."
+        ],
+        [
+          "Tested",
+          "Patch order",
+          "The first patch center moved from southwest to northwest, then northeast. The enclosed volume remained constant. Reopening preserved the chosen start and reverse flag."
+        ],
+        [
+          "Tested",
+          "Seam identity",
+          "The 25% start moved from section two to section one. A fresh edit retained the new solid volume. Invalid input and Cancel left the prior result available."
+        ],
+        [
+          "Open",
+          "Display distinction",
+          "The field and navigator identify the origin. All selected rails can still share a blue highlight in the viewport. These checks cover simple wrapped rails and two circles, with no general guarantee for freeform networks."
+        ]
+      ],
+      "refs": [
+        [
+          "Measurements",
+          "evidence/U19-network.json"
+        ],
+        [
+          "Replay fixture",
+          "check_network.py"
+        ],
+        [
+          "NX Through Curve Mesh",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid868388/id651691/id653816/fff_mesh_options.html"
+        ],
+        [
+          "NX Swept",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid868388/id651751/id653746/swept_options.html"
+        ]
+      ],
+      "trial": [
+        "Create two parallel rings of radius 10 mm, 20 mm apart. Connect the four quadrants with straight guides, reversing one line.",
+        "Use Through Curve Mesh with boundary patches. Correct the reversed guide, choose Origin rail and pick a different crossing guide. Accept and reopen to verify the named input.",
+        "Use the same rings in Swept with a straight guide. Select the second section, enter 25 for Seam % and accept. Edit, move that row up and confirm it still reads 25."
+      ],
+      "run": ".\\run.cmd test tests.sweep_options.test_mesh_origin_picks tests.sweep_options.test_swept_seam_picks",
+      "date": "26 Dec 2026",
+      "rev": "a3ec0e67a385",
+      "state": "Review ready",
+      "shot": "evidence/U19-mesh-01-default-window.png",
+      "caption": "The first patch starts in the southwest quadrant. One north rail needed reversing.",
+      "views": [
+        "Default",
+        "Mesh dialog",
+        "North origin",
+        "Origin field",
+        "Reopened",
+        "Pick input",
+        "East origin",
+        "Changed rail",
+        "Aligned",
+        "Sections",
+        "Seam at 25%",
+        "Seam field",
+        "Reordered",
+        "Moved row"
+      ],
+      "extra": [
+        [
+          "evidence/U19-mesh-01-default-dialog.png",
+          "Two sections, four guides and a reversed input give a valid solid."
+        ],
+        [
+          "evidence/U19-mesh-02-north-window.png",
+          "Pick the original north rail. The wrap starts in the northwest quadrant and the volume stays constant."
+        ],
+        [
+          "evidence/U19-mesh-02-north-dialog.png",
+          "The Origin rail field names Line 3 · Edge1."
+        ],
+        [
+          "evidence/U19-mesh-03-reopened-input-window.png",
+          "Editing shows the original construction rails. A generated result edge cannot take the rail’s place."
+        ],
+        [
+          "evidence/U19-mesh-03-reopened-input-dialog.png",
+          "Origin rail is active again after reopening. Only an open crossing rail in the network is valid."
+        ],
+        [
+          "evidence/U19-mesh-04-east-window.png",
+          "Retargeting to the east rail moves the first patch into the northeast quadrant."
+        ],
+        [
+          "evidence/U19-mesh-04-east-dialog.png",
+          "The updated name confirms the change before commit."
+        ],
+        [
+          "evidence/U19-swept-01-cylinder-window.png",
+          "Matching start points on the rings give a 6,283.185 mm³ cylinder."
+        ],
+        [
+          "evidence/U19-swept-01-cylinder-dialog.png",
+          "Select the second section to edit its start point."
+        ],
+        [
+          "evidence/U19-swept-02-quarter-window.png",
+          "Offsetting the second start point changes the solid to 4,188.790 mm³."
+        ],
+        [
+          "evidence/U19-swept-02-quarter-dialog.png",
+          "Seam % is 25 on the upper ring. Both section rows remain available."
+        ],
+        [
+          "evidence/U19-swept-03-reopen-move-window.png",
+          "After reopening and moving the section up, the 25% value follows that ring."
+        ],
+        [
+          "evidence/U19-swept-03-reopen-move-dialog.png",
+          "The previously second section is now first and still has the same start parameter."
+        ]
+      ]
+    },
+    {
+      "key": "U20",
+      "label": "Selection and layout",
+      "title": "Keep the controls and the next edge within reach",
+      "owner": "Visual consistency and integration",
+      "intro": "Start with Extend Sheet on two joined patches. Pick either outer side and edit the distance in the view. Then try a narrow window. The command, selection bar and model stay in one workspace.",
+      "now": "The default floating panel leaves the middle of the fitted sheet free. The selection controls move or stack around a displaced panel. Extend Sheet keeps the automatic Distance label off the rim when there is room. Japanese rule names and counts update in place.",
+      "next": "Review a real part on your usual display. Move the command across monitors and try thin faces near the window edge. Check which navigator rows should stay visible when the dialog opens.",
+      "input": "An optional screenshot at your normal window size is most useful. Please include your display scale, the command, where you clicked and what was selected. Testing can continue without a reply.",
+      "question": "Did any panel, label or rule menu cover the object you intended to pick?",
+      "metrics": [
+        [
+          "24",
+          "Extend Sheet layouts"
+        ],
+        [
+          "288",
+          "Pan, zoom and rotation checks"
+        ],
+        [
+          "887",
+          "Opened input rows"
+        ],
+        [
+          "671",
+          "Icon library entries"
+        ]
+      ],
+      "links": [
+        [
+          "Curve edits",
+          "U18.html"
+        ],
+        [
+          "Mesh and Swept",
+          "U19.html"
+        ],
+        [
+          "Sketch and history",
+          "U16.html"
+        ],
+        [
+          "Command index",
+          "U20-COMMANDS.html"
+        ],
+        [
+          "Selection by tool",
+          "SELECTION-REVIEW.html"
+        ],
+        [
+          "Icon comparison",
+          "ICON-REVIEW.html"
+        ],
+        [
+          "Test results",
+          "U20-CHECKS.html"
+        ],
+        [
+          "Handover",
+          "HANDOVER.html"
+        ]
+      ],
+      "checks": [
+        [
+          "Tested",
+          "Pick a free edge",
+          "The whole boundary produced 500 mm². Either side alone produced 250 mm². Selecting the internal seam preserved the last valid preview. Entering 6 mm changed the active side to 260 mm²."
+        ],
+        [
+          "Tested",
+          "Move the dialog",
+          "Actual pointer hits reached the pointer menu, rule, options and result controls at widths of 1,400, 1,150, 1,024 and 920 px. At each width the rule field retained 195 px."
+        ],
+        [
+          "Tested",
+          "Inspect the inputs",
+          "Across 190 command windows, 97 datum methods and 20 constraint types, 887 input rows were exercised. Two internal rows never opened in the tested modes. A count of entries cannot establish full feature equivalence."
+        ],
+        [
+          "Tested",
+          "Return to the part",
+          "Ctrl-click the timeline to inspect an earlier state. Use Show Sketch on the extrusion and double-click the restored outline. Both source and installed builds passed five continuous Guide runs each."
+        ],
+        [
+          "Tested",
+          "Combined verification",
+          "All 2,501 discovery tests passed without skips. The same 538 display cases passed again at 150% and at 200% on simulated screens. The private UR10e benchmark passed six independent joint motions and three tip targets."
+        ],
+        [
+          "Open",
+          "Limits",
+          "A floating panel can cover the navigator. Manual dimension positions stay where you put them. Physical monitor changes, operator comparisons and a clean second PC still need review. The library includes shared symbols."
+        ]
+      ],
+      "refs": [
+        [
+          "Input targets",
+          "evidence/U20-feedback.json"
+        ],
+        [
+          "Sheet layouts",
+          "evidence/U20-extend.json"
+        ],
+        [
+          "Guide results",
+          "evidence/U20-installed-walkthrough.json"
+        ],
+        [
+          "Assembly check",
+          "evidence/U20-robot.json"
+        ],
+        [
+          "Replay the examples",
+          "replay_selection.py"
+        ],
+        [
+          "NX Extend Sheet",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id651761/xid842039/xid847275.html"
+        ],
+        [
+          "NX QuickPick",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/selecting_objects/xid602442/uiu_sel_rad_qck_pck.html"
+        ],
+        [
+          "NX selection filters",
+          "https://blogs.sw.siemens.com/designcenter/nx-tips-and-tricks-general-selection-filtering-ui/"
+        ]
+      ],
+      "trial": [
+        "Open Extend Sheet on two joined coplanar faces. Click a free side and then an internal seam. The first selection should remain. Click Show Result and enter a new Distance.",
+        "Shrink the frame and move the command. Open the rule list and the three-dot options, then return to the preview. Check both rim and distance field for unintended overlaps.",
+        "Switch between English and Japanese and light and dark. Check the active row, rule symbols and totals. Try Show Sketch on a consumed input in the Part Navigator."
+      ],
+      "run": "python -IB -X utf8 docs/usability/replay_selection.py --display",
+      "date": "26 Dec 2026",
+      "rev": "a3ec0e67a385",
+      "state": "Review ready",
+      "shot": "evidence/U20-en-light-330-window.png",
+      "caption": "The fitted sheet sits beside a 330 px command panel. The dimension remains editable above the picked rim.",
+      "views": [
+        "Free boundary",
+        "Rule icon",
+        "One side",
+        "Edit Distance",
+        "日本語",
+        "1 本のエッジ",
+        "明るい配色",
+        "1,400 px",
+        "1,150 px",
+        "1,024 px",
+        "920 px"
+      ],
+      "extra": [
+        [
+          "evidence/U20-en-light-outer.png",
+          "Outer Edges of Faces fits the narrow panel. The orange message asks for a face or a cleared input."
+        ],
+        [
+          "evidence/U20-en-light-left-viewport.png",
+          "Select one free side. Clicking the internal seam keeps the last valid preview."
+        ],
+        [
+          "evidence/U20-en-light-right-result-viewport.png",
+          "Show Result exposes the distance on the opposite side. Entering 6 mm gives 260 mm²."
+        ],
+        [
+          "evidence/U20-ja-dark-376-window.png",
+          "A 376 px panel in Japanese and dark mode. The selected edge and result count remain legible."
+        ],
+        [
+          "evidence/U20-ja-dark-left-panel.png",
+          "The active selection shows one edge. The displayed area is 250 mm²."
+        ],
+        [
+          "evidence/U20-ja-light-330-panel.png",
+          "The compact light theme retains the rule name, symbol and edge count."
+        ],
+        [
+          "evidence/U20-strip-1400.png",
+          "At full width the selection controls form one row."
+        ],
+        [
+          "evidence/U20-strip-1150.png",
+          "The strip adapts when the panel moves over the view."
+        ],
+        [
+          "evidence/U20-strip-1024.png",
+          "Controls stack to retain the rule field and pointer access."
+        ],
+        [
+          "evidence/U20-strip-920.png",
+          "With less horizontal space the available strip moves below the floating dialog."
         ]
       ]
     }

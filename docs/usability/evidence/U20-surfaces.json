@@ -1,0 +1,64 @@
+{
+  "source_sha256": "a3ec0e67a38586dfef958601562e7a731cdb3e59359731ef5d44f819de6ae7da",
+  "checks": {
+    "wall": {
+      "seed": 1,
+      "tangent": 2,
+      "duplicate_rejected": true,
+      "quantity": "volume_mm3",
+      "preview": 200.0,
+      "accepted": 200.0,
+      "redone": 200.0,
+      "reopened": 200.0
+    },
+    "inner": {
+      "selection": "Loop",
+      "quantity": "area_mm2",
+      "preview": 37.6991118,
+      "accepted": 37.6991118,
+      "redone": 37.6991118,
+      "reopened": 37.6991118
+    },
+    "outer": {
+      "selection": "Perimeter",
+      "quantity": "area_mm2",
+      "preview": 180.0,
+      "accepted": 180.0,
+      "redone": 180.0,
+      "reopened": 180.0
+    },
+    "detail": {
+      "quantity": "volume_mm3",
+      "preview": 5663.37612527,
+      "accepted": 5663.37612527,
+      "redone": 5663.37612527,
+      "reopened": 5663.37612527,
+      "two_rounded_corners": 5634.96756487,
+      "rules": [
+        "Tangent",
+        "Single"
+      ],
+      "moved_bore_rejected": true
+    },
+    "extend": {
+      "free_sides": 6,
+      "single_side": 250.0,
+      "seam_rejected": true,
+      "quantity": "area_mm2",
+      "preview": 500.0,
+      "accepted": 500.0,
+      "redone": 500.0,
+      "reopened": 500.0
+    },
+    "extract": {
+      "connected": 2331.94689145,
+      "chosen": "Bottom",
+      "quantity": "area_mm2",
+      "preview": 571.72566612,
+      "accepted": 571.72566612,
+      "redone": 571.72566612,
+      "reopened": 571.72566612
+    }
+  },
+  "scope": "Isolated offscreen Qt. Synthetic geometry, preset command parameters, viewport clicks, geometry checks, undo, redo and native reopen."
+}

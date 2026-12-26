@@ -1,6 +1,6 @@
 # U5 · Click audit for selection, visibility and view commands
 
-**Current comparison.** See the [pointer replay](evidence/U16-history.json), [section menu](U13.html) and [face and edge menus](U15.html) for the later additions. Ctrl on a Time Stamp or timeline position changes history. Ctrl on names preserves multiple selection. Treat these as Ascend NX bindings unless independently observed in the chosen NX role.
+**Current comparison.** See the [pointer replay](evidence/U20-history.json), [section menu](U13.html) and [face and edge menus](U15.html) for the later additions. Ctrl on a Time Stamp or timeline position changes history. Ctrl on names preserves multiple selection. Treat these as Ascend NX bindings unless independently observed in the chosen NX role. The [overlap replay](check_rail.py) and [pointer test](check_pick_feedback.py) distinguish the clicked member, a rule change, delayed candidates and the widget that actually receives a click.
 
 **26 December 2026 · Holiday handover.** [U5 review](U5.html) · [U8 review](U8.html) · [Command review](COMMAND-REVIEW.html) · [Navigator instructions](NAVIGATOR-INTERACTION.md)
 

@@ -114,7 +114,7 @@ def locations(key, actions):
 
 
 def build():
-    gate = "U16" if "--u16" in sys.argv else "U12" if "--u12" in sys.argv else "U8"
+    gate = "U20" if "--u20" in sys.argv else "U16" if "--u16" in sys.argv else "U12" if "--u12" in sys.argv else "U8"
     current = gate != "U8"
     actions = load(gate+"-actions.json")
     links = load("U8-links.json")
@@ -234,7 +234,7 @@ def build():
         template = template.replace("cell('In Ascend NX',now)", "cell('U8 comparison',now)")
         template = template.replace("cell('Limit or follow-up',gap", "cell('U8 follow-up',gap")
     if current:
-        template = template.replace("U12", gate).replace("U11.html", ("U16" if gate=="U16" else "U11") + ".html")
+        template = template.replace("U12", gate).replace("U11.html", (gate if gate in ("U16", "U20") else "U11") + ".html")
     data = json.dumps(model,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     html = template.replace("<!-- RECORDS -->",data)
     (HERE/(gate+"-COMMANDS.html" if current else "COMMAND-REVIEW.html")).write_text(html,encoding="utf8",newline="\n")

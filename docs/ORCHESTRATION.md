@@ -1,6 +1,6 @@
 # Orchestrating implementation
 
-**26 December 2026 UTC · Resumed after U8.** The lead coordinated three specialist assignments for [U13–U17](usability/GATES.md). [Handover](../HANDOVER.md#next-checkpoint) and the [next comparison](usability/PARITY-PLAN.md) set the review order. The [input inventory](usability/SELECTION-REVIEW.html), [command comparison](usability/U16-COMMANDS.html) and [verification record](VALIDATION.md) distinguish behavior from menu presence.
+**26 December 2026 UTC · Resumed after U8.** The lead coordinated three specialist assignments for [U13–U20](usability/GATES.md). [Handover](../HANDOVER.md#next-checkpoint) and the [next comparison](usability/PARITY-PLAN.md) set the review order. The [input inventory](usability/SELECTION-REVIEW.html), [command comparison](usability/U20-COMMANDS.html) and [verification record](VALIDATION.md) distinguish behavior from menu presence.
 
 ## Running a shared review
 
@@ -15,6 +15,19 @@ Use native Codex subagents for new assignments. Verify them in the lead’s live
 5. The lead checks the complete workflow, records limitations and produces the HTML review. Publish only the verified revision when authorized. Check that the installed copy behaves like the working copy. Preserve earlier evidence under its original identifier.
 
 Each handoff gives the revision, fixture, first different action, expected and measured result, modified paths, commands, pass or failure, outstanding questions and any pending approval. An idle chat or a completed run from an earlier cycle does not count as a current assignment.
+
+## U20 assignments and follow-up
+
+Three Codex subagents and the lead completed the shared selection review. All three returned their changes before integration. No dependency, file format or drafting work was added. The previous task names do not reserve future agents. Confirm live assignments at the start of each cycle.
+
+| Owner | Returned work | Check to repeat in U21 |
+| --- | --- | --- |
+| Command dialogs | [U18](usability/U18.html) member menus, pointed replacement, Shift removal and order. 72 focused tests passed. | Compare a delayed pick beside an imported trim. Verify membership and direction after removing a member or editing its rule. |
+| Geometry selection | [U19](usability/U19.html) original rail references, reversed rows and section seam identity. 87 focused tests passed. | Distinguish an unsupported multi-edge wrap from an ambiguous hit. Check seam identity on periodic profiles. |
+| Icons and visual consistency | [U20](usability/U20.html) Extend Sheet label placement, rule widths, Tab order and Japanese state. 76 focused tests passed. | Keep the intended rail obvious, check the navigator behind the popup and try physical screens with different scales. |
+| Lead | QuickPick geometry types and search, selection strip positioning, integration, installers, HTML reviews and replay. | Own the shared hit and display contracts. Verify all nine [comparisons](usability/replay_selection.py), complete discovery and repeat the secondary benchmark after the base part. |
+
+Focused counts overlap discovery. They are not extra release tests. The native tasks used the same checkout, with separate file owners and isolated test profiles. Keep the lead as the only publisher. A specialist gives the lead the proposed action, reason, affected paths and safer alternatives before any escalation. See [current instructions](../AGENTS.md#escalation-review).
 
 ## U16 assignments and follow-up
 
@@ -133,7 +146,7 @@ Choose the first reproducible part or interaction issue from [U16](usability/U16
 
 | Step | Acceptance evidence | Stop condition |
 | --- | --- | --- |
-| Baseline | Confirm working changes, revision, runtime and [U16 source](usability/evidence/U16.json). Read the [requirements](REQUIREMENTS.md) and [operator checks](ACCEPTANCE.md#operator-review-checks). | No editing over an unknown local change or active writer. |
+| Baseline | Confirm working changes, revision, runtime and [U20 source](usability/evidence/U20.json). Read the [requirements](REQUIREMENTS.md) and [operator checks](ACCEPTANCE.md#operator-review-checks). | No editing over an unknown local change or active writer. |
 | Reproduce | Identify the exact command, role, start selection, screen size, mouse and keyboard sequence, expected geometry and visible difference. Check official Siemens sources first. | A related API name cannot establish visual behavior. Keep unobserved details open. |
 | Resolve | Use a synthetic fixture. Verify normal and invalid input, cancellation, undo, save and reopen. Preserve Work Part, occurrence paths and the open caller. | Stop for unexpected mutation, ambiguity or loss of an existing reference. |
 | Integrate | Run the [appropriate checks](../verification/README.md) and complete the shared W0–W6 sequence on the same frozen input. Check the robot second if the change affects it. | A failed or interrupted run applies only to that candidate. Preserve prior results. |

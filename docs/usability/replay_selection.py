@@ -1,4 +1,4 @@
-"""Run the U13–U17 synthetic examples without changing the recorded evidence.
+"""Run the U13–U20 examples against the latest measurements without changing the recorded evidence.
 
 Use Python 3.10+ on a Windows checkout with the pinned runtime already present.
 Run from the project root. Every run creates a new folder under .runtime/checks.
@@ -16,14 +16,17 @@ ROOT = HERE.parents[1]
 RUNTIME = ROOT / ".runtime" / "FreeCAD_26.3-Windows-x86_64"
 PYTHON = RUNTIME / "bin" / "python.exe"
 CASES = (
-    ("check_history", "U16-history", "offscreen"),
-    ("check_sections", "U16-sections", "offscreen"),
-    ("check_surfaces_and_edges", "U16-surfaces", "offscreen"),
-    ("check_mirrored_pins", "U17-pins", "offscreen"),
+    ("check_history", "U20-history", "offscreen"),
+    ("check_sections", "U20-sections", "offscreen"),
+    ("check_surfaces_and_edges", "U20-surfaces", "offscreen"),
+    ("check_rail", "U18-composite", "offscreen"),
+    ("check_network", "U19-network", "offscreen"),
+    ("check_mirrored_pins", "U20-pins", "offscreen"),
 )
 DISPLAY = (
-    ("check_display", "U16-art", "offscreen"),
-    ("check_display", "U16-windows", "windows"),
+    ("check_pick_feedback", "U20-feedback", "offscreen"),
+    ("check_display", "U20-art", "offscreen"),
+    ("check_display", "U20-windows", "windows"),
 )
 
 
@@ -42,6 +45,13 @@ def run(case, folder):
                    QT_QPA_PLATFORM_PLUGIN_PATH=str(plugins / "platforms"),
                    QT_QPA_PLATFORM=platform, QT_SCALE_FACTOR="1")
         env["PATH"] = str(PYTHON.parent) + os.pathsep + os.environ["PATH"]
+        if script in ("check_network", "check_pick_feedback"):
+            config = Path(profile) / "screen.json"
+            screen = dict(name="Ascend", x=0, y=0, width=1920, height=1080,
+                          logicalDpi=96, logicalBaseDpi=96, devicePixelRatio=1)
+            config.write_text(json.dumps(dict(screens=[screen])), encoding="utf8")
+            # Qt interprets the drive colon as a platform option separator.
+            env["QT_QPA_PLATFORM"] = "offscreen:configfile=" + config.relative_to(ROOT).as_posix()
         print(name, platform, flush=True)
         subprocess.run([str(PYTHON), "-IB", "-X", "utf8", str(HERE / (script + ".py")),
                         str(target)], cwd=ROOT, env=env, check=True)
@@ -53,6 +63,8 @@ def run(case, folder):
     if display and current["summary"]["horizontal_overflow"]:
         raise RuntimeError(f"Horizontal overflow in {name}")
     keys = ("summary", "methods") if display else ("checks",)
+    if script == "check_network":
+        keys = ("measurements",)
     matched = all(current[key] == expected[key] for key in keys)
     same_build = current["source_sha256"] == expected["source_sha256"]
     if not matched:
@@ -63,7 +75,7 @@ def run(case, folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--display", action="store_true", help="also check hidden Windows and offscreen layouts")
+    parser.add_argument("--display", action="store_true", help="also check overlapping picks, floating controls and both Qt platforms")
     args = parser.parse_args()
     if not PYTHON.exists():
         parser.error("Run the project launcher once to prepare the pinned runtime.")

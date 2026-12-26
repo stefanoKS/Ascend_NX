@@ -1,10 +1,14 @@
 # Architecture and decision record
 
-**26 December 2026 · U16.** See [status](../STATUS.md), [command review](usability/U16-COMMANDS.html), [selection by input](usability/SELECTION-REVIEW.html) and [the handover](../HANDOVER.md). Operator acceptance and distribution review remain open.
+**26 December 2026 · U20.** See [status](../STATUS.md), [command review](usability/U20-COMMANDS.html), [selection by input](usability/SELECTION-REVIEW.html) and [the handover](../HANDOVER.md). Operator acceptance and distribution review remain open.
 
 ## Selection state and replay
 
-The [U13–U17 examples](usability/SELECTION-GUIDE.md) separate four states. A suggestion does not bind an owner. A pending row owns the next pick. A valid preview can be inspected without modifying the document. Only a successful commit writes the feature and its references. Use the original work frame and selectable source geometry while displaying the result. Clear stale dimensions whenever a pending section would otherwise intercept the pointer. The active setting remains unchanged.
+The [U13–U20 examples](usability/SELECTION-GUIDE.md) separate four states. A suggestion does not bind an owner. A pending row owns the next pick. A valid preview can be inspected without modifying the document. Only a successful commit writes the feature and its references. Use the original work frame and selectable source geometry while displaying the result. Clear stale dimensions whenever a pending section would otherwise intercept the pointer. The active setting remains unchanged.
+
+For [U18–U20](usability/index.html), distinguish the picked owner, a resolved edge or rail, the transient group and the ordered references that survive acceptance. Removing one edge may replace a collection with explicit members. The saved keys must still resolve uniquely after a parent edit. A new section index alone cannot identify a seam after a reorder. Review the [independent curve reopen](usability/check_rail.py) and [rail and seam comparison](usability/check_network.py) before changing these contracts.
+
+QuickPick derives type hints from the actual geometry. Filtering only narrows the menu. Translated labels and search text cannot replace an object identifier. The selection bar and automatic distance label share a viewport with the command host. Verify actual click recipients after moving or redocking the host. A manually positioned label stays at the chosen location.
 
 | Area | Recorded data and failure behavior |
 | --- | --- |

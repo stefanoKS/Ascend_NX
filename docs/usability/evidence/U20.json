@@ -1,0 +1,628 @@
+{
+  "system": "Windows 11",
+  "machine": "AMD64",
+  "python": "3.13.18",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "qt": "6.11.3",
+  "qt_platform": "windows",
+  "gate": "U20",
+  "related": "U18 and U19",
+  "purpose": "Member-level curve edits, overlapping picks, surface starts and access to the next input",
+  "source_sha256": "a3ec0e67a38586dfef958601562e7a731cdb3e59359731ef5d44f819de6ae7da",
+  "inputs": 1136,
+  "code_commit": "0ace87790f5cb7889d650325a13493a07edc3e7d",
+  "bootstrap_commit": "6504ccc4e33d230fb251760996652d2c60386ead",
+  "installer_manifest_sha256": "9e21a314da2ac2aefa71f4da98a078e4e0f1c52ee77899f6ae19b62919efef96",
+  "m0_record_sha256": "7f2bfdbd85db77e91bc33b339c7811eb358c3c1ccc37f03a4ce0e67aba3d8d31",
+  "suite_overlap": "The 538 cases at each scale are a subset of discovery. Specialist runs and example comparisons overlap those tests.",
+  "changes_from_U16": {
+    "retained_test_names": 2469,
+    "additional_tests": 32,
+    "added_names": [
+      "tests.command_windows.test_selection_strip.SelectionStrip.test_default_host_leaves_the_central_free_edge_available",
+      "tests.command_windows.test_selection_strip.SelectionStrip.test_drag_and_resize_host_on_each_side_then_dock",
+      "tests.command_windows.test_selection_strip.SelectionStrip.test_resize_over_open_command_then_open_options",
+      "tests.command_windows.test_selection_strip.SelectionStrip.test_right_hand_dialog_and_themes_preserve_pointer_and_targets",
+      "tests.command_windows.test_selection_strip.SelectionStrip.test_type_button_without_rule_bar_avoids_the_dialog",
+      "tests.curve_inputs.test_composite_members.CompositeMembers.test_cut_at_interior_of_closed_sketch_keeps_cyclic_order_and_direction",
+      "tests.curve_inputs.test_composite_members.CompositeMembers.test_face_filter_shift_requires_one_selected_edge_and_retains_exact_supports",
+      "tests.curve_inputs.test_composite_members.CompositeMembers.test_feature_shift_keeps_exact_references_undo_reopen_and_edit_parent",
+      "tests.curve_inputs.test_composite_members.CompositeMembers.test_member_rule_targets_the_pointed_curve_review_and_stale_menu",
+      "tests.curve_inputs.test_composite_members.CompositeMembers.test_middle_removal_leaves_repairable_gap_and_cancel_keeps_history",
+      "tests.curve_inputs.test_composite_members.CompositeMembers.test_overlapping_growth_and_invalid_replacement_preserve_an_independent_seed",
+      "tests.curve_inputs.test_composite_members.CompositeMembers.test_pending_endpoint_and_ambiguous_branch_cannot_commit_or_replace_prior_rows",
+      "tests.curve_inputs.test_composite_members.CompositeMembers.test_preselect_over_cylinder_seam_then_reedit_consumed_path_and_cancel",
+      "tests.curve_inputs.test_composite_members.CompositeMembers.test_reverse_feature_then_single_shift_preserves_wire_order_and_direction",
+      "tests.curve_inputs.test_composite_members.CompositeMembers.test_shift_delay_offers_one_segment_or_its_collection_and_preserves_tail",
+      "tests.integration.test_quickpick_geometry.PickDetails.test_actual_bore_rim_hits_use_subtypes_and_filter_without_affecting_model",
+      "tests.integration.test_quickpick_geometry.PickDetails.test_cylinder_and_plane_hit_the_right_face_and_query_preserves_ampersand",
+      "tests.integration.test_quickpick_geometry.PickDetails.test_newer_and_older_are_feature_order_independent_of_depth_or_names",
+      "tests.integration.test_quickpick_geometry.PickDetails.test_standalone_imported_line_arc_pair_and_filtered_out_action",
+      "tests.surface_options.test_extend_sheet_controls.ExtendSheetControls.test_details_accept_multiline_input_and_tab_leaves_the_list",
+      "tests.surface_options.test_extend_sheet_controls.ExtendSheetControls.test_diagonal_boundary_does_not_pin_distance_under_selection_bar",
+      "tests.surface_options.test_extend_sheet_controls.ExtendSheetControls.test_distance_edit_and_rearm_leave_both_sides_pickable",
+      "tests.surface_options.test_extend_sheet_controls.ExtendSheetControls.test_manual_drag_reset_and_zoomed_rim",
+      "tests.surface_options.test_extend_sheet_controls.ExtendSheetControls.test_rule_icons_and_text_fit_in_both_panel_sizes",
+      "tests.surface_options.test_extend_sheet_controls.ExtendSheetControls.test_translated_boundary_count_and_result_keep_names_and_references",
+      "tests.sweep_options.test_mesh_origin_picks.MeshOriginPicks.test_joined_rail_remains_unsupported_in_wrapped_mode",
+      "tests.sweep_options.test_mesh_origin_picks.MeshOriginPicks.test_reversed_row_and_consumed_rail_switch_after_reopen",
+      "tests.sweep_options.test_mesh_origin_picks.MeshOriginPicks.test_shared_owner_requires_the_selected_member_and_rejects_stale_options",
+      "tests.sweep_options.test_mesh_origin_picks.MeshOriginPicks.test_stop_uses_only_the_retained_interval_of_the_same_source_edge",
+      "tests.sweep_options.test_mesh_origin_picks.MeshOriginPicks.test_swapped_families_keep_closed_paths_out_of_the_rail_menu",
+      "tests.sweep_options.test_swept_seam_picks.SweptSeamPicks.test_mixed_whole_and_path_replacement_retains_both_seams",
+      "tests.sweep_options.test_swept_seam_picks.SweptSeamPicks.test_twist_follows_path_identity_through_reopen_and_move"
+    ],
+    "removed_names": []
+  },
+  "actions": {
+    "commands": 476,
+    "menu": 472,
+    "finder": 476,
+    "opened": 120,
+    "entries": 641
+  },
+  "parts": {
+    "commands": 476,
+    "ribbon": 463,
+    "opened": 190,
+    "committed": 82,
+    "native": 189,
+    "independent": 1,
+    "source_tests": 149
+  },
+  "selection": {
+    "part_startup": 441,
+    "part_later": 197,
+    "part_unused": [
+      "extrude.plane",
+      "resize_blend.end_plane"
+    ],
+    "datum_and_wcs": 172,
+    "assembly": 77,
+    "total_dialog_visits": 887,
+    "rule_menus": 34,
+    "tools_with_rule_menus": 25,
+    "rule_ids": 32,
+    "accepted_and_reopened": 300,
+    "active_field_changes": 32,
+    "direct_edit_cases": 6,
+    "curve_cases": 30,
+    "section_cases": 5,
+    "surface_edge_cases": 6,
+    "scope": "Opening an input reports availability under the exercised conditions. Geometry and persistence are checked separately."
+  },
+  "artwork": {
+    "gallery_entries": 671,
+    "groups": {
+      "Selection bar": 16,
+      "View bar": 26,
+      "Commands": 476,
+      "Datum and WCS": 97,
+      "Assembly constraints": 20,
+      "Boolean operations": 3,
+      "Selection rules": 33
+    },
+    "offscreen": {
+      "rows": 156,
+      "visits": 64,
+      "widths": 128,
+      "horizontal_overflow": 0
+    },
+    "windows": {
+      "rows": 156,
+      "visits": 64,
+      "widths": 128,
+      "horizontal_overflow": 0
+    },
+    "extend_layouts": 24,
+    "pointer_widths": [
+      1400,
+      1150,
+      1024,
+      920
+    ],
+    "quickpick": {
+      "en": {
+        "candidates": 13,
+        "filters": 11,
+        "rims": 2,
+        "exact_name": true
+      },
+      "ja": {
+        "candidates": 13,
+        "filters": 11,
+        "rims": 2,
+        "exact_name": true
+      }
+    }
+  },
+  "guide": {
+    "source_trials": 5,
+    "installed_trials": 5,
+    "source_median_total_ms": 13477.777,
+    "installed_median_total_ms": 9595.198,
+    "scope": "One warmup for each copy. Timings include concurrent load."
+  },
+  "secondary": {
+    "assembly_uses": 2,
+    "mates": 4,
+    "robot_joints": 6,
+    "tip_targets": 3,
+    "step_scope": "This build repeated the local Guide transfer. Independent NX 2406.1700 return measurements remain attached to U17 on source a642007c9c03."
+  },
+  "replay": {
+    "command": "python -IB -X utf8 docs/usability/replay_selection.py --display",
+    "reports_matched": 9,
+    "started_utc": "2026-12-26T17:48:14+00:00",
+    "finished_utc": "2026-12-26T17:51:40+00:00",
+    "log_sha256": "94df9352826856484f3bcbf3f3e7bc24cc6e0129fd832820b5a8ee374a9573dd"
+  },
+  "practice": {
+    "files": 18,
+    "file_open_installed": {
+      "01 - Show the sketch.FCStd": {
+        "visible": 1,
+        "features": 4,
+        "mates": 0
+      },
+      "02 - Edit the visible sketch.FCStd": {
+        "visible": 2,
+        "features": 4,
+        "mates": 0
+      },
+      "03 - Keep the hole.FCStd": {
+        "visible": 2,
+        "features": 3,
+        "mates": 0
+      },
+      "04 - Protect a picked region.FCStd": {
+        "visible": 1,
+        "features": 2,
+        "mates": 0
+      },
+      "05 - Change one rail.FCStd": {
+        "visible": 1,
+        "features": 3,
+        "mates": 0
+      },
+      "06 - Join four curves.FCStd": {
+        "visible": 5,
+        "features": 5,
+        "mates": 0
+      },
+      "07 - Replace one station.FCStd": {
+        "visible": 3,
+        "features": 5,
+        "mates": 0
+      },
+      "08 - Follow a tangent seam.FCStd": {
+        "visible": 3,
+        "features": 3,
+        "mates": 0
+      },
+      "09 - Follow the bore.FCStd": {
+        "visible": 2,
+        "features": 2,
+        "mates": 0
+      },
+      "10 - Follow the perimeter.FCStd": {
+        "visible": 2,
+        "features": 2,
+        "mates": 0
+      },
+      "11 - Change only the rim.FCStd": {
+        "visible": 1,
+        "features": 4,
+        "mates": 0
+      },
+      "12 - Find the free boundary.FCStd": {
+        "visible": 1,
+        "features": 2,
+        "mates": 0
+      },
+      "13 - Inspect the bottom face.FCStd": {
+        "visible": 2,
+        "features": 3,
+        "mates": 0
+      },
+      "14 - Move the paired pins.FCStd": {
+        "visible": 3,
+        "features": 0,
+        "mates": 4
+      },
+      "15 - Find two bore rims.FCStd": {
+        "visible": 5,
+        "features": 5,
+        "mates": 0
+      },
+      "16 - Shorten a path.FCStd": {
+        "visible": 4,
+        "features": 4,
+        "mates": 0
+      },
+      "17 - Retarget the origin rail.FCStd": {
+        "visible": 2,
+        "features": 7,
+        "mates": 0
+      },
+      "18 - Keep a seam on its section.FCStd": {
+        "visible": 4,
+        "features": 4,
+        "mates": 0
+      }
+    },
+    "archive_sha256": "501042fb9fd012353936eeef757c2d13aa9308dcb668353749706cb59d45c99d",
+    "scope": "Editable synthetic projects verified locally, distributed separately from source. All file links tested on two page widths."
+  },
+  "secondary_logs": {
+    "base": {
+      "started_utc": "2026-12-26T17:39:40+00:00",
+      "finished_utc": "2026-12-26T17:43:01+00:00",
+      "log_sha256": "65a1f0a058047b2b09cb73307024cc3e780a4292baffc8cea90fba08b779b22b"
+    },
+    "dialogs": {
+      "started_utc": "2026-12-26T17:35:43+00:00",
+      "finished_utc": "2026-12-26T17:36:33+00:00",
+      "log_sha256": "0e73c8048f30bb0e38e8fa24f6797eeaaf64711c0962b1e188fbd169725bb43e"
+    },
+    "additional": {
+      "started_utc": "2026-12-26T17:39:40+00:00",
+      "finished_utc": "2026-12-26T17:40:20+00:00",
+      "log_sha256": "0bd919410073ceb240b04262e8b2d81efa41afbca0c1035d011aa8baba594536"
+    },
+    "rules": {
+      "started_utc": "2026-12-26T17:40:29+00:00",
+      "finished_utc": "2026-12-26T17:43:24+00:00",
+      "log_sha256": "4de38e0dd8452556a79acf9e085d2a71014f9916427f2ca6ee4ff9a01a5bd6ad"
+    },
+    "datum": {
+      "started_utc": "2026-12-26T17:40:00+00:00",
+      "finished_utc": "2026-12-26T17:40:30+00:00",
+      "log_sha256": "c2f06a2dfb3b363d0a6b11b8e9ea9f639be3da3366009fd1fe234980a39f1ec9"
+    },
+    "curves": {
+      "started_utc": "2026-12-26T17:40:00+00:00",
+      "finished_utc": "2026-12-26T17:40:38+00:00",
+      "log_sha256": "5dca614ef5c0bbc62c58ec06145606225dc98844639c247b92ce8ac8f9a095ab"
+    },
+    "direct": {
+      "started_utc": "2026-12-26T17:40:00+00:00",
+      "finished_utc": "2026-12-26T17:40:13+00:00",
+      "log_sha256": "bf76f4b301fcaf26b40c6056cdb5fe491f3e5684f69edd2e9800838630b4ef86"
+    },
+    "assembly": {
+      "started_utc": "2026-12-26T17:40:00+00:00",
+      "finished_utc": "2026-12-26T17:40:13+00:00",
+      "log_sha256": "63fc5c23b24148190ffb59e1f27fb59377686dd8f6680b0ddd93a571a089bee3"
+    },
+    "rail": {
+      "started_utc": "2026-12-26T17:43:56+00:00",
+      "finished_utc": "2026-12-26T17:44:03+00:00",
+      "log_sha256": "be35c75599f684c7ccd321449421bbe292fe93340e860e6b16c1ebbc79546750"
+    },
+    "network": {
+      "started_utc": "2026-12-26T17:44:06+00:00",
+      "finished_utc": "2026-12-26T17:44:15+00:00",
+      "log_sha256": "f40a87041aa4962ed6a4916d62b05d73efdf33f99bc8778b27c44151d83be2c8"
+    },
+    "layout": {
+      "started_utc": "2026-12-26T17:43:56+00:00",
+      "finished_utc": "2026-12-26T17:44:32+00:00",
+      "log_sha256": "f558580c435495bdf627b11bf0b6fabfc633fb9f66621b2d2cb1e8a4e583f212"
+    },
+    "feedback": {
+      "started_utc": "2026-12-26T17:39:40+00:00",
+      "finished_utc": "2026-12-26T17:39:47+00:00",
+      "log_sha256": "40ce697491594ffa9b4f96f0d1d2869911508c6101b3aa1e9fb25f514caf32ce"
+    },
+    "source_guide": {
+      "started_utc": "2026-12-26T17:40:09+00:00",
+      "finished_utc": "2026-12-26T17:41:57+00:00",
+      "log_sha256": "e51c0509238c94ee2cead8152b9fb1770fdf03653f8a0b5a8f693902d69a863a"
+    },
+    "installed_guide": {
+      "started_utc": "2026-12-26T17:43:56+00:00",
+      "finished_utc": "2026-12-26T17:45:08+00:00",
+      "log_sha256": "6de58d893e0effa04278969e181318c8d21d67f2f3a2c5fd09f104abc2cd7b9d"
+    },
+    "private_robot": {
+      "started_utc": "2026-12-26T17:43:09+00:00",
+      "finished_utc": "2026-12-26T17:49:04+00:00",
+      "log_sha256": "c9ff74b2498b56f59d7264a1bd51856ac8b37c8036632296fbbf5e446e6f3bb0"
+    },
+    "practice": {
+      "started_utc": "2026-12-26T17:40:49+00:00",
+      "finished_utc": "2026-12-26T17:41:05+00:00",
+      "log_sha256": "07ebdd796ac48ea154c4f173035fa7e002b4a2285e4df38d934b4cf41afbadd6"
+    },
+    "practice_extra": {
+      "started_utc": "2026-12-26T18:00:09+00:00",
+      "finished_utc": "2026-12-26T18:00:15+00:00",
+      "log_sha256": "8ac389abaa225f1cba716c4c8ccc6ed976ac0f51b1785ac97bd66b4acfd0c560"
+    },
+    "practice_browser": {
+      "started_utc": "2026-12-26T18:00:43+00:00",
+      "finished_utc": "2026-12-26T18:00:50+00:00",
+      "log_sha256": "c5ff52a6c18b6df03cbfed6b8fd1e7ea1b2eef18dc3ef42010f4f76ac0c9fd2f"
+    },
+    "practice_installed": {
+      "started_utc": "2026-12-26T18:03:38+00:00",
+      "finished_utc": "2026-12-26T18:03:44+00:00",
+      "log_sha256": "50088ea95bf0494a8eada161e98bed62e34691981ba602584144b5971a907fc4"
+    }
+  },
+  "limits": [
+    "Only synthetic examples and the private local solver benchmark were exercised on this build. Full Siemens command and appearance parity, operator acceptance, live display changes and independent clean PC installation remain open.",
+    "A wrapped network requires single-edge rails. The active origin has a name and navigator selection, but rails can share one color. A floating dialog can overlap the navigator.",
+    "The pinned FreeCAD runtime reports a Part.Conic.Center deprecation warning. No migration or library update is included."
+  ],
+  "suites": {
+    "discovery": {
+      "state": "passed",
+      "tests": 2501,
+      "seconds": 2366.219,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T17:35:21+00:00",
+      "finished_utc": "2026-12-26T18:14:51+00:00",
+      "log_sha256": "c772c4e3148f3b3f40e11d3d745135ee63261d0ad5f1e749c5c5607b0541ba71",
+      "command": ".\\run.cmd test",
+      "source_modules": 364,
+      "matched_discovery_order": true,
+      "test_index_sha256": "61d718b57c484c64bf680cf5890e95e853bdcb99127ad54eb171b411dd6c4217"
+    },
+    "150%": {
+      "state": "passed",
+      "tests": 538,
+      "seconds": 827.55,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T17:35:43+00:00",
+      "finished_utc": "2026-12-26T17:49:33+00:00",
+      "log_sha256": "4031e205fe6b88d075d217dcb8bdbdfe6ee83b52434b0bf4a4dc26dbd1157cad",
+      "source_sha256": "a3ec0e67a38586dfef958601562e7a731cdb3e59359731ef5d44f819de6ae7da",
+      "qt_platform": "offscreen",
+      "matched_module_order": true,
+      "scale": 1.5,
+      "pixels": [
+        2560,
+        1440
+      ],
+      "available_logical_px": [
+        1707,
+        960
+      ],
+      "modules": [
+        "tests.command_windows.test_host",
+        "tests.command_windows.test_references",
+        "tests.command_windows.test_resources",
+        "tests.integration.test_ribbon",
+        "tests.integration.test_ribbon_options",
+        "tests.integration.test_graphics_bar",
+        "tests.integration.test_selection_filters",
+        "tests.integration.test_selection_gestures",
+        "tests.selection_rules.test_active_selection",
+        "tests.selection_rules.test_sweep_regions",
+        "tests.tool_icons.test_branding",
+        "tests.tool_icons.test_tools",
+        "tests.tool_icons.test_view_toolbar",
+        "tests.tool_icons.test_selection_icons",
+        "tests.integration.test_continuous",
+        "tests.extents.test_nx_cells",
+        "tests.extents.test_nx_edge_intent",
+        "tests.exchange.test_transfer_ui",
+        "tests.command_windows.test_ik_task",
+        "tests.command_windows.test_appearance",
+        "tests.command_windows.test_auto_pair",
+        "tests.command_windows.test_datum_curve",
+        "tests.command_windows.test_pick_options",
+        "tests.integration.test_quickpick_preferences",
+        "tests.integration.test_constraint_navigator",
+        "tests.integration.test_part_navigator",
+        "tests.integration.test_navigator_interaction",
+        "tests.sketch_workflow.test_sketch_appearance",
+        "tests.sketch_workflow.test_interactions",
+        "tests.curve_inputs.test_curve_interaction",
+        "tests.mate_options.test_cylindrical_ui",
+        "tests.command_windows.test_assembly_picks",
+        "tests.command_windows.test_datum_size",
+        "tests.command_windows.test_reference_rows",
+        "tests.curve_inputs.test_path_chains",
+        "tests.curve_inputs.test_sweep_chain",
+        "tests.extents.test_section_bar",
+        "tests.extents.test_section_intent",
+        "tests.extents.test_section_interaction",
+        "tests.integration.test_history_pointer",
+        "tests.surface_options.test_surface_picks",
+        "tests.tool_icons.test_selection_art",
+        "tests.curve_inputs.test_curve_modifiers",
+        "tests.hole_options.test_nx_window",
+        "tests.extents.test_region_discovery",
+        "tests.extents.test_region_guard_ui",
+        "tests.extents.test_section_transitions",
+        "tests.extents.test_quick_pick_target",
+        "tests.extents.test_section_edit",
+        "tests.tool_icons.test_u13_section_art",
+        "tests.tool_icons.test_u14_station_art",
+        "tests.curve_inputs.test_station_edit",
+        "tests.curve_inputs.test_station_transitions",
+        "tests.edge_details.test_edge_intent",
+        "tests.surface_options.test_law_base",
+        "tests.surface_options.test_thicken_interaction",
+        "tests.surface_options.test_thicken_live",
+        "tests.selection_rules.test_extract_interaction",
+        "tests.surface_options.test_extend_sheet_picks",
+        "tests.tool_icons.test_u16_dialog_art",
+        "tests.command_windows.test_selection_strip",
+        "tests.curve_inputs.test_composite_members",
+        "tests.integration.test_quickpick_geometry",
+        "tests.surface_options.test_extend_sheet_controls",
+        "tests.sweep_options.test_mesh_origin_picks",
+        "tests.sweep_options.test_swept_seam_picks"
+      ]
+    },
+    "200%": {
+      "state": "passed",
+      "tests": 538,
+      "seconds": 855.921,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T17:35:43+00:00",
+      "finished_utc": "2026-12-26T17:50:02+00:00",
+      "log_sha256": "3ef8a4a42dbfc861bd936c750519ec435c968d15e2d3bbd3f829e52f1de91e58",
+      "source_sha256": "a3ec0e67a38586dfef958601562e7a731cdb3e59359731ef5d44f819de6ae7da",
+      "qt_platform": "offscreen",
+      "matched_module_order": true,
+      "scale": 2.0,
+      "pixels": [
+        3840,
+        2160
+      ],
+      "available_logical_px": [
+        1920,
+        1080
+      ],
+      "modules": [
+        "tests.command_windows.test_host",
+        "tests.command_windows.test_references",
+        "tests.command_windows.test_resources",
+        "tests.integration.test_ribbon",
+        "tests.integration.test_ribbon_options",
+        "tests.integration.test_graphics_bar",
+        "tests.integration.test_selection_filters",
+        "tests.integration.test_selection_gestures",
+        "tests.selection_rules.test_active_selection",
+        "tests.selection_rules.test_sweep_regions",
+        "tests.tool_icons.test_branding",
+        "tests.tool_icons.test_tools",
+        "tests.tool_icons.test_view_toolbar",
+        "tests.tool_icons.test_selection_icons",
+        "tests.integration.test_continuous",
+        "tests.extents.test_nx_cells",
+        "tests.extents.test_nx_edge_intent",
+        "tests.exchange.test_transfer_ui",
+        "tests.command_windows.test_ik_task",
+        "tests.command_windows.test_appearance",
+        "tests.command_windows.test_auto_pair",
+        "tests.command_windows.test_datum_curve",
+        "tests.command_windows.test_pick_options",
+        "tests.integration.test_quickpick_preferences",
+        "tests.integration.test_constraint_navigator",
+        "tests.integration.test_part_navigator",
+        "tests.integration.test_navigator_interaction",
+        "tests.sketch_workflow.test_sketch_appearance",
+        "tests.sketch_workflow.test_interactions",
+        "tests.curve_inputs.test_curve_interaction",
+        "tests.mate_options.test_cylindrical_ui",
+        "tests.command_windows.test_assembly_picks",
+        "tests.command_windows.test_datum_size",
+        "tests.command_windows.test_reference_rows",
+        "tests.curve_inputs.test_path_chains",
+        "tests.curve_inputs.test_sweep_chain",
+        "tests.extents.test_section_bar",
+        "tests.extents.test_section_intent",
+        "tests.extents.test_section_interaction",
+        "tests.integration.test_history_pointer",
+        "tests.surface_options.test_surface_picks",
+        "tests.tool_icons.test_selection_art",
+        "tests.curve_inputs.test_curve_modifiers",
+        "tests.hole_options.test_nx_window",
+        "tests.extents.test_region_discovery",
+        "tests.extents.test_region_guard_ui",
+        "tests.extents.test_section_transitions",
+        "tests.extents.test_quick_pick_target",
+        "tests.extents.test_section_edit",
+        "tests.tool_icons.test_u13_section_art",
+        "tests.tool_icons.test_u14_station_art",
+        "tests.curve_inputs.test_station_edit",
+        "tests.curve_inputs.test_station_transitions",
+        "tests.edge_details.test_edge_intent",
+        "tests.surface_options.test_law_base",
+        "tests.surface_options.test_thicken_interaction",
+        "tests.surface_options.test_thicken_live",
+        "tests.selection_rules.test_extract_interaction",
+        "tests.surface_options.test_extend_sheet_picks",
+        "tests.tool_icons.test_u16_dialog_art",
+        "tests.command_windows.test_selection_strip",
+        "tests.curve_inputs.test_composite_members",
+        "tests.integration.test_quickpick_geometry",
+        "tests.surface_options.test_extend_sheet_controls",
+        "tests.sweep_options.test_mesh_origin_picks",
+        "tests.sweep_options.test_swept_seam_picks"
+      ]
+    }
+  },
+  "records_sha256": {
+    "U18-composite.json": "59344ccbb555f7052e03186cb06348a947491ef77007ffa83ac008cb692f531a",
+    "U19-network.json": "e7a06bb202e543ba258e5eb42e239b90cc1d2158ebf3029a84a0810d2d4c6904",
+    "U20-actions.json": "93045db111a8233768972cc6f1055ad9b3271cf9f1343047144745b92254cd3a",
+    "U20-art.json": "12bab432976e81cdcf23b2029d9c6987283312b2fd11c70ffa4d777ea283ed4a",
+    "U20-assembly.json": "22f11b04331c18961750097e3768b24ec5b8c3409b8ea94f6a763b1e7d424385",
+    "U20-base.json": "77f4b2547ab56bc3dbcd82b2b429ff281618efbf1bac1a7dadd7f2aad017ee9c",
+    "U20-curves.json": "f8322480ab1fc34af10ebcfc2900bafcf7299bcaf1b7ece1e4992bda548b5154",
+    "U20-datums.json": "a57beedcfa03eb4b31fecd0cc6be98955e44b73849aad2a61ae7867f0079d0f4",
+    "U20-direct.json": "a878abb3112555a738dbcfb60b3db234c582174d9e5bbd37f785c8351030ae40",
+    "U20-extend.json": "81101edda0ba85a5fa72eef525c65134481494481ccb43c1aa6d84eeb80c093c",
+    "U20-feedback.json": "94874b8bf77cd0c2f0ab3ca601eaaf1105b26f03a838c1c19424160dce4030d7",
+    "U20-gallery.json": "466c5a259d3649c5511d221808e81a4a1ebc099b8b88b01e8e8c0b5b3e8ab59a",
+    "U20-history.json": "90ac6ff748942f4b68af5153a70449b01cedb7c0f43dae1fa15143fdc1552ad1",
+    "U20-install.json": "59b54611373ba20181601bb297ad6a73d2c6fe878e914a528a31678a0f691626",
+    "U20-installed-walkthrough.json": "ffe1d9125a5c4eabb377361bb3f7a83d89bc2f36cc840902478506de338055a7",
+    "U20-optional.json": "644eb2a5a1416e76a8019dcc67e3dedf73d0b86ec1fcdfcae99bd6db2356c02d",
+    "U20-picks.json": "d5b16ee8e711f61979190aa55b5b825a9eeb9c6e3482c6a74475482e8be52568",
+    "U20-pins.json": "975e18968ca5e8c033db413ea24510f6e0315915691ae926266d468914c484c5",
+    "U20-robot.json": "26f0ef9fe7569a220f802959ce164b0467713f2ad92a75f2785b4a87c2c69ac4",
+    "U20-rules.json": "0d5d74d23529664112a746d1507a1f06d635a5c13c4d8083a72574f5e5a12c7d",
+    "U20-sections.json": "e78abb4b3d790ba4d52e7a0e6fc570a3cf47e2ff61fc40a43b53549c5a661b32",
+    "U20-surfaces.json": "e7b6ab5cf3bc05511c9e6a5dbe789ae82bb445e66db05b1f0bafff7d49633b3f",
+    "U20-switches.json": "9f4996b86ce6d1a40d6bec1dad5585b026e2c6aeea8518ab12146ff327f698ca",
+    "U20-tests.json": "61d718b57c484c64bf680cf5890e95e853bdcb99127ad54eb171b411dd6c4217",
+    "U20-walkthrough.json": "8820f053ef70a6a53c3101f190540cede32f89b2179fb21ddd8932fe87ae4c73",
+    "U20-windows.json": "de928be1a67b11b226e40998a08fe521a0bd5676979860e3ee17087339d234e7",
+    "U18-hover.png": "9aa86f673f6fe006e1dfc305e20340bd501151f2d36bae8039f0829cc0f0f56e",
+    "U18-member.png": "07f4e3de84edb00bcade0e3c695d8a0486c897f56c0cc37093059b96f4555875",
+    "U18-overlap-en.png": "70653e1793a5debecd0e4903a52d0e639484c55ba000b3504bbb13cf197432bc",
+    "U18-overlap-ja.png": "52707413389360f1b85a9beffe0a8a658df4ca5c0ac6436549e209f555ad7815",
+    "U18-overlap.png": "fab910a5bc063d7b4c97e587d07bc463700aa5c2ab863a556755490b33053d8e",
+    "U18-partial-panel.png": "6bc92accdba133cf12d153bdd28f6956b2045fb20a98e81d185385f98cfc8fd8",
+    "U18-partial.png": "0a888958f7e7952137012ce8955d1e0deea15a53e7bedca99b686453635ee59b",
+    "U18-review.png": "53e7b676aa2e55e99490efcfe84ea06c02f0037d19d5d9ff65e523ebc721c56b",
+    "U18-rims-en.png": "aaf93164bd5e1a1673db496db8f149aa0d6a0b1048fdab7bddb43a45956c1244",
+    "U18-rims-ja.png": "2d3a18450836da83260265f1762768ca28fac3ae8a318379eb93cb6d0b8c2561",
+    "U18-search-en.png": "d366d1b9f4eda9a7f48ae5414fb1254bdd7a4251d2eed18371a34073aea02b73",
+    "U18-search-ja.png": "31e14601bf30db9d43c728a8792619142dfc6a4031f8d789fe6df6cfad3e5e0c",
+    "U18-whole-panel.png": "a9c054a2d71b5af5b5632e6fc95d77666b91fca9d05606d79685cc316e8b37bf",
+    "U18-whole.png": "74724f5240f6ad816e64d5277711ffc26f1cbb946232004cab65df832846fae9",
+    "U19-mesh-01-default-dialog.png": "d19e876788cb22cdfa8f3016c5ec6f6166341796fa24ae90dafffd85047e31d7",
+    "U19-mesh-01-default-window.png": "266277086d86269d858555fef63fde90e024b2c1f51b9253e68af35d9e981523",
+    "U19-mesh-02-north-dialog.png": "8ce3e04bece73a5f2696445056b484037a169e976fedcfab046c11c4ed98d3b0",
+    "U19-mesh-02-north-window.png": "b1d2014cc633f5f8d48b0bf69da31b9f111149ed568be468ae84f26d1f007baa",
+    "U19-mesh-03-reopened-input-dialog.png": "35a1d93d50b118f1b3d42f9eca07d7023f01d3e7cdb8839235cdbd9f54e06b70",
+    "U19-mesh-03-reopened-input-window.png": "d3f1a494b1d56916d7ac00935930d5b9b91ed7a4984aa76cec029efd63a0c2e0",
+    "U19-mesh-04-east-dialog.png": "19b68411b9d9ca2c4467b5c127dd0354a5a0b153436fd9eed171282337b8921d",
+    "U19-mesh-04-east-window.png": "8b215276334498e19a8e540bc769b76797de958920a9e89d2dd000d43a914e69",
+    "U19-swept-01-cylinder-dialog.png": "6ccab6d35c77c934fd54a9de324e30812b510fb861e9542b65973d48682d657e",
+    "U19-swept-01-cylinder-window.png": "606095f6f03d4a5c02d7a22f4bfe1b8f58c86a8e18029821502eb68bc7aac633",
+    "U19-swept-02-quarter-dialog.png": "816d9b37c2eaf669b848fb304c463c730e47e6663adf30229daefe33fee1c4e3",
+    "U19-swept-02-quarter-window.png": "f39cb6b2654c93e7781e374d1b2c5e25e8d08bf9cb33cb9f9b9cfd92b1d1393e",
+    "U19-swept-03-reopen-move-dialog.png": "bd8ca7f7e6a992be4264b4a02d6ef2b0f7c42e4242b45f51df1e5be40975769d",
+    "U19-swept-03-reopen-move-window.png": "d297dc510bba02b245faf3e5e0f069361abc1e68f71fe64963ed5bbdf1fb0941",
+    "U20-en-light-330-window.png": "1e53d66af80fe7209247ed65f31e8e4a41607dfeb2e3f43fef11d4ad77702ff5",
+    "U20-en-light-left-viewport.png": "505a893897a493e0b1a87655a0d4552e1c4e5436a4df29c6564009e56be984a1",
+    "U20-en-light-outer.png": "98f9869284b5fea2b6d0b14f87d7aa17eb56c9d6e41ba0a04bbe787acebe66dc",
+    "U20-en-light-right-result-viewport.png": "0400e7b0e48633b57f331026424a99a1a213043c8889570b832e6742e5806b1e",
+    "U20-ja-dark-376-window.png": "c3a786eda87abc8755396931d17b9899c13ec8d63f58f53670d7f697e79d8acb",
+    "U20-ja-dark-left-panel.png": "0c6ef28761cfa1a6f4651eb972b9fbe097cf56b891697bd9dcd0e5d495c5af9a",
+    "U20-ja-light-330-panel.png": "024c50f2bf201ec56d52010e11b680483b21e3daf9114ab58211b57f97acc509",
+    "U20-strip-1024.png": "191946b6b729d2341c52e320c8070c8418ad19a77efeb39419a5149c455d4dc7",
+    "U20-strip-1150.png": "a038bfcc04ebc8688336d8327bb2b52fa408d6d27f55032800e8760856b1ea75",
+    "U20-strip-1400.png": "c11ae7c33dc2be95d4070a2212290533a7de9f719bbf2c8145e778741cbbeef5",
+    "U20-strip-920.png": "767acfc15d06fc95f62b3af760677d4bdd6295babc40349e0a854d0cee52040e"
+  }
+}

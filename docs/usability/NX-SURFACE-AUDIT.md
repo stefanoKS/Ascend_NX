@@ -1,6 +1,6 @@
 # NX 2406 comparison · Curves and surfaces
 
-**Update after the original audit.** The [current guide](SELECTION-GUIDE.md) and [U14](U14.html) now cover open sections joined from separate curve features, replacement and active inputs. [U15](U15.html) adds explicit wall sources, tangent growth, saved base collections and editable rim selection. See the [new five-feature NX return](evidence/U17-surfaces.json). Historical gaps below describe the earlier build. These fixtures leave advanced laws, complex offsets and imported seams open.
+**Update after the original audit.** The [current guide](SELECTION-GUIDE.md) and [U14](U14.html) now cover open sections joined from separate curve features, replacement and active inputs. [U15](U15.html) adds explicit wall sources, tangent growth, saved base collections and editable rim selection. [U19](U19.html) exercises wrapped rails and seams. [U20](U20.html) measures free-edge selection while the distance is visible. See the [U17 five-feature NX return](evidence/U17-surfaces.json). Historical gaps below describe the earlier build. These fixtures leave advanced laws, complex offsets and imported seams open.
 
 26 December 2026 · [Interaction checks](CURVE-INTERACTION.md) · [Selection intent](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/selecting_objects/xid1852418/uiu_selection_intent_ov.html) · [Search data](evidence/U7-curve-options.json)
 

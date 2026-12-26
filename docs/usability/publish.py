@@ -78,7 +78,7 @@ def boilerplate(g, page):
         else:
             pager+=('<div></div>' if direction<0 else '<a class="linkbtn" href="U0.html">Return to baseline</a>')
     gallery=(ROOT/'gallery.inc').read_text(encoding='utf-8') if key=='U3' and (ROOT/'gallery.inc').exists() else ''
-    if key in ('U11', 'U16'):
+    if key in ('U11', 'U16', 'U20'):
         library = json.loads((ROOT/'evidence'/f'{key}-gallery.json').read_text(encoding='utf-8'))
         if library['source_sha256'][:12] != g["rev"]:
             raise ValueError(f"Regenerate the {key} library on the measured build")

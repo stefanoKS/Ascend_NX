@@ -1,11 +1,11 @@
 # Verification tools
 
-**26 December 2026 · U16 handoff.** The [U16 record](../docs/usability/evidence/U16.json) identifies the reviewed build. Use the pinned runtime from the project root. Keep private inputs and temporary results in ignored folders. See the [acceptance plan](../docs/ACCEPTANCE.md) and [current results](../docs/VALIDATION.md) for the limits of each check.
+**26 December 2026 · U20 handoff.** The [U20 record](../docs/usability/evidence/U20.json) identifies the reviewed build. Use the pinned runtime from the project root. Keep private inputs and temporary results in ignored folders. See the [acceptance plan](../docs/ACCEPTANCE.md) and [current results](../docs/VALIDATION.md) for the limits of each check.
 
 | Purpose | Entry point | Result |
 | --- | --- | --- |
 | Regression | `.\run.cmd test` | Runs the [test suite](../tests/README.md) in an isolated profile. |
-| U13–U17 examples | `python -IB -X utf8 docs/usability/replay_selection.py --display` | [Repeat six reports](../docs/usability/SELECTION-GUIDE.md#repeat-the-examples) with isolated profiles and no change to published evidence. Omit `--display` for the four modeling and assembly examples. |
+| U13–U20 examples | `python -IB -X utf8 docs/usability/replay_selection.py --display` | [Repeat nine reports](../docs/usability/SELECTION-GUIDE.md#repeat-the-examples) with isolated profiles and no change to published evidence. Omit `--display` for the six modeling and assembly examples. |
 | UI routes | `.\run.cmd check-ui .runtime\ui-review.json` | [Interaction checks](interactions.py) cover command discovery, menu routes, toolbar dispatch, open and cancel cycles, and six right-click contexts. |
 | Pick rows at startup | `.\run.cmd check-picks .runtime\pick-review.json` | [Input checks](selection_checks.py) open the available selection windows, inspect icons and filters, change the local rule, cancel and check the previous values. |
 | Part authoring | `.\run.cmd benchmark-base .runtime\part-review.json` | [Part trials](base_trials.py) check panel opening, available initial commits with undo, saved geometry and edit preview after reopen, and independent extraction. |
@@ -20,9 +20,9 @@
 
 ### Evidence handling
 
-Use new output filenames for each run. The interaction check refuses an existing destination. An empty optional argument can send a report to its default path. Preserve published U4, B0, B1, I0, C0, U8 and U16 evidence. Run full `verify`, walkthrough, package verification and external exchange in isolated trees. Retain the exact source fingerprint, complete verbose log, exit status, independent discovery order, runtime versions and input scope. The log stays private. Only sanitized summaries go into the review.
+Use new output filenames for each run. The interaction check refuses an existing destination. An empty optional argument can send a report to its default path. Preserve published U4, B0, B1, I0, C0, U8, U16 and U20 evidence. Run full `verify`, walkthrough, package verification and external exchange in isolated trees. Retain the exact source fingerprint, complete verbose log, exit status, independent discovery order, runtime versions and input scope. The log stays private. Only sanitized summaries go into the review.
 
-The [U16 comparison generator](../docs/usability/build_command_review.py) reads matching UI, part and selection records with `--u16`. The [test browser generator](../docs/usability/build_checks.py) checks the recorded test list, source and log hash. Follow [publication steps](../docs/usability/GATES.md#review-package). Treat a same-PC offline check and the independent T14 test separately.
+The [U20 comparison generator](../docs/usability/build_command_review.py) reads matching UI, part and selection records with `--u20`. The [test browser generator](../docs/usability/build_checks.py) checks the recorded test list, source and log hash. Follow [publication steps](../docs/usability/GATES.md#review-package). Treat a same-PC offline check and the independent T14 test separately.
 
 ## Conditional selection checks
 
@@ -56,11 +56,11 @@ with TemporaryDirectory() as home:
 '@ | python -IB -
 ```
 
-[Startup](../docs/usability/evidence/U16-picks.json) and [alternate modes](../docs/usability/evidence/U16-optional.json) cover 441 and 197 different rows. Use command, input **and control class** to identify each one. Replace Blend has two face rows. The `after` count is the number of ordered actions in `steps` before the row was observed. These controls were reached through normal configuration changes. Some steps exercise earlier inputs. Two fields stay dormant. Repeat a specific geometry test before drawing conclusions about a rule's effect.
+[Startup](../docs/usability/evidence/U20-picks.json) and [alternate modes](../docs/usability/evidence/U20-optional.json) cover 441 and 197 different rows. Use command, input **and control class** to identify each one. Replace Blend has two face rows. The `after` count is the number of ordered actions in `steps` before the row was observed. These controls were reached through normal configuration changes. Some steps exercise earlier inputs. Two fields stay dormant. Repeat a specific geometry test before drawing conclusions about a rule's effect.
 
-The [rule replay](../docs/usability/check_rule_switches.py) chooses each rule via the input ellipsis. It confirms OK, reopens the **active** Selection Options on the viewport bar and cancels the command. This distinction matters for the 32 cases where Extrude and Revolve move to a different input. [Recorded choices](../docs/usability/evidence/U16-switches.json) cover 300 configurations. The [direct edit replay](../docs/usability/check_direct_picks.py) checks the effect of two rules in three commands using a viewport click. Compare the [six results](../docs/usability/evidence/U16-direct.json) after preview, commit, undo, redo and native reopen.
+The [rule replay](../docs/usability/check_rule_switches.py) chooses each rule via the input ellipsis. It confirms OK, reopens the **active** Selection Options on the viewport bar and cancels the command. This distinction matters for the 32 cases where Extrude and Revolve move to a different input. [Recorded choices](../docs/usability/evidence/U20-switches.json) cover 300 configurations. The [direct edit replay](../docs/usability/check_direct_picks.py) checks the effect of two rules in three commands using a viewport click. Compare the [six results](../docs/usability/evidence/U20-direct.json) after preview, commit, undo, redo and native reopen.
 
-The [curve comparison](../docs/usability/check_curve_picks.py) exercises five rules on the same three-segment path in six commands. Compare [30 measurements](../docs/usability/evidence/U16-curves.json) and [the selection guide](../docs/usability/SELECTION-REVIEW.html?rule=Tangent#extrude/section). The in-place fixture checks actual extents as well as length or area. The On Guide placement can intentionally move the path.
+The [curve comparison](../docs/usability/check_curve_picks.py) exercises five rules on the same three-segment path in six commands. Compare [30 measurements](../docs/usability/evidence/U20-curves.json) and [the selection guide](../docs/usability/SELECTION-REVIEW.html?rule=Tangent#extrude/section). The in-place fixture checks actual extents as well as length or area. The On Guide placement can intentionally move the path.
 
 ### Reference and assembly inputs
 
@@ -71,11 +71,11 @@ Run each probe from the root with a new JSON filename. Each creates an isolated 
 .\.runtime\FreeCAD_26.3-Windows-x86_64\bin\python.exe -IB -X utf8 docs\usability\check_assembly_inputs.py .runtime\mates-review.json
 ```
 
-The [datum](../docs/usability/evidence/U16-datums.json) and [constraint](../docs/usability/evidence/U16-assembly.json) records add 172 and 77 input dialog checks to the 638 part controls. Those totals count visits, including role changes. They do not measure distinct operations or prove that each action can be saved in a model.
+The [datum](../docs/usability/evidence/U20-datums.json) and [constraint](../docs/usability/evidence/U20-assembly.json) records add 172 and 77 input dialog checks to the 638 part controls. Those totals count visits, including role changes. They do not measure distinct operations or prove that each action can be saved in a model.
 
 ## Repeat the display checks
 
-The 60 modules listed for each scale exercise the command windows, selection, viewport, navigator, sketch and assembly examples. The same 506 tests run at both scales. The U16 record includes the observed Qt device pixel ratio and logical display size. The screens are simulated. A physical screen and an operator are still required to compare mouse timing, font rendering and monitor changes.
+The 66 modules listed for each scale exercise the command windows, selection, viewport, navigator, sketch and assembly examples. The same 538 tests run at both scales. The U20 record includes the observed Qt device pixel ratio and logical display size. The screens are simulated. A physical screen and an operator are still required to compare mouse timing, font rendering and monitor changes.
 
 From the project root in PowerShell, after setup, run the example below. It starts a fresh process with an isolated profile for each scale and leaves desktop display preferences alone. It uses a relative Qt configuration path because the plugin treats a drive letter separator as an option delimiter on Windows. Check each test count and make sure both runs report `OK` with no skips.
 
@@ -85,7 +85,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json, os, subprocess, sys
 
-suites = json.loads(Path("docs/usability/evidence/U16.json").read_text("utf-8"))["suites"]
+suites = json.loads(Path("docs/usability/evidence/U20.json").read_text("utf-8"))["suites"]
 fc = Path(sys.executable).parent.parent
 plugins = fc / "lib/qt6/plugins"
 checks = Path(".runtime/checks")

@@ -1,6 +1,6 @@
 # U5 and U9 · Navigators and viewport shortcuts
 
-**U16 confirmation.** [Four positions on the two-bore plate](evidence/U16-history.json) were retested on the integrated source. [Replay](check_history.py) widens the sidebar by 80 px, shows the Time Stamp column, clicks history, reopens at the first bore and restores the consumed outline for direct sketch edit. See the [screenshots](U16.html).
+**U16 confirmation.** [Four positions on the two-bore plate](evidence/U16-history.json) were retested on the integrated source. [Replay](check_history.py) widens the sidebar by 80 px, shows the Time Stamp column, clicks history, reopens at the first bore and restores the consumed outline for direct sketch edit. See the [screenshots](U16.html). The [U20 plate replay](evidence/U20-history.json) matched the four positions and sketch recovery after Extrude.
 
 **26 December 2026 · Focused interaction checks passed.** The Assembly Navigator lists component occurrences. The Part Navigator lists features belonging to the Work Part. The Constraint Navigator lists relationships between components. All three share one graphics view. A part can contain geometry, component occurrences and constraints. An assembly can contain unconstrained components. Siemens describes the three navigators and assembly hierarchy in [NX 12 for Engineering Design, §6.3](https://www.plm.automation.siemens.com/media/global/zh/NX12%20For%20Engineering%20Design_tcm60-79256.pdf#page=131).
 

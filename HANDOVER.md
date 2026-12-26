@@ -1,32 +1,37 @@
 # Ascend NX handover
 
-**26 December 2026 UTC · U16 integrated build and U17 assembly verification.** The owner resumed the project after U8. Use `main` and check the measured source before continuing. M0 remains accepted. The next review is U18.
+**26 December 2026 UTC · U18–U20 integrated build.** Work resumed after U8. Check `main` and the measured program below before continuing. M0 remains the only accepted milestone. U21 is the next comparison.
 
-[One-page overview](docs/usability/HANDOVER.html) · [Current status](STATUS.md) · [HTML review](docs/usability/index.html) · [Command comparison](docs/usability/U16-COMMANDS.html) · [Verification](docs/VALIDATION.md) · [Agent instructions](AGENTS.md) · [Technology](docs/TECHNOLOGY.md)
+[One-page overview](docs/usability/HANDOVER.html) · [Current status](STATUS.md) · [HTML review](docs/usability/index.html) · [Command comparison](docs/usability/U20-COMMANDS.html) · [Verification](docs/VALIDATION.md) · [Agent instructions](AGENTS.md) · [Technology](docs/TECHNOLOGY.md)
 
-## U16 baseline
+## U20 baseline
 
 | Identifier | What it controls |
 | --- | --- |
-| `4f7d6ff8c1c645c513a637808239b434bd0ef279` | Reviewed program, test sources and installation content used by the one-file download. |
-| `5d8f0b2102f31ffbde7fc5ce5c2538249923a58a` | Installer pinned to that program. Later commits publish the guides and measured results. |
-| `a642007c9c03936459de6e9c4978b00ec6ee816e32271dfd1f906d229f97e76b` | Normalized source fingerprint over 1,128 files. Check the [integrated record](docs/usability/evidence/U16.json) and the [installation receipt](docs/usability/evidence/U16-install.json). |
-| `ba1f6bc4f9f3d909` | Staged application directory. All 622 application modules were imported from the installed copy and all 630 staged files matched. |
+| `0ace87790f5cb7889d650325a13493a07edc3e7d` | Reviewed program, test sources and installation content used by the one-file download. |
+| `6504ccc4e33d230fb251760996652d2c60386ead` | Installer pinned to that program. Later commits publish the guides and measured results. |
+| `a3ec0e67a38586dfef958601562e7a731cdb3e59359731ef5d44f819de6ae7da` | Normalized source fingerprint over 1,136 files. Check the [integrated record](docs/usability/evidence/U20.json) and the [installation receipt](docs/usability/evidence/U20-install.json). |
+| `eb2c42dd312c35e2` | Staged application directory. All 624 application modules were imported from the installed copy and all 632 staged files matched. |
 
-All [2,469 tests in 358 modules](docs/usability/U16-CHECKS.html) passed with no skips. At both 150% and 200%, all 506 repeated tests passed. The first two display runs failed on a real obstruction. The previous Start field was still intercepting the pointer. The fix removes preview dimensions and the handle during a pending pick, retaining the checkbox and values for the next valid preview. Never release the earlier `0decd9c5e578` candidate.
+All [2,501 tests in 364 modules](docs/usability/U20-CHECKS.html) passed without skips. The same 538 cases passed on simulated screens at 150% and 200%. Five Guide runs passed from source and five from the installed build. [Nine reports](docs/usability/replay_selection.py) matched with `--display`. The [prior display failure and correction](docs/VALIDATION.md) remain attached to U16.
+
+The documentation commit follows the program and installer commits. The installer targets program `0ace87790f5c`. Compare the complete [installation receipt](docs/usability/evidence/U20-install.json) before replacing an existing installation. The [U16 archive](docs/usability/evidence/U16.json) remains available for a controlled comparison.
 
 ### Where to start
 
-1. Read the [selection guide](docs/usability/SELECTION-GUIDE.md) and [open the current review](docs/usability/index.html). On a two-bore plate, verify the timeline changes the solid, restore the sketch and enter sketch editing. Check the [four-feature trial at positions 2–4](docs/usability/evidence/U16-history.json).
+1. Read the [selection guide](docs/usability/SELECTION-GUIDE.md) and [open the current review](docs/usability/index.html). On a two-bore plate, verify the timeline changes the solid, restore the sketch and enter sketch editing. Check the [four-feature trial at positions 2–4](docs/usability/evidence/U20-history.json).
 2. Check [region and member edits](docs/usability/U13.html), [feature-spanning stations](docs/usability/U14.html), [face and edge intent](docs/usability/U15.html) and [small controls](docs/usability/U16.html). The click target must agree with the saved source. Use a valid edit, an invalid edit, cancellation or undo, and a native reopen.
+   - [U18](docs/usability/U18.html) follows a single segment, the whole feature and the retained pair through native reopen. A closed loop can keep its continuous remainder. An open gap requires repair. Search QuickPick by literal object name and inspect both bore rims.
+   - [U19](docs/usability/U19.html) checks the picked origin rail and seam ownership with exact solids. The first patch changes at constant volume. Reordering a sweep section preserves its seam.
+   - [U20](docs/usability/U20.html) checks the selection controls and the Distance editor at the actual click positions. Repeat with `python -IB -X utf8 docs/usability/replay_selection.py --display`. The standard library runner starts the pinned CAD interpreter.
 3. Check the [assembly trial](docs/usability/U17.html) after the part. Repeating one definition across two occurrences retains four mates. Change the plate’s HalfSpacing and inspect both pins. Read [what the STEP files proved](docs/EXCHANGE.md) before interpreting any round trip.
-4. Keep private models and all vendor installation data outside Git. [U17 robot measurements](docs/usability/evidence/U17-robot.json) contain numerical results only. Do not overwrite the local start pose. Use a fresh destination for a new benchmark.
+4. Keep private models and all vendor installation data outside Git. [U20 robot measurements](docs/usability/evidence/U20-robot.json) contain numerical results only. Do not overwrite the local start pose. Use a fresh destination for a new benchmark.
 
 ## Next checkpoint
 
-Start [U18](docs/usability/PARITY-PLAN.md) from a reproducible user action on a representative part. Recheck the first surprising result against official NX 2406 help and the selected role. A good first case is a branched profile next to a split imported cylinder. Measure actual membership and command feedback. An existing menu or a passing analytic example cannot establish full equivalence. Physical display testing, production interchange, T14 and the release gates are still open. No drafting work is authorized before M4.
+Start [U21](docs/usability/PARITY-PLAN.md) with a trimmed spline at a split imported edge. The synthetic three-way overlap is now covered. Compare the first differing click, rule, highlighted members and accepted curve with the target NX role. For surfaces, distinguish the chosen origin visually when all rails are blue. Wrapped networks still require single-edge rails. Test on real displays, including a dialog moved over the navigator. Production exchange, clean-PC qualification, T14 and the release gates remain open. Drafting stays last.
 
-[Team procedure](docs/ORCHESTRATION.md) · [Acceptance checks](docs/ACCEPTANCE.md) · [Full validation and replay](docs/VALIDATION.md) · [Previous review](docs/usability/U12.html)
+[Team procedure](docs/ORCHESTRATION.md) · [Acceptance checks](docs/ACCEPTANCE.md) · [Full validation and replay](docs/VALIDATION.md) · [Previous review](docs/usability/U17.html)
 
 ## Where the code moved
 
@@ -46,9 +51,9 @@ Before publication, run `.\run.cmd test` and the [offline installer checks](veri
 
 ### Local offline handover
 
-On the development PC, look in `dist/U16` for `Ascend_NX-Windows-x64-offline.zip`, its `.zip.sha256` checksum and the separate `Ascend_NX-U16-verification.json` receipt. They are local artifacts. A clone omits them. The receipt associates the archive and published installer checks with a Git revision. It is separate so verification can run against the exact archive after it is sealed.
+On the development PC, look in `dist/U20` for `Ascend_NX-Windows-x64-offline.zip`, its `.zip.sha256` checksum and the separate `Ascend_NX-U20-verification.json` receipt. They are local artifacts. A clone omits them. The receipt associates the archive and published installer checks with a Git revision. It is separate so verification can run against the exact archive after it is sealed.
 
-The separate `Ascend_NX-U16-examples.zip` contains 14 synthetic, editable practice projects and an illustrated guide. Extract it and open `Read me.html`. Use Ascend NX to open a copy of the chosen native project. The assembly example is the paired pins. The private robot stays outside both archives.
+The separate `Ascend_NX-U20-examples.zip` contains 18 synthetic, editable practice projects and an illustrated guide. Extract it and open `Read me.html`. Use Ascend NX to open a copy of the chosen native project. The assembly example is the paired pins. The private robot stays outside both archives. Projects 15–18 cover two bore rims, a retained 14 mm Composite Curve, the original mesh rail and a 25% Swept seam. Open the copies after extraction and cancel each edit to return to the starting state. The installed program opened all 18 files through File → Open in one session with automated path choices. Copies of the originals were byte-identical after closing.
 
 Compare the ZIP with its checksum before extracting to a new directory. Use **bat → Install Offline.bat** in the extracted `Ascend_NX` folder. Retain the earlier GPT_NX ZIP separately. The package contains the pinned runtime archive and synthetic examples. Keep it private pending the distribution review.
 
@@ -62,11 +67,11 @@ Compare the ZIP with its checksum before extracting to a new directory. Use **ba
 
 ## Team and next work
 
-The lead and three specialists returned their work. No active packet or escalation remains. The [role guide](docs/ORCHESTRATION.md#u16-assignments-and-follow-up) records the handoff and the front-end, geometry and visual responsibilities for a future team. A single lead can handle a small correction. A specialist must give the lead the exact proposed action before raising any permission request. Only the lead coordinates Git publication. The lead and three specialists were sufficient for U16. Always check availability before assigning the next packet.
+The lead and three specialists returned their work. No active packet or escalation remains. The [role guide](docs/ORCHESTRATION.md#u20-assignments-and-follow-up) records the handoff and the front-end, geometry and visual responsibilities for a future team. A single lead can handle a small correction. A specialist must give the lead the exact proposed action before raising any permission request. Only the lead coordinates Git publication. The lead and three specialists were sufficient for U20. Always check availability before assigning the next packet.
 
 ## Historical holiday record
 
-Everything below records the 23 December snapshot and its former recovery plan. The [26 December baseline](#u16-baseline) and [next checkpoint](#next-checkpoint) above supersede its working paths, priority and counts. Historical measurements remain intact.
+Everything below records the 23 December snapshot and its former recovery plan. The [26 December baseline](#u20-baseline) and [next checkpoint](#next-checkpoint) above supersede its working paths, priority and counts. Historical measurements remain intact.
 
 **Paused on 23 December 2026 at 20:15 UTC · Windows x64**
 

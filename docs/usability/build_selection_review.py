@@ -10,8 +10,8 @@ from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-GATE = "U16" if "--u16" in sys.argv else "U12"
-ART = "U16" if GATE == "U16" else "U11"
+GATE = "U20" if "--u20" in sys.argv else "U16" if "--u16" in sys.argv else "U12"
+ART = GATE if GATE in ("U16", "U20") else "U11"
 sys.path[:0] = [str(HERE),str(ROOT/"src"), str(ROOT)]
 from ui.tool_icons import svg_for
 
@@ -257,7 +257,7 @@ def render():
     values = dict(rows=rows, rules=rules["rules"], summary=stats, direct=direct["cases"],
                   curves=curves["cases"], segments=curves["segments_xy_mm"], assembly_types=sheets,
                   datum_types=datums["subtypes"], subtypes={**picks["subtypes"], **extra["subtypes"]})
-    if GATE == "U16":
+    if GATE in ("U16", "U20"):
         trials = {}
         for name in ("sections", "surfaces"):
             measured = read(f"{GATE}-{name}.json")
@@ -268,6 +268,23 @@ def render():
                     raise ValueError(f"Geometry changed during {key}")
                 trials[key] = check
         values["trials"] = trials
+    if GATE == "U20":
+        rail, network, layout, picks_at_cursor = [
+            read(name) for name in ("U18-composite.json", "U19-network.json",
+                                    "U20-extend.json", "U20-feedback.json")]
+        if any(data["source_sha256"] != picks["source_sha256"]
+               for data in (rail, network, layout, picks_at_cursor)):
+            raise ValueError("The path and surface examples must use the recorded program")
+        solids = {row["name"]: row["volume_mm3"] for row in network["measurements"]}
+        areas = {row["areas_and_checks"][4] for row in layout["trials"]}
+        if len(areas) != 1:
+            raise ValueError("Active side extension changed between layouts")
+        values["situations"] = dict(
+            retained=rail["checks"]["reopened_mm"], edited=rail["checks"]["revised_mm"],
+            mesh=round(solids["mesh-03-reopened-input"], 3),
+            sweep=round(solids["swept-03-reopen-move"], 3),
+            extended=areas.pop(), quick_pick=picks_at_cursor["checks"]["crowded"]["en"])
+
     source = json.dumps(values, ensure_ascii=False, separators=(",",":")).replace("</", r"<\/")
     page = PAGE.replace("U12", GATE).replace("U11.html", ART+".html")
     content = page.replace("{{data}}",source).replace("{{rev}}",escape(picks["source_sha256"][:12]))
@@ -474,16 +491,36 @@ function example(id,field,rule){
  dst.hidden=true;
  dst.replaceChildren();
  if(!trials)return;
- const pick=(key,title,photo,detail)=>{
-  const t=trials[key],area=t.quantity==='area_mm2';
-  const result=Number(t.reopened.toFixed(3))+(area?' mm²':' mm³');
+ const show=(title,photo,detail,result,when)=>{
   const page=photo.split('-')[0]+'.html';
   const file='evidence/'+photo+'.png';
-  dst.innerHTML='<a href="'+file+'" aria-label="Open the full-size command example"><img src="'+file+'" alt=""></a>'+
-    '<div><h3>'+clean(title)+'</h3><p>'+clean(detail)+'</p><p><b>'+result+'</b> after native reopen</p>'+
+  dst.innerHTML='<a href="'+file+'" aria-label="Open the full-size command example"><img src="'+file+'" alt="'+clean(title)+'"></a>'+
+    '<div><h3>'+clean(title)+'</h3><p>'+clean(detail)+'</p><p><b>'+clean(result)+'</b> '+clean(when)+'</p>'+
     '<a href="'+page+'">See the full example</a></div>';
   dst.hidden=false;
  };
+ const pick=(key,title,photo,detail)=>{
+  const t=trials[key],area=t.quantity==='area_mm2';
+  show(title,photo,detail,Number(t.reopened.toFixed(3))+(area?' mm²':' mm³'),'after native reopen');
+ };
+ const scenario=data.situations;
+ if(scenario){
+  if(id==='composite'&&rule==='Feature')show('Remove one segment','U18-partial-panel',
+   'Pick an 8 + 6 + 6 mm rail as one feature. Shift-click the last segment. Check both remaining names before OK.',
+   scenario.retained+' mm','after reopen. A parent edit changed the length to '+scenario.edited+' mm.');
+  if(id==='composite'&&rule==='Single')show('Choose one overlapping rim','U18-rims-en',
+   'Pause over the bore before clicking. In QuickPick, choose Circle and inspect the two candidates. Select just one rim.',
+   scenario.quick_pick.rims+' of '+scenario.quick_pick.candidates,'in this separate QuickPick example, before activating a command.');
+  if(id==='curve_mesh'&&field==='guides'&&rule==='Connected')show('Start from an existing rail','U19-mesh-02-north-dialog',
+   'Reverse a mismatched rail first. Activate Origin rail and pick the original connected guide. The first patch moves to the northwest quadrant.',
+   scenario.mesh+' mm³','after reopening the wrapped mesh.');
+  if(id==='swept'&&field==='sections'&&rule==='Connected')show('Move the seam with its ring','U19-swept-03-reopen-move-dialog',
+   'Set Seam % to 25 on the second circle. Accept and reopen. Move that row up. The first circle in the list should now show 25.',
+   scenario.sweep+' mm³','with the section order changed.');
+  if(id==='extend_sheet'&&rule==='Single')show('Keep the rim accessible','U20-ja-dark-left-panel',
+   'Select one free edge on a 20 × 10 mm sheet. The panel shows the area at 5 mm. Use Show Result and set Distance to 6 mm.',
+   scenario.extended+' mm²','for the edited side. A click on the internal seam keeps the previous result.');
+ }
  if(id==='extrude'&&rule==='region_pick')pick('region','Inside a divided plate','U13-region',
    'Hover in the 16 × 24 mm bay. The highlighted area excludes a 6 mm hole. Click and extrude by 5 mm.');
  if(id==='extrude'&&rule==='Tangent')pick('members','Retarget one selected rail','U13-member',
@@ -584,6 +621,13 @@ function input(row,i) {
 function moreInfo(row) {
  let result='';
  if(data.trials){
+  const current=data.situations&&({
+   composite:['U18','Retarget a picked segment or filter an overlap'],
+   curve_mesh:['U19','Choose the network origin'],
+   swept:['U19','Reorder a section with a seam'],
+   extend_sheet:['U20','Check a free edge and the distance label']
+  })[row.id];
+  if(current)result+='<p class="block"><a href="'+current[0]+'.html">'+current[1]+' ↗</a></p>';
   const review=['extrude','revolve'].includes(row.id)?['U13','Pick an inside region or change a collection']:
    ['sweep','swept','through_curves','curve_mesh'].includes(row.id)?['U14','Add, reverse or replace a section']:
    ['law_extension','thicken','fillet','chamfer','extract_geometry','extend_sheet'].includes(row.id)?['U15','Check face and edge membership']:
@@ -645,7 +689,13 @@ $('query').oninput=()=>update(true);
 window.onhashchange=()=>{
  const [key,step]=destination(),row=get(key);
  if(!row)return;
- if(active!==key){reset(key);return}
+ // Two examples may use the same rule and differ only in the fragment.
+ // In that case the browser reuses this document and no load event fires.
+ if(active!==key){
+  initialRule=new URLSearchParams(location.search).get('rule');
+  reset(key);
+  return;
+ }
  const i=row.shown.findIndex(x=>x.slug===step);
  if(i>=0&&$('tabs').querySelector('[aria-pressed=true]')?.dataset.row!==String(i))input(row,i);
 };

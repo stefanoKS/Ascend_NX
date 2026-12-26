@@ -15,10 +15,10 @@ from ui.shell.view_toolbar import gallery_data as view_gallery
 
 
 def render():
-    gate = "U16" if "--u16" in sys.argv else "U12"
-    art = "U16" if gate=="U16" else "U11"
-    if "--u12" not in sys.argv and "--u16" not in sys.argv:
-        raise SystemExit("Use --u16 to refresh the current icon library. U3 stays archived.")
+    gate = "U20" if "--u20" in sys.argv else "U16" if "--u16" in sys.argv else "U12"
+    art = gate if gate in ("U16", "U20") else "U11"
+    if "--u12" not in sys.argv and "--u16" not in sys.argv and "--u20" not in sys.argv:
+        raise SystemExit("Use --u20 to refresh the current icon library. U3 stays archived.")
     from verification.snapshot import fingerprint
     from build_command_review import load, symbol, titles
     actions, choices = load(gate+"-actions.json"), load(gate+"-rules.json")

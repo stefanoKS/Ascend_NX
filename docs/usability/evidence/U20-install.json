@@ -1,0 +1,156 @@
+{
+  "gate": "U20",
+  "code_commit": "0ace87790f5cb7889d650325a13493a07edc3e7d",
+  "bootstrap_commit": "6504ccc4e33d230fb251760996652d2c60386ead",
+  "installer_sha256": "d5006a59f3ddf7d08e0b34cdd1921c38ea6be51f8f9e9d37cad827c515c3483b",
+  "installer_bytes": 5276,
+  "application_manifest_sha256": "9e21a314da2ac2aefa71f4da98a078e4e0f1c52ee77899f6ae19b62919efef96",
+  "runtime": "FreeCAD 26.3.0 Windows x64",
+  "runtime_sha256": "097f7bb05e43770583599ed9f079ae3a70649be23a776fa7c426cb33c3413a5a",
+  "runtime_bytes": 361281290,
+  "setup": {
+    "command": "powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File .\\verification\\check_installer.ps1 -Full",
+    "started_utc": "2026-12-26T17:35:43+00:00",
+    "finished_utc": "2026-12-26T17:37:11+00:00",
+    "log_sha256": "e790f1c0c5963c643df93f688bf56f01eada5b68a308a3e3a866da34df743a42",
+    "assertions": [
+      "cancel before any files are written",
+      "Another shortcut",
+      "unrelated link unchanged",
+      "empty folder",
+      "unrelated destination preserved",
+      "No download was attempted",
+      "failed its checksum",
+      "bad archive leaves no launcher, extraction or partial file",
+      "onboarding opens with offline and shortcut choices",
+      "invalid path shows a recoverable message",
+      "back restores the choices",
+      "background failure reaches the welcome window",
+      "offline install in a fresh folder",
+      "console-free target, arguments, working folder and icon",
+      "Windows shortcut opens Model",
+      "Windows shortcut opens Guide",
+      "Windows shortcut opens Training arm",
+      "Windows shortcut opens STEP",
+      "launch checks isolate settings",
+      "repeat install reuses build and keeps profile",
+      "repair restores the installed icon without temporary files",
+      "only the installation-folder launcher remains when desktop creation is off",
+      "Windows shortcut opens Folder shortcut"
+    ]
+  },
+  "windows_launchers": [
+    {
+      "path": "Ascend NX.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 3.467,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open example.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 3.186,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open Four Bar.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 5.324,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open Guide.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 5.004,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open Index Set.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 5.493,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open Linear Stage.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 5.262,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open STEP Guide.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 4.692,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open UR10e.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 4.487,
+      "platform": "windows",
+      "workspace_ready": true
+    }
+  ],
+  "all_module_import": {
+    "libraries": {
+      "freecad": [
+        "26",
+        "3",
+        "0",
+        "20261203 (Git shallow)"
+      ],
+      "occt": "8.0.2",
+      "pyside6": "6.11.3",
+      "qt": "6.11.3",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "python": "3.13.18"
+    },
+    "modules": 624,
+    "files": 632,
+    "directory": "eb2c42dd312c35e2",
+    "interpreter": "3.13.18",
+    "match": true
+  },
+  "installed": {
+    "steps": [
+      "Install offline to an empty directory with an isolated desktop",
+      "Compare every staged file and its digest with the frozen checkout",
+      "Replay the seven Guide stages five times with installed code and load all source modules in a separate process"
+    ],
+    "checked_files": 632,
+    "walkthrough_modules": 355,
+    "receipt": "U20-installed-walkthrough.json",
+    "exit": 0
+  },
+  "logs": {
+    "installation": {
+      "started_utc": "2026-12-26T17:40:29+00:00",
+      "finished_utc": "2026-12-26T17:41:24+00:00",
+      "log_sha256": "1b06c922bda66f71777373b762098b0bc7939105942fa354071371fca050cd42"
+    },
+    "launchers": {
+      "started_utc": "2026-12-26T17:42:08+00:00",
+      "finished_utc": "2026-12-26T17:42:45+00:00",
+      "log_sha256": "e9c314225eaf30d9fd8944cf0ac8141c56a54f76e5a044cf8a054dad655b9ec4"
+    },
+    "imports": {
+      "started_utc": "2026-12-26T17:42:33+00:00",
+      "finished_utc": "2026-12-26T17:42:42+00:00",
+      "log_sha256": "f5760d35f7f8c73858e42ef6f80a9ab9f510b0905f595b68b61c6b1f4e3e94a4"
+    },
+    "Guide": {
+      "started_utc": "2026-12-26T17:43:56+00:00",
+      "finished_utc": "2026-12-26T17:45:08+00:00",
+      "log_sha256": "6de58d893e0effa04278969e181318c8d21d67f2f3a2c5fd09f104abc2cd7b9d"
+    }
+  },
+  "limits": "Local Windows 11 development PC. No upgrade, physical monitor or independent clean PC qualification.",
+  "source_sha256": "a3ec0e67a38586dfef958601562e7a731cdb3e59359731ef5d44f819de6ae7da"
+}

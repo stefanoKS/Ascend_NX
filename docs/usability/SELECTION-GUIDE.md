@@ -1,6 +1,8 @@
 # Selecting geometry in Ascend NX
 
-26 December 2026 · [Interactive examples](SELECTION-REVIEW.html) · [All commands](U16-COMMANDS.html) · [Review gates](index.html) · [Verification](../VALIDATION.md)
+26 December 2026 · [Interactive examples](SELECTION-REVIEW.html) · [All commands](U20-COMMANDS.html) · [Review gates](index.html) · [Verification](../VALIDATION.md)
+
+The guide offers 14 worked examples under specific tool and rule combinations. Try [overlap filtering](SELECTION-REVIEW.html?rule=Single#composite/sections), [one feature as a path](SELECTION-REVIEW.html?rule=Feature#composite/sections), [the origin guide](SELECTION-REVIEW.html?rule=Connected#curve_mesh/guides), [a seam on a closed section](SELECTION-REVIEW.html?rule=Connected#swept/sections) or [one free edge](SELECTION-REVIEW.html?rule=Single#extend_sheet/edges). Each card links to its review. The circle filter example is a preselection exercise. The options available inside an active tool can be narrower.
 
 ## Start with the highlighted row
 
@@ -9,6 +11,8 @@ Open the command from a ribbon tab or Command Finder. Keep the model visible. A 
 1. Check the Work Part, scope and active row. A face of a component and the whole occurrence are different inputs.
 2. Choose the rule **before** picking. After OK in Selection Options, look at the graphics bar. For example, Connected Curves can switch from the whole section row to Select Section Edges. The [input browser](SELECTION-REVIEW.html) names the destination for all 300 checked choices.
 3. Hover and inspect the highlight. When a chooser appears, select the specific owner and member. Right-click a highlighted member for the operations supported by that collector. Empty space gives a different menu.
+   - Pause over stacked geometry before clicking. In [QuickPick](U18.html), inspect the geometry icon and owner. Filter to circular edges to distinguish two bore rims. Type a literal part name, including `&` if present. Confirm the row and check the viewport highlight.
+   - If the source is ambiguous, pick the intended object first or change the rule. Wait for the active yellow row to change before supplying another input. The three dots open details for that row.
 4. Complete both ends of a bounded chain. During station replacement you may still see the previous preview. The incomplete station cannot be accepted. Check that the count and preview belong to the new selection before accepting. Show Result changes what you see. Cancel leaves the model unchanged.
 5. To reuse an extruded sketch, right-click the extrusion in the Part Navigator and choose **Show Sketch** or use the sketch’s Show cell. Double-click a visible sketch to edit. Ctrl-click the timeline or Time Stamp to move history. Ctrl-click on names continues to select several rows. See [navigator controls and limitations](NAVIGATOR-INTERACTION.md).
 
@@ -52,13 +56,27 @@ A general mixture of solid edges from different bodies, ambiguous forks and peri
 | [Extract Geometry](SELECTION-REVIEW.html?rule=Connected%20faces#extract_geometry/face) | Collect connected faces of a bored block. Right-click the bottom face and change that collection to a single face. | Seven faces gave 2,331.947 mm². Keeping the bottom face gave 571.726 mm². Mixed sets can resolve to explicit members, so inspect parent edits. |
 | [Move Face](SELECTION-REVIEW.html?rule=Equal%20radius#move_face/face), Pull Face and Offset Region | On the two-bore example, compare Coaxial Faces with Equal Radius. | One axis selects one bore. Matching radii can select both. Recheck split imported cylinders separately. |
 
+## Edit the selected path
+
+Use [Composite Curve](U18.html) on three connected lines of 8, 6 and 6 mm. Start with one edge and right-click a highlighted member. **Edit Selection** offers rules appropriate for that member. **Feature Curves** uses the entire three-edge feature. A branch can stop **Connected** before any geometry changes.
+
+Shift-click the last 6 mm segment. The retained path measures 14 mm. The menu at a delayed pick can also offer the whole collection. Check the ordered list before OK. Show Result protects the preview while you inspect it. To change the path, leave result review. Removing a middle segment may require a replacement before the path is valid.
+
+After reopening a native copy, edit the parent. The [recorded example](evidence/U18-composite.json) changed to 15 mm. The next change removed a necessary reference and was rejected. A saved explicit list can have different grouping from the original interactive collection.
+
+## Choose a start on closed sections
+
+- In [Through Curve Mesh](U19.html), use an open crossing rail already in the wrap. Reverse a mismatched rail before setting **Origin rail**. Pick on the original curve. Reopen and check its name. Use the dialog and navigator to identify the origin when the rails share one color. A multi-edge rail is unsupported for this wrap.
+- In **Swept**, select a closed section and enter a start in **Seam %**. Move the row, then confirm the value still belongs to the intended section. The two-ring test at 25% produced 4,188.790 mm³. In this example changing the seam alters the solid, while choosing a different mesh origin preserves its volume.
+- In [Extend Sheet](U20.html), select a free side of the sewn pair. An internal seam leaves the preview unchanged. Use Show Result, type 6 for Distance and press Enter. Click Show Result again to return to input. Move the panel if it hides the navigator. The automatic label moves away from the rim when space allows. Your own label position takes priority.
+
 ## Assembly checks
 
 The Assembly Navigator shows occurrences and the Work Part. Constraint Navigator shows mates in the active scope. Part Navigator shows the feature history of the part you are editing. Switching the Work Part preserves the displayed assembly.
 
 [Follow the Guide example](U17.html). Move Pin-L off the plate. Select its axis and a cylindrical wall for Coaxial, then seat its shoulder using Touch. Two freedoms remain after Coaxial and one after Touch. Lock rotation to remove the last one. Unlock it and use Mirror Component with Reuse. Map the axis to Right bore and keep the contact on Plate top. The two occurrences share a pin definition. With the plate active, changing HalfSpacing from 35 to 40 mm moves both pins. Native save retains all four mates. See [script and exact selections](check_mirrored_pins.py).
 
-Use [STEP](../EXCHANGE.md) for geometry and product structure. Save a native project to retain editable features, formulas and constraints. The [UR10e check](evidence/U17-robot.json) exercises a model’s inverse kinematics with three targets. It says nothing about a physical robot’s accuracy, collision avoidance or safe motion.
+Use [STEP](../EXCHANGE.md) for geometry and product structure. Save a native project to retain editable features, formulas and constraints. The [UR10e check](evidence/U20-robot.json) exercises a model’s inverse kinematics with three targets. It says nothing about a physical robot’s accuracy, collision avoidance or safe motion.
 
 ## Repeat the examples
 
@@ -68,8 +86,8 @@ On a prepared Windows checkout with Python 3.10 or later, open a terminal at the
 python -IB -X utf8 docs/usability/replay_selection.py --display
 ```
 
-The checker creates a new folder under `.runtime/checks`. It compares the timeline, regions and sections, surfaces and mirrored pins with the recorded measurements. The optional `--display` adds offscreen and hidden Windows layout comparisons. A summary identifies whether the tested program matches the recorded build. This check uses synthetic parts and leaves your projects and preferences alone.
+The checker creates a fresh folder under `.runtime/checks`. The default six reports cover history, section picks, surface and edge intent, [Composite Curve](check_rail.py), [wrapped networks and Swept](check_network.py) and mirrored pins. The rail opens in a separate process. The optional `--display` adds QuickPick and pointer checks plus two layout comparisons, one offscreen and one with hidden Windows widgets. Expect **Matched 9 reports on the recorded build** on the measured source. A different source fingerprint is reported separately. These comparisons use synthetic parts and isolated profiles.
 
 ## What to report
 
-Use the [review form](U16.html#feedback-title). Give the tool and ribbon tab, yellow input, rule, filter, Work Part, first unexpected click and expected highlight. For an icon or placement problem, add the theme, language and Windows scale. Responses are saved locally. No private CAD file is required.
+Use the [review form](U20.html#feedback-title). Give the tool and ribbon tab, yellow input, rule, filter, Work Part, first unexpected click and expected highlight. For an icon or placement problem, add the theme, language and Windows scale. Responses are saved locally. No private CAD file is required.

@@ -1,6 +1,6 @@
 # U11 · Command artwork and selection options
 
-**U16 visual checks.** Use the [671-entry gallery](U16.html#tools), [recognition trial](ICON-REVIEW.html), [Windows layouts](evidence/U16-windows.json) and [offscreen layouts](evidence/U16-art.json). Each platform covered 156 available selection dialogs and 128 layouts from 16 commands in both languages, themes and widths. Both measured zero horizontal overflow. The first candidate had a dimension intercepting hover. The corrected version passed at both configured scales. Physical monitor behavior, in-context legibility and complete Japanese translation remain open.
+**U20 visual checks.** Use the [671-entry gallery](U20.html#tools), [recognition trial](ICON-REVIEW.html), [Windows layouts](evidence/U20-windows.json) and [offscreen layouts](evidence/U20-art.json). Each platform covered 156 available selection dialogs and 128 layouts from 16 commands in both languages, themes and widths. Both measured zero horizontal overflow. [QuickPick](U18.html) distinguishes overlapping geometry. The [Extend Sheet review](U20.html) covers both rule widths, four window sizes and automatic label placement. Recognition still needs an operator. Gallery entries can share artwork. Physical monitor behavior, in-context legibility and complete Japanese translation remain open.
 
 ## What operators can use
 

@@ -1,6 +1,6 @@
 # NX 2406 comparison · Assembly
 
-**U17 verification.** [Mirror two pins](check_mirrored_pins.py) and inspect [the four solved mates](U17.html). [20 constraint types](evidence/U16-assembly.json) were checked across 77 picker visits on the integrated build. The older input report below remains tied to U12.
+**U17 verification.** [Mirror two pins](check_mirrored_pins.py) and inspect [the four solved mates](U17.html). [20 constraint types](evidence/U20-assembly.json) were checked across 77 picker visits on the integrated build. The older input report below remains tied to U12. The [U20 native example](evidence/U20-pins.json) and [UR10e check](evidence/U20-robot.json) were repeated. Earlier independent NX returns belong to the build used for U17.
 
 26 December 2026 · [Command evidence](evidence/U5-assembly-options.json) · [Navigation and constraint review](NAVIGATOR-INTERACTION.md) · [Viewport checks](NX-CLICK-AUDIT.md)
 

@@ -1,0 +1,1812 @@
+{
+  "source_sha256": "a3ec0e67a38586dfef958601562e7a731cdb3e59359731ef5d44f819de6ae7da",
+  "qt": "6.11.3",
+  "checks": [
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "section",
+      "active_field": "section"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Infer",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Single",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Connected",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Tangent",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Feature",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Group",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Chain",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Loop",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "section_face",
+      "active_field": "section"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Face edges",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Perimeter",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Outer edges of faces",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Sheet edges",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Body edges",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "region_pick",
+      "active_field": "section"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "section",
+      "active_field": "section"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "Infer",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "Single",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "Connected",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "Tangent",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "Feature",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "Group",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "Chain",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "Loop",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "section_face",
+      "active_field": "section"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "Face edges",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "Perimeter",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "Outer edges of faces",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "Sheet edges",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "Body edges",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "extrude",
+      "field": "section_keys",
+      "rule": "region_pick",
+      "active_field": "section"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "section",
+      "active_field": "section"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Infer",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Single",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Connected",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Tangent",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Feature",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Group",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Chain",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Loop",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "section_face",
+      "active_field": "section"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Face edges",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Perimeter",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Outer edges of faces",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Sheet edges",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Body edges",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "region_pick",
+      "active_field": "section"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "section",
+      "active_field": "section"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "Infer",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "Single",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "Connected",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "Tangent",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "Feature",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "Group",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "Chain",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "Loop",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "section_face",
+      "active_field": "section"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "Face edges",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "Perimeter",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "Outer edges of faces",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "Sheet edges",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "Body edges",
+      "active_field": "section_keys"
+    },
+    {
+      "command": "revolve",
+      "field": "section_keys",
+      "rule": "region_pick",
+      "active_field": "section"
+    },
+    {
+      "command": "fillet",
+      "field": "edges",
+      "rule": "Single",
+      "active_field": "edges"
+    },
+    {
+      "command": "fillet",
+      "field": "edges",
+      "rule": "Connected",
+      "active_field": "edges"
+    },
+    {
+      "command": "fillet",
+      "field": "edges",
+      "rule": "Tangent",
+      "active_field": "edges"
+    },
+    {
+      "command": "fillet",
+      "field": "edges",
+      "rule": "Chain",
+      "active_field": "edges"
+    },
+    {
+      "command": "fillet",
+      "field": "edges",
+      "rule": "Loop",
+      "active_field": "edges"
+    },
+    {
+      "command": "fillet",
+      "field": "edges",
+      "rule": "Face edges",
+      "active_field": "edges"
+    },
+    {
+      "command": "fillet",
+      "field": "edges",
+      "rule": "Perimeter",
+      "active_field": "edges"
+    },
+    {
+      "command": "fillet",
+      "field": "edges",
+      "rule": "Outer edges of faces",
+      "active_field": "edges"
+    },
+    {
+      "command": "fillet",
+      "field": "edges",
+      "rule": "Body edges",
+      "active_field": "edges"
+    },
+    {
+      "command": "fillet",
+      "field": "edges",
+      "rule": "Feature",
+      "active_field": "edges"
+    },
+    {
+      "command": "chamfer",
+      "field": "edges",
+      "rule": "Single",
+      "active_field": "edges"
+    },
+    {
+      "command": "chamfer",
+      "field": "edges",
+      "rule": "Connected",
+      "active_field": "edges"
+    },
+    {
+      "command": "chamfer",
+      "field": "edges",
+      "rule": "Tangent",
+      "active_field": "edges"
+    },
+    {
+      "command": "chamfer",
+      "field": "edges",
+      "rule": "Chain",
+      "active_field": "edges"
+    },
+    {
+      "command": "chamfer",
+      "field": "edges",
+      "rule": "Loop",
+      "active_field": "edges"
+    },
+    {
+      "command": "chamfer",
+      "field": "edges",
+      "rule": "Face edges",
+      "active_field": "edges"
+    },
+    {
+      "command": "chamfer",
+      "field": "edges",
+      "rule": "Perimeter",
+      "active_field": "edges"
+    },
+    {
+      "command": "chamfer",
+      "field": "edges",
+      "rule": "Outer edges of faces",
+      "active_field": "edges"
+    },
+    {
+      "command": "chamfer",
+      "field": "edges",
+      "rule": "Body edges",
+      "active_field": "edges"
+    },
+    {
+      "command": "chamfer",
+      "field": "edges",
+      "rule": "Feature",
+      "active_field": "edges"
+    },
+    {
+      "command": "pull_face",
+      "field": "face",
+      "rule": "Faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pull_face",
+      "field": "face",
+      "rule": "Tangent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pull_face",
+      "field": "face",
+      "rule": "Connected faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pull_face",
+      "field": "face",
+      "rule": "Adjacent only",
+      "active_field": "face"
+    },
+    {
+      "command": "pull_face",
+      "field": "face",
+      "rule": "Adjacent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pull_face",
+      "field": "face",
+      "rule": "Coaxial faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pull_face",
+      "field": "face",
+      "rule": "Coplanar faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pull_face",
+      "field": "face",
+      "rule": "Parallel faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pull_face",
+      "field": "face",
+      "rule": "Equal radius",
+      "active_field": "face"
+    },
+    {
+      "command": "pull_face",
+      "field": "face",
+      "rule": "Same surface type",
+      "active_field": "face"
+    },
+    {
+      "command": "copy_face",
+      "field": "face",
+      "rule": "Faces",
+      "active_field": "face"
+    },
+    {
+      "command": "copy_face",
+      "field": "face",
+      "rule": "Tangent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "copy_face",
+      "field": "face",
+      "rule": "Connected faces",
+      "active_field": "face"
+    },
+    {
+      "command": "copy_face",
+      "field": "face",
+      "rule": "Adjacent only",
+      "active_field": "face"
+    },
+    {
+      "command": "copy_face",
+      "field": "face",
+      "rule": "Adjacent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "copy_face",
+      "field": "face",
+      "rule": "Coaxial faces",
+      "active_field": "face"
+    },
+    {
+      "command": "copy_face",
+      "field": "face",
+      "rule": "Coplanar faces",
+      "active_field": "face"
+    },
+    {
+      "command": "copy_face",
+      "field": "face",
+      "rule": "Parallel faces",
+      "active_field": "face"
+    },
+    {
+      "command": "copy_face",
+      "field": "face",
+      "rule": "Equal radius",
+      "active_field": "face"
+    },
+    {
+      "command": "copy_face",
+      "field": "face",
+      "rule": "Same surface type",
+      "active_field": "face"
+    },
+    {
+      "command": "group_faces",
+      "field": "face",
+      "rule": "Faces",
+      "active_field": "face"
+    },
+    {
+      "command": "group_faces",
+      "field": "face",
+      "rule": "Tangent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "group_faces",
+      "field": "face",
+      "rule": "Connected faces",
+      "active_field": "face"
+    },
+    {
+      "command": "group_faces",
+      "field": "face",
+      "rule": "Adjacent only",
+      "active_field": "face"
+    },
+    {
+      "command": "group_faces",
+      "field": "face",
+      "rule": "Adjacent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "group_faces",
+      "field": "face",
+      "rule": "Coaxial faces",
+      "active_field": "face"
+    },
+    {
+      "command": "group_faces",
+      "field": "face",
+      "rule": "Coplanar faces",
+      "active_field": "face"
+    },
+    {
+      "command": "group_faces",
+      "field": "face",
+      "rule": "Parallel faces",
+      "active_field": "face"
+    },
+    {
+      "command": "group_faces",
+      "field": "face",
+      "rule": "Equal radius",
+      "active_field": "face"
+    },
+    {
+      "command": "group_faces",
+      "field": "face",
+      "rule": "Same surface type",
+      "active_field": "face"
+    },
+    {
+      "command": "mirror_face",
+      "field": "face",
+      "rule": "Faces",
+      "active_field": "face"
+    },
+    {
+      "command": "mirror_face",
+      "field": "face",
+      "rule": "Tangent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "mirror_face",
+      "field": "face",
+      "rule": "Connected faces",
+      "active_field": "face"
+    },
+    {
+      "command": "mirror_face",
+      "field": "face",
+      "rule": "Adjacent only",
+      "active_field": "face"
+    },
+    {
+      "command": "mirror_face",
+      "field": "face",
+      "rule": "Adjacent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "mirror_face",
+      "field": "face",
+      "rule": "Coaxial faces",
+      "active_field": "face"
+    },
+    {
+      "command": "mirror_face",
+      "field": "face",
+      "rule": "Coplanar faces",
+      "active_field": "face"
+    },
+    {
+      "command": "mirror_face",
+      "field": "face",
+      "rule": "Parallel faces",
+      "active_field": "face"
+    },
+    {
+      "command": "mirror_face",
+      "field": "face",
+      "rule": "Equal radius",
+      "active_field": "face"
+    },
+    {
+      "command": "mirror_face",
+      "field": "face",
+      "rule": "Same surface type",
+      "active_field": "face"
+    },
+    {
+      "command": "pattern_face",
+      "field": "face",
+      "rule": "Faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pattern_face",
+      "field": "face",
+      "rule": "Tangent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pattern_face",
+      "field": "face",
+      "rule": "Connected faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pattern_face",
+      "field": "face",
+      "rule": "Adjacent only",
+      "active_field": "face"
+    },
+    {
+      "command": "pattern_face",
+      "field": "face",
+      "rule": "Adjacent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pattern_face",
+      "field": "face",
+      "rule": "Coaxial faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pattern_face",
+      "field": "face",
+      "rule": "Coplanar faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pattern_face",
+      "field": "face",
+      "rule": "Parallel faces",
+      "active_field": "face"
+    },
+    {
+      "command": "pattern_face",
+      "field": "face",
+      "rule": "Equal radius",
+      "active_field": "face"
+    },
+    {
+      "command": "pattern_face",
+      "field": "face",
+      "rule": "Same surface type",
+      "active_field": "face"
+    },
+    {
+      "command": "move_face",
+      "field": "face",
+      "rule": "Faces",
+      "active_field": "face"
+    },
+    {
+      "command": "move_face",
+      "field": "face",
+      "rule": "Tangent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "move_face",
+      "field": "face",
+      "rule": "Connected faces",
+      "active_field": "face"
+    },
+    {
+      "command": "move_face",
+      "field": "face",
+      "rule": "Adjacent only",
+      "active_field": "face"
+    },
+    {
+      "command": "move_face",
+      "field": "face",
+      "rule": "Adjacent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "move_face",
+      "field": "face",
+      "rule": "Coaxial faces",
+      "active_field": "face"
+    },
+    {
+      "command": "move_face",
+      "field": "face",
+      "rule": "Coplanar faces",
+      "active_field": "face"
+    },
+    {
+      "command": "move_face",
+      "field": "face",
+      "rule": "Parallel faces",
+      "active_field": "face"
+    },
+    {
+      "command": "move_face",
+      "field": "face",
+      "rule": "Equal radius",
+      "active_field": "face"
+    },
+    {
+      "command": "move_face",
+      "field": "face",
+      "rule": "Same surface type",
+      "active_field": "face"
+    },
+    {
+      "command": "offset_region",
+      "field": "face",
+      "rule": "Faces",
+      "active_field": "face"
+    },
+    {
+      "command": "offset_region",
+      "field": "face",
+      "rule": "Tangent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "offset_region",
+      "field": "face",
+      "rule": "Connected faces",
+      "active_field": "face"
+    },
+    {
+      "command": "offset_region",
+      "field": "face",
+      "rule": "Adjacent only",
+      "active_field": "face"
+    },
+    {
+      "command": "offset_region",
+      "field": "face",
+      "rule": "Adjacent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "offset_region",
+      "field": "face",
+      "rule": "Coaxial faces",
+      "active_field": "face"
+    },
+    {
+      "command": "offset_region",
+      "field": "face",
+      "rule": "Coplanar faces",
+      "active_field": "face"
+    },
+    {
+      "command": "offset_region",
+      "field": "face",
+      "rule": "Parallel faces",
+      "active_field": "face"
+    },
+    {
+      "command": "offset_region",
+      "field": "face",
+      "rule": "Equal radius",
+      "active_field": "face"
+    },
+    {
+      "command": "offset_region",
+      "field": "face",
+      "rule": "Same surface type",
+      "active_field": "face"
+    },
+    {
+      "command": "delete_face",
+      "field": "face",
+      "rule": "Faces",
+      "active_field": "face"
+    },
+    {
+      "command": "delete_face",
+      "field": "face",
+      "rule": "Tangent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "delete_face",
+      "field": "face",
+      "rule": "Connected faces",
+      "active_field": "face"
+    },
+    {
+      "command": "delete_face",
+      "field": "face",
+      "rule": "Adjacent only",
+      "active_field": "face"
+    },
+    {
+      "command": "delete_face",
+      "field": "face",
+      "rule": "Adjacent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "delete_face",
+      "field": "face",
+      "rule": "Coaxial faces",
+      "active_field": "face"
+    },
+    {
+      "command": "delete_face",
+      "field": "face",
+      "rule": "Coplanar faces",
+      "active_field": "face"
+    },
+    {
+      "command": "delete_face",
+      "field": "face",
+      "rule": "Parallel faces",
+      "active_field": "face"
+    },
+    {
+      "command": "delete_face",
+      "field": "face",
+      "rule": "Equal radius",
+      "active_field": "face"
+    },
+    {
+      "command": "delete_face",
+      "field": "face",
+      "rule": "Same surface type",
+      "active_field": "face"
+    },
+    {
+      "command": "bridge",
+      "field": "source",
+      "rule": "Single",
+      "active_field": "source"
+    },
+    {
+      "command": "bridge",
+      "field": "source",
+      "rule": "Feature",
+      "active_field": "source"
+    },
+    {
+      "command": "bridge",
+      "field": "second",
+      "rule": "Single",
+      "active_field": "second"
+    },
+    {
+      "command": "bridge",
+      "field": "second",
+      "rule": "Feature",
+      "active_field": "second"
+    },
+    {
+      "command": "composite",
+      "field": "sections",
+      "rule": "Single",
+      "active_field": "sections"
+    },
+    {
+      "command": "composite",
+      "field": "sections",
+      "rule": "Connected",
+      "active_field": "sections"
+    },
+    {
+      "command": "composite",
+      "field": "sections",
+      "rule": "Tangent",
+      "active_field": "sections"
+    },
+    {
+      "command": "composite",
+      "field": "sections",
+      "rule": "Chain",
+      "active_field": "sections"
+    },
+    {
+      "command": "composite",
+      "field": "sections",
+      "rule": "Feature",
+      "active_field": "sections"
+    },
+    {
+      "command": "composite",
+      "field": "sections",
+      "rule": "Group",
+      "active_field": "sections"
+    },
+    {
+      "command": "composite",
+      "field": "sections",
+      "rule": "Face edges",
+      "active_field": "sections"
+    },
+    {
+      "command": "composite",
+      "field": "sections",
+      "rule": "Perimeter",
+      "active_field": "sections"
+    },
+    {
+      "command": "divide_curve",
+      "field": "source",
+      "rule": "Single",
+      "active_field": "source"
+    },
+    {
+      "command": "divide_curve",
+      "field": "source",
+      "rule": "Feature",
+      "active_field": "source"
+    },
+    {
+      "command": "extract_edge",
+      "field": "edges",
+      "rule": "Single",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_edge",
+      "field": "edges",
+      "rule": "Connected",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_edge",
+      "field": "edges",
+      "rule": "Tangent",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_edge",
+      "field": "edges",
+      "rule": "Chain",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_edge",
+      "field": "edges",
+      "rule": "Loop",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_edge",
+      "field": "edges",
+      "rule": "Face edges",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_edge",
+      "field": "edges",
+      "rule": "Perimeter",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_edge",
+      "field": "edges",
+      "rule": "Outer edges of faces",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_edge",
+      "field": "edges",
+      "rule": "Body edges",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_edge",
+      "field": "edges",
+      "rule": "Feature",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_edge",
+      "field": "face",
+      "rule": "Faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_edge",
+      "field": "face",
+      "rule": "Tangent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_edge",
+      "field": "face",
+      "rule": "Connected faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_edge",
+      "field": "face",
+      "rule": "Adjacent only",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_edge",
+      "field": "face",
+      "rule": "Adjacent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_edge",
+      "field": "face",
+      "rule": "Coaxial faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_edge",
+      "field": "face",
+      "rule": "Coplanar faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_edge",
+      "field": "face",
+      "rule": "Parallel faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_edge",
+      "field": "face",
+      "rule": "Equal radius",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_edge",
+      "field": "face",
+      "rule": "Same surface type",
+      "active_field": "face"
+    },
+    {
+      "command": "sweep",
+      "field": "section",
+      "rule": "Single",
+      "active_field": "section"
+    },
+    {
+      "command": "sweep",
+      "field": "section",
+      "rule": "Feature",
+      "active_field": "section"
+    },
+    {
+      "command": "sweep",
+      "field": "section",
+      "rule": "Connected",
+      "active_field": "section"
+    },
+    {
+      "command": "sweep",
+      "field": "section",
+      "rule": "Tangent",
+      "active_field": "section"
+    },
+    {
+      "command": "sweep",
+      "field": "section",
+      "rule": "Chain",
+      "active_field": "section"
+    },
+    {
+      "command": "sweep",
+      "field": "section",
+      "rule": "Loop",
+      "active_field": "section"
+    },
+    {
+      "command": "sweep",
+      "field": "guide",
+      "rule": "Single",
+      "active_field": "guide"
+    },
+    {
+      "command": "sweep",
+      "field": "guide",
+      "rule": "Feature",
+      "active_field": "guide"
+    },
+    {
+      "command": "sweep",
+      "field": "guide",
+      "rule": "Connected",
+      "active_field": "guide"
+    },
+    {
+      "command": "sweep",
+      "field": "guide",
+      "rule": "Tangent",
+      "active_field": "guide"
+    },
+    {
+      "command": "sweep",
+      "field": "guide",
+      "rule": "Chain",
+      "active_field": "guide"
+    },
+    {
+      "command": "sweep",
+      "field": "guide",
+      "rule": "Loop",
+      "active_field": "guide"
+    },
+    {
+      "command": "swept",
+      "field": "sections",
+      "rule": "Single",
+      "active_field": "sections"
+    },
+    {
+      "command": "swept",
+      "field": "sections",
+      "rule": "Feature",
+      "active_field": "sections"
+    },
+    {
+      "command": "swept",
+      "field": "sections",
+      "rule": "Connected",
+      "active_field": "sections"
+    },
+    {
+      "command": "swept",
+      "field": "sections",
+      "rule": "Tangent",
+      "active_field": "sections"
+    },
+    {
+      "command": "swept",
+      "field": "sections",
+      "rule": "Chain",
+      "active_field": "sections"
+    },
+    {
+      "command": "swept",
+      "field": "sections",
+      "rule": "Loop",
+      "active_field": "sections"
+    },
+    {
+      "command": "swept",
+      "field": "guides",
+      "rule": "Single",
+      "active_field": "guides"
+    },
+    {
+      "command": "swept",
+      "field": "guides",
+      "rule": "Feature",
+      "active_field": "guides"
+    },
+    {
+      "command": "swept",
+      "field": "guides",
+      "rule": "Connected",
+      "active_field": "guides"
+    },
+    {
+      "command": "swept",
+      "field": "guides",
+      "rule": "Tangent",
+      "active_field": "guides"
+    },
+    {
+      "command": "swept",
+      "field": "guides",
+      "rule": "Chain",
+      "active_field": "guides"
+    },
+    {
+      "command": "swept",
+      "field": "guides",
+      "rule": "Loop",
+      "active_field": "guides"
+    },
+    {
+      "command": "through_curves",
+      "field": "sections",
+      "rule": "Single",
+      "active_field": "sections"
+    },
+    {
+      "command": "through_curves",
+      "field": "sections",
+      "rule": "Feature",
+      "active_field": "sections"
+    },
+    {
+      "command": "through_curves",
+      "field": "sections",
+      "rule": "Connected",
+      "active_field": "sections"
+    },
+    {
+      "command": "through_curves",
+      "field": "sections",
+      "rule": "Tangent",
+      "active_field": "sections"
+    },
+    {
+      "command": "through_curves",
+      "field": "sections",
+      "rule": "Chain",
+      "active_field": "sections"
+    },
+    {
+      "command": "through_curves",
+      "field": "sections",
+      "rule": "Loop",
+      "active_field": "sections"
+    },
+    {
+      "command": "curve_mesh",
+      "field": "sections",
+      "rule": "Single",
+      "active_field": "sections"
+    },
+    {
+      "command": "curve_mesh",
+      "field": "sections",
+      "rule": "Feature",
+      "active_field": "sections"
+    },
+    {
+      "command": "curve_mesh",
+      "field": "sections",
+      "rule": "Connected",
+      "active_field": "sections"
+    },
+    {
+      "command": "curve_mesh",
+      "field": "sections",
+      "rule": "Tangent",
+      "active_field": "sections"
+    },
+    {
+      "command": "curve_mesh",
+      "field": "sections",
+      "rule": "Chain",
+      "active_field": "sections"
+    },
+    {
+      "command": "curve_mesh",
+      "field": "sections",
+      "rule": "Loop",
+      "active_field": "sections"
+    },
+    {
+      "command": "curve_mesh",
+      "field": "guides",
+      "rule": "Single",
+      "active_field": "guides"
+    },
+    {
+      "command": "curve_mesh",
+      "field": "guides",
+      "rule": "Feature",
+      "active_field": "guides"
+    },
+    {
+      "command": "curve_mesh",
+      "field": "guides",
+      "rule": "Connected",
+      "active_field": "guides"
+    },
+    {
+      "command": "curve_mesh",
+      "field": "guides",
+      "rule": "Tangent",
+      "active_field": "guides"
+    },
+    {
+      "command": "curve_mesh",
+      "field": "guides",
+      "rule": "Chain",
+      "active_field": "guides"
+    },
+    {
+      "command": "curve_mesh",
+      "field": "guides",
+      "rule": "Loop",
+      "active_field": "guides"
+    },
+    {
+      "command": "thicken",
+      "field": "wall",
+      "rule": "Faces",
+      "active_field": "wall"
+    },
+    {
+      "command": "thicken",
+      "field": "wall",
+      "rule": "Adjacent faces",
+      "active_field": "wall"
+    },
+    {
+      "command": "thicken",
+      "field": "wall",
+      "rule": "Tangent faces",
+      "active_field": "wall"
+    },
+    {
+      "command": "thicken",
+      "field": "wall",
+      "rule": "Connected faces",
+      "active_field": "wall"
+    },
+    {
+      "command": "law_extension",
+      "field": "target",
+      "rule": "Single",
+      "active_field": "target"
+    },
+    {
+      "command": "law_extension",
+      "field": "target",
+      "rule": "Connected",
+      "active_field": "target"
+    },
+    {
+      "command": "law_extension",
+      "field": "target",
+      "rule": "Tangent",
+      "active_field": "target"
+    },
+    {
+      "command": "law_extension",
+      "field": "target",
+      "rule": "Chain",
+      "active_field": "target"
+    },
+    {
+      "command": "law_extension",
+      "field": "target",
+      "rule": "Loop",
+      "active_field": "target"
+    },
+    {
+      "command": "law_extension",
+      "field": "target",
+      "rule": "Perimeter",
+      "active_field": "target"
+    },
+    {
+      "command": "law_extension",
+      "field": "target",
+      "rule": "Feature",
+      "active_field": "target"
+    },
+    {
+      "command": "sheet_faces",
+      "field": "face",
+      "rule": "Faces",
+      "active_field": "face"
+    },
+    {
+      "command": "sheet_faces",
+      "field": "face",
+      "rule": "Tangent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "sheet_faces",
+      "field": "face",
+      "rule": "Connected faces",
+      "active_field": "face"
+    },
+    {
+      "command": "sheet_faces",
+      "field": "face",
+      "rule": "Adjacent only",
+      "active_field": "face"
+    },
+    {
+      "command": "sheet_faces",
+      "field": "face",
+      "rule": "Adjacent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "sheet_faces",
+      "field": "face",
+      "rule": "Coaxial faces",
+      "active_field": "face"
+    },
+    {
+      "command": "sheet_faces",
+      "field": "face",
+      "rule": "Coplanar faces",
+      "active_field": "face"
+    },
+    {
+      "command": "sheet_faces",
+      "field": "face",
+      "rule": "Parallel faces",
+      "active_field": "face"
+    },
+    {
+      "command": "sheet_faces",
+      "field": "face",
+      "rule": "Equal radius",
+      "active_field": "face"
+    },
+    {
+      "command": "sheet_faces",
+      "field": "face",
+      "rule": "Same surface type",
+      "active_field": "face"
+    },
+    {
+      "command": "extend_sheet",
+      "field": "edges",
+      "rule": "Single",
+      "active_field": "edges"
+    },
+    {
+      "command": "extend_sheet",
+      "field": "edges",
+      "rule": "Connected",
+      "active_field": "edges"
+    },
+    {
+      "command": "extend_sheet",
+      "field": "edges",
+      "rule": "Tangent",
+      "active_field": "edges"
+    },
+    {
+      "command": "extend_sheet",
+      "field": "edges",
+      "rule": "Chain",
+      "active_field": "edges"
+    },
+    {
+      "command": "extend_sheet",
+      "field": "edges",
+      "rule": "Loop",
+      "active_field": "edges"
+    },
+    {
+      "command": "extend_sheet",
+      "field": "edges",
+      "rule": "Face edges",
+      "active_field": "edges"
+    },
+    {
+      "command": "extend_sheet",
+      "field": "edges",
+      "rule": "Perimeter",
+      "active_field": "edges"
+    },
+    {
+      "command": "extend_sheet",
+      "field": "edges",
+      "rule": "Outer edges of faces",
+      "active_field": "edges"
+    },
+    {
+      "command": "extend_sheet",
+      "field": "edges",
+      "rule": "Body edges",
+      "active_field": "edges"
+    },
+    {
+      "command": "extend_sheet",
+      "field": "edges",
+      "rule": "Feature",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "Faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "Tangent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "Connected faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "Region",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "Adjacent only",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "Adjacent faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "Face chain",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "All faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "Coaxial faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "Coplanar faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "Parallel faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "Equal radius",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "Same surface type",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "face",
+      "rule": "Region boundary faces",
+      "active_field": "face"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "edges",
+      "rule": "Single",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "edges",
+      "rule": "Connected",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "edges",
+      "rule": "Tangent",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "edges",
+      "rule": "Chain",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "edges",
+      "rule": "Loop",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "edges",
+      "rule": "Face edges",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "edges",
+      "rule": "Perimeter",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "edges",
+      "rule": "Outer edges of faces",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "edges",
+      "rule": "Body edges",
+      "active_field": "edges"
+    },
+    {
+      "command": "extract_geometry",
+      "field": "edges",
+      "rule": "Feature",
+      "active_field": "edges"
+    },
+    {
+      "command": "thicken",
+      "field": "chain",
+      "rule": "edge",
+      "active_field": "chain"
+    },
+    {
+      "command": "thicken",
+      "field": "chain",
+      "rule": "Loop",
+      "active_field": "chain"
+    },
+    {
+      "command": "thicken",
+      "field": "chain",
+      "rule": "curve",
+      "active_field": "chain"
+    },
+    {
+      "command": "thicken",
+      "field": "chain",
+      "rule": "Outer edges of faces",
+      "active_field": "chain"
+    },
+    {
+      "command": "thicken",
+      "field": "chain",
+      "rule": "Face edges",
+      "active_field": "chain"
+    }
+  ],
+  "summary": {
+    "accepted_and_reopened": 300,
+    "retargeted": 32,
+    "commands": 25
+  },
+  "scope": "Choose each listed rule via the input ellipsis. Reopen the active Selection Options from the viewport bar, cancel and check filters, history and document. The enclosing feature is never committed. This trial does not validate each geometric result."
+}

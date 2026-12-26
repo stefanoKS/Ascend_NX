@@ -2,9 +2,9 @@
 
 **[Get Install.bat](https://github.com/stefanoKS/Ascend_NX/blob/main/bat/Install.bat)** · [First steps](GettingStarted.html) · [Runtime versions and notices](../runtime/README.md)
 
-## U16 build
+## U20 build
 
-The 26 December bootstrap uses application commit `4f7d6ff8c1c645c513a637808239b434bd0ef279`. A copy of Install.bat downloaded earlier remains pinned to its earlier application. Download the current file for an update. A full checkout uses the adjacent source files. The installed application includes **First steps**. The [handover](../HANDOVER.md), [current review](../docs/usability/index.html) and [installation evidence](../docs/usability/evidence/U16-install.json) travel with the source and private offline package.
+The 26 December bootstrap uses application commit `0ace87790f5cb7889d650325a13493a07edc3e7d`. A copy of Install.bat downloaded earlier remains pinned to its earlier application. Download the current file for an update. A full checkout uses the adjacent source files. The installed application includes **First steps**. The [handover](../HANDOVER.md), [current review](../docs/usability/index.html) and [installation evidence](../docs/usability/evidence/U20-install.json) travel with the source and private offline package. Installation staged 632 matching files, including 624 application modules. The source commit and subsequent bootstrap version appear together in the receipt.
 
 Installation tests used separate folders on the development PC. An independent clean Windows test remains open. Keep any original FCStd models and their backups outside the installation directory.
 

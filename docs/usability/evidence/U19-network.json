@@ -1,0 +1,283 @@
+{
+  "python": "3.13.18",
+  "qt": "6.11.3",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "inputs": {
+    "src/ui/commands/surfaces/through_tasks.py": "04268364a70eda2f16e9eaa33d26ff1441db7fa7d66e9b72e0ff69c620693839",
+    "src/ui/commands/surfaces/swept_rows.py": "aea0d43e63a97988715cecfca699ca535e83cd522d6ded08436159537346b018",
+    "tests/sweep_options/test_mesh_origin_picks.py": "acc67c08ba8958a19672c082110d284ff9d35d215df7cbb622052deb7c06d5ae",
+    "tests/sweep_options/test_swept_seam_picks.py": "914ec83dc608f3cbb144cbd1848e59500d7419a57278fa0db0e09cab15d37337"
+  },
+  "checks": [
+    {
+      "name": "mesh-01-default",
+      "active": "guides",
+      "feedback": "2 × 4 crossings · 6283.185 mm³",
+      "prompt": "Pick one seed per station. Chain options apply to the next pick. Use Chain Between to join free curves.",
+      "result_visible": false,
+      "valid": true,
+      "volume_mm3": 6283.185307121143,
+      "expected_volume_mm3": 6283.185307179586,
+      "first_patch_center_mm": [
+        -6.366197722701747,
+        -6.366197722701747,
+        10.0
+      ],
+      "seams": null,
+      "wrap_origin": null,
+      "guide_reverse_rows": [
+        4
+      ],
+      "depth": 6,
+      "window": "U19-mesh-01-default-window.png",
+      "dialog": "U19-mesh-01-default-dialog.png"
+    },
+    {
+      "name": "mesh-02-north",
+      "active": "wrap_origin",
+      "feedback": "2 × 4 crossings · 6283.185 mm³",
+      "prompt": "2 × 4 crossings · 6283.185 mm³",
+      "result_visible": true,
+      "valid": true,
+      "volume_mm3": 6283.185307121143,
+      "expected_volume_mm3": 6283.185307179586,
+      "first_patch_center_mm": [
+        -6.366197722701747,
+        6.366197722701748,
+        10.0
+      ],
+      "seams": null,
+      "wrap_origin": "F4bb17f55ecc3469398053a85f3cda9e7:section-path/1:{\"angle_deg\":0.5,\"row\":{\"owners\":[0],\"rule\":\"Connected\",\"seed\":\"{\\\"single\\\":true}\",\"within_feature\":true}}",
+      "guide_reverse_rows": [
+        4
+      ],
+      "depth": 6,
+      "hit_mm": [
+        0,
+        10,
+        15
+      ],
+      "window": "U19-mesh-02-north-window.png",
+      "dialog": "U19-mesh-02-north-dialog.png"
+    },
+    {
+      "name": "mesh-03-reopened-input",
+      "active": "wrap_origin",
+      "feedback": "2 × 4 crossings · 6283.185 mm³",
+      "prompt": "Pick an open crossing rail already in this network",
+      "result_visible": false,
+      "valid": true,
+      "volume_mm3": 6283.185307121143,
+      "expected_volume_mm3": 6283.185307179586,
+      "first_patch_center_mm": [
+        -6.366197722701747,
+        6.366197722701748,
+        10.0
+      ],
+      "seams": null,
+      "wrap_origin": "F4bb17f55ecc3469398053a85f3cda9e7:section-path/1:{\"angle_deg\":0.5,\"row\":{\"owners\":[0],\"rule\":\"Connected\",\"seed\":\"{\\\"single\\\":true}\",\"within_feature\":true}}",
+      "guide_reverse_rows": [
+        4
+      ],
+      "depth": 0,
+      "consumed_rail_visible": true,
+      "result_topology_absent": true,
+      "window": "U19-mesh-03-reopened-input-window.png",
+      "dialog": "U19-mesh-03-reopened-input-dialog.png"
+    },
+    {
+      "name": "mesh-04-east",
+      "active": "wrap_origin",
+      "feedback": "2 × 4 crossings · 6283.185 mm³",
+      "prompt": "2 × 4 crossings · 6283.185 mm³",
+      "result_visible": true,
+      "valid": true,
+      "volume_mm3": 6283.185307121143,
+      "expected_volume_mm3": 6283.185307179586,
+      "first_patch_center_mm": [
+        6.366197722701747,
+        6.366197722701747,
+        10.0
+      ],
+      "seams": null,
+      "wrap_origin": "F7e157fba3cbe4c038369e3e8650ef645",
+      "guide_reverse_rows": [
+        4
+      ],
+      "depth": 0,
+      "hit_mm": [
+        10,
+        0,
+        6
+      ],
+      "window": "U19-mesh-04-east-window.png",
+      "dialog": "U19-mesh-04-east-dialog.png"
+    },
+    {
+      "name": "swept-01-cylinder",
+      "active": "sections",
+      "feedback": "2 sections · 1 guides · 6283.185 mm³",
+      "prompt": "Add New Section",
+      "result_visible": true,
+      "valid": true,
+      "volume_mm3": 6283.185307121143,
+      "expected_volume_mm3": 6283.185307179586,
+      "first_patch_center_mm": [
+        6.3661977227017,
+        6.366197722701747,
+        9.999999999999998
+      ],
+      "seams": null,
+      "wrap_origin": null,
+      "guide_reverse_rows": null,
+      "depth": 3,
+      "window": "U19-swept-01-cylinder-window.png",
+      "dialog": "U19-swept-01-cylinder-dialog.png"
+    },
+    {
+      "name": "swept-02-quarter",
+      "active": "sections",
+      "feedback": "2 sections · 1 guides · 4188.79 mm³",
+      "prompt": "Add New Section",
+      "result_visible": true,
+      "valid": true,
+      "volume_mm3": 4188.790204747428,
+      "expected_volume_mm3": 4188.790204786391,
+      "first_patch_center_mm": [
+        -4.68622891637557e-14,
+        6.366197722701748,
+        9.999999999999998
+      ],
+      "seams": {
+        "@section2": "25"
+      },
+      "wrap_origin": null,
+      "guide_reverse_rows": null,
+      "depth": 3,
+      "window": "U19-swept-02-quarter-window.png",
+      "dialog": "U19-swept-02-quarter-dialog.png"
+    },
+    {
+      "name": "swept-03-reopen-move",
+      "active": "sections",
+      "feedback": "2 sections · 1 guides · 4188.79 mm³",
+      "prompt": "Select a reference",
+      "result_visible": true,
+      "valid": true,
+      "volume_mm3": 4188.790204747429,
+      "expected_volume_mm3": 4188.790204786391,
+      "first_patch_center_mm": [
+        -4.696757584730038e-14,
+        6.366197722701748,
+        9.999999999999998
+      ],
+      "seams": {
+        "@section1": "25"
+      },
+      "wrap_origin": null,
+      "guide_reverse_rows": null,
+      "depth": 0,
+      "window": "U19-swept-03-reopen-move-window.png",
+      "dialog": "U19-swept-03-reopen-move-dialog.png"
+    }
+  ],
+  "source_sha256": "a3ec0e67a38586dfef958601562e7a731cdb3e59359731ef5d44f819de6ae7da",
+  "scope": "Exact solids from two equal rings. The first patch center identifies which quadrant starts the wrap. The swept seam stays with its section.",
+  "measurements": [
+    {
+      "name": "mesh-01-default",
+      "volume_mm3": 6283.18531,
+      "first_patch_center_mm": [
+        -6.3662,
+        -6.3662,
+        10.0
+      ],
+      "seams": null,
+      "reversed_rows": [
+        4
+      ]
+    },
+    {
+      "name": "mesh-02-north",
+      "volume_mm3": 6283.18531,
+      "first_patch_center_mm": [
+        -6.3662,
+        6.3662,
+        10.0
+      ],
+      "seams": null,
+      "reversed_rows": [
+        4
+      ]
+    },
+    {
+      "name": "mesh-03-reopened-input",
+      "volume_mm3": 6283.18531,
+      "first_patch_center_mm": [
+        -6.3662,
+        6.3662,
+        10.0
+      ],
+      "seams": null,
+      "reversed_rows": [
+        4
+      ]
+    },
+    {
+      "name": "mesh-04-east",
+      "volume_mm3": 6283.18531,
+      "first_patch_center_mm": [
+        6.3662,
+        6.3662,
+        10.0
+      ],
+      "seams": null,
+      "reversed_rows": [
+        4
+      ]
+    },
+    {
+      "name": "swept-01-cylinder",
+      "volume_mm3": 6283.18531,
+      "first_patch_center_mm": [
+        6.3662,
+        6.3662,
+        10.0
+      ],
+      "seams": null,
+      "reversed_rows": null
+    },
+    {
+      "name": "swept-02-quarter",
+      "volume_mm3": 4188.7902,
+      "first_patch_center_mm": [
+        -0.0,
+        6.3662,
+        10.0
+      ],
+      "seams": {
+        "@section2": "25"
+      },
+      "reversed_rows": null
+    },
+    {
+      "name": "swept-03-reopen-move",
+      "volume_mm3": 4188.7902,
+      "first_patch_center_mm": [
+        -0.0,
+        6.3662,
+        10.0
+      ],
+      "seams": {
+        "@section1": "25"
+      },
+      "reversed_rows": null
+    }
+  ]
+}

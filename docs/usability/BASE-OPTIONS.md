@@ -1,6 +1,6 @@
 # Part commands and option checks
 
-**Current behavior.** The [U16 part trials](evidence/U16-base.json) cover 190 opened panels, 82 immediate creations with undo, 189 saved edit checks and one independent copy. Thicken now waits for an explicit choice when the mixed part is ambiguous. The B0 figures below describe the earlier build.
+**Current behavior.** The [U20 part trials](evidence/U20-base.json) cover 190 opened panels, 82 immediate creations with undo, 189 saved edit checks and one independent copy. Thicken now waits for an explicit choice when the mixed part is ambiguous. The B0 figures below describe the earlier build.
 
 [Design review](B0.html) · [Search all commands](BASE-COMMANDS.html) · [Five requested surface tools](BASE-COMMANDS.html#five) · [Search tests](CHECKS.html) · [Native trials](evidence/B0.json) · [NX 2406 return](evidence/B0-nx.json)
 

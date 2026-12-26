@@ -1,11 +1,13 @@
 # File and exchange contract
 
-**26 December 2026 · U17 verification.** The current [assembly report](usability/evidence/U17-exchange.json) and [five-feature report](usability/evidence/U17-surfaces.json) use source `a642007c9c03`. Earlier exchange records below remain specific to their own revisions.
+**26 December 2026 · U17 verification.** The U17 [assembly report](usability/evidence/U17-exchange.json) and [five-feature report](usability/evidence/U17-surfaces.json) use source `a642007c9c03`. Earlier exchange records below remain specific to their own revisions.
+
+U20 repeated the [mirrored native example](usability/evidence/U20-pins.json), [Guide workflow](usability/evidence/U20-walkthrough.json) and [private UR10e check](usability/evidence/U20-robot.json) on source `a3ec0e67a385`. The independent Siemens read and return evidence remains tied to U17. The local round trip cannot extend it to this revision or to untested customer parts.
 
 - Exported six synthetic Guides. Independent NX 2406.1700 imports covered AP203, AP214 and AP242 in millimeters and inches. Each fully loaded assembly returned as AP214 in the corresponding units. The importer recovered six definitions and six occurrences, including two nested occurrences and a shared definition used twice. Each return had five solid placements. Across all 30 placements the largest center error was below 1.4 × 10⁻¹¹ mm. The measured symmetric volume difference was zero.
 - Sent a separate AP242 millimeter fixture with Swept, Through Curves, Through Curve Mesh, Law Extension and Thicken. After the AP214 return, the largest absolute differences were below 1.1 × 10⁻⁷ mm² for area, 2.8 × 10⁻⁷ mm³ for solid volume and 1.3 × 10⁻⁹ mm for centroid.
 - A missing occurrence name was synthesized. Some colors can be defaults and overrides can be lost. This run covers these fixtures and settings only. It does not qualify semantic PMI, all STEP entity classes, external files, appearance fidelity or arbitrary part tolerances.
-- In the [native mirror example](usability/evidence/U17-pins.json) the program preserved both uses, the four mates and the new placements. The separate [UR10e solver test](usability/evidence/U17-robot.json) used the original private model locally. Only synthetic fixtures went through NX for this cycle.
+- In U17 the [native mirror example](usability/evidence/U17-pins.json) preserved both uses, the four mates and the new placements. The separate [UR10e solver test](usability/evidence/U17-robot.json) used the original private model locally. Only synthetic fixtures went through NX during U17.
 
 Keep an [FCStd master](guides/INTEGRATED.md) for editing and a separate STEP copy for exchange. The [historical trials](VALIDATION.md#independent-step-checks) include 37 returns across eight families and nine separate NX-authored inputs. The [original AP214 trial](evidence/nx2406-roundtrip.json) provides earlier context. The [UR10e check](#separate-ur10e-transfer) is a separate secondary benchmark. Each result applies to the recorded files, translator versions and settings.
 

@@ -1,0 +1,23 @@
+{
+  "source_sha256": "a3ec0e67a38586dfef958601562e7a731cdb3e59359731ef5d44f819de6ae7da",
+  "checks": {
+    "volume_mm3": {
+      "4": 8491.06199,
+      "2": 9000.0,
+      "3": 8745.530995
+    },
+    "saved_position": 3,
+    "sidebar_grew_px": 80,
+    "ctrl_names_multi_select": true,
+    "restored_by_extrude": true,
+    "undo_redo": true,
+    "sketch_visible_after_reopen": true,
+    "show_cell_toggled_twice": true,
+    "curve_pick": true,
+    "double_click_sketch": true,
+    "cancel_unchanged": true
+  },
+  "platform": "offscreen",
+  "scenario": "40 × 25 × 9 mm plate and two 6 mm through bores.",
+  "method": "Ctrl-click the timeline, Now and Time Stamp. Reopen partway, then restore the sketch and reopen again. Select the real sketch edge in the graphics view and double-click it. Cancel without committing."
+}

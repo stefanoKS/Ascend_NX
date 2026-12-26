@@ -50,6 +50,9 @@ The [usability reviews](usability/GATES.md) use their own numbering. For example
 | [U15 · Face and edge intent](usability/U15.html) | U13, U14 | Pick faces or sheets explicitly when ambiguous. Preserve appropriate growth rules on rims, tangent sets and individual members through edit and reopen. |
 | [U16 · Integrated UI](usability/U16.html) | U13–U15 | Compare controls in both languages and themes, preserve keyboard traversal and keep preview overlays clear of pending input. Recheck the timeline and consumed sketches. |
 | [U17 · Product and exchange](usability/U17.html) | U16 part trials | Verify mapped mates, repeated definitions, Work Part and reversible edits. Run the robot second. Measure STEP structure and geometry in an independent system. |
+| [U18 · Curve members](usability/U18.html) | U13, U14 | Keep the intended member, order and source references when editing a collection. Expose overlapping candidates with local type filters and icons. |
+| [U19 · Surface references](usability/U19.html) | U14, U18 | Use the selected original crossing rail. Preserve section seam identity on edit, reorder, cancellation and native reopen. |
+| [U20 · Control access](usability/U20.html) | U15, U16 | Make the active row, rule and next valid hit accessible while editing a sheet. Retain language, geometry identity and manually placed dimensions. |
 
 The [sketch](usability/SKETCH-INTERACTION.md) and [curve](usability/CURVE-INTERACTION.md) notes document method limits. An exercised example covers its stated inputs. Matching the operator's NX role, monitor layout, interaction cost and full option set still needs direct comparison.
 

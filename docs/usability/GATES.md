@@ -1,6 +1,6 @@
 # Usability review gates
 
-## U13–U17 · Input behavior and measured results
+## U13–U20 · Input behavior and measured results
 
 26 December 2026 UTC. [Current review](index.html) · [Selection guide](SELECTION-GUIDE.md) · [307 tools and methods](SELECTION-REVIEW.html) · [Proof and limits](../VALIDATION.md) · [Next comparisons](PARITY-PLAN.md)
 
@@ -11,10 +11,13 @@
 | [U15 · Faces and edges](U15.html) | Inspect tangent patches, inner and outer rims, mixed edge intent, sheet boundaries and extraction. | Record which neighbor should be included, excluded or regenerated. |
 | [U16 · Tools and feedback](U16.html) | Exercise input dialogs, command art, high-DPI hover, timeline jumps, consumed sketch editing and the installed program. | Compare icons and input placement in the actual role and on physical displays. |
 | [U17 · Assembly and STEP](U17.html) | Move, seat and mirror a pin. Check all four mates and three displayed occurrences. Compare fresh NX returns. Repeat the UR10e benchmark after the part checks. | Identify a critical mate or exchanged property to qualify on production data. |
+| [U18 · Edit a curve](U18.html) | Choose one of three overlapping candidates. Change its rule. Remove a segment. Reopen the two retained edges in a new process. | Compare a trimmed spline at a split imported seam. Try delayed Shift and immediate Shift separately. |
+| [U19 · Mesh and sweep](U19.html) | Pick the original crossing rail. Reopen and change it. Preserve the seam when a section moves. | Inspect periodic profiles, split guides and the visibility of the chosen start. |
+| [U20 · Selection and layout](U20.html) | Test QuickPick filters, floating controls, the Distance editor and rim picks. Repeat the installation and robot benchmark. | Try a physical two-monitor setup and an imported part. Check the first visual or input difference. |
 
-Each page contains implementation, next step, questions, original captures and evidence. The form saves a local response. A ready page does not imply user acceptance. Source `a642007c9c03` identifies the corrected build. The earlier `0decd9c5e578` candidate failed the high-DPI hover case.
+Each page includes current behavior, next steps, an optional feedback form and recorded evidence. The response is saved locally. A review is separate from operator acceptance. The current measured source is `a3ec0e67a385`. See [U16](U16.html) for the earlier hover correction.
 
-To [repeat the six comparisons](SELECTION-GUIDE.md#repeat-the-examples), use `python -IB -X utf8 docs/usability/replay_selection.py --display` from a prepared Windows checkout. The new measurements stay in an isolated folder. The separate U17 STEP return and private robot checks are outside that replay.
+To [repeat the nine comparisons](SELECTION-GUIDE.md#repeat-the-examples), use `python -IB -X utf8 docs/usability/replay_selection.py --display` from a prepared Windows checkout. The new measurements stay in an isolated folder. The separate U17 STEP return and private robot checks are outside that replay.
 
 ## U9–U12 · Selection and feedback
 
@@ -108,19 +111,19 @@ The installed NX 2406.1700 public API descriptions for BlockDialog, FaceCollecto
 
 ## Review package
 
-Start with [U16](U16.html) and follow [U13](U13.html), [U14](U14.html), [U15](U15.html) and [U17](U17.html). Earlier comparisons remain accessible through [U12](U12.html). The live input browser and icon trial follow the current revision. Use an earlier checkout to reproduce older pages exactly.
+Start with [U20](U20.html) and follow the [curve](U18.html) and [surface](U19.html) changes. For history, start with [U16](U16.html) and follow [U13](U13.html), [U14](U14.html), [U15](U15.html) and [U17](U17.html). Earlier comparisons remain accessible through [U12](U12.html). The live input browser and icon trial follow the current revision. Use an earlier checkout to reproduce older pages exactly.
 
-The comparison uses ten option files under `evidence`. They contain 650 rows across 639 distinct IDs. Eleven shared IDs have two observations each. The [topic map](evidence/U8-links.json), [interaction check](evidence/U16-actions.json) and [base trial](evidence/U16-base.json) cover the same set of command IDs where applicable. The topic map and historical option notes come from U8. [Current checks](U16-CHECKS.html) use the [U16 case record](evidence/U16-tests.json). The comparison lists the tested Finder query for all 476 catalog commands and 97 datum and WCS choices. It keeps the ribbon title separate when the actual query differs. The 20 relation and three Boolean choices were opened from menus. Historical pages retain their original scope.
+The comparison uses ten option files under `evidence`. They contain 650 rows across 639 distinct IDs. Eleven shared IDs have two observations each. The [topic map](evidence/U8-links.json), [interaction check](evidence/U20-actions.json) and [base trial](evidence/U20-base.json) cover the same set of command IDs where applicable. The topic map and historical option notes come from U8. [Current checks](U20-CHECKS.html) use the [U20 case record](evidence/U20-tests.json). The comparison lists the tested Finder query for all 476 catalog commands and 97 datum and WCS choices. It keeps the ribbon title separate when the actual query differs. The 20 relation and three Boolean choices were opened from menus. Historical pages retain their original scope. The [14 worked examples](SELECTION-GUIDE.md) pair the selected tool, field and rule with measured results or overlapping-object counts. The [nine reports](replay_selection.py) test broader workflows. These counts measure different things.
 
 Use [U0](U0.html) for the original baseline, [U1](U1.html) for windows, [U2](U2.html) for selection, [U3](U3.html) for icons and [U4](U4.html) for the integrated run. Start functional review with [B0](B0.html), then [B1](B1.html). The deliberate **Partial** label identifies open settings and geometry cases. **Review ready** means that operator input is still welcome.
 
-The current build links [input details](SELECTION-REVIEW.html), the [command index](U16-COMMANDS.html), [test browser](U16-CHECKS.html) and [handover](HANDOVER.html). First reproduce the [probe sequence](../../verification/README.md). In the pinned interpreter and a disposable Qt profile run `docs/usability/build_selection_review.py --art --u16` and then `docs/usability/build_gallery.py --u16`. These use the English and Japanese control observations, active rules and catalog. The [gallery](evidence/U16-gallery.json) and [U11 comparison](evidence/U11-gallery.json) retain separate source identifiers. With all U16 captures present the following commands use Python 3.10 or newer. Regenerate in a disposable copy first.
+The current build links [input details](SELECTION-REVIEW.html), the [command index](U20-COMMANDS.html), [test browser](U20-CHECKS.html) and [handover](HANDOVER.html). First reproduce the [probe sequence](../../verification/README.md). In the pinned interpreter and a disposable Qt profile run `docs/usability/build_selection_review.py --art --u20` and then `docs/usability/build_gallery.py --u20`. These use the English and Japanese control observations, active rules and catalog. The [gallery](evidence/U20-gallery.json) and [U11 comparison](evidence/U11-gallery.json) retain separate source identifiers. With all U20 captures present the following commands use Python 3.10 or newer. Regenerate in a disposable copy first.
 
 ```powershell
-python -IB docs/usability/build_command_review.py --u16
-python -IB docs/usability/build_selection_review.py --u16
-python -IB docs/usability/build_icon_review.py --u16
-python -IB docs/usability/build_checks.py --u16
+python -IB docs/usability/build_command_review.py --u20
+python -IB docs/usability/build_selection_review.py --u20
+python -IB docs/usability/build_icon_review.py --u20
+python -IB docs/usability/build_checks.py --u20
 python -IB docs/usability/publish.py
 ```
 
