@@ -3,7 +3,7 @@
 import Part
 
 from core.feature_inputs import section_source
-from core.geometry_datums import edge_by_token
+from modeling.curve.path_token import indices, station
 from modeling.curves import endpoint
 from modeling.extents.limits_profile import offset_wire
 from modeling.sections import Inputs, TOL
@@ -19,6 +19,39 @@ def chain_shape(shape, more, shapes, ref):
     if any(s.Faces or not s.Edges for s in items):
         raise ValueError("Add curves or single sketch strings to the chain")
     return Part.makeCompound(items)
+
+
+def _selected(shape, keys, role):
+    """Old edge picks and new ordered subpaths are both relative to one owner."""
+    if not keys:
+        return shape
+    if (not isinstance(keys, (list, tuple)) or not all(isinstance(k, str) and k for k in keys)
+            or len(keys) != len(set(keys))):
+        raise ValueError(f"Choose distinct {role} edges")
+    if len(keys) == 1:
+        return station(shape, keys[0])
+    used = set()
+    for token in keys:
+        edges = indices(shape, token)
+        if used.intersection(edges):
+            raise ValueError(f"Two {role} paths share an edge")
+        used.update(edges)
+    return Part.makeCompound([station(shape, token) for token in keys])
+
+
+def guide_path(raw, shapes, gap, distance):
+    """The callouts and sweep use the same primary guide and whole-curve continuations."""
+    ref = raw.get("guide")
+    if not ref or ref not in shapes:
+        raise ValueError("Choose an existing guide")
+    if raw.get("guide_edges") or raw.get("guide_refs"):
+        raise ValueError("Use either the body edge picker or a guide chain")
+    guide = _selected(shapes[ref], raw.get("guide_keys"), "guide")
+    guide = chain_shape(guide, raw.get("guides"), shapes, ref)
+    paths = _chains(guide, gap, distance)
+    if len(paths) != 1:
+        raise ValueError("Use a single connected guide within chaining tolerance")
+    return paths[0]
 
 
 def _chains(shape, gap, distance):
@@ -92,24 +125,21 @@ def build(v, frames, shapes):
     if gap < 0:
         raise ValueError("Enter a nonnegative chaining tolerance")
     ref = raw["section"]
-    shape = section_source(ref, data)
-    if raw["section_keys"]:
-        keys = raw["section_keys"]
-        if not isinstance(keys, (list, tuple)) or len(keys) != len(set(keys)):
-            raise ValueError("Choose distinct section edges")
-        edges = [edge_by_token(shape, key) for key in keys]
-        shape = Part.makeCompound(edges)
-        ref = raw["section"] = "@sweep_outline"
+    shape = _selected(section_source(ref, data), raw["section_keys"], "section")
     shape = chain_shape(shape, raw.get("sections"), data, ref)
+    if raw["section_keys"]:
+        entries = raw.get("_entries", {})
+        if ref in entries:
+            raw["_entries"] = {**entries, "@sweep_outline": entries[ref]}
+        ref = raw["section"] = "@sweep_outline"
     wires = _nested(_chains(shape, gap, distance))
-    if raw.get("guides") and raw["guide_edges"]:
+    if (raw.get("guides") or raw.get("guide_keys")) and raw["guide_edges"]:
         raise ValueError("Use a guide edge chain or curve chain")
     if not raw["guide_edges"]:
-        guide = chain_shape(data[raw["guide"]], raw.get("guides"), data, raw["guide"])
-        paths = _chains(guide, gap, distance)
-        if len(paths) != 1:
-            raise ValueError("Use a single connected guide within chaining tolerance")
-        data[raw["guide"]] = paths[0]
+        path = guide_path(raw, data, gap, distance)
+        if raw.get("guide_keys"):
+            raw["guide"] = "@sweep_guide"
+        data[raw["guide"]] = path
     first, second = v.number("first_offset"), v.number("second_offset")
     offsets = bool(first or second)
     if offsets and (abs(first - second) <= TOL or len(wires) != 1 or v.number("thickness")

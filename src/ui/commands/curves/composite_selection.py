@@ -19,6 +19,10 @@ RULES = (
 class CompositeCollector(Collector):
     field = "sections"
 
+    @property
+    def pending_chain(self):
+        return bool(self.first)
+
     def __init__(self, panel):
         super().__init__(panel, "composite")
         self.rows[self.field] = panel.path_step
@@ -57,6 +61,23 @@ class CompositeCollector(Collector):
         self.reset_chain()
         self.activate()
 
+    @property
+    def bounded(self):
+        return self.rule == "Chain" or (self.rule in ("Tangent", "Connected")
+                                        and self.modifiers.get("chain_between", False))
+
+    def selection_options(self, rule=None):
+        fields = super().selection_options(rule)
+        if (rule or self.rule) in ("Tangent", "Connected"):
+            fields += (("chain_between", "Chain Between", self.modifiers.get("chain_between", False)),)
+        return fields
+
+    def set_selection_options(self, values):
+        super().set_selection_options(values)
+        if self.first and not self.bounded:
+            self.reset_chain()
+            self.update()
+
     def _group(self, uid):
         groups = self.w.view.feature_groups
         if uid in groups:
@@ -87,7 +108,7 @@ class CompositeCollector(Collector):
         ordered = ordered_picks(
             p.d.active.shapes, uid, self.rule, visible=visible, group=group,
             end=end, reverse=self.reversed,
-            **{key: value for key, _, value in self.selection_options()},
+            **{key: value for key, _, value in self.selection_options() if key != "chain_between"},
         )
         refs = []
         for item, reverse in ordered:
@@ -104,7 +125,7 @@ class CompositeCollector(Collector):
         p = self.panel
         refs = []
         for uid in ids:
-            if self.rule == "Chain":
+            if self.bounded:
                 if not self.first or len(ids) != 1:
                     raise ValueError("Choose a start curve and an end curve")
                 refs.extend(self._references(self.first, uid))
@@ -120,7 +141,7 @@ class CompositeCollector(Collector):
             self.fresh()
             if self.show_result:
                 raise ValueError("Choose Select Input before adding geometry")
-            if self.rule == "Chain" and not self.first:
+            if self.bounded and not self.first:
                 _pick_key(self.panel, uid)
                 self.first = uid
                 self.update()
@@ -212,9 +233,16 @@ class CompositeCollector(Collector):
 
     def _mark_rows(self, rows):
         marks = {}
+        self.member_ids = ()
+        picked = []
         for row in rows:
             owner, indices = self._edges(row)
             marks.setdefault(owner, []).extend(indices)
+            if owner == row and self.rule == "Feature":
+                picked.append(owner)
+            else:
+                picked.extend(f"{owner}:Edge{i}" for i in indices)
+        self.member_ids = tuple(dict.fromkeys(picked))
         result = [(uid, "seed", (), tuple(indices)) for uid, indices in marks.items()]
         if self.first:
             body, _, sub = self.first.partition(":")
@@ -240,7 +268,7 @@ class CompositeCollector(Collector):
             hint = "Pick a curve or edge. Shift-click removes a selected segment."
             if self.rule in ("Face edges", "Perimeter"):
                 hint = "Pick the supporting face in the graphics window."
-            elif self.rule == "Chain":
+            elif self.bounded:
                 hint = ("Pick the end curve. Reverse changes the direction." if self.first
                         else "Pick the start curve or edge.")
             elif self.rule == "Group":

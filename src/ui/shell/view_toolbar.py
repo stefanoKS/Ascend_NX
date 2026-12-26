@@ -3,7 +3,7 @@ from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QFrame, QMenu, QSizePolicy, QToolButton, QWidget
 
-from ui.style import _render_icon
+from ui.style import _render_icon, icon
 from ui.tool_icons import svg_for
 
 
@@ -121,16 +121,19 @@ class ViewToolbar(QWidget):
             menu.aboutToShow.connect(lambda: window.view_menu(menu, "standard"))
         self.fit_menu = self._split("fit")
         self.fit_menu.setTitle("Fit")
-        self.fit_menu.addAction(_icon("fit"),"Fit All Views",lambda:self._dispatch("fit"))
+        self.fit_menu.setIcon(_icon("fit"))
+        self.fit_all = self.fit_menu.addAction(_icon("fit"),"Fit All Views",lambda:self._dispatch("fit"))
         self.fit_selected = self.fit_menu.addAction(
-            _icon("fit"),"Fit View to Selection",lambda:self._dispatch("fit_selection"))
+            _icon("fit_selection"),"Fit View to Selection",lambda:self._dispatch("fit_selection"))
         self.fit_menu.aboutToShow.connect(self.selection_options)
         if hasattr(window,"navigation"):
             self.rotate_menu = self._split("rotate_view")
             self.rotate_menu.setTitle("Rotation Reference")
+            self.rotate_menu.setIcon(_icon("rotate_view"))
             self.rotate_menu.aboutToShow.connect(self.rotation_options)
         self.style_menu = self._split("visibility")
         self.style_menu.setTitle("Display Styles")
+        self.style_menu.setIcon(_icon("visibility"))
         self.style_actions = {k: self._action(self.style_menu, k) for k in _STYLES}
         if isinstance(getattr(window,"view",None), QWidget):
             from ui.viewport.see_thru import add_menu
@@ -145,7 +148,7 @@ class ViewToolbar(QWidget):
                           ("hide_selected","Hide Selected"), ("show_selected","Show Selected"),
                           ("show_all","Show All")):
             self.visibility_actions[key] = self.show_hide.addAction(
-                title,lambda checked=False,key=key:self._dispatch(key))
+                _icon(key),title,lambda checked=False,key=key:self._dispatch(key))
         self.show_hide.aboutToShow.connect(self.selection_options)
         self.style_menu.aboutToShow.connect(self.sync)
 
@@ -164,6 +167,15 @@ class ViewToolbar(QWidget):
         self._night = dark
         for k,button in (*self.buttons.items(),("view_more",self.more)):
             button.setIcon(QIcon(_render_icon(k,dark)))
+        for key, item in (*self.visibility_actions.items(), ("fit", self.fit_all),
+                          ("fit", self.fit_menu), ("fit_selection", self.fit_selected),
+                          ("show_hide", self.show_hide), ("visibility", self.style_menu)):
+            item.setIcon(icon(key, dark))
+        if hasattr(self, "rotate_menu"):
+            self.rotate_menu.setIcon(icon("rotate_view", dark))
+        if hasattr(self, "see_thru"):
+            from ui.viewport.see_thru import menu_theme
+            menu_theme(self.owner, self.see_thru, dark)
         for menu in (self.style_menu,self.overflow_menu):
             for item in menu.actions():
                 k=item.data()
@@ -173,7 +185,8 @@ class ViewToolbar(QWidget):
     def rotation_options(self):
         self.rotate_menu.clear()
         self.owner.navigation.rotation.menu(self.rotate_menu)
-        locked=self.rotate_menu.addAction("Lock Rotations",self.owner.navigation.toggle_rotation_lock)
+        locked=self.rotate_menu.addAction(icon("lock_rotations",self._night),"Lock Rotations",
+                                          self.owner.navigation.toggle_rotation_lock)
         locked.setCheckable(True)
         locked.setChecked(self.owner.navigation.lock_rotations)
 

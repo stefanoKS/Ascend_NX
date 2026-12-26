@@ -10,6 +10,15 @@ from .favorites import profile_path
 
 
 NAVIGATOR_JA = {
+    "Ctrl+click a time stamp to make that feature current":"タイムスタンプを Ctrl+クリックして現在のフィーチャに設定",
+    "Ctrl+click to make this feature current":"Ctrl+クリックして現在のフィーチャに設定",
+    "Show Sketch":"スケッチを表示", "Show Sketches":"親スケッチを表示",
+    "Show the containing feature group first":"先に親のフィーチャグループを表示してください",
+    "End isolation before showing this sketch":"このスケッチを表示する前に分離表示を終了してください",
+    "Show the sketch layer first":"先にスケッチのレイヤを表示してください",
+    "Show the parent component and its layer first":"先に親コンポーネントとそのレイヤを表示してください",
+    "Finish the current command before changing sketch visibility":"スケッチの表示を切り替える前に現在のコマンドを終了してください",
+    "Finish the current command before changing model history":"履歴を変更する前に現在のコマンドを終了してください",
     "Group by Constraints":"拘束別にグループ化",
     "Group by Constraint Status":"拘束ステータス別にグループ化",
     "Group by Inherited":"継承の有無でグループ化",

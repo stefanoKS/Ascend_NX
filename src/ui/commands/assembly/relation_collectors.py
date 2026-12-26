@@ -27,8 +27,6 @@ class RelationCollectors:
         panel.window_key = "constraint/" + route
         panel.heading.setText(route)
         panel.allow_quick_delay = True
-        panel.graphics_candidates = self.graphics_candidates
-        panel.selection_types = self.selection_types
         panel.target.setVisible(len(panel.d.model.uses(panel.d.target)) > 1)
         panel.layout_main.setContentsMargins(6, 3, 6, 6)
         panel.layout_main.setSpacing(3)
@@ -134,7 +132,11 @@ class RelationCollectors:
             reference, remote, dest_family = self.drag_target(target)
             if not moving or moving == reference:
                 raise ValueError("Drag from a moving component to a different component or the Work Part")
-            if family != dest_family or family not in ("plane","axis","point","csys"):
+            from .assembly_tasks import anchor_filter
+            required = anchor_filter(self.route)
+            if required and (family!=required or dest_family!=required):
+                raise ValueError("Select two compatible "+required+" references")
+            if self.route=="Auto Align" and (family != dest_family or family not in ("plane","axis","point","csys")):
                 raise ValueError("Select two compatible planes, axes, points or coordinate systems")
             for cid,key in ((moving,local),(reference,remote)):
                 if edge_kind(key):
@@ -179,18 +181,3 @@ class RelationCollectors:
         if self.route in ("Coaxial", "Concentric") or key == "about":
             return ("face", "edge", "axis", "component")
         return ("face", "edge", "plane", "point", "axis", "component")
-
-    def graphics_candidates(self, candidates, pos):
-        view = self.panel.window.view
-        if view.pick_filter not in ("all", "face", "edge"):
-            return candidates
-        if view.pick_filter != "all":
-            return view.scene.hits(view, pos, view.pick_filter, front_only=True)
-        faces = view.scene.hits(view, pos, "face", front_only=True)
-        edges = (view.scene.hits(view, pos, "edge", front_only=True)
-                 if "edge" in self.selection_types(self.panel.active) else [])
-        datums = [uid for uid in candidates if uid in view.result.frames]
-        # A concentric constraint uses the rim center. Keep the edge ahead
-        # of its adjacent end face when the operator is on the rim.
-        hits = edges + faces if self.route in ("Coaxial", "Concentric") else faces + edges
-        return list(dict.fromkeys(hits + datums)) or candidates

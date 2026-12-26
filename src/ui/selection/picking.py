@@ -3,8 +3,10 @@ from PySide6.QtCore import QPoint, Qt
 from PySide6.QtWidgets import (
     QComboBox, QCompleter, QFrame, QHBoxLayout, QLabel, QLineEdit, QMenu, QToolButton,
 )
+from core.features import reference_type
 from ui.editor import combo
 from ui.style import icon
+from .selection_art import decorate_filters, filter_icon
 from .quick_gestures import DelayedPick, title_bar
 from .quick_preferences import DELAYS, QuickPickPreferences
 
@@ -38,6 +40,8 @@ class SelectionControls:
         self.priority.setFixedWidth(149)
         self.priority.setAccessibleName("Selection Priority")
         self.priority.setToolTip("Prefer a kind of object in preselection and QuickPick")
+        decorate_filters(self.scope,w.tabs.dark,scope=True)
+        decorate_filters(self.priority,w.tabs.dark)
         self.clear = QToolButton()
         self.clear.setText("×")
         self.clear.setAccessibleName("Deselect All")
@@ -86,10 +90,15 @@ class SelectionControls:
 
     def accepts(self, uid):
         w = self.window
+        fields = getattr(w.editor, "input_rows", None)
+        if fields and not fields.allows(uid):
+            return False
         eligible = getattr(w.editor, "accepts_pick", None)
         if eligible is not None and not eligible(uid):
             return False
-        if not w.filters.allows(uid):
+        from .curve_filters import curve_seed
+        specific = curve_seed(w, uid)
+        if not (w.filters.allows(uid) if specific is None else specific):
             return False
         scope = self.scope.currentData()
         if scope == "all":
@@ -124,11 +133,17 @@ class SelectionControls:
         ranked = getattr(w.editor,"graphics_candidates",None)
         if ranked is not None:
             candidates = ranked(candidates,pos)
+        elif w.editor is not None:
+            from .curve_filters import active_rule, candidates as curve_candidates
+            rule = active_rule(w)
+            if rule:
+                candidates = curve_candidates(w, candidates, pos, w.view.pick_filter, rule)
         preferred = self.priority.currentData()
         if preferred in ("edge", "face") and w.view.pick_filter == "all" and ranked is None:
             details = w.view.scene.hits(w.view, pos, preferred)
             candidates = list(dict.fromkeys(details + candidates))
         if (getattr(w.editor, "accepts_pick", None) is not None
+                or getattr(getattr(w.editor, "input_rows", None), "armed", "")
                 or self.scope.currentData() != "all" or w.filters.rules or w.filters.layers
                 or w.filters.colors or w.filters.opacity.currentData()):
             candidates = [uid for uid in candidates if self.accepts(uid)]
@@ -157,7 +172,13 @@ class SelectionControls:
             elif w.view.selected == uid:
                 w.select("")
             return
-        w.select(uid)
+        # A trimming rule may need the position on an exact edge, even when
+        # QuickPick resolved an overlap. Never reuse it for a navigator pick.
+        self.active_point = point
+        try:
+            w.select(uid)
+        finally:
+            self.active_point = None
         if uid and not remove and point is not None:
             w.active_selection.offer(uid,point)
 
@@ -184,7 +205,7 @@ class SelectionControls:
                 return
             self.cursor_point = point
             self.quick_pick(choices)
-        menu.addAction(icon("selection_sets"),"Select from List",choose)
+        menu.addAction(icon("selection_sets",w.tabs.dark),"Select from List",choose)
 
     def constrain_position(self, point, size):
         """A saved offset must remain reachable on a smaller viewport."""
@@ -249,11 +270,12 @@ class QuickPick(QMenu):
             category = controls.category(uid)
             key = uid.partition(":")[0].partition(".")[0]
             op = w.records.get(key, {}).get("op")
-            symbol = {
-                "component": "add_component", "face": "sheet_faces", "edge": "extract_edge",
-                "annotation": "annotation_dimension", "body": "block",
-            }.get(category, op or "csys")
-            action = self.addAction(icon(symbol), w.title_for(uid).replace("&", "&&"))
+            if category in ("construction","feature"):
+                datum = reference_type(w.view.nodes,uid)
+                picture = filter_icon(datum or "feature",w.tabs.dark,subtype=op)
+            else:
+                picture = filter_icon(category,w.tabs.dark)
+            action = self.addAction(picture, w.title_for(uid).replace("&", "&&"))
             action.setProperty("userLabel",True)
             action.setData(uid)
             action.setToolTip(uid)

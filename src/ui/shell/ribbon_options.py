@@ -133,7 +133,8 @@ class RibbonOptions:
                 bar.setCurrentIndex(next(i for i in range(bar.count()) if bar.isTabVisible(i)))
         self.button.setAccessibleName(self.current_tab() + " Ribbon Options")
         owner.ribbon.setVisible(not layout["minimized"])
-        owner.minimize_ribbon.setText("⌄" if layout["minimized"] else "⌃")
+        # The tab strip stays teal in both themes.
+        owner.minimize_ribbon.setIcon(icon("ribbon_expand" if layout["minimized"] else "ribbon_minimize", True))
         owner.minimize_ribbon.setToolTip(("Show" if layout["minimized"] else "Minimize") + " Ribbon (Ctrl+F1)")
         if render:
             owner.render_tab()

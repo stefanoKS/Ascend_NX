@@ -4,16 +4,11 @@ from PySide6.QtCore import QEvent,QPoint,QRect,QSize,Qt
 from PySide6.QtWidgets import QApplication,QFrame,QHBoxLayout,QLabel,QMenu,QToolButton
 from core.selection_rules import resolve
 from .collectors import PICK_ERRORS
-from ui.style import icon
+from .selection_art import rule_icon
 
 
-SIGNS = {
-    "Region":"offset_region","Tangent faces":"fillet","Connected faces":"group_faces",
-    "Coaxial faces":"geometry_axis","Parallel faces":"plane","Coplanar faces":"geometry_plane",
-    "Adjacent only":"copy_face","Adjacent faces":"sheet_faces","Equal radius":"resize_blend",
-    "All faces":"extract_geometry","Face chain":"tangent","Same surface type":"replace_face",
-    "Tangent":"blend_curve","Connected":"composite","Body edges":"extract_edge","Feature":"block",
-}
+FAVORITES = ("Region","Tangent faces","Connected faces","Coaxial faces",
+             "Parallel faces","Adjacent only","Tangent","Connected","Body edges","Feature")
 
 
 class ActiveSelection(QFrame):
@@ -37,11 +32,9 @@ class ActiveSelection(QFrame):
         self.seed = None
         self.choices = ()
         self.zone = QRect()
-        for key,symbol in SIGNS.items():
+        for key in FAVORITES:
             b = QToolButton()
-            b.setIcon(icon(symbol if symbol!="tangent" else "tangent_curve"))
-            if b.icon().isNull():
-                b.setIcon(icon("extract_geometry"))
+            b.setIcon(rule_icon(key,window.tabs.dark,family="edge"))
             b.setFixedSize(29,27)
             b.setIconSize(QSize(21,21))
             b.setFocusPolicy(Qt.NoFocus)
@@ -62,7 +55,15 @@ class ActiveSelection(QFrame):
         self.menu = QMenu(self.more)
         self.more.setMenu(self.menu)
         bar.addWidget(self.more)
+        self.setProperty("selectionArtwork","panel")
         self.hide()
+
+    def refresh_artwork(self,dark):
+        family = getattr(self.owner,"family","edge")
+        for key,button in self.buttons.items():
+            button.setIcon(rule_icon(key,dark,family=family))
+        for action in self.menu.actions():
+            action.setIcon(rule_icon(action.data(),dark,family=family))
 
     def dismiss(self):
         if self.owner is None:
@@ -130,10 +131,10 @@ class ActiveSelection(QFrame):
             button.setAccessibleName(self.choices.get(key,""))
         for key,title in self.choices.items():
             action = self.menu.addAction(title)
-            if key in self.buttons:
-                action.setIcon(self.buttons[key].icon())
+            action.setData(key)
             action.triggered.connect(lambda checked=False,k=key:self.apply(k))
             action.hovered.connect(lambda k=key:self.preview(k))
+        self.refresh_artwork(self.w.tabs.dark)
         self.show()
         self.adjustSize()
         view = self.w.view

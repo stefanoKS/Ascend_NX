@@ -33,16 +33,23 @@ CONTROLS = (
 
 def resolve_edges(raw, shapes):
     """Resolve each owner/witness pair in a private map without touching the bodies."""
-    from core.geometry_datums import edge_by_token
+    from modeling.curve.path_token import PREFIX, indices, station
 
     data = raw.copy()
     local = shapes.copy()
     seen = set()
+    chained = {owner for family in ("section", "guide")
+               if isinstance(raw[family + "_keys"], (list, tuple))
+               for owner, key in zip(raw[family + "s"], raw[family + "_keys"])
+               if isinstance(key, str) and key.startswith(PREFIX)}
+    consumed = {}
     for family in ("section", "guide"):
         ids = raw[family + "s"]
         keys = raw[family + "_keys"]
         reversed_rows = raw[family + "_reverse_rows"]
         if not keys and not reversed_rows:
+            if any(uid in chained for uid in ids):
+                raise ValueError("Choose distinct chain and whole-feature inputs")
             continue
         if (
             not isinstance(keys, (list, tuple))
@@ -62,10 +69,16 @@ def resolve_edges(raw, shapes):
             if (uid, key) in seen:
                 raise ValueError("Select each network curve or edge only once")
             seen.add((uid, key))
+            if uid in chained:
+                members = set(indices(shapes[uid], key))
+                selected = consumed.setdefault(uid, set())
+                if selected.intersection(members):
+                    raise ValueError("Two station rows share an edge. Choose distinct paths")
+                selected.update(members)
             if key:
                 name = f"@{family}{i}"
                 try:
-                    local[name] = edge_by_token(shapes[uid], key)
+                    local[name] = station(shapes[uid], key)
                 except (
                     KeyError,
                     ValueError,

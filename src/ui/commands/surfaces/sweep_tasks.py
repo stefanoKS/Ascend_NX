@@ -7,6 +7,7 @@ from modeling.sections import Inputs
 from modeling.sweep.sweep_options import ALIGNMENTS, EXTRAS, OPERATIONS as OPERATIONS, path_input, bind
 from modeling.sweep.sweep_profiles import _station
 from ui.editor import button, combo, row, label
+from ui.selection.selection_art import decorate_rule_button, decorate_rules
 from modeling.sweep.sweep_alignment import ANCHORS, MESH, PAIRING
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QCheckBox, QLineEdit, QLabel
@@ -75,6 +76,8 @@ def split(p):
 
 def _arm(p):
     p.active = "guide_edges"
+    if p.kind == "sweep" and getattr(p, "collector", None):
+        p.collector.update()
     p.window.set_filter("edge")
     p.window.display()
     p.window.prompt.setText("Pick an edge or tangent chain on one body")
@@ -95,7 +98,11 @@ def _network_key(p, family, uid, key):
     p.network_edges[token] = (uid, key)
     menu = p.fields[family + "s"]
     if token not in menu.options:
-        title = f"{p.entries[uid]['name']} · edge {token[4:]}"
+        from modeling.curve.path_token import read
+
+        info = read(key)
+        kind = info["row"]["rule"] if info else "edge"
+        title = f"{p.entries[uid]['name']} · {kind} {token[4:]}"
         menu.options[token] = title
         menu.menu.addItem(title, token)
     return token
@@ -109,6 +116,7 @@ def _network_mount(p):
         pick = button(
             "Pick " + caption.lower() + " edges", lambda family=family: _arm_network(p, family)
         )
+        decorate_rule_button(pick, "Single", p.window.tabs.dark)
         p.edge_collectors[family] = pick
         p.form.insertRow(p.form.getWidgetPosition(choices)[0] + 2, pick)
         if family in p.network_rows:
@@ -221,6 +229,8 @@ def mount(p):
         picks = [button("Pick guide", lambda: p.arm_list("guide"))]
         if "section" in p.fields:
             picks.insert(0, button("Pick section", lambda: p.arm_list("section")))
+        for pick in picks:
+            decorate_rule_button(pick, "Feature", p.window.tabs.dark)
         p.form.insertRow(p.form.getWidgetPosition(p.fields["guide"])[0] + 1, row(*picks))
         ids = [
             k for k in reversed(p.eligible) if k in p.d.active.shapes and p.d.active.shapes[k].Faces
@@ -231,7 +241,9 @@ def mount(p):
         if p.guide_owner in ids:
             p.set_value("guide", p.guide_owner)
         p.guide_rule = combo([(k, k) for k in ("Single", "Tangent")])
+        decorate_rules(p.guide_rule, p.window.tabs.dark, family="edge")
         p.pick_guide = button("Pick edge", lambda: _arm(p))
+        decorate_rule_button(p.pick_guide, "Single", p.window.tabs.dark)
         p.form.addRow(
             row(p.guide_rule, p.pick_guide, button("Clear", lambda: p.set_value("guide_edges", [])))
         )
@@ -367,6 +379,8 @@ def take(p, uid):
                 rows = rows + [row]
         was_building = p.building
         p.building = True
+        if p.kind == "sweep":
+            p.swept_guide_keys.clear()
         p.guide_owner = body
         p.set_value("guide", body)
         p.set_value("guide_edges", rows)
@@ -394,7 +408,8 @@ def arguments(p, args):
             p.set_value("guide_edges", [])
             p.fields["guide_edges"].blockSignals(False)
         shape = p.d.active.shapes.get(owner)
-        field("guide_edges", shape is not None and bool(shape.Faces))
+        keyed = (p.kind == "sweep" and owner == p.swept_guide_owner and p.swept_guide_keys)
+        field("guide_edges", not keyed and shape is not None and bool(shape.Faces))
         if args.get("guide_edges") and owner == p.original.get("args", {}).get("guide"):
             if p.sweep_opts.get("guide_refs"):
                 args["guide_refs"] = p.sweep_opts["guide_refs"]

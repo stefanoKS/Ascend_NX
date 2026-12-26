@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDoubleSpinBox, QFrame, QGr
 from core.selection_box import bounds, select_box
 from core.units import UNITS
 from .area_pick import targets
+from .selection_art import decorate_actions, decorate_button
 
 
 class BoxPicker(QWidget):
@@ -46,10 +47,12 @@ class BoxPicker(QWidget):
         self.title.installEventFilter(self)
         grid.addWidget(self.title,0,0,1,3)
         self.pick = QPushButton("Select Object")
+        decorate_button(self.pick, "select_pointer", w.tabs.dark)
         self.pick.setCheckable(True)
         self.pick.setToolTip("Pick an object in the view to set the box to its bounds")
         self.pick.toggled.connect(self.arming)
         fit = QPushButton("Fit All")
+        decorate_button(fit, "fit", w.tabs.dark)
         fit.clicked.connect(lambda: self.fit(self.ids()))
         grid.addWidget(self.pick,1,0,1,2)
         grid.addWidget(fit,1,2)
@@ -71,9 +74,11 @@ class BoxPicker(QWidget):
         self.rule = QComboBox()
         self.rule.setAccessibleName("Box-Select Rule")
         self.rule.addItems(("Inside/Crossing","Inside"))
+        decorate_actions(self.rule, ("select_crossing","select_inside"), w.tabs.dark)
         self.rule.currentIndexChanged.connect(self.refresh)
         grid.addWidget(self.rule,6,0,1,3)
         self.invert = QCheckBox("Invert Selection")
+        decorate_button(self.invert, "select_invert", w.tabs.dark)
         self.invert.toggled.connect(self.refresh)
         grid.addWidget(self.invert,7,0,1,3)
         self.note = QLabel()

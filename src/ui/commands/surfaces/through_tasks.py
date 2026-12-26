@@ -9,6 +9,7 @@ from modeling.loft.through_loft import FLOW, MATCH, PATCHES
 from modeling.loft.through_options import DEFAULT, CONSTRUCTION, CONTINUITY, references, rail_keys
 from modeling.loft.through_contact import MARK, reference
 from modeling.loft.through_rebuild import AXES, MODES
+from ui.selection.selection_art import decorate_rule_button
 
 
 def split(p):
@@ -56,6 +57,7 @@ def _loft_edges(p):
         p.window.prompt.setText("Pick individual section edges in loft order")
 
     p.pick_sections = button("Pick section edges", arm)
+    decorate_rule_button(p.pick_sections, "Single", p.window.tabs.dark)
     i = p.form.getWidgetPosition(p.fields["sections"])[0]
     p.form.insertRow(i+2, p.pick_sections)
     if p.loft_owners:
@@ -187,6 +189,7 @@ def _pick_label(p, key, title, callback):
     field = p.fields[key]
     index = p.form.getWidgetPosition(field)[0]
     existing = p.form.takeRow(field)
+    existing.labelItem.widget().hide()
     existing.labelItem.widget().deleteLater()
     pick = button(title, callback)
     p.form.insertRow(index, pick, field)

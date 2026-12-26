@@ -7,6 +7,7 @@ from modeling.surface.law_extension import OPTIONS
 from ui.editor import button
 from ui.selection.selections import ObjectList
 from .law_stations import Stations
+from .surface_picks import pick_row
 
 
 _LAWS = {"length":("distance","end_distance"),
@@ -26,6 +27,8 @@ def split(p):
 
 def _arms(p, key):
     p.active = key
+    if getattr(p,"collector",None):
+        p.collector.update()
     kind = {"supports":"face","target":"all"}.get(key,"curve")
     p.window.set_filter(kind)
     p.window.display()
@@ -89,6 +92,8 @@ def pick_station(p,prefix):
         p.refresh()
         return
     p.law_picking=prefix
+    if getattr(p,"collector",None):
+        p.collector.update()
     p.window.display()
     p.window.prompt.setText("Pick an interior point along the base string")
 
@@ -137,6 +142,8 @@ def place(p,pos):
         p.window.prompt.setText("Edit the new station value or drag its handle")
     except (KeyError,ValueError,RuntimeError,ArithmeticError,Part.OCCError) as exc:
         p.window.prompt.setText(str(exc))
+    if getattr(p,"collector",None):
+        p.collector.update()
     return True
 
 
@@ -156,7 +163,9 @@ def mount(p):
     p.fields["edges"].setPlaceholderText("Pick edges, or leave blank for a free curve")
     p.fields["edges"].setToolTip("Use a side name or an XYZ point on each selected edge")
     p.law_curve_button = button("Select Curve",lambda:_arms(p,"target"))
-    form.insertRow(form.getWidgetPosition(p.fields["edges"])[0],p.law_curve_button)
+    p.law_curve_step = pick_row(p,"target","Select Curve",p.law_curve_button,
+                                lambda:_arms(p,"target"),values=p.fields["target"])
+    form.insertRow(form.getWidgetPosition(p.fields["edges"])[0],p.law_curve_step)
     keys = v["support_keys"] or [""]*len(v["tools"])
     selected = [uid+"|"+k for uid,k in zip(v["tools"],keys)]
     items = _support_items(p)
@@ -169,7 +178,9 @@ def mount(p):
     supports.menu.setToolTip("If empty, use the adjacent face of the base sheet")
     p.field("supports",selected,text="Reference",widget=supports)
     p.law_face_button = button("Select Face",lambda:_arms(p,"supports"))
-    form.addRow(p.law_face_button)
+    p.law_face_step = pick_row(p,"supports","Select Face",p.law_face_button,
+                               lambda:_arms(p,"supports"),values=supports)
+    form.addRow(p.law_face_step)
     axes = p.window.frame_options("axis",p.uid)
     field("direction","Vector",axes)
     field("reverse","Reverse Direction")
@@ -278,7 +289,7 @@ def arguments(p,args):
         if on and not legacy:
             args[k] = p.value(k)
     p.show_field("supports",faces and not legacy)
-    p.form.setRowVisible(p.law_face_button,faces and not legacy)
+    p.form.setRowVisible(p.law_face_step,faces and not legacy)
     if faces and not legacy:
         pairs = [s.split("|",1) for s in p.value("supports")]
         args.update(tools=[s[0] for s in pairs],support_keys=[s[1] for s in pairs])

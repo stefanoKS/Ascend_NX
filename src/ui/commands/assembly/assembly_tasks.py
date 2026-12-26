@@ -308,6 +308,10 @@ class AssemblyTask(AssemblyReferences, Task):
             from .relation_collectors import PAIRED, RelationCollectors
             if route in PAIRED:
                 self.pair_controls = RelationCollectors(self, route)
+        self.assembly_selection = None
+        if kind in ("constraint","move_component"):
+            from .assembly_picks import AssemblySelection
+            self.assembly_selection = AssemblySelection(self)
         if kind == "move_component":
             self.fields["motion"].currentIndexChanged.connect(lambda: self.arm(self.first_pick()))
         elif kind == "mirror_component" and "several" in self.fields:
@@ -316,6 +320,19 @@ class AssemblyTask(AssemblyReferences, Task):
             )
 
     def start(self):
+        ordered = getattr(self,"starting_picks",())
+        if self.pair_controls and len(ordered)>1:
+            # Do not preview the primary item against a default Work Part
+            # reference when the operator supplied both sides explicitly.
+            self.set_value("moving","")
+            self.steps["reference"].empty_valid = False
+            super().start()
+            self.arm("moving")
+            if len(ordered)!=2:
+                self.invalid("Select one motion object and one stationary object")
+            else:
+                self.pair_controls.drag(ordered[:1],ordered[1:])
+            return
         super().start()
         if not self.steps:
             return
@@ -346,6 +363,11 @@ class AssemblyTask(AssemblyReferences, Task):
     def clear_pick(self, key):
         if self.pair_controls and key == "reference":
             return self.pair_controls.clear_reference()
+        if self.kind=="move_component" and key=="moving":
+            # Clearing the collection must not carry hidden members into a new move.
+            for control in (*self.members.values(), self.collect_components):
+                with QSignalBlocker(control):
+                    control.setChecked(False)
         box = self.fields[key]
         default = ""
         if key in ("local", "remote"):
@@ -401,6 +423,8 @@ class AssemblyTask(AssemblyReferences, Task):
     def refresh(self):
         super().refresh()
         if self.steps and not self.building:
+            if self.kind=="move_component":
+                self.assembly_selection.count()
             for step in self.steps.values():
                 step.sync()
             if self.pair_controls:
@@ -585,9 +609,15 @@ class AssemblyTask(AssemblyReferences, Task):
         if cid not in self.cs:
             raise ValueError("Select a component in the work part")
         if k == "move_component":
-            return self.checks.move(
+            change = self.checks.move(
                 cid, self.placement_frame(v, cid), duplicate=v["copy"], more=members
             )
+            if not v["copy"] and v["contact_rule"]=="Off":
+                for member in members:
+                    if member!=cid:
+                        path = "/".join(filter(None,(self.parent_path,member)))
+                        self.path_colors[path] = (.12,.72,.7)
+            return change
         if k == "constraint":
             if self.pair_controls and not (v["reference"] or self.steps["reference"].empty_valid):
                 raise ValueError("Select the stationary object")
@@ -688,6 +718,8 @@ class AssemblyTask(AssemblyReferences, Task):
 
     def arm(self, key):
         self.active = key
+        if self.assembly_selection:
+            self.assembly_selection.arm(key)
         if self.pair_controls:
             self.pair_controls.arm(key)
         if not self.steps:
@@ -730,7 +762,7 @@ class AssemblyTask(AssemblyReferences, Task):
             raise ValueError("Select the moving component in the Work Part")
         if not local and not self.value("moving"):
             raise ValueError("Select the moving component first")
-        if not local and cid == self.value("moving"):
+        if cid == self.value("reference" if local else "moving"):
             raise ValueError("Choose a different component or the Work Part for the reference")
         if active in ("local", "local2", "remote", "remote2", "about") and cid != self.value(member):
             raise ValueError("Choose geometry on the same side of the constraint")
@@ -754,25 +786,41 @@ class AssemblyTask(AssemblyReferences, Task):
     def _move_pick(self, cid, item, state):
         key = self.active
         if key == "pivot":
+            if ":" in item and not cid:
+                fid,_,sub = item.partition(":")
+                item = geometry_pick(state,fid,sub,"Coincident")
             if cid or not item or not self._select_value("pivot", item):
                 raise ValueError("Select a rotation point in the Work Part")
-        elif key in ("destination_part", "destination_ref", "origin_ref"):
+        elif key=="destination_part":
+            # This row identifies an occurrence only. Its body ID must not
+            # be substituted for a specific point, axis or coordinate system.
+            if cid==self.value("moving"):
+                raise ValueError("Choose a different destination")
+            self._select_value("destination_part",cid)
+            self._picked(key)
+        elif key in ("destination_ref", "origin_ref"):
             source = key == "origin_ref"
             if source and (not cid or cid != self.value("moving")):
                 raise ValueError("Select the origin on the moving component")
             motion = self.value("motion")
             ref = "origin_ref" if source else "destination_ref"
             picked = item
-            if item and ":" in item and motion == "Radial Distance" and not source:
+            if ":" in item and motion in ("Point to Point","Radial Distance"):
                 fid, _, sub = item.partition(":")
-                picked = geometry_pick(state, fid, sub, "Coaxial")
+                route = "Coaxial" if motion=="Radial Distance" and not source else "Coincident"
+                picked = geometry_pick(state, fid, sub, route)
             category = "point" if motion in ("Point to Point", "Radial Distance") else "csys"
             if motion == "Radial Distance" and not source:
                 category = "axis"
             self._pair("moving" if source else "destination_part", cid, ref, picked, category)
         elif cid:
+            if self.collect_components.isChecked() and self.value("moving"):
+                if cid!=self.value("moving"):
+                    self.members[cid].toggle()
+                return
             self._select_value("moving", cid)
-            self._picked("moving")
+            if not self.collect_components.isChecked():
+                self._picked("moving")
         else:
             raise ValueError("Select a component in the Work Part")
 

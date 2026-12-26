@@ -26,7 +26,8 @@ def order_box(name):
         f"{name} continuity. Pick a unique endpoint on an existing open curve, "
         "or choose Free to draw independently."
     )
-    box.addItem(name + " · Free", "")
+    box.setProperty("continuityChoice", True)
+    box.addItem(method_icon("free"), name + " · Free", "")
     for kind, label in ORDERS:
         box.addItem(method_icon(kind), f"{name} · {label}", kind)
     return box

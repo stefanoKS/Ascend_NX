@@ -7,6 +7,7 @@ from detailing.extraction import GROW, OPTIONS, SURFACES, TYPES, mode
 from ui.editor import button, combo, label, row
 from ui.selection.selections import ObjectList
 from ui.selection.intent_bar import SelectRow
+from ui.selection.selection_art import decorate_rules
 
 
 def defaults(p, preset):
@@ -79,6 +80,7 @@ def mount(p):
                     selector.setCurrentIndex(selector.findData(p.last_extract or data["extract"]))
                 QTimer.singleShot(0,p,lambda:_mirror(p))
         selector.currentIndexChanged.connect(choose)
+    decorate_rules(selector,p.window.tabs.dark,family="extract")
     p.field("extract",data["extract"],widget=selector,text="Type")
     p.extract_hint = label("")
     p.form.addRow(p.extract_hint)

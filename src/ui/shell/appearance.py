@@ -15,6 +15,7 @@ from .theme import palette, dark_style, sheet
 class WorkTabs(QTabBar):
     """Keep route ids independent of the visible language, including contextual Sketch."""
     language = "en"
+    dark = False
 
     def addTab(self, title):
         index = super().addTab(self.caption(title))
@@ -142,6 +143,9 @@ class Appearance(QObject):
     def update_control(self, obj):
         if obj is self.language_button or obj is self.theme_button:
             return
+        if obj.property("selectionArtwork"):
+            from ..selection.selection_art import refresh_artwork
+            refresh_artwork(obj,self.theme == "dark")
         style = obj.styleSheet()
         if style and not obj.property("keepContrast") and obj.objectName() not in ("commandTitle","selection_target","selection_options","selection_reverse"):
             original = getattr(obj,"_untinted",None)
@@ -180,6 +184,11 @@ class Appearance(QObject):
             self._caption(obj,"sourceHint",obj.placeholderText(),obj.setPlaceholderText)
         elif isinstance(obj,QMenu):
             for action in obj.actions():
+                if action.property("artKey"):
+                    from ui.style import icon
+                    plate = icon(action.property("artKey"), self.theme == "dark")
+                    if action.icon().cacheKey() != plate.cacheKey():
+                        action.setIcon(plate)
                 if not action.property("userLabel"):
                     self._caption(action,"sourceCaption",action.text(),action.setText)
         elif isinstance(obj,QComboBox) and not obj.isEditable():

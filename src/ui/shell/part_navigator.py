@@ -3,11 +3,90 @@
 from PySide6.QtCore import Qt,QSignalBlocker,QTimer,QEvent
 from PySide6.QtGui import QColor,QIcon,QBrush
 from PySide6.QtWidgets import (QAbstractItemView,QHeaderView,QTableWidget,QTableWidgetItem,QStyledItemDelegate,
-                               QToolButton,QWidget,QVBoxLayout,QHBoxLayout,QSlider,QLabel,QTreeWidgetItem)
+                               QToolButton,QWidget,QVBoxLayout,QHBoxLayout,QSlider,QLabel,QTreeWidgetItem,
+                               QStyle,QStyleOptionSlider)
 from core.part_details import dependencies,details,edit_detail,result_owners
 from ui.editor import label
 from ui.style import icon
+from ui.selection.selection_art import decorate_button
 from .navigator_options import NavigatorColumns, suppression_cell
+
+
+class HistorySlider(QSlider):
+    """Jump to the clicked time stamp instead of paging by ten positions."""
+    def __init__(self,timeline):
+        super().__init__(Qt.Horizontal)
+        self.timeline = timeline
+        self.setTracking(False)
+        self.offset = self.press_epoch = None
+
+    def event(self,event):
+        # Reserve Escape from the workspace's Cancel shortcut only while
+        # scrubbing. A blocked press must still let Escape close the editor.
+        if (event.type() in (QEvent.ShortcutOverride,QEvent.KeyPress)
+                and event.key()==Qt.Key_Escape and self.isSliderDown()):
+            if event.type()==QEvent.KeyPress:
+                self.cancel_drag()
+            event.accept()
+            return True
+        return super().event(event)
+
+    def cancel_drag(self):
+        if self.press_epoch is None:
+            return
+        self.press_epoch = self.offset = None
+        # With tracking off, releasing a displaced thumb commits its value.
+        self.setSliderPosition(self.value())
+        self.setSliderDown(False)
+
+    def focusOutEvent(self,event):
+        self.cancel_drag()
+        super().focusOutEvent(event)
+
+    def position_at(self,x):
+        option = QStyleOptionSlider()
+        self.initStyleOption(option)
+        style = self.style()
+        groove = style.subControlRect(QStyle.CC_Slider,option,QStyle.SC_SliderGroove,self)
+        thumb = style.subControlRect(QStyle.CC_Slider,option,QStyle.SC_SliderHandle,self)
+        if self.offset is None:
+            # Preserve the grip point on ordinary handle drags.
+            self.offset = (x-thumb.center().x() if thumb.left()<=x<=thumb.right() else 0)
+        pixel = x-self.offset-groove.left()-(thumb.width()-1)//2
+        span = max(1,groove.width()-thumb.width())
+        return QStyle.sliderValueFromPosition(
+            self.minimum(),self.maximum(),pixel,span,option.upsideDown)
+
+    def mousePressEvent(self,event):
+        if event.button()!=Qt.LeftButton:
+            return super().mousePressEvent(event)
+        event.accept()
+        self.press_epoch = self.timeline.press_context()
+        if self.press_epoch is None:
+            return
+        self.setFocus(Qt.MouseFocusReason)
+        self.offset = 0 if event.modifiers() & Qt.ControlModifier else None
+        self.setSliderDown(True)
+        self.setSliderPosition(self.position_at(event.position().toPoint().x()))
+
+    def mouseMoveEvent(self,event):
+        if self.offset is None:
+            return super().mouseMoveEvent(event)
+        self.setSliderPosition(self.position_at(event.position().toPoint().x()))
+        event.accept()
+
+    def mouseReleaseEvent(self,event):
+        if event.button()!=Qt.LeftButton:
+            return super().mouseReleaseEvent(event)
+        event.accept()
+        if self.press_epoch is None:
+            return
+        if self.press_epoch != self.timeline.press_context():
+            self.cancel_drag()
+            return
+        self.setSliderPosition(self.position_at(event.position().toPoint().x()))
+        self.offset = self.press_epoch = None
+        self.setSliderDown(False)
 
 
 class Timeline(QWidget):
@@ -20,36 +99,52 @@ class Timeline(QWidget):
         layout.setContentsMargins(0,0,0,0)
         layout.setSpacing(1)
 
-        def step(text, title, callback):
+        def step(key, title, callback):
             button = QToolButton()
-            button.setText(text)
+            decorate_button(button,key,nav.w.tabs.dark)
             button.setToolTip(title)
             button.setAccessibleName(title)
             button.setFixedSize(24,22)
-            button.clicked.connect(callback)
+            epoch = None
+            def remember_press():
+                nonlocal epoch
+                epoch = self.press_context()
+            button.pressed.connect(remember_press)
+            button.clicked.connect(lambda: self.on_release(epoch,callback))
             layout.addWidget(button)
             return button
 
-        self.first = step("⏮","First Feature",lambda: self.change(1))
-        self.previous = step("◀","Previous Feature",lambda: self.change(self.position-1))
-        self.slider = QSlider(Qt.Horizontal)
+        self.first = step("first_feature","First Feature",lambda: self.change(1))
+        self.previous = step("previous_feature","Previous Feature",lambda: self.change(self.position-1))
+        self.slider = HistorySlider(self)
         self.slider.setAccessibleName("Current Feature")
-        self.slider.setTracking(False)
         self.slider.sliderMoved.connect(self.preview)
         self.slider.valueChanged.connect(self.change)
         self.slider.setMinimumWidth(34)
         layout.addWidget(self.slider,1)
-        self.next = step("▶","Next Feature",lambda: self.change(self.position+1))
-        self.end = step("⏭","Roll Forward",lambda: self.change(len(nav.history)))
+        self.next = step("next_feature","Next Feature",lambda: self.change(self.position+1))
+        self.end = step("last_feature","Roll Forward",lambda: self.change(len(nav.history)))
         self.counter = QLabel()
         self.counter.setAlignment(Qt.AlignCenter)
         layout.addWidget(self.counter)
+
+    def press_context(self):
+        w = self.nav.w
+        if w.editor:
+            w.prompt.setText("Finish the current command before changing model history")
+            return None
+        return w.doc.owner,w.doc.revision,w.doc.work
+
+    def on_release(self,epoch,callback):
+        if epoch is not None and epoch==self.press_context():
+            callback()
 
     def reload(self):
         nav = self.nav
         count = len(nav.history)
         self.position = nav.history.index(nav.current)+1 if nav.current else 0
         with QSignalBlocker(self.slider):
+            self.slider.cancel_drag()
             self.slider.setRange(int(bool(count)),count)
             self.slider.setValue(self.position)
         self.first.setEnabled(self.position>1)
@@ -99,16 +194,18 @@ class PartNavigator(QWidget):
         self.ordered = w.nav_settings.get("time_stamp_order",True)
         self.columns = NavigatorColumns(w,tree,"part_columns",(
             ("Name",0,True), ("Show",45,True), ("Now",40,True), ("Suppress",64,True),
-            ("Time Stamp",74,False), ("Type",100,False), ("Status",112,False),
+            ("Time Stamp",98,False), ("Type",100,False), ("Status",112,False),
             ("Parents",110,False), ("Children",110,False),
         ),self.options)
         tree.headerItem().setToolTip(0,"Red indicates a parent and blue a child of the selected feature")
         tree.headerItem().setToolTip(1,"Show or hide the associated object")
         tree.headerItem().setToolTip(2,"Current Feature · click a row to move through history")
         tree.headerItem().setToolTip(3,"Suppress or resume a feature and review affected children")
-        tree.headerItem().setToolTip(4,"Position in the modeling history of the Work Part")
+        tree.headerItem().setToolTip(4,"Ctrl+click a time stamp to make that feature current")
         tree.itemClicked.connect(self.click)
         tree.itemDoubleClicked.connect(self.activate)
+        self._history_cell = None
+        tree.viewport().installEventFilter(self)
         self.timeline = Timeline(self)
         self.timeline.setVisible(w.nav_settings.get("timeline",True))
         self.open = QToolButton()
@@ -149,6 +246,27 @@ class PartNavigator(QWidget):
         outer.addWidget(self.open)
         outer.addWidget(self.area)
         self.toggle(False)
+
+    def eventFilter(self, obj, event):
+        # Handle history controls before extended selection changes the edit
+        # target. A Ctrl+click in the Name column still belongs to the tree.
+        if event.type() in (QEvent.MouseButtonPress,QEvent.MouseButtonRelease) and event.button()==Qt.LeftButton:
+            point = event.position().toPoint()
+            column = self.w.tree.columnAt(point.x())
+            item = self.w.tree.itemAt(point)
+            uid = item.data(0,Qt.UserRole) if item else None
+            if event.type()==QEvent.MouseButtonPress:
+                self._history_cell = None
+                if uid and (column==2 or column==4 and event.modifiers() & Qt.ControlModifier):
+                    self._history_cell = (uid,column),self.timeline.press_context()
+                    return True
+            elif self._history_cell:
+                pressed,epoch = self._history_cell
+                self._history_cell = None
+                if pressed==(uid,column):
+                    self.timeline.on_release(epoch,lambda: self.make_current(uid))
+                return True
+        return super().eventFilter(obj,event)
 
     def options(self, menu):
         for text,checked,callback in (
@@ -269,6 +387,7 @@ class PartNavigator(QWidget):
             item.setTextAlignment(2,Qt.AlignCenter)
             item.setToolTip(2,"Current Feature" if active else "Make Current Feature")
             item.setText(4,str(number))
+            item.setToolTip(4,"Ctrl+click to make this feature current")
             item.setTextAlignment(4,Qt.AlignCenter)
         for uid,item in self.w.items.items():
             rec = self.w.records.get(uid,{})
@@ -304,12 +423,15 @@ class PartNavigator(QWidget):
 
     def muted(self,uid,off):
         item = self.w.items[uid]
+        rec = self.w.records.get(uid,{})
+        if rec.get("op")=="sketch":
+            from ui.viewport.section_display import hidden
+            off = off or hidden(self.w,uid)
         if off:
             self._muted.add(uid)
         else:
             self._muted.discard(uid)
         self.color(uid)
-        rec = self.w.records.get(uid,{})
         available = not rec.get("suppressed") and "moving" not in rec
         if available and uid not in self.w.doc.model.annotations:
             item.setIcon(1,QIcon() if off else icon("visibility"))
@@ -423,7 +545,7 @@ class PartNavigator(QWidget):
             rec = w.records.get(uid,{})
             if not rec.get("suppressed") and "moving" not in rec:
                 w.view.selected = uid
-                w.visibility("toggle")
+                w.visibility("toggle",targets=(uid,) if rec.get("op")=="sketch" else None)
         elif column==2:
             self.make_current(uid)
         elif column==3 and uid in w.records:

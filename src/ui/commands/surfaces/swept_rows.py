@@ -23,6 +23,9 @@ def split(p):
             p.swept_lists[k] = p.args.pop(k, [])
     p.swept_outline = p.args.get("section")
     p.swept_keys = list(p.args.get("section_keys", []))
+    if p.kind == "sweep":
+        p.swept_guide_owner = p.args.get("guide")
+        p.swept_guide_keys = list(p.args.get("guide_keys", []))
 
 
 def _arm(p, key):
@@ -43,6 +46,7 @@ def _clear(p, key):
     if key == "section":
         p.swept_keys.clear()
     if key == "guide":
+        p.swept_guide_keys.clear()
         p.set_value("guide_edges", [])
     if key in p.swept_chains:
         p.set_value("chain_" + key, [])
@@ -87,6 +91,15 @@ class Origins:
         item = self.order.list.currentItem()
         self.ref = item.data(Qt.UserRole) if item else None
         shape = self.p.d.active.shapes.get(self.ref)
+        if self.ref in self.p.network_edges:
+            from modeling.curve.path_token import station
+
+            owner, key = self.p.network_edges[self.ref]
+            try:
+                shape = station(self.p.d.active.shapes[owner], key)
+            except (KeyError, ValueError, RuntimeError):
+                # The ordinary feature evaluation reports an invalid support.
+                shape = None
         enabled = False
         self.menu.clear()
         if shape and len(shape.Edges) > 1:
@@ -129,6 +142,12 @@ def mount(p):
                 tokens = [_network_key(p, family, uid, key) for uid, key in zip(ids, keys)]
                 order = getattr(p, family + "_order")
                 order.flips = {tokens[i-1] for i in p.sweep_opts.get(family + "_reverse_rows", [])}
+                origins = dict(p.swept_inputs[family + "_origins"])
+                for i, token in enumerate(tokens, 1):
+                    saved = f"@{family}{i}"
+                    if saved in origins:
+                        origins[token] = origins.pop(saved)
+                p.swept_inputs[family + "_origins"] = origins
                 p.set_value(family + "s", tokens)
     elif p.swept_keys:
         _outline_item(p, p.swept_outline)
@@ -261,7 +280,7 @@ def sync(p):
         if key == "section" and p.swept_keys:
             count = len(p.swept_keys)
         if key == "guide":
-            count = len(p.value("guide_edges")) or count
+            count = len(p.swept_guide_keys) or len(p.value("guide_edges")) or count
         if key in p.swept_chains and p.swept_chains[key].isChecked():
             count += len(p.value("chain_" + key))
         row.update_step(key == p.active, count)
@@ -336,12 +355,21 @@ def arguments(p, args):
                 args[key + "s"] = p.value("chain_" + key)
         if args["section"] == p.swept_outline and p.swept_keys:
             args.update(section_keys=p.swept_keys.copy(), keep_inputs=True)
+        elif args["section"] != p.swept_outline:
+            p.swept_keys.clear()
+        if args["guide"] == p.swept_guide_owner and p.swept_guide_keys:
+            if args.get("guide_edges"):
+                raise ValueError("Clear the body edge points or reselect the guide chain")
+            args.update(guide_keys=p.swept_guide_keys.copy(), keep_inputs=True)
+        elif args["guide"] != p.swept_guide_owner:
+            p.swept_guide_keys.clear()
         return
     for family in ("section", "guide"):
         key = family + "s"
         ids = args[key]
         values = p.swept_origins[family].selected
-        origins = {uid: values[uid] for uid in ids if values.get(uid)}
+        origins = {(f"@{family}{i}" if uid in p.network_edges else uid): values[uid]
+                   for i, uid in enumerate(ids, 1) if values.get(uid)}
         if origins:
             args[family + "_origins"] = origins
         pairs = [p.network_edges.get(uid, (uid, "")) for uid in ids]

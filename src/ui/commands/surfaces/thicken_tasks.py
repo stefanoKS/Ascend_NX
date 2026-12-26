@@ -9,6 +9,7 @@ from modeling.surface.thicken import sources
 from modeling.surface.thicken_selection import RULES, boundary_refs, expand, support, token_for
 from . import thicken_feedback
 from .thicken_chains import Chains
+from .surface_picks import pick_row
 from ui.editor import button, combo, label, row
 from ui.selection.selections import ObjectList
 
@@ -21,6 +22,8 @@ def split(p):
 def _arm(p, mode):
     thicken_feedback.reset_review(p)
     p.wall_pick = mode
+    if getattr(p, "collector", None):
+        p.collector.update()
     w = p.window
     w.set_filter({"source": "sheet", "receiver": "solid", "loop": "curve"}.get(mode, "face"))
     w.display()
@@ -100,6 +103,15 @@ def _change_rule(p):
         p.wall_sets.update()
 
 
+def tangent_angle(p):
+    """Read the form's actual angle, including a named expression, in radians."""
+    from core.dimension_inputs import declare
+
+    values = p.linked_values.parameters()
+    args, params, _ = declare(values, p.kind, {"angle": p.value("angle")})
+    return Quantities(p.d.units, params if params is not None else values).read(args["angle"], "angle")
+
+
 def _members(p, ref):
     uid, _, key = ref.partition(":")
     shape = p.wall_shapes[uid]
@@ -107,12 +119,7 @@ def _members(p, ref):
     angle = None
     if rule == "Tangent faces":
         try:
-            from core.dimension_inputs import declare
-
-            values = p.linked_values.parameters()
-            args, params, _ = declare(values, p.kind, {"angle": p.value("angle")})
-            angle = Quantities(p.d.units, params if params is not None else values).read(
-                args["angle"], "angle")
+            angle = tangent_angle(p)
         except ValueError:
             return []
     try:
@@ -361,7 +368,11 @@ def mount(p):
     p.field("angle", a.get("angle", "0.5 deg"), text="Tangent angle (°)")
     p.pick_sheet = button("Pick sheet", lambda: _arm(p, "source"))
     p.pick_face = button("Pick face", lambda: _arm(p, "face"))
-    p.form.addRow(row(p.pick_sheet, p.pick_face))
+    p.wall_step = pick_row(p, "wall", "Select Face or Sheet", p.pick_face,
+                           lambda: _arm(p,"source" if p.wall_pick == "source" else "face"),
+                           values=p.wall_sources)
+    p.wall_step.layout().insertWidget(2,p.pick_sheet)
+    p.form.addRow(p.wall_step)
     p.review_faces = button("Review faces", lambda: thicken_feedback.review_faces(p))
     p.review_faces.setCheckable(True)
     p.form.addRow(p.review_faces)
@@ -379,7 +390,9 @@ def mount(p):
     solids = [(k, p.entries[k]["name"]) for k, s in p.wall_shapes.items() if s.Solids]
     p.field("tool", a.get("tool", ""), [("", "Choose a solid"), *solids], text="Target")
     p.pick_receiver = button("Pick target solid", lambda: _arm(p, "receiver"))
-    p.form.addRow(p.pick_receiver)
+    p.receiver_step = pick_row(p,"tool","Pick target solid",p.pick_receiver,
+                               lambda: _arm(p,"receiver"), values=p.fields["tool"])
+    p.form.addRow(p.receiver_step)
     p.field("tolerance", a.get("tolerance", "0.000001 mm"), text="Tolerance")
     p.field("heal_gaps", a.get("heal_gaps", False), text="Heal gaps within tolerance")
     p.field("extend_repair", a.get("extend_repair", False), text="Allow up to 10 × tolerance")
@@ -423,7 +436,7 @@ def take(p, uid):
         if sub and not sub.startswith("Face"):
             raise ValueError("Pick a face or sheet")
         key = token_for(shape, sub) if sub else ""
-        if p.wall_pick in ("face", "region") and not key:
+        if (p.wall_pick == "region" or (p.wall_pick == "face" and p.window.filter.currentData() != "sheet")) and not key:
             raise ValueError("Pick a face in the view")
         ref = owner + ":" + key
         if p.wall_pick == "region":
@@ -473,7 +486,7 @@ def arguments(p, args):
     p.form.labelForField(p.fields["distance"]).setText("Thickness" if symmetric else "Offset 1")
     boolean = p.value("boolean")
     p.show_field("tool", boolean != "New")
-    p.form.setRowVisible(p.pick_receiver, boolean != "New")
+    p.form.setRowVisible(p.receiver_step, boolean != "New")
     if boolean == "New" and p.wall_pick == "receiver":
         p.wall_pick = "source"
     selected = p.wall_sources.value()

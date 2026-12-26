@@ -134,12 +134,15 @@ def bar(name, margins=(8, 4, 8, 4)):
     return w, layout
 
 
-def menu_item(menu, title, fn):
+def menu_item(menu, title, fn, *, art=None, dark=False):
     act = menu.addAction(title)
     if title in COMMAND_BY_TITLE:
         key = COMMAND_BY_TITLE[title]
-        act.setIcon(icon(key))
         act.setData(key)
+    glyph = art or COMMAND_BY_TITLE.get(title)
+    if glyph:
+        act.setIcon(icon(glyph, dark))
+        act.setProperty("artKey", glyph)
     act.triggered.connect(lambda: fn())
     return act
 
@@ -226,12 +229,13 @@ class Window(Workspace,QMainWindow):
             menu_item(menu, NAMES[key], lambda k=key: self.command(k))
         menu.addSeparator()
         for action,caption in (("import_","Import other formats"),("export_","Export other formats")):
-            sub=menu.addMenu(caption)
+            sub=menu.addMenu(icon(action+"step"), caption)
+            sub.menuAction().setProperty("artKey", action+"step")
             for key,title in catalog.NEUTRAL_COMMANDS.items():
                 if key.startswith(action):
                     menu_item(sub,title,lambda k=key:self.command(k))
         menu.addSeparator()
-        menu_item(menu, "Open recovery copy", self.recover)
+        menu_item(menu, "Open recovery copy", self.recover, art="recover_copy")
         dropdown(file_button, menu)
         self.quick = {}
         for k in ("new", "open", "save", "undo", "redo"):
@@ -314,7 +318,7 @@ class Window(Workspace,QMainWindow):
         self.full_button.setCheckable(True)
         self.full_button.clicked.connect(lambda: self.command("full_screen"))
         tabs.addWidget(self.full_button)
-        self.minimize_ribbon = tool("⌃")
+        self.minimize_ribbon = tool("")
         self.minimize_ribbon.setAccessibleName("Minimize or show ribbon")
         self.minimize_ribbon.clicked.connect(lambda: self.ribbon_options.toggle())
         tabs.addWidget(self.minimize_ribbon)
@@ -543,38 +547,41 @@ class Window(Workspace,QMainWindow):
         v = self.view
         if key == "standard":
             for name, frame in VIEWS.items():
-                menu_item(menu, name, lambda f=frame: self.navigation.orient(f))
+                menu_item(menu, name, lambda f=frame: self.navigation.orient(f),
+                          art="orient/"+name, dark=self.tabs.dark)
             return
         from core.display import STYLES
         for style in STYLES:
-            act=menu_item(menu,style,lambda s=style:self.set_style(s))
+            act=menu_item(menu,style,lambda s=style:self.set_style(s),
+                          art="studio" if style=="Studio" else style,dark=self.tabs.dark)
             act.setCheckable(True)
             act.setChecked(v.display_style==style)
         from .viewport.see_thru import add_menu
         add_menu(self, menu)
         menu.addSeparator()
         for name in ("perspective","orthographic","clip_section","clip_off"):
-            act=menu_item(menu,NAMES[name],lambda key=name:self.command(key))
+            act=menu_item(menu,NAMES[name],lambda key=name:self.command(key),dark=self.tabs.dark)
             if name in ("perspective","orthographic"):
                 act.setCheckable(True)
                 act.setChecked(v.perspective==(name=="perspective"))
         menu.addSeparator()
-        act=menu_item(menu,"Datums with bodies",self.toggle_supports)
+        act=menu_item(menu,"Datums with bodies",self.toggle_supports,art="display/supports",dark=self.tabs.dark)
         act.setCheckable(True)
         act.setChecked(v.show_supports)
         for key in v.flags:
             act = menu_item(
-                menu, "WCS" if key == "wcs" else key.capitalize(), lambda k=key: self.toggle(k)
+                menu, "WCS" if key == "wcs" else key.capitalize(), lambda k=key: self.toggle(k),
+                art="wcs" if key=="wcs" else "display/"+key, dark=self.tabs.dark
             )
             act.setCheckable(True)
             act.setChecked(v.flags[key])
         menu.addSeparator()
-        menu_item(menu,NAMES["show_hide"],lambda:self.command("show_hide"))
+        menu_item(menu,NAMES["show_hide"],lambda:self.command("show_hide"),dark=self.tabs.dark)
         from .viewport.visibility import selection
         current = selection(self)
         for title,key in (("Immediate Hide","one_pick_hide"),("Hide Selected","hide_selected"),
                           ("Show Selected","show_selected")):
-            action = menu_item(menu,title,lambda key=key:self.command(key))
+            action = menu_item(menu,title,lambda key=key:self.command(key),art=key,dark=self.tabs.dark)
             action.setEnabled(not self.editor and (key=="one_pick_hide" or bool(current)))
         for title, mode in [
             ("Show / hide", "toggle"),
@@ -582,7 +589,8 @@ class Window(Workspace,QMainWindow):
             ("End isolate", "restore"),
             ("Show all", "all"),
         ]:
-            menu_item(menu, title, lambda mode=mode: self.visibility(mode))
+            art = {"toggle":"visibility","isolate":"isolate","restore":"end_isolate","all":"show_all"}[mode]
+            menu_item(menu, title, lambda mode=mode: self.visibility(mode),art=art,dark=self.tabs.dark)
 
     def set_style(self,style):
         self.view.display_style=style
@@ -626,7 +634,7 @@ class Window(Workspace,QMainWindow):
             item=self.occ_items[path]
             available=path in self.doc.model.world and path not in self.doc.model.unloaded
             off=rec.get("hidden") or any(path==h or path.startswith(h+"/") for h in v.hidden)
-            item.setIcon(1,icon("visibility") if available and not off else QIcon())
+            item.setIcon(1,icon("visibility",self.tabs.dark) if available and not off else QIcon())
             item.setText(1,"–" if available and off else "")
             item.setTextAlignment(1,Qt.AlignCenter)
         self.refresh_scene(getattr(self.editor,"change",None) if self.editor and hasattr(getattr(self.editor,"change",None),"model") else None)
@@ -708,11 +716,11 @@ class Window(Workspace,QMainWindow):
             kind = "csys" if uid == "ABS" else nodes[uid]["kind"]
             item = QTreeWidgetItem(self.tree, [text])
             self.items[uid] = item
-            item.setIcon(0, icon(kind))
+            item.setIcon(0, icon(kind, self.tabs.dark))
             if kind == "csys":
                 for sub, subtype in SUBTYPES.items():
                     child = QTreeWidgetItem(item, [HUMAN[sub]])
-                    child.setIcon(0, icon(subtype))
+                    child.setIcon(0, icon(subtype, self.tabs.dark))
                     self.items[uid + "." + sub] = child
                 item.setExpanded(
                     uid in expanded or uid == v.selected or (not nodes and uid == "ABS" and not d.active.shapes and not d.model.occurrences)
@@ -804,9 +812,9 @@ class Window(Workspace,QMainWindow):
             entry=self.scene_ids[key]
             model=self.doc.model
             path=entry["path"]
-            state=model.at(path) if path in model.owners else None
-            rec=state.outputs.get(entry["feature"],{}) if state else {}
-            self.hint.setText("   /   ".join(t for t in (model.label(path) if path and state else "",rec.get("name","Preview"),sub) if t))
+            from .viewport.section_display import displayed_record
+            rec=displayed_record(model,path,entry["feature"])
+            self.hint.setText("   /   ".join(t for t in (model.label(path) if path and path in model.owners else "",rec.get("name","Preview"),sub) if t))
         else:
             self.inspect()
 
@@ -830,8 +838,8 @@ class Window(Workspace,QMainWindow):
         point = self.tree.viewport().mapToGlobal(pos)
         if item and item is self.constraint_folder:
             menu = self.popup = QMenu(self.tree)
-            menu.addAction(icon("constraint"),"Constraint Navigator",self.resources.constraints.show_all)
-            menu.addAction(icon("related_constraints"),"Related Constraints",lambda:self.command("related_constraints"))
+            menu.addAction(icon("navigator_constraints",self.tabs.dark),"Constraint Navigator",self.resources.constraints.show_all)
+            menu.addAction(icon("related_constraints",self.tabs.dark),"Related Constraints",lambda:self.command("related_constraints"))
             menu.popup(point)
             return
         if not item or not item.data(0,Qt.UserRole):

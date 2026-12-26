@@ -34,10 +34,11 @@ class RotationReference:
 
     def menu(self, menu):
         from ui.style import icon
-        menu.addAction(icon("rotate_view"),"Set Rotation Reference",lambda:self.start(False))
-        menu.addAction(icon("axis"),"Set Rotation Axis",lambda:self.start(True))
+        dark = getattr(getattr(self.w, "tabs", None), "dark", False)
+        menu.addAction(icon("set_rotation_reference", dark),"Set Rotation Reference",lambda:self.start(False))
+        menu.addAction(icon("set_rotation_axis", dark),"Set Rotation Axis",lambda:self.start(True))
         if self.current() is not None:
-            menu.addAction("Clear Rotation Reference",self.clear)
+            menu.addAction(icon("clear_rotation_reference", dark),"Clear Rotation Reference",self.clear)
 
     def point_at(self, pos):
         v = self.w.view

@@ -228,7 +228,13 @@ class PartTask(Task):
                 widget=ObjectList(opts,value)
                 box=self.field(key,value,widget=widget)
                 if key!="face" and kind!="composite":
-                    self.form.addRow(button("Pick "+caption(key).lower(),lambda key=key:self.arm_list(key)))
+                    pick = button("Pick "+caption(key).lower(),lambda key=key:self.arm_list(key))
+                    from .selection.selection_art import filter_icon, rule_icon
+                    if key in ("sections", "guides"):
+                        pick.setIcon(rule_icon("Feature", window.tabs.dark))
+                    else:
+                        pick.setIcon(filter_icon("body", window.tabs.dark))
+                    self.form.addRow(pick)
                 if not self.active:
                     self.active=key
             else:
@@ -245,8 +251,10 @@ class PartTask(Task):
                 self.form.addRow(row(button("Reverse",self.flip),button("Symmetric",self.symmetric)))
             if key=="edges":
                 self.edge_rule=combo([(k,k) for k in ("Single","Tangent","Connected","Feature")])
+                from .selection.selection_art import decorate_rules
+                decorate_rules(self.edge_rule, self.window.tabs.dark, family="edge")
                 self.form.addRow("Curve Rule",self.edge_rule)
-                if kind in ("fillet", "chamfer"):
+                if kind not in ("law_extension", "extract_geometry"):
                     from .selection.intent_bar import SelectRow
                     self.edge_step=SelectRow(self, key, "Pick edges", self.arm_edges)
                     self.form.insertRow(self.form.getWidgetPosition(box)[0],self.edge_step)
@@ -341,6 +349,21 @@ class PartTask(Task):
         dimension_inputs.setup(self)
         from .selection.collectors import mount
         self.collector = mount(self)
+        if "edges" in self.args and self.kind not in ("fillet","chamfer","law_extension","extract_geometry"):
+            from .selection.explicit_edges import ExplicitEdges
+            self.face_inputs = self.collector
+            self.explicit_edges = ExplicitEdges(self, self.kind in SUPPORT_PAIR)
+            self.collector = self.face_inputs or self.explicit_edges
+
+    def group_inputs(self):
+        super().group_inputs()
+        if not hasattr(self, "input_rows"):
+            from .selection.field_rows import FieldRows
+            self.input_rows = FieldRows(self)
+            # Leave room beside the two selection controls for icon-bearing
+            # choices such as Tangent Curves. The host remains resizable.
+            if self.input_rows.rows and self.minimumWidth() == 344:
+                self.setFixedWidth(376)
 
     def start(self):
         super().start()
@@ -472,6 +495,9 @@ class PartTask(Task):
         self.window.prompt.setText("Pick the hole center on a planar face")
 
     def arm_face(self):
+        if getattr(self, "face_inputs", None):
+            self.collector = self.face_inputs
+            self.edge_step.update_step(False, len(self.value("edges")), False)
         self.window.set_filter("face")
         self.window.display()
         self.window.prompt.setText("Pick a face on the original target")
@@ -576,6 +602,8 @@ class PartTask(Task):
         return True
 
     def arm_edges(self):
+        if hasattr(self, "explicit_edges"):
+            return self.explicit_edges.arm_edges()
         if getattr(self,"collector",None):
             return self.collector.arm_edges()
         self.window.set_filter("edge")
@@ -588,6 +616,8 @@ class PartTask(Task):
         self.applied=False
 
     def take(self,uid):
+        if getattr(self, "input_rows", None) and self.input_rows.take(uid):
+            return
         if getattr(self,"collector",None) and self.collector.take(uid):
             return
         if self.kind=="extract_geometry" and extract_tasks.take(self,uid):
@@ -861,6 +891,10 @@ class PartTask(Task):
             self.translation.bind()
 
     def prepare(self):
+        picks = getattr(self, "collector", None)
+        if (getattr(picks, "family", None) in ("explicit", "edge", "extract")
+                and picks.pending_chain):
+            raise ValueError("Complete or clear the pending edge selection")
         args=self.arguments()
         if self.kind=="isolate_geometry":
             self.proposed=args
@@ -888,6 +922,8 @@ class PartTask(Task):
         super().refresh()
         if getattr(self,"collector",None):
             self.collector.update()
+        if getattr(self, "input_rows", None):
+            self.input_rows.update()
 
     def advance_selection(self):
         if self.kind in ("sweep","swept"):

@@ -183,10 +183,13 @@ class Align(AssemblyReferences, Task):
         return list(dict.fromkeys(faces+edges+datum))
 
     def accepts_pick(self, uid):
-        key=uid,self.prefer.isChecked(),self.lock.isChecked()
+        if self.epoch != (self.d.owner,self.d.revision,self.d.work):
+            return False
+        # Cache the exact geometry, never the answer for a previous active row.
+        key=uid,self.prefer.isChecked()
         if key not in self.pick_eligibility:
             try:
-                _,item,state=self._resolve_pick(uid)
+                cid,item,state=self._resolve_pick(uid)
                 fid,sep,suffix=item.partition(":")
                 if sep:
                     ref=picked(state,fid,suffix,"Auto Align" if key[1] else "Align")
@@ -194,12 +197,19 @@ class Align(AssemblyReferences, Task):
                     ref=item
                 else:
                     return False
-                family=anchor_type(self.nodes,ref)
-                ok=family in ("axis","plane","point") and not (family=="point" and key[2])
+                self.pick_eligibility[key]=cid,anchor_type(self.nodes,ref)
             except (KeyError,ValueError,RuntimeError,ArithmeticError):
-                ok=False
-            self.pick_eligibility[key]=ok
-        return self.pick_eligibility[key]
+                self.pick_eligibility[key]=None
+        hit=self.pick_eligibility[key]
+        return bool(hit and self.compatible(self.active,*hit))
+
+    def compatible(self,key,cid,family):
+        if key=="moving" and not cid:
+            return False
+        if family not in ("plane","axis","point") or family=="point" and self.lock.isChecked():
+            return False
+        other=self.selected.get("reference" if key=="moving" else "moving")
+        return not other or (cid!=other[0] and family==anchor_type(self.nodes,other[1]))
 
     def load_references(self, key):
         box = self.fields[key]
@@ -213,7 +223,7 @@ class Align(AssemblyReferences, Task):
                 if key == "reference" and cid == self.selected.get("moving",(None,))[0]:
                     continue
                 for ref, name in self.anchors(cid):
-                    if anchor_type(self.nodes,ref) not in ("plane","axis","point"):
+                    if not self.compatible(key,cid,anchor_type(self.nodes,ref)):
                         continue
                     box.addItem(label + " · " + name, cid + "@" + ref)
             box.setCurrentIndex(box.findData("@".join(previous[:2])) if previous else 0)
@@ -230,6 +240,8 @@ class Align(AssemblyReferences, Task):
         self.selected.pop(key,None)
         self.fields[key].setCurrentIndex(0 if self.fields[key].itemData(0)=="" else -1)
         self.steps[key].sync()
+        if self.advanced.isVisible():
+            self.load_references("reference" if key=="moving" else "moving")
         self.arm(key)
         self.input_changed()
 
@@ -282,7 +294,7 @@ class Align(AssemblyReferences, Task):
         box.setCurrentIndex(box.findData(tag))
         self.steps[key].sync()
         if self.advanced.isVisible():
-            self.load_references("reference")
+            self.load_references("reference" if key=="moving" else "moving")
         self.arm("reference" if key=="moving" or "moving" in self.selected else "moving")
         self.input_changed()
 

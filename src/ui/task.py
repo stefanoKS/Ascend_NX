@@ -327,11 +327,16 @@ class Task(QFrame):
             self.ok.setEnabled(True)
         except (ValueError,RuntimeError,ArithmeticError) as exc:
             self.invalid(exc)
+        if hasattr(self, "input_rows"):
+            self.input_rows.update()
 
     def apply_now(self,close=False):
         if self.applied:
             if close:
                 self.window.cancel()
+            return
+        if getattr(getattr(self, "collector", None), "pending_chain", False):
+            self.window.prompt.setText("Complete or clear the pending selection")
             return
         if not self.change:
             return

@@ -5,8 +5,10 @@ from .captions_ja import COMMANDS
 from .dialogs_ja import DIALOGS
 from .navigator_options import NAVIGATOR_JA
 from .sketch_ja import SKETCH, sketch_phrase
+from ..commands.assembly.assembly_ja import ASSEMBLY_JA
 
 LABELS = {
+    **ASSEMBLY_JA,
     **SKETCH,
     **DIALOGS,
     **COMMANDS,
@@ -183,12 +185,79 @@ LABELS = {
 }
 
 
+LABELS.update({
+    "Complete Section":"断面全体", "Infer Curves":"曲線を推定", "Planar Face Boundary":"平面の境界",
+    "Sheet Edges":"シートエッジ", "Body Edges":"ボディエッジ", "Feature Edges":"フィーチャエッジ",
+    "Outer Edges of Faces":"面の外側エッジ", "Outer Loop of Face":"面の外周ループ",
+    "Add or Remove Region":"領域の追加または除去", "Reverse Chain Direction":"チェーン方向を反転",
+    "Remove Last Pick":"最後の選択を解除", "Stop at Intersection":"交点で停止",
+    "Select Section Edges":"断面エッジを選択", "Add Curve Features":"曲線フィーチャを追加",
+    "Curve Rule":"曲線規則", "Face Rule":"面規則", "Body Rule":"ボディ規則",
+    "Tangent Angle (Degrees)":"接線角度（度）", "Select Components":"構成部品を選択",
+    "Select additional components in the graphics window. Pick again to remove.":
+        "グラフィックス領域で構成部品を追加します。再選択すると解除します。",
+    "Check references in the required order. Uncheck to remove.":
+        "参照を必要な順にチェックします。チェックを外すと選択を解除します。",
+    "Pick compatible geometry in the view.":"ビューで適合する形状を選択します。",
+    "Select in graphics window":"グラフィックス領域で選択", "More Filters…":"その他のフィルタ…",
+    "Select Curve":"曲線を選択", "Select Face":"面を選択", "Select Body":"ボディを選択",
+    "Specify Vector":"ベクトルを指定", "Specify Point":"点を指定", "Select More":"追加選択",
+    "Start object":"開始オブジェクト", "End object":"終了オブジェクト", "Section region":"断面領域",
+    "Support plane":"支持平面", "Region boundary":"領域境界", "Reversal":"反転",
+    "Hover to inspect the result. Shift-click a seed to remove its selection.":
+        "ポインタを合わせて結果を確認します。起点を Shift キーを押しながらクリックすると選択を解除します。",
+    "Pick an entire sketch or curve feature, or choose a curve selection rule.":
+        "スケッチまたは曲線フィーチャ全体を選択するか、曲線規則を選択します。",
+    "Pick a planar face to use its complete boundary and normal.":
+        "平面を選択して、境界全体と法線を使用します。",
+    "Pick the end of the chain. Remove Last cancels the start.":
+        "チェーンの終点を選択します。「最後の選択を解除」で始点を取り消します。",
+    "Pick inside a closed profile. Add or Remove Region changes one cell at a time.":
+        "閉じた輪郭の内側を選択します。「領域の追加または除去」で 1 領域ずつ変更します。",
+    "Select Sections":"断面を選択", "Select Guides":"ガイドを選択",
+    "Select Support":"支持を選択", "Primary":"主曲線", "Cross":"交差曲線",
+    "Select Support plane":"支持平面を選択", "Select Origin":"原点を選択",
+    "Select Target body":"ターゲットボディを選択", "Select Direction":"方向を選択",
+    "Pick an edge away from its endpoints.":"端点から離れた位置でエッジを選択します。",
+    "Pick a complete curve feature or sketch.":"曲線フィーチャまたはスケッチ全体を選択します。",
+    "Pick an individual curve or edge.":"個別の曲線またはエッジを選択します。",
+    "Pick Form Centre":"変形の中心を選択", "Pick X plane":"X 平面を選択", "Pick Y plane":"Y 平面を選択",
+    "Pick again":"再選択", "Pick axis":"軸を選択", "Pick blank":"ブランクを選択",
+    "Pick center":"中心を選択", "Pick center on a face":"面上の中心を選択", "Pick corner":"コーナーを選択",
+    "Pick cross edges":"交差エッジを選択", "Pick earlier features":"先行フィーチャを選択",
+    "Pick edge":"エッジを選択", "Pick end":"終点を選択", "Pick end edge":"終端エッジを選択",
+    "Pick face":"面を選択", "Pick face in view":"ビューで面を選択",
+    "Pick guide":"ガイドを選択", "Pick guides":"ガイドを選択",
+    "Pick local wall":"局所的な壁を選択", "Pick location on a face":"面上の位置を選択",
+    "Pick more":"追加選択", "Pick more bodies":"ボディを追加選択", "Pick more cutters":"切削ツールを追加選択",
+    "Pick normal":"法線を選択", "Pick object":"オブジェクトを選択", "Pick opening":"開口部を選択",
+    "Pick outer loop of a face":"面の外側ループを選択", "Pick plane or face":"平面または面を選択",
+    "Pick primary edges":"主エッジを選択", "Pick product":"製品を選択",
+    "Pick reference face":"参照面を選択", "Pick region":"領域を選択", "Pick section edges":"断面エッジを選択",
+    "Pick section face":"断面の面を選択", "Pick seed":"シードを選択",
+    "Pick shaft or bore wall":"軸または穴の壁面を選択", "Pick start / center":"始点または中心を選択",
+    "Pick start edge":"開始エッジを選択", "Pick station face":"ステーション面を選択",
+    "Pick stationary face":"固定面を選択", "Pick support face":"支持面を選択",
+    "Pick targets":"ターゲットを選択", "Pick tools":"ツールを選択", "Pick wall":"壁面を選択",
+    "All faces":"すべての面", "Select tool":"ツールを選択", "Select target":"ターゲットを選択",
+    "Find a reference":"参照を検索", "No matching references":"一致する参照がありません",
+    "Choose one of the matching references":"一致する参照の中から 1 つを選択してください",
+    "Choose an ordered list of sections":"断面を順番に選択してください",
+    "Pick a curve or edge":"曲線またはエッジを選択してください",
+    "Close every section loop for a solid or choose Sheet":"ソリッドの断面はすべて閉じるか、シートを選択してください",
+    "Complete or clear the pending edge selection":"エッジの選択を完了するかクリアしてください",
+    "Complete or clear the pending selection":"選択を完了するかクリアしてください",
+    "Primary curves":"主曲線", "Cross curves":"交差曲線", "Choose one of the matching references.":"一致する参照を 1 つ選択してください。",
+})
 _FOLDED = {text.casefold(): value for text,value in LABELS.items()}
 
 
 def japanese(text):
     if not text:
         return text
+    if count := re.fullmatch(r"(\d+) (edges?|faces?|inputs?)", text):
+        unit = {"edge": "エッジ", "face": "面", "input": "入力"}[count[2].rstrip("s")]
+        return f"{unit} {count[1]} 個"
     if text in LABELS:
         return LABELS[text]
     if text.casefold() in _FOLDED:

@@ -28,11 +28,12 @@ def _cell(point):
 class _Path:
     """Equality of B-rep vertices on a body, coincidence for independent curves."""
 
-    def __init__(self, topology, tangent, limit, follow_fillet):
+    def __init__(self, topology, tangent, limit, follow_fillet, stops=None):
         self.topology = topology
         self.tangent = tangent
         self.limit = limit
         self.follow_fillet = follow_fillet
+        self.stops = stops
         self.edges = {}
         self.ends = {}
         self.index = defaultdict(list)
@@ -74,9 +75,12 @@ class _Path:
 
     def walk(self, seed, side, used, end=None):
         path = []
+        departure = side
         key = seed
         while key != end and not self.edges[key].isClosed():
             choices = list(self.neighbors(key, side))
+            if self.stops and self.stops.blocks(key, side, choices, self, departure):
+                break
             if len(choices) > 1 and self.follow_fillet:
                 # A preference cannot disambiguate two tangential fillets.
                 leaving = isinstance(self.edges[key].Curve, Part.Circle)
@@ -91,6 +95,8 @@ class _Path:
                 if len(choices) != 1:
                     raise ValueError("Branch in the path. Select a shorter chain or individual curves")
             if not choices or choices[0][0] in used:
+                if choices and self.stops:
+                    self.stops.check_return(choices[0][0])
                 break
             key, entry = choices[0]
             path.append((key, bool(entry)))
@@ -137,7 +143,7 @@ def _boundary(shape, names, seed):
 
 def ordered_picks(shapes, selection, rule, *, visible=(), group=(), end="", reverse=False,
                   tangent_angle=DEFAULT_TANGENT_ANGLE, within_feature=False,
-                  boundary_only=False, follow_fillet=False):
+                  boundary_only=False, follow_fillet=False, stops=None):
     """Return transient (selection id, reverse) pairs for exact reference encoding.
 
     A free-curve chain may cross visible curve features in the Work Part.
@@ -171,7 +177,7 @@ def ordered_picks(shapes, selection, rule, *, visible=(), group=(), end="", reve
         raise ValueError("Choose a start and end curve")
     if rule == "Group" and (not group or uid not in group or shape.Faces):
         raise ValueError("Pick a curve in a feature group")
-    graph = _Path(bool(shape.Faces), rule == "Tangent", limit, follow_fillet)
+    graph = _Path(bool(shape.Faces), rule == "Tangent", limit, follow_fillet, stops)
     if graph.topology:
         source_rule = rule if face else "Body edges" if boundary_only else "Feature"
         sub = resolve(shape, source_rule, (detail,)).edges
@@ -197,6 +203,8 @@ def ordered_picks(shapes, selection, rule, *, visible=(), group=(), end="", reve
         if owner not in shapes:
             raise ValueError("Select an existing end curve")
         end = _key(owner, shapes[owner], sub)
+    if stops:
+        stops.start(graph, seed)
     selected = graph.ordered(seed, end or None, reverse)
     if (face or rule == "Group") and len(selected) != len(graph.edges):
         raise ValueError("Multiple paths. Choose an outer loop or a connected chain")

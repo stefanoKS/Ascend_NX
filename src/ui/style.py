@@ -7,12 +7,19 @@ from PySide6.QtGui import QIcon, QPainter, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 
 from .viewport.glyphs import GLYPHS, PATHS  # Re-export for legacy inventory consumers.
-from .tool_icons import svg_for
+from .tool_icons import registered, svg_for
 
 
-@lru_cache(maxsize=1024)
+@lru_cache(maxsize=1536)
 def _render_icon(key, light):
-    return render_svg(svg_for(key,light),key)
+    result = render_svg(svg_for(key,light),key)
+    if key in ("first_feature","previous_feature","next_feature","last_feature"):
+        # Disabled timeline arrows remain visible at a history endpoint. Qt's
+        # automatic disabled tint can be almost white on the pale resource bar.
+        muted = render_svg(svg_for(key,light,muted=True),key)
+        for size in muted.availableSizes():
+            result.addPixmap(muted.pixmap(size,1.0),QIcon.Mode.Disabled)
+    return result
 
 
 def render_svg(markup, key):
@@ -36,7 +43,7 @@ def render_svg(markup, key):
 
 def icon(key, light=False):
     """Return a detachable Qt icon. Unknown history types have no icon."""
-    if key not in GLYPHS:
+    if not registered(key):
         return QIcon()
     return QIcon(_render_icon(key, bool(light)))
 

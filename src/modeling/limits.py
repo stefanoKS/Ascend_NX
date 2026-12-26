@@ -20,6 +20,7 @@ EXTENSIONS = dict(
     sections=[],
     section_keys=[],
     section_rule="",
+    section_intents=[],
     angle="0.5 deg",
     point_refs=[],
     start_limit="Value",
@@ -58,6 +59,10 @@ EXTENSIONS = dict(
 
 def profile_source(args, shapes, q=None):
     """Resolve one primary section, optional edges on it and further curve features."""
+    if "section_intents" in args:
+        from .curve.section_intent import section_profile
+
+        return section_profile(args, shapes, q)
     ref = args["section"]
     keys = args.get("section_keys", [])
     extras = args.get("sections", [])
@@ -93,7 +98,7 @@ def profile_source(args, shapes, q=None):
 
 def _section_shapes(args, shapes, section):
     # An edge's owner can also be the Boolean target. Never replace it with wires.
-    key = "__extent_profile" if args.get("section_keys") else args["section"]
+    key = "__extent_profile" if args.get("section_keys") or args.get("section_intents") else args["section"]
     return {**shapes, key: section}
 
 
@@ -191,7 +196,7 @@ def extrude_inputs(args, plane, frames, shapes, q):
         )
         and not slope
         and not any(k in args for k in ("tolerance", "tools", "angle_option", "reverse_section",
-                                        "sections", "section_keys", "section_rule", "point_refs"))
+                                        "sections", "section_keys", "section_rule", "section_intents", "point_refs"))
         and args.get("end_plane") not in shapes
         and args.get("limit", "Value") in ("Value", "Symmetric", "Through All", "Until Selected")
     ):
@@ -283,7 +288,7 @@ def _combine(tool, args, shapes, tolerance=0):
 
 
 def build(op, args, q, frames, shapes):
-    if args.get("section_keys"):
+    if args.get("section_keys") or args.get("section_intents"):
         args = {**args, "section": "__extent_profile"}
     angle = q.read(args.get("draft_angle", 0), "angle")
     back = q.read(args.get("back_angle", 0), "angle")

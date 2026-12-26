@@ -12,7 +12,7 @@ from ui.selection.selections import ObjectList
 
 
 def split(p):
-    if p.args.get("section_keys"):
+    if p.args.get("section_keys") or p.args.get("section_intents"):
         p.args.pop("keep_inputs", None)
     p.extent = {
         k: p.args.pop(k, v)
@@ -107,6 +107,8 @@ def mount(p):
 
     p.region_cells = Cells(p)
     extent_sections.mount(p)
+    from ui.selection.selection_art import decorate_rules
+    decorate_rules(p.fields["extent_rule"], p.window.tabs.dark, family="section")
     modes = OFFSETS if linear else ("Single", "Two-Sided", "Symmetric", "Two offsets")
     names = {"Single": "None / Profile shift", "Symmetric per side": "Symmetric",
              "Symmetric": "Total thickness", "Two offsets": "Two offsets (legacy)"}

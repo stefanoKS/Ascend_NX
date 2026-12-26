@@ -1,6 +1,7 @@
 """Versioned design graph. The graph is an input to evaluation, never a second document."""
 
 import base64
+from itertools import chain
 from pathlib import Path
 import re
 import tempfile
@@ -152,7 +153,7 @@ class Model:
         from assembly.components.deform import occurrence_state
         return occurrence_state(self,path)
 
-    def scene(self, work="", preview="", include_hidden=False):
+    def scene(self, work="", preview="", include_hidden=False, *, include_sketches=False):
         from .display import apply_display
         from assembly.components.representation import apply_representation
         from assembly.motion import display_frame
@@ -164,7 +165,15 @@ class Model:
             shifted=display_frame(self,work,path) if not include_hidden else self.world[path]
             if not include_hidden and path and any(self.occurrences["/".join(path.split("/")[:i+1])].get("hidden") for i in range(path.count("/")+1)):
                 continue
-            for fid,rec in definition.outputs.items():
+            records=definition.outputs.items()
+            if include_sketches and not include_hidden:
+                # This is a viewport opt-in. Never promote a parent to an
+                # output for STEP, mass properties or manufacturing consumers.
+                sources=self.shown_sketches.get(owner,{})
+                records=chain(records,((key,entry) for key,entry in sources.items()
+                              if key in definition.consumed and key in definition.shapes
+                              and key not in definition.outputs))
+            for fid,rec in records:
                 if not include_hidden and rec.get("hidden") and fid!=preview:
                     continue
                 frame=relative(base,shifted)
@@ -172,7 +181,10 @@ class Model:
                 item=dict(id=sid,shape=definition.shapes[fid],frame=frame,
                            color=rec.get("color",DEFAULT_COLOR),preview=bool(preview) and (fid==preview or path==preview),
                            context=path!=work and bool(work),path=path,feature=fid)
-                if include_hidden or (apply_display(self,item) and apply_representation(self,item,work)):
+                if fid not in definition.outputs:
+                    item["section_sketch"]=True
+                    item["color"]=rec.get("color",(.025,.43,.55))
+                if include_hidden or (apply_display(self,item,rec) and apply_representation(self,item,work)):
                     yield item
                     if not include_hidden and not item.get("representation") and fid in definition.decorations:
                         yield {**item,"id":sid+":Symbol","pickable":False,

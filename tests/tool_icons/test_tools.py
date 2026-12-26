@@ -125,7 +125,7 @@ class Render(unittest.TestCase):
     def test_finder_and_menu_artwork(self):
         from ui.parameters.relation_art import ART, artwork
         from ui.shell.discovery import CommandNames
-        from ui.shell.ribbon import build_menu, command_action, paths, sections
+        from ui.shell.ribbon import build_menu, command_action, paths, sections, route_icon
 
         def expected(route):
             key, _, method = route.partition("/")
@@ -134,6 +134,11 @@ class Render(unittest.TestCase):
                 result = artwork(method, False)
                 self.assertFalse(result.isNull())
                 self.assertNotEqual(result.cacheKey(), icon(key).cacheKey())
+                return result
+            if method:
+                result = route_icon(route)
+                self.assertFalse(result.isNull(), route)
+                self.assertNotEqual(result.cacheKey(), icon(key).cacheKey(), route)
                 return result
             return icon(key)
 

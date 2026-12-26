@@ -106,6 +106,7 @@ class Item:
     pickable: bool
     opacity: float = 1.0
     emphasis: str = ""
+    section_sketch: bool = False
 
     def active_edges(self,view):
         """In a shaded view only display picked, preselected and rule-preview edges."""
@@ -267,6 +268,7 @@ class Scene:
                     entry.get("context", False),
                     entry.get("pickable", True),
                     opacity,
+                    section_sketch=bool(entry.get("section_sketch") and "@" not in uid),
                 )
             )
         self.items, self._cache = entries, live
@@ -365,11 +367,12 @@ class Scene:
         return add(view.focus,view.camera.vector((u/divisor, v/divisor, z/divisor)))
 
     def hits(self, view, pos, mode="Body", *, front_only=False):
-        """Return all candidates from nearest to farthest, including coincident picks."""
+        """Keep coincident candidates, with explicitly shown work sketches on top."""
         if not self.items:
             return []
         mode = mode.lower()
         found = []
+        on_top = set()
         projected = self._project(view)
         if not projected:
             return []
@@ -389,6 +392,8 @@ class Scene:
                     if error <= 49:
                         found.append((-z, error, item.uid))
             elif mode == "edge" or (mesh.kind == "curve" and mode != "face"):
+                if item.section_sketch and mode in ("all","curve") and not front_only:
+                    on_top.add(item.uid)
                 for depth, error, index in _edge_hits(mesh, pixels, pos.x(), pos.y()):
                     if index == 0:
                         continue
@@ -406,7 +411,12 @@ class Scene:
             # a property of this view only, never stored as a CAD reference.
             depth = ranked[0][0]
             ranked = [item for item in ranked if abs(item[0]-depth) <= 1.e-7]
-        return list(dict.fromkeys(uid for _, _, uid in ranked))
+        candidates = list(dict.fromkeys(uid for _, _, uid in ranked))
+        if on_top:
+            # The overlaid curves are what the operator sees here. Keep the
+            # solid in QuickPick and preserve depth order for explicit filters.
+            candidates.sort(key=lambda uid:uid not in on_top)
+        return candidates
 
     def _studio_shadow(self, paint):
         # Soft, camera-space grounding cue. Never enters the depth or pick buffers.
@@ -467,6 +477,9 @@ class Scene:
             self._studio_shadow(view.p)
         view.p.drawImage(QPointF(), self._image[1])
         for item, pts in zip(self._drawing, pixels):
+            if item.section_sketch and item.mesh.kind=="curve":
+                from .viewport.section_display import draw_section
+                draw_section(view,item,pts)
             if item.mesh.kind == "point":
                 view.p.save()
                 color = "#c7620a" if item.uid in (view.hover, view.selected) else "#116671"

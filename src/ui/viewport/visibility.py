@@ -46,6 +46,7 @@ def _members(w,uid):
 
 
 def change(w, mode, ids):
+    from . import section_display
     v = w.view
     keys = {key for uid in ids for key in _members(w,uid)}
     if not keys:
@@ -54,8 +55,20 @@ def change(w, mode, ids):
     # The visibility resource can also store the local, unqualified body ID.
     local = w.doc.work+"@"
     aliases = {key:key[len(local):] for key in keys if key.startswith(local)}
-    hidden = all(key in v.hidden or aliases.get(key) in v.hidden for key in keys)
-    if mode=="show" or mode=="toggle" and hidden:
+    sketches = tuple(uid for uid in ids if section_display.local_sketch(w,uid))
+    hidden = all(key in v.hidden or aliases.get(key) in v.hidden
+                 or aliases.get(key) in sketches and section_display.hidden(w,aliases[key])
+                 for key in keys)
+    show = mode=="show" or mode=="toggle" and hidden
+    # A one-pick Hide is temporary. An explicit sketch eye, Show or
+    # Show Sketch restores the retained section in the native project.
+    if sketches and mode in ("show","toggle"):
+        if not section_display.set_visibility(w,sketches,show):
+            return
+        if not show:
+            # Duplicating the native hide in the transient mask defeats Undo.
+            keys.difference_update(local+uid for uid in sketches)
+    if show:
         v.hidden.difference_update(keys)
         v.hidden.difference_update(aliases.values())
     else:

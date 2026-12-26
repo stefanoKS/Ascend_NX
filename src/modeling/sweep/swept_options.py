@@ -48,7 +48,7 @@ def build(op, v, frames, shapes):
         raw, shapes = resolve_edges(raw, shapes)
     along = False
     if op == "sweep":
-        along = raw.get("section_keys") or raw.get("sections") or raw.get("guides") or any(
+        along = any(raw.get(k) for k in ("section_keys", "guide_keys", "sections", "guides")) or any(
             k in raw for k in ("chaining_tolerance", "first_offset", "second_offset", "distance_tolerance"))
         section = shapes.get(raw["section"])
         if (not along and section and not section.Faces and len(section.Edges) > 1

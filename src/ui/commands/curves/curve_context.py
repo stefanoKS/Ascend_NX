@@ -1,21 +1,42 @@
 """Command actions attached to the viewport shortcut menu."""
 
 from PySide6.QtCore import QPointF
+from ui.selection.selection_art import filter_icon, option_icon, rule_icon, spline_icon
+from ui.style import icon
 
 
-def _item(panel, menu, name, text, callback, *, active=True, checked=None):
+def _art(panel, name):
+    dark = panel.window.tabs.dark
+    if name.startswith(("start_condition_", "end_condition_")):
+        return spline_icon(name.partition("_condition_")[2], dark)
+    if name.startswith("pick_"):
+        return filter_icon("edge", dark)
+    if name in ("chain_reverse", "curve_undo", "curve_clear", "curve_preview"):
+        return option_icon({"chain_reverse":"reverse", "curve_undo":"remove_last", "curve_clear":"clear",
+                            "curve_preview":"input" if getattr(getattr(panel,"collector",None),"show_result",False)
+                            else "preview"}[name], dark)
+    return icon({"spline_edit":"edit", "spline_add":"point", "spline_delete":"remove"}.get(name,name), dark)
+
+
+def _item(panel, menu, name, text, callback, *, active=True, checked=None, plate=None):
     epoch = panel.epoch
+    target = getattr(panel, "collector", None)
+    field = getattr(target, "field", None)
 
     def invoke():
         d = panel.d
-        if (panel.window.editor is panel and epoch == panel.epoch
-                and epoch == (d.owner, d.revision, d.work)):
-            try:
-                callback()
-            except (ValueError, KeyError, RuntimeError) as exc:
-                panel.window.prompt.setText(str(exc))
+        if (panel.window.editor is not panel or panel.applied or epoch != panel.epoch
+                or epoch != (d.owner, d.revision, d.work)
+                or (target is not None and (panel.window.intent.target is not target
+                                            or target.field != field))):
+            panel.window.prompt.setText("The selection has changed. Pick again.")
+            return
+        try:
+            callback()
+        except (ValueError, KeyError, RuntimeError) as exc:
+            panel.window.prompt.setText(str(exc))
 
-    action = menu.addAction(text, invoke)
+    action = menu.addAction(_art(panel, name) if plate is None else plate, text, invoke)
     action.setObjectName(name)
     if checked is not None:
         action.setCheckable(True)
@@ -25,11 +46,13 @@ def _item(panel, menu, name, text, callback, *, active=True, checked=None):
 
 def rule_menu(collector, menu, choices):
     p = collector.panel
-    rules = menu.addMenu("Curve Rule")
+    def picture(rule):
+        return rule_icon(rule, p.window.tabs.dark, family=collector.family)
+    rules = menu.addMenu(picture(collector.rule), "Curve Rule")
     rules.setObjectName(p.kind + "_rules")
     for rule, title in choices:
         _item(p, rules, "rule_" + rule, title, lambda r=rule: collector.choose_rule(r),
-              checked=rule == collector.rule)
+              checked=rule == collector.rule, plate=picture(rule))
 
 
 def composite(collector, menu, pos):
@@ -37,7 +60,7 @@ def composite(collector, menu, pos):
 
     p = collector.panel
     rule_menu(collector, menu, RULES)
-    if collector.rule == "Chain":
+    if collector.bounded:
         _item(p, menu, "chain_reverse", "Reverse Chain Direction", collector.flip,
               checked=collector.reversed)
     has_picks = bool(collector.first or p.value("sections"))
@@ -51,8 +74,11 @@ def composite(collector, menu, pos):
 def path_input(collector, menu, pos):
     if collector.field and collector.w.intent.target is collector:
         rule_menu(collector, menu, collector.choices)
+        if collector.bounded:
+            _item(collector.panel, menu, "chain_reverse", "Reverse Chain Direction", collector.flip,
+                  checked=collector.reversed)
         _item(collector.panel, menu, "curve_undo", "Remove Last Pick", collector.remove_last,
-              active=bool(collector.chosen))
+              active=bool(collector.first or collector.chosen))
         menu.addSeparator()
 
 
@@ -98,7 +124,8 @@ def studio(p, menu, pos):
         for last, (mode, axis, source, *_) in enumerate(spline.END_FIELDS):
             if hit is not None and hit != (table.rowCount() - 1 if last else 0):
                 continue
-            ends = menu.addMenu("End Condition" if last else "Start Condition")
+            ends = menu.addMenu(icon("spline_end" if last else "spline_start",p.window.tabs.dark),
+                                "End Condition" if last else "Start Condition")
             ends.setObjectName("spline_" + mode)
             current = p.value(mode)
             for value, title in spline.END_CHOICES:

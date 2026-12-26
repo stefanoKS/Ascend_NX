@@ -46,7 +46,8 @@ class CurveModifiers(unittest.TestCase):
         c = p.collector
         dlg = self.dialog(p.path_step, "Tangent")
         self.assertEqual(set(dlg.modifiers),
-                         {"within_feature", "boundary_only", "follow_fillet", "tangent_angle"})
+                         {"within_feature", "boundary_only", "follow_fillet", "tangent_angle",
+                          "chain_between"})
         self.assertLess(dlg.width(), 768)
         self.assertLess(dlg.height(), 560)
         for entry in (*dlg.modifiers.values(), dlg.actions):

@@ -15,7 +15,7 @@ ART={
     "Align/Lock": (FACES,wire("M16 3v26"),mark("M5 11h7l-3-3m3 3-3 3M20 11h7l-3-3m3 3-3 3"),LOCK),
     "Touch": (JOIN,mark("M3 16h10l-4-4m4 4-4 4M29 16H19l4-4m-4 4 4 4")),
     "Distance": (FACES,line("M11 16h10M14 12l-4 4 4 4M18 12l4 4-4 4","blue")),
-    "Coaxial": (glass(oval(16,8,12,5)),hot(oval(16,24,12,5)),mark("M16 2v28","blue",1.8)),
+    "Coaxial": (glass(oval(16,8,12,5)),hot(oval(16,24,12,5)),mark("M16 2v28","blue",3.2)),
     "Angle": (ANGLES,hot("M8 24l6-6 2 6Z")),
     "Parallel": (wire("M3 27 18 4"),active("M14 27 29 4"),line("M6 12l4 5 6-1M17 12l4 5 6-1")),
     "Perpendicular": (wire("M6 4v22h22"),active("M6 16h10v10")),
@@ -31,7 +31,7 @@ ART={
     "Bond": (JOIN,mark("M4 19l8-8 8 8 8-8","blue",2.7)),
     "Center": (FACES,line("M16 2v28","blue"),points((16,16),r=3)),
     "Auto Align": (FACES,wire("M2 16h28"),mark("M13 3l-3 8h6l-2 8 8-12h-6l2-4Z","rim",2)),
-    "Fit": (glass(oval(16,16,13)),hot(oval(16,16,9)),line("M16 2v28M2 16h28","blue",1.7)),
+    "Fit": (glass(oval(16,17,13,10)),hot(oval(16,17,8,6)),mark("M16 2V17M11 12 16 17 21 12","ink")),
 }
 
 

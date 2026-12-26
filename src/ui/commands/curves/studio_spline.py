@@ -10,6 +10,7 @@ from core.units import UNITS
 from modeling.curves import parameter
 from modeling.curve.studio_spline import METHODS, MATCHES, SPACING, condition, positions, links
 from ui.editor import row, button, label
+from ui.selection.selection_art import decorate_button, decorate_spline
 from .curve_context import studio
 from .spline_points import Rows, Grips, number, edit_rows, append_point, insert_at
 
@@ -123,10 +124,13 @@ def mount(p):
     p.spline_end_locked = False
     p.single_anchor = ""
     p.curve_context = lambda menu, pos: studio(p, menu, pos)
-    p.field("method", data.get("method", METHODS[0]), METHODS, text="Definition")
+    dark = p.window.tabs.dark
+    methods = p.field("method", data.get("method", METHODS[0]), METHODS, text="Definition")
+    decorate_spline(methods, dark)
     p.field("frame", data["frame"], p.options("frame"), text="Frame")
     for last, (mode, axis, source, *rest) in enumerate(END_FIELDS):
         choice = p.field(mode, condition(data, last), END_CHOICES, text="End" if last else "Start")
+        decorate_spline(choice, dark)
         choice.setToolTip("Free or axis direction. G0 matches position, G1 adds tangency, "
                           "G2 adds curvature and G3 adds its rate of change.")
         choice.activated.connect(lambda _, m=mode, s=source: _choose_mode(p, m, s))
@@ -135,7 +139,8 @@ def mount(p):
     )
     p.field("single_segment", data.get("single_segment", False), text="Single segment")
     p.field("closed", data["closed"], text="Periodic")
-    p.field("spacing_rule", data.get("spacing_rule", SPACING[0]), SPACING, text="Spacing")
+    spacing = p.field("spacing_rule", data.get("spacing_rule", SPACING[0]), SPACING, text="Spacing")
+    decorate_spline(spacing, dark)
     refs = links(data)
     weights = data.get("weights", [1] * len(data["points"]))
     table = Rows([(xyz, weights[i], refs.get(i, "")) for i, xyz in enumerate(data["points"])])
@@ -146,6 +151,7 @@ def mount(p):
     table.changed.connect(p.input_changed)
 
     p.add_points = button("Add in view", lambda: _toggle(p))
+    decorate_button(p.add_points, "spline_place", dark)
     p.add_points.setCheckable(True)
     p.add_points.setChecked(not p.uid)
     table.replaced.connect(lambda: p.add_points.setChecked(not table.rowCount()))
@@ -160,6 +166,8 @@ def mount(p):
     ):
         p.spline_tools[op] = button(name, lambda op=op: edit_rows(p, op))
     tools = p.spline_tools
+    for key, art in (("insert","point"), ("delete","remove"), ("unlink","spline_release")):
+        decorate_button(tools[key], art, dark)
     tools["up"].setToolTip("Move selected row up")
     tools["down"].setToolTip("Move selected row down")
     p.form.addRow(row(p.add_points, tools["clear"]))

@@ -108,7 +108,11 @@ class Editor(QFrame):
     def __init__(self, window, kind, uid=None):
         super().__init__()
         self.setObjectName("editor")
-        self.setFixedWidth(338)
+        # The host uses this as the initial width, then enables user resizing.
+        # Plane needs room for the Absolute CSYS value beside the picker and
+        # scrollbar. The other datums also have longer offset and vector rows.
+        self.setFixedWidth({"plane": 356, "axis": 380, "point": 380,
+                            "csys": 380, "wcs": 380}.get(kind, 338))
         self.window, self.d = window, window.doc
         self.kind, self.uid = kind, uid
         self.active = ""

@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (
     QListWidget, QListWidgetItem, QMenu, QPushButton, QToolButton, QVBoxLayout, QWidget,
 )
 
-from ui.style import icon
+from .selection_art import decorate_filters, decorate_rules, filter_icon, option_icon
 
 SYMBOLS = {
     "complete": '<path d="M3 13l6 6L21 4" stroke="#328445" stroke-width="3" fill="none"/>',
@@ -21,12 +21,6 @@ SYMBOLS = {
                        for x, color in ((5,"#334953"), (12,"#b96608"), (19,"#334953"))),
     "reverse": '<path d="M4 8h16l-4-5M20 16H4l4 5" stroke="#334953" stroke-width="2" fill="none"/>'
                '<path d="M16 3l4 5-6 1M8 21l-4-5 6-1" stroke="#075975" fill="#5dd2ec"/>',
-}
-FILTER_ICONS = {
-    "body":"block", "solid":"block", "sheet":"sheet_faces", "feature":"edit",
-    "component":"add_component", "face":"geometry_plane", "edge":"extract_edge",
-    "curve":"composite", "csys":"csys", "point":"point", "axis":"axis",
-    "plane":"plane", "direction":"geometry_axis", "annotation":"annotation_note",
 }
 
 
@@ -80,7 +74,13 @@ def recolor(button, on):
 
 
 def current(panel):
-    return panel is not None and getattr(getattr(panel, "window", None), "editor", None) is panel
+    if panel is None or getattr(getattr(panel, "window", None), "editor", None) is not panel:
+        return False
+    if getattr(panel, "applied", False):
+        return False
+    doc = panel.window.doc
+    actual = doc.owner, doc.revision, doc.work
+    return getattr(panel, "epoch", actual) == actual
 
 
 def _items(box):
@@ -93,11 +93,23 @@ def _select(box, data):
         box.setCurrentIndex(index)
 
 
-def _options(panel, key):
+def _options(panel, key, rule=None):
+    from .curve_filters import kinds_for
     w = panel.window
+    target = w.intent.target
+    if target is not None and target.panel is panel:
+        specific = kinds_for(target, key, rule or w.intent.rule.currentData())
+        if specific:
+            return [(k,t) for k,t in _items(w.filter) if k == "all" or k in specific]
     picker = getattr(panel, "selection_types", None)
+    row = getattr(getattr(panel, "input_rows", None), "rows", {}).get(key)
+    supplied = getattr(getattr(panel, "collector", None), "selection_types", None)
     if callable(picker):
         kinds = picker(key)
+    elif supplied and (declared := supplied(key)):
+        kinds = declared
+    elif row and key not in panel.input_rows.special:
+        kinds = row.kinds
     elif key in getattr(panel, "picks", {}):
         request = panel.picks[key][0]
         kinds = {"direction":("axis","direction","plane"), "origin":("point","csys")}.get(request,(request,))
@@ -107,12 +119,25 @@ def _options(panel, key):
         kinds = ("component","face","edge")
     elif key in ("plane","mirror"):
         kinds = ("plane","face")
+    elif key in ("section", "guide", "sections", "guides", "source", "second") and (
+            getattr(getattr(panel, "collector", None), "family", None) == "path_input"):
+        kinds = ("curve", "feature", "edge")
+    elif key == "sections" and panel.kind in ("extrude","revolve"):
+        kinds = ("curve", "feature")
     elif key in ("edge","edges","edge2","sections"):
         kinds = ("edge","curve","face","feature")
     elif key in ("face","boundary_faces","face2"):
         kinds = ("face",)
-    elif key in ("section","region_pick","region_toggle","section_face"):
+    elif key in ("section","section_keys","region_pick","region_toggle","section_face"):
         kinds = ("curve","edge","feature","face")
+    elif key in ("point_refs", "position", "origin", "first_point", "last_point"):
+        kinds = ("point",)
+    elif key in ("direction", "axis", "axis2"):
+        kinds = ("axis", "direction", "plane", "face")
+    elif key in ("target", "targets", "tools", "tool"):
+        kinds = ("solid", "sheet", "body", "feature")
+    elif key in ("start_ref", "end_plane"):
+        kinds = ("face", "plane", "body", "solid", "sheet")
     else:
         kinds = None
     return [(k,t) for k,t in _items(w.filter) if k in ("all","mixed") or not kinds or k in kinds]
@@ -123,6 +148,31 @@ def _set_filter(panel, kind, sub=""):
         return
     w = panel.window
     w.filters.restore({kind: {sub} if sub else set()} if kind != "all" else {})
+
+
+def _seed_filter(panel, key, rule):
+    """Stage the seed required by the next pick without changing live filters."""
+    from .curve_filters import FACE_RULES, INDIVIDUAL, kinds_for
+    bar = panel.window.intent
+    target = bar.target
+    if not target or bar.rule.currentData() == rule:
+        return panel.window.filter.currentData()
+    if target.family == "surface":
+        # Law Extension accepts an entire curve or a sheet edge. Its rule
+        # expands a picked edge without forcing a change of seed type.
+        if key == "chain":
+            return kinds_for(target, key, rule)[0]
+        return panel.window.filter.currentData()
+    if key == "edges" and rule in ("Loop", "Chain"):
+        shape = target.shape
+        return "face" if shape is not None and shape.Faces else "edge"
+    if rule in FACE_RULES:
+        return "face"
+    if rule in INDIVIDUAL or (rule == "Feature" and key == "edges"):
+        return "edge"
+    if rule in ("Infer", "Feature", "Group", "section", "region_pick", "region_toggle"):
+        return "all"
+    return panel.window.filter.currentData()
 
 
 def _rules(panel, key):
@@ -137,10 +187,6 @@ def _apply_rule(panel, key, value):
         _select(box, value)
 
 
-def _filter_icon(kind):
-    return icon(FILTER_ICONS[kind]) if kind in FILTER_ICONS else symbol("target")
-
-
 def _choice(menu, text, key, checked, apply, artwork=None):
     action = menu.addAction(text)
     action.setData(key)
@@ -152,17 +198,31 @@ def _choice(menu, text, key, checked, apply, artwork=None):
     return action
 
 
+def _context(panel):
+    bar = panel.window.intent
+    return (bar.target, getattr(bar.target, "field", None), bar.pointer.source,
+            getattr(panel, "active", None), bar.rule.currentData(), getattr(panel, "epoch", None))
+
+
 def fill_menu(menu, panel, key, source):
     menu.clear()
     if not current(panel):
         return
     w = panel.window
+    dark = w.tabs.dark
+    opened = _context(panel)
+
+    def act(callback, *args):
+        # A menu event may be queued until another row owns the same panel.
+        if current(panel) and _context(panel) == opened:
+            callback(*args)
+
     box = _rules(panel,key)
     if box is not None and box.count() > 1:
         menu.addSection("Selection Intent")
         for data, label in _items(box):
             _choice(menu, label, data, data == box.currentData(),
-                    lambda k: _apply_rule(panel,key,k), box.itemIcon(box.findData(data)))
+                    lambda k: act(_apply_rule,panel,key,k), box.itemIcon(box.findData(data)))
     menu.addSection("Type Filter")
     for kind, title in _options(panel,key):
         if kind == "mixed":
@@ -170,18 +230,18 @@ def fill_menu(menu, panel, key, source):
         choices = w.filters.options(kind)
         active = w.filter.currentData() == kind
         if choices:
-            child = menu.addMenu(_filter_icon(kind), title)
+            child = menu.addMenu(filter_icon(kind,dark), title)
             child.menuAction().setData(kind)
             _choice(child, "All " + title.lower(), "", active and not w.filters.rules.get(kind),
-                    lambda _, k=kind: _set_filter(panel,k))
+                    lambda _, k=kind: act(_set_filter,panel,k), filter_icon(kind,dark))
             for sub,label in choices:
                 _choice(child, label, sub, active and sub in w.filters.rules.get(kind,set()),
-                        lambda v, k=kind: _set_filter(panel,k,v))
+                        lambda v, k=kind: act(_set_filter,panel,k,v), filter_icon(kind,dark,subtype=sub))
         else:
-            _choice(menu, title, kind, active, lambda k: _set_filter(panel,k), _filter_icon(kind))
+            _choice(menu, title, kind, active, lambda k: act(_set_filter,panel,k), filter_icon(kind,dark))
     menu.addSeparator()
-    menu.addAction("Selection Options…", lambda: show_options(source))
-    menu.addAction("Selection Filters…", lambda: w.resources.show_page("selection"))
+    menu.addAction(option_icon("selection_options",dark), "Selection Options…", lambda: act(show_options,source))
+    menu.addAction(option_icon("filters",dark), "Selection Filters…", lambda: act(w.resources.show_page,"selection"))
 
 
 def _copy(box):
@@ -190,6 +250,41 @@ def _copy(box):
         copy.addItem(box.itemIcon(i), text, data)
     copy.setCurrentIndex(box.currentIndex())
     return copy
+
+
+class _Degrees(QDoubleSpinBox):
+    def textFromValue(self, value):
+        loc = self.locale()
+        return loc.toString(value, "f", self.decimals()).rstrip("0").rstrip(loc.decimalPoint())
+
+
+class _Search(QLineEdit):
+    """Keyboard navigation must never accept a hidden reference."""
+    def __init__(self, options):
+        super().__init__()
+        self.options = options
+
+    def keyPressEvent(self, event):
+        dialog = self.options
+        if event.key() in (Qt.Key_Up, Qt.Key_Down, Qt.Key_Return, Qt.Key_Enter):
+            available = dialog.visible_matches()
+            if not available:
+                dialog.notice("No matching references")
+                return
+            if event.key() in (Qt.Key_Up, Qt.Key_Down):
+                dialog.candidates.setFocus()
+                dialog.candidates.setCurrentItem(available[-1 if event.key() == Qt.Key_Up else 0])
+            elif len(available) != 1:
+                dialog.notice("Choose one of the matching references")
+            elif dialog.ordered is not None:
+                item = available[0]
+                item.setCheckState(Qt.Unchecked if item.checkState() == Qt.Checked else Qt.Checked)
+                self.selectAll()
+            else:
+                dialog.candidates.setCurrentItem(available[0])
+                dialog.accept()
+            return
+        super().keyPressEvent(event)
 
 
 class Options(QDialog):
@@ -203,7 +298,9 @@ class Options(QDialog):
         self.setMinimumWidth(334)
         self.panel, self.key, self.source = source.panel, source.key, source
         w = self.panel.window
+        self.setWindowIcon(option_icon("selection_options",w.tabs.dark))
         self.epoch = w.doc.owner, w.doc.revision, w.doc.work
+        self.input_context = _context(self.panel)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(10, 8, 10, 9)
         layout.setSpacing(6)
@@ -220,21 +317,24 @@ class Options(QDialog):
         self.target = w.intent.target if source_rule is not None else None
         if source_rule is not None and source_rule.count() > 1:
             self.rule = _copy(source_rule)
+            decorate_rules(self.rule,w.tabs.dark,family=self.target.family)
             self.rule.setAccessibleName("Selection Intent")
             form.addRow("Selection Intent", self.rule)
             self.rule.currentIndexChanged.connect(self.rule_changed)
         self.option_form = QFormLayout()
         self.option_form.setContentsMargins(0,0,0,0)
+        self.option_form.setHorizontalSpacing(10)
         self.option_form.setVerticalSpacing(4)
         form.addRow(self.option_form)
         self.rule_changed()
         self.type = QComboBox()
         self.type.setAccessibleName("Type Filter")
         for k,title in _options(self.panel, self.key):
-            self.type.addItem(_filter_icon(k), title, k)
+            self.type.addItem(title, k)
         idx = self.type.findData(w.filter.currentData())
         if idx < 0:
             self.type.insertItem(0, "Keep current filter", "mixed")
+        decorate_filters(self.type,w.tabs.dark)
         self.type.setCurrentIndex(max(0, idx))
         self.subtype = QComboBox()
         self.subtype.setAccessibleName("Subtype")
@@ -244,12 +344,31 @@ class Options(QDialog):
         self.refresh_types()
         self.original = self.type.currentData(), self.subtype.currentData()
         self.scope, self.priority = _copy(w.selection.scope), _copy(w.selection.priority)
+        decorate_filters(self.scope,w.tabs.dark,scope=True)
+        decorate_filters(self.priority,w.tabs.dark)
         form.addRow("Selection Scope", self.scope)
         form.addRow("Priority", self.priority)
         self.box = getattr(source, "box", None)
+        self.ordered = getattr(source, "ordered_box", None)
+        # Ordered sweep stations use the same underlying value list as
+        # Through Curves even when a full-width SelectRow carries the button.
+        if (getattr(self.target, "family", None) == "path_input"
+                and getattr(self.target, "ordered", False)
+                and self.key in ("sections", "guides")):
+            self.ordered = self.panel.fields[self.key]
+        if self.box is None and self.ordered is None:
+            value = getattr(self.panel, "fields", {}).get(self.key)
+            if (isinstance(value, QComboBox) and self.key in (
+                    "section", "direction", "axis", "plane", "origin", "position", "target",
+                    "end_plane", "start_ref", "end_ref", "profile", "guide", "source", "second")):
+                self.box = value
+        if self.ordered is not None:
+            self.box = self.ordered.menu
+            self.initial_order = self.ordered.value()
+            self.order = self.initial_order.copy()
         self.candidates = None
         if self.box is not None:
-            self.search = QLineEdit()
+            self.search = _Search(self)
             self.search.setPlaceholderText("Find a reference")
             self.search.setClearButtonEnabled(True)
             self.candidates = QListWidget()
@@ -262,15 +381,23 @@ class Options(QDialog):
                 item.setData(Qt.UserRole, data)
                 item.setToolTip(str(data))
                 self.candidates.addItem(item)
-                if i == self.box.currentIndex() and getattr(source, "complete", True):
+                if self.ordered is not None:
+                    item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
+                    item.setCheckState(Qt.Checked if data in self.order else Qt.Unchecked)
+                elif i == self.box.currentIndex() and getattr(source, "complete", True):
                     self.candidates.setCurrentItem(item)
             self.initial_item = self.candidates.currentItem()
             self.search.textChanged.connect(self.filter_text)
-            self.candidates.itemDoubleClicked.connect(lambda *_: self.accept())
+            if self.ordered is not None:
+                self.candidates.itemChanged.connect(self.checked)
+                self.candidates.setToolTip("Check references in the required order. Uncheck to remove.")
+                self.number_rows()
+            else:
+                self.candidates.itemDoubleClicked.connect(lambda *_: self.accept())
             layout.addWidget(self.search)
             layout.addWidget(self.candidates)
         else:
-            notice = QLabel(w.intent.rule.toolTip())
+            notice = QLabel(w.intent.rule.toolTip() if self.target else "Pick compatible geometry in the view.")
             notice.setWordWrap(True)
             layout.addWidget(notice)
         actions = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
@@ -282,11 +409,65 @@ class Options(QDialog):
         actions.accepted.connect(self.accept)
         actions.rejected.connect(self.reject)
         self.filters_button = actions.addButton("More Filters…", QDialogButtonBox.ActionRole)
+        self.filters_button.setIcon(option_icon("filters",w.tabs.dark))
         self.filters_button.clicked.connect(self.more)
         layout.addWidget(actions)
         self.actions = actions
+        self.named_mode()
+
+    def named_mode(self):
+        """Offer name selection only when the rule accepts whole objects."""
+        if self.box is None or not self.rule or not self.target:
+            return
+        rule = self.rule.currentData()
+        if self.target.family == "path_input":
+            on = rule == "Feature"
+        elif self.target.family == "section":
+            on = rule == "section"
+        else:
+            return
+        self.search.setVisible(on)
+        self.candidates.setVisible(on)
+
+    def checked(self, item):
+        data = item.data(Qt.UserRole)
+        if item.checkState() == Qt.Checked:
+            if data not in self.order:
+                self.order.append(data)
+        elif data in self.order:
+            self.order.remove(data)
+        self.number_rows()
+
+    def number_rows(self):
+        from PySide6.QtCore import QSignalBlocker
+        positions = {key: n for n, key in enumerate(self.order, 1)}
+        with QSignalBlocker(self.candidates):
+            for i in range(self.candidates.count()):
+                item = self.candidates.item(i)
+                key = item.data(Qt.UserRole)
+                prefix = f"{positions[key]}. " if key in positions else ""
+                item.setText(prefix + self.ordered.options[key])
 
     def rule_changed(self):
+        if hasattr(self, "type"):
+            if hasattr(self, "box"):
+                self.named_mode()
+            from PySide6.QtCore import QSignalBlocker
+            selected = _seed_filter(self.panel, self.key, self.rule.currentData())
+            data = _options(self.panel, self.key, self.rule.currentData())
+            with QSignalBlocker(self.type):
+                self.type.clear()
+                for key, title in data:
+                    self.type.addItem(title, key)
+                index = self.type.findData(selected)
+                if index < 0:
+                    index = max(0, self.type.findData("all"))
+                self.type.setCurrentIndex(index)
+                decorate_filters(self.type, self.panel.window.tabs.dark)
+            self.refresh_types()
+            # The command sets its own seed filter (a chain may need a
+            # supporting face first). Only override it after an explicit edit.
+            self.original = self.type.currentData(), self.subtype.currentData()
         while self.option_form.rowCount():
             self.option_form.removeRow(0)
         self.modifiers.clear()
@@ -298,11 +479,12 @@ class Options(QDialog):
             value = self.edited.get(key,default)
             if isinstance(default,bool):
                 entry = QCheckBox(label)
+                entry.setIcon(option_icon(key,self.panel.window.tabs.dark))
                 entry.setChecked(value)
                 entry.toggled.connect(lambda v,k=key: self.edited.update({k:v}))
                 self.option_form.addRow(entry)
             else:
-                entry = QDoubleSpinBox()
+                entry = _Degrees()
                 entry.setDecimals(9)
                 entry.setRange(0.0,90.0)
                 entry.setSingleStep(0.5)
@@ -312,6 +494,13 @@ class Options(QDialog):
                 self.option_form.addRow(label,entry)
             entry.setAccessibleName(label)
             self.modifiers[key] = entry
+        for left, right in (("chain_between", "stop_at_intersection"),
+                            ("within_feature", "boundary_only")):
+            if left not in self.modifiers or right not in self.modifiers:
+                continue
+            a, b = self.modifiers[left], self.modifiers[right]
+            a.toggled.connect(lambda on, other=b: on and other.setChecked(False))
+            b.toggled.connect(lambda on, other=a: on and other.setChecked(False))
 
     def refresh_types(self):
         filters = self.panel.window.filters
@@ -327,26 +516,58 @@ class Options(QDialog):
         elif selected:
             self.subtype.addItem("Keep multiple types", None)
             self.subtype.setCurrentIndex(self.subtype.count()-1)
+        decorate_filters(self.subtype,self.panel.window.tabs.dark,subtype_of=kind)
 
     def filter_text(self, text):
         text = text.casefold().strip()
+        self.problem.hide()
         for i in range(self.candidates.count()):
             item = self.candidates.item(i)
             item.setHidden(text not in (item.text()+" "+str(item.data(Qt.UserRole))).casefold())
+        matches = self.visible_matches()
+        if text and len(matches) == 1:
+            self.candidates.setCurrentItem(matches[0])
+        elif text:
+            self.candidates.setCurrentRow(-1)
+        elif self.initial_item is not None:
+            self.candidates.setCurrentItem(self.initial_item)
+
+    def visible_matches(self):
+        return [item for i in range(self.candidates.count())
+                if not (item := self.candidates.item(i)).isHidden()]
+
+    def notice(self, message):
+        self.problem.setText(message)
+        self.problem.show()
 
     def more(self):
         self.reject()
-        if current(self.panel):
+        if current(self.panel) and self.input_context == _context(self.panel):
             self.panel.window.resources.show_page("selection")
 
     def accept(self):
         panel, key = self.panel, self.key
-        if not current(panel) or self.epoch != (panel.d.owner, panel.d.revision, panel.d.work):
+        if (not current(panel) or self.epoch != (panel.d.owner, panel.d.revision, panel.d.work)
+                or self.input_context != _context(panel)):
             self.reject()
             return
         choice = -1
-        if self.candidates is not None:
+        named = self.candidates is not None and not self.candidates.isHidden()
+        if self.ordered is not None and named:
+            if (self.ordered.value() != self.initial_order
+                    or any(uid not in self.ordered.options for uid in self.order)):
+                self.reject()
+                return
+            if self.initial_order != self.order and self.rule and self.rule.currentData() != "Feature":
+                self.problem.setText("Use Feature Curves for named paths. Pick individual edges in the view.")
+                self.problem.show()
+                return
+        elif named:
             item = self.candidates.currentItem()
+            if self.search.text().strip() and (item is None or item.isHidden()):
+                self.notice("Choose one of the matching references" if self.visible_matches()
+                            else "No matching references")
+                return
             if item is not None and not item.isHidden() and item is not self.initial_item:
                 choice = self.box.findData(item.data(Qt.UserRole))
                 if choice < 0:
@@ -356,6 +577,16 @@ class Options(QDialog):
         if self.target is not None and w.intent.target is not self.target:
             self.reject()
             return
+        if self.target is not None and self.target.field != key:
+            self.reject()
+            return
+        if (named and self.ordered is not None and self.order != self.initial_order
+                and getattr(self.target, "family", None) == "path_input"):
+            try:
+                self.target.validate_order(self.order)
+            except (ValueError, RuntimeError, KeyError) as exc:
+                self.notice(str(exc))
+                return
         if self.rule is not None:
             previous_rule = w.intent.rule.currentData()
             _apply_rule(panel, key, self.rule.currentData())
@@ -370,6 +601,19 @@ class Options(QDialog):
                     self.problem.setText(str(exc))
                     self.problem.show()
                     return
+        if named and self.ordered is not None and self.order != self.initial_order:
+            try:
+                if self.target and self.target.family == "path_input":
+                    if self.order:
+                        self.target.pick_group(self.order, append=False, remove=False)
+                    else:
+                        self.target.clear(key)
+                elif not self.ordered.set_value(self.order):
+                    raise ValueError("Choose compatible references")
+            except (ValueError, RuntimeError, KeyError) as exc:
+                self.problem.setText(str(exc))
+                self.problem.show()
+                return
         values = self.type.currentData(), self.subtype.currentData()
         if values != self.original:
             _set_filter(panel, *values)
@@ -388,10 +632,11 @@ class Options(QDialog):
         super().accept()
 
 
-def show_options(source):
+def show_options(source, *, arm=True):
     if not current(source.panel):
         return
-    source.arm_row()
+    if arm and source.panel.window.intent.pointer.source is not source:
+        source.arm_row()
     if not current(source.panel):
         return
     if hasattr(source.panel, "load_references"):
@@ -417,6 +662,8 @@ def add_controls(source, layout):
 
 
 def target_menu(source):
+    if not current(source.panel):
+        return
     source.arm_row()
     popup = QMenu(source)
     popup.setAttribute(Qt.WA_DeleteOnClose)

@@ -56,21 +56,31 @@ def settings(view):
     return view.see_thru
 
 
+def menu_theme(window, menu, dark):
+    """Update independent submenu symbols and the shared checkable actions."""
+    from ui.style import icon
+    menu.setIcon(icon("see_thru", dark))
+    for item in menu.actions():
+        if item.menu() and item.menu().objectName() == "see_thru_style":
+            item.setIcon(icon("layers", dark))
+    for key, action in settings(window.view).actions.items():
+        action.setIcon(icon("see_thru/" + key, dark))
+
+
 def add_menu(window, parent_menu):
     """The two menus have independent lifetimes but identical session actions."""
-    from ui.style import icon
-
     state = settings(window.view)
     dark = getattr(getattr(window, "tabs", None), "dark", False)
-    menu = parent_menu.addMenu(icon("visibility", dark), "See-Thru")
+    menu = parent_menu.addMenu("See-Thru")
     menu.setObjectName("see_thru")
     for key, _, _ in TOGGLES:
         menu.addAction(state.actions[key])
     menu.addSeparator()
-    styles = menu.addMenu(icon("layers", dark), "See-Thru Style")
+    styles = menu.addMenu("See-Thru Style")
     styles.setObjectName("see_thru_style")
     for style in STYLES:
         styles.addAction(state.actions[style])
+    menu_theme(window, menu, dark)
     return menu
 
 

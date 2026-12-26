@@ -44,6 +44,9 @@ def _auxiliary_edge(p, key, owner, token):
 
 def advance(p):
     """Confirm a picked row, then advance from sections to guides on the next click."""
+    if getattr(getattr(p, "collector", None), "first", None):
+        p.window.prompt.setText("Pick the last edge of the chain or remove the first pick")
+        return True
     key = p.active
     if key not in ("section", "guide", "sections", "guides") or not p.value(key):
         return False
@@ -64,20 +67,20 @@ def dimension_guide(model, args, q):
     """Resolve the primary path for callouts from the original feature arguments."""
     from modeling.sections import Inputs
     from modeling.sweep.sweep_options import EXTRAS, path_input
-    from modeling.sweep.swept_guide import _chains, chain_shape
+    from modeling.sweep.swept_guide import guide_path
     from .sweep_tasks import _guide
 
     ref = args.get("guide") or args["guides"][0]
     v = Inputs({**EXTRAS, **DEFAULTS, **args}, q)
+    if ("section" in args and not args.get("guide_edges")
+            and any(args.get(k) for k in ("guide_keys", "guides", "chaining_tolerance"))):
+        path = guide_path(args, model.shapes, v.number("chaining_tolerance"),
+                          v.positive("distance_tolerance"))
+        return path_input(path, v)
     if args.get("guide_keys") and args["guide_keys"][0]:
-        return path_input(edge_by_token(model.shapes[ref], args["guide_keys"][0]), v)
-    if (args.get("chaining_tolerance") or "section" in args and args.get("guides")) and not args.get("guide_edges"):
-        guide = chain_shape(model.shapes[ref], args.get("guides"), model.shapes, ref)
-        paths = _chains(guide, v.number("chaining_tolerance"),
-                        v.positive("distance_tolerance"))
-        if len(paths) != 1:
-            raise ValueError("Select a connected guide")
-        return path_input(paths[0], v)
+        from modeling.curve.path_token import station
+
+        return path_input(station(model.shapes[ref], args["guide_keys"][0]), v)
     return _guide(model, dict(args, guide=ref), q)
 
 

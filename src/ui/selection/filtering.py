@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
 
 from ui.editor import combo, label
 from ui.style import icon
+from .selection_art import decorate_button, decorate_filters, filter_icon
 
 SURFACES = (
     ("Plane", "Planar"), ("Cylinder", "Cylindrical"), ("Cone", "Conical"),
@@ -170,12 +171,14 @@ class FilterPanel(QFrame):
         self.scope = combo([(w.selection.scope.itemData(i), w.selection.scope.itemText(i))
                             for i in range(w.selection.scope.count())])
         self.scope.setAccessibleName("Selection scope in navigator")
+        decorate_filters(self.scope,w.tabs.dark,scope=True)
         self.scope.currentIndexChanged.connect(w.selection.scope.setCurrentIndex)
         w.selection.scope.currentIndexChanged.connect(self.scope.setCurrentIndex)
         scope_layout.addWidget(self.scope)
         scope_layout.addWidget(label("Selection Priority"))
         priority = w.selection.priority
         self.priority = combo([(priority.itemData(i), priority.itemText(i)) for i in range(priority.count())])
+        decorate_filters(self.priority,w.tabs.dark)
         self.priority.currentIndexChanged.connect(priority.setCurrentIndex)
         priority.currentIndexChanged.connect(self.priority.setCurrentIndex)
         scope_layout.addWidget(self.priority)
@@ -186,7 +189,16 @@ class FilterPanel(QFrame):
         reset = QPushButton("Reset Filters")
         reset.clicked.connect(w.selection.reset_filters)
         box.addWidget(reset)
+        self.setProperty("selectionArtwork","panel")
+        self.refresh_artwork(w.tabs.dark)
         self.from_bar()
+
+    def refresh_artwork(self,dark):
+        with QSignalBlocker(self.tree):
+            for kind,item in self.type_items.items():
+                item.setIcon(0,filter_icon(kind,dark))
+                for key,child in self.sub_items[kind].items():
+                    child.setIcon(0,filter_icon(kind,dark,subtype=key))
 
     @staticmethod
     def choice(parent, name):
@@ -199,6 +211,8 @@ class FilterPanel(QFrame):
         parent = self.type_items[kind]
         parent.takeChildren()
         self.sub_items[kind] = {key: self.choice(parent, name) for key, name in choices}
+        for key,item in self.sub_items[kind].items():
+            item.setIcon(0,filter_icon(kind,self.w.tabs.dark,subtype=key))
 
     def list_page(self, name, text):
         page = QWidget()
@@ -217,7 +231,8 @@ class FilterPanel(QFrame):
         model = self.w.doc.model
         uid = entry.get("feature","")
         if path in model.owners:
-            record = model.at(path).outputs.get(uid, {})
+            from ui.viewport.section_display import displayed_record
+            record = displayed_record(model,path,uid)
             if record.get("op"):
                 return record["op"]
         return self.w.records.get(uid, {}).get("op", "imported")
@@ -362,6 +377,8 @@ class FilterPanel(QFrame):
                 self.subtype.setCurrentIndex(self.subtype.findData(next(iter(values))))
             elif values:
                 self.subtype.setItemText(0,"Filtered subtypes")
+            decorate_filters(w.filter,w.tabs.dark)
+            decorate_filters(self.subtype,w.tabs.dark,subtype_of=key)
             self.subtype.setVisible(bool(choices))
         self.summary()
         w.view.pick_filter = key
@@ -457,9 +474,9 @@ class Resources(QFrame):
         layout.setContentsMargins(0,1,1,4)
         layout.setSpacing(2)
         for key, title, glyph in (
-            ("assembly","Assembly Navigator","add_component"), ("constraints","Constraint Navigator","constraint"),
-            ("part","Part Navigator","group"),
-            ("selection","Selection Filters","selection_sets"), ("history","History","recent_history"),
+            ("assembly","Assembly Navigator","navigator_assembly"), ("constraints","Constraint Navigator","navigator_constraints"),
+            ("part","Part Navigator","navigator_part"),
+            ("selection","Selection Filters","select_filters"), ("history","History","recent_history"),
             ("roles","Roles","customize"),("guide","Command Help (F1)","command_help"),
             ("visibility","Show and Hide","show_hide"),
         ):
@@ -467,7 +484,7 @@ class Resources(QFrame):
             b.setFixedSize(32,34)
             b.setAccessibleName(title)
             b.setToolTip(title)
-            b.setIcon(icon(glyph))
+            decorate_button(b,glyph,w.tabs.dark)
             b.setIconSize(QSize(21,21))
             self.buttons[key] = b
             layout.addWidget(b)
@@ -487,14 +504,16 @@ class Resources(QFrame):
         self.options.setText("⋯")
         self.options.setFixedSize(32,24)
         choices = QMenu(self.options)
-        self.pin = choices.addAction("Pin Resource Bar")
+        self.pin = choices.addAction(icon("navigator_pin",w.tabs.dark),"Pin Resource Bar")
+        self.pin.setProperty("artKey","navigator_pin")
         self.pin.setCheckable(True)
         self.pin.setChecked(True)
         self.pin.toggled.connect(self.pin_bar)
-        choices.addAction("Reset Navigator Width",self.stack.reset)
+        reset = choices.addAction(icon("navigator_width",w.tabs.dark),"Reset Navigator Width",self.stack.reset)
+        reset.setProperty("artKey","navigator_width")
         for key,b in self.buttons.items():
             if key!="roles":
-                choices.addAction(b.icon(),b.accessibleName(),b.click)
+                choices.addAction(b.icon(),b.accessibleName(),b.click).setProperty("artKey",b.property("artKey"))
         self.options.setMenu(choices)
         layout.addWidget(self.options)
         self.collapse = QToolButton()

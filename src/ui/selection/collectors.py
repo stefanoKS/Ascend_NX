@@ -9,7 +9,6 @@ from core.units import UNITS
 from direct.seeds import face_seed
 from modeling.curve.path_selection import DEFAULT_TANGENT_ANGLE, ordered_picks, tangent_limit
 from modeling.detail.edge_selections import midpoint, seed_names
-from ui.commands.extents import extent_options
 from ui.commands.modeling import extract_tasks
 from .intent_bar import SelectRow
 from .selections import ObjectList
@@ -31,10 +30,6 @@ EDGES = (
     ("Loop","Edge Loop"), ("Face edges","Face Edges"),
     ("Perimeter","Outer Loop of Face"), ("Outer edges of faces","Outer Edges of Faces"),
     ("Body edges","Body Edges"), ("Feature","Feature Edges"),
-)
-SECTIONS = (
-    ("section","Feature Curves"), ("section_face","Face Edges"),
-    ("region_pick","Region Boundary Curves"),
 )
 DIRECT = {"move_face", "offset_region", "delete_face", "copy_face", "group_faces",
           "pattern_face", "mirror_face", "pull_face", "sheet_faces", "extract_edge"}
@@ -80,15 +75,22 @@ def open_picker(panel, field=""):
 
 
 def mount(p):
+    if p.kind in ("thicken", "law_extension"):
+        from ui.commands.surfaces.surface_picks import SurfacePicks
+        return SurfacePicks(p)
     if p.kind == "composite":
         from ui.commands.curves.composite_selection import CompositeCollector
         return CompositeCollector(p)
+    if p.kind == "sweep":
+        from ui.commands.curves.sweep_inputs import SweepInputs
+        return SweepInputs(p)
     if p.kind in ("bridge", "divide_curve", "swept", "through_curves", "curve_mesh"):
         from ui.commands.curves.source_rules import PathInputs
         return PathInputs(p)
     if p.kind in ("extrude", "revolve"):
-        kind = "section"
-    elif p.kind == "extract_geometry":
+        from ui.commands.extents.section_bar import SectionCollector
+        return SectionCollector(p)
+    if p.kind == "extract_geometry":
         kind = "extract"
     elif p.kind in EDGE_OPERATIONS:
         kind = "edge"
@@ -134,6 +136,8 @@ class Collector:
             for i in range(p.edge_rule.count()):
                 key = p.edge_rule.itemData(i)
                 p.edge_rule.setItemText(i, dict(EDGES).get(key, key))
+            from .selection_art import decorate_rules
+            decorate_rules(p.edge_rule, self.w.tabs.dark, family="edge")
             p.edge_rule.activated.connect(self.panel_rule)
         if family == "direct":
             i = p.form.getWidgetPosition(p.fields["face"])[0]
@@ -145,8 +149,6 @@ class Collector:
     @property
     def field(self):
         p = self.panel
-        if self.family == "section":
-            return "section"
         if self.family == "edge":
             return "edges"
         if self.family == "direct":
@@ -300,30 +302,13 @@ class Collector:
             return self.shape is not None and bool(self.shape.Faces)
         return False
 
+    @property
+    def pending_chain(self):
+        return bool(self.first or (self.support and not self.panel.value("edges")))
+
     def choose_rule(self, rule):
         p = self.panel
         if self.frozen or self.w.editor is not p:
-            return
-        if self.family == "section":
-            if p.active == "region_pick" and rule != "region_pick":
-                extent_options.cancel_region(p)
-            if rule in ("section", "section_face") and p.value("region") != "All":
-                p.set_value("region","All")
-            if rule == "section_face":
-                extent_options.arm_boundary(p)
-            elif rule == "region_toggle":
-                extent_options.add_region(p)
-            elif rule == "region_pick":
-                if p.region_picker.running and p.region_picker.toggle:
-                    extent_options.cancel_region(p)
-                if p.active != "region_pick":
-                    extent_options.arm_region(p)
-            else:
-                p.active = "section"
-                p.window.set_filter(p.original_filter)
-                p.window.display()
-                p.window.prompt.setText("Select the sketch or curve feature to use as a section")
-            self.update()
             return
         self.show_result = False
         if self.field == "edges":
@@ -334,6 +319,8 @@ class Collector:
                 key = "Single" if self.special else rule
                 if p.edge_rule.findData(key)<0:
                     p.edge_rule.addItem(dict(EDGES)[key], key)
+                    from .selection_art import decorate_rules
+                    decorate_rules(p.edge_rule, self.w.tabs.dark, family="edge")
                 p.edge_rule.setCurrentIndex(p.edge_rule.findData(key))
             self.w.set_filter("face" if self.needs_face() else "edge")
             # In extraction an explicit list is stored. Restart the selection
@@ -371,11 +358,6 @@ class Collector:
         """Handle only context-specific rules. Ordinary selections stay with the task."""
         p = self.panel
         owner, _, name = uid.partition(":")
-        if self.family == "section":
-            if p.active == "section" and owner and not name and p.fields["section"].findData(owner) >= 0:
-                p.set_value("section", owner)
-                return True
-            return False
         if not name.startswith(("Face", "Edge")):
             return False
         if "@" in owner or owner not in p.d.active.shapes:
@@ -409,7 +391,7 @@ class Collector:
         """Validate every subshape before mutating a single command field."""
         p = self.panel
         self.fresh()
-        if self.family == "section" or self.field == "target" or self.show_result:
+        if self.field == "target" or self.show_result:
             raise ValueError("Activate a face or edge input before selecting a group")
         field, target = self.field, p.value("target")
         if any(uid.partition(":")[0] != target for uid in ids):
@@ -470,7 +452,7 @@ class Collector:
                 resolve(shape, "Faces", (name,))
                 self.support = name
                 self.w.set_filter("edge")
-                self.update()
+                p.refresh()
                 return
         elif not name.startswith("Edge"):
             raise ValueError("Select an edge")
@@ -488,7 +470,7 @@ class Collector:
                 if self.support and name not in resolve(shape,"Face edges",(self.support,)).edges:
                     raise ValueError("The start edge must be on the supporting face")
                 self.first = name
-                self.update()
+                p.refresh()
                 return
             ids = resolve(shape, rule, (self.first,), end=name, face=self.support,
                           reverse=self.reversed).edges
@@ -537,11 +519,6 @@ class Collector:
     def clear(self, key=None):
         p = self.panel
         key = key or self.field
-        if key == "section":
-            p.active = "section"
-            if not p.set_value("section", ""):
-                self.w.prompt.setText("Choose a new section or open Sketch Section")
-            return
         if key == "target":
             if not p.set_value("target",""):
                 self.w.prompt.setText("Choose a different source body")
@@ -565,10 +542,15 @@ class Collector:
     def remove_last(self):
         if self.first:
             self.first = None
-            self.update()
+            self.panel.refresh()
+            return
+        if self.support and not self.panel.value("edges"):
+            self.reset_chain()
+            self.w.set_filter("face" if self.needs_face() else "edge")
+            self.panel.refresh()
             return
         key = self.field
-        if key in ("section", "target"):
+        if key == "target":
             return
         values = list(self.panel.value(key))
         if values:
@@ -580,10 +562,6 @@ class Collector:
         """Shift-click removes a seed. A related element has no independent record."""
         owner, _, detail = uid.partition(":")
         p = self.panel
-        if self.family == "section":
-            if owner == p.value("section"):
-                self.clear("section")
-            return
         if owner != p.value("target"):
             return
         if detail in self.stops:
@@ -729,18 +707,6 @@ class Collector:
         self.frozen = True
         try:
             bar = self.w.intent
-            if self.family == "section":
-                rule = (p.active if p.active in ("section_face","region_pick")
-                        else "region_pick" if p.value("region") in ("Inside point","Datum point") else "section")
-                choices = SECTIONS
-                message = "Select a section, use the edges of a planar face or pick inside a closed profile"
-                if p.value("region") == "Inside point":
-                    choices += (("region_toggle", "Add or Remove Region"),)
-                    message = "Pick inside a cell to replace the active region, or choose Add or Remove Region"
-                    if p.region_picker.running and p.region_picker.toggle:
-                        rule = "region_toggle"
-                bar.bind(self, "Curve Rule", choices, rule, "", False, message)
-                return
             target = p.value("target")
             if self.previous_target is not None and self.previous_target != target:
                 self.reset_chain()
@@ -764,7 +730,7 @@ class Collector:
             self.w.view.selection_marks = () if self.show_result else self.marks
             self.w.view.update()
             title, choices, current, count, hint = self._describe(field, method)
-            can_remove = bool(self.first or (self.stops if field == "boundary_faces" else self.chosen))
+            can_remove = bool(self.first or self.support or (self.stops if field == "boundary_faces" else self.chosen))
             bar.bind(self, title, choices, current, count, can_remove, error or hint)
             if self.show_result:
                 self.w.prompt.setText("Review the proposed result. Choose Select Input to change the selection.")

@@ -13,13 +13,20 @@ class ObjectList(QWidget):
         outer.setContentsMargins(0,0,0,0)
         outer.setSpacing(3)
         self.menu=combo(options)
-        outer.addWidget(row(self.menu,button("+",lambda:self.add(self.menu.currentData()))))
+        add = button("+", lambda: self.add(self.menu.currentData()))
+        add.setAccessibleName("Add selected reference")
+        add.setFixedWidth(29)
+        self.menu.setMinimumWidth(108)
+        outer.addWidget(row(self.menu, add))
         self.list=QListWidget()
         self.list.setFixedHeight(88)
         self.list.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
         outer.addWidget(self.list)
-        outer.addWidget(row(button("↑",lambda:self.move_item(-1)),button("↓",lambda:self.move_item(1)),
-                            button("Remove",self.remove)))
+        up, down = button("↑",lambda:self.move_item(-1)), button("↓",lambda:self.move_item(1))
+        for control, title in ((up, "Move earlier"), (down, "Move later")):
+            control.setFixedWidth(30)
+            control.setAccessibleName(title)
+        outer.addWidget(row(up, down, button("Remove", self.remove)))
         self.set_value(value)
 
     def replace_options(self,options):

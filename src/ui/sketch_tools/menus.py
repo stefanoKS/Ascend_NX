@@ -2,14 +2,12 @@
 
 from functools import lru_cache
 
-from PySide6.QtCore import QEvent, QObject, Qt
-from PySide6.QtGui import QIcon, QPainter, QPixmap
-from PySide6.QtSvg import QSvgRenderer
+from PySide6.QtCore import QEvent, QObject
 from PySide6.QtWidgets import QMenu
 
 from sketching.constraints import DIMENSIONS, RELATIONS
-from ui.style import icon
-from ui.tool_icons import LIGHT, NORMAL
+from ui.style import icon, render_svg
+from ui.tool_icons import svg_layers
 from ui.viewport.glyphs import hot, line, oval, points, wire
 from .rules import title
 
@@ -40,6 +38,8 @@ SHORT_METHODS = {
 
 
 def symbol(kind, method):
+    if kind == "arc" and method in ("radius","tangent"):
+        return "arc_" + method
     return "rect_center" if (kind, method) == ("rectangle", "center") else method
 
 # These diagrams are local construction choices, outside the command inventory.
@@ -58,12 +58,16 @@ _SYMBOLS = {
     "three": (wire("M4 24A12 17 0 0 1 28 24"), points((4, 24), (16, 7), (28, 24), r=3)),
     "ends": (line("M4 24H28"), wire("M4 24A12 17 0 0 1 28 24"),
              points((4, 24), (28, 24), r=3), hot("M16 2 21 7 16 12 11 7Z")),
-    "radius": (line("M4 22H28M16 22V10M12 14 16 10 20 14"),
+    "arc_radius": (line("M4 22H28M16 22V10M12 14 16 10 20 14"),
                wire("M4 22A12 12 0 0 1 28 22"), points((4, 22), (28, 22), (16, 22), r=2.7)),
-    "tangent": (line("M2 27H13"), wire("M13 27A15 15 0 0 0 28 12V5"),
+    "arc_tangent": (line("M2 27H13"), wire("M13 27A15 15 0 0 0 28 12V5"),
                 points((13, 27), (28, 5), r=3)),
-    "horizontal": (wire("M4 16H28"), points((4, 16), (28, 16), r=3)),
-    "vertical": (wire("M16 4V28"), points((16, 4), (16, 28), r=3)),
+    "radius": (wire("M4 26A17 17 0 0 1 26 4"), line("M22 20 10 8M10 15V8H17","rim",2.5),
+               points((22,20),r=3)),
+    "tangent": (wire(oval(16,14,10)), line("M2 24H30","ink",2.8), points((16,24),r=3)),
+    "free": (wire("M4 25Q13 2 27 9"), points((4,25),(27,9),r=2.6)),
+    "horizontal": (line("M4 16H28","blue",3.2), points((4, 16), (28, 16), r=3.2)),
+    "vertical": (line("M16 4V28","blue",3.2), points((16, 4), (16, 28), r=3.2)),
     "coincident": (wire("M6 5 16 16 3 27"), line("M26 4 16 16 28 23"), points((16, 16), r=4)),
     "point_on_curve": (wire("M3 26Q5 5 29 5"), points((10, 11), r=4)),
     "fix": (wire("M9 14V9A7 7 0 0 1 23 9V14"), hot("M5 14H27V28H5Z"), line("M16 19V23")),
@@ -98,26 +102,9 @@ _SYMBOLS = {
 }
 
 
-@lru_cache(maxsize=80)
+@lru_cache(maxsize=96)
 def method_icon(key, light=False):
-    palette = LIGHT if light else NORMAL
-    paths = "".join(
-        f'<path d="{layer.path}" fill="{palette[layer.fill]}" '
-        f'stroke="{palette[layer.stroke]}" stroke-width="{layer.width}"/>'
-        for layer in _SYMBOLS[key]
-    )
-    renderer = QSvgRenderer((
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" '
-        f'stroke-linecap="round" stroke-linejoin="round">{paths}</svg>'
-    ).encode())
-    result = QIcon()
-    for size in (16, 24, 32, 48, 64):
-        tile = QPixmap(size, size)
-        tile.fill(Qt.GlobalColor.transparent)
-        with QPainter(tile) as painter:
-            renderer.render(painter)
-        result.addPixmap(tile)
-    return result
+    return render_svg(svg_layers(_SYMBOLS[key],light),"sketch/" + key)
 
 
 def dark(window):
@@ -137,6 +124,8 @@ class MethodPalette(QObject):
         light = dark(self.window)
         for i in range(control.count()):
             key = symbol(control.property("methodKind"), control.itemData(i))
+            if key == "" and control.property("continuityChoice"):
+                key = "free"
             if key in _SYMBOLS and not control.itemIcon(i).isNull():
                 control.setItemIcon(i, method_icon(key, light))
 
@@ -163,6 +152,7 @@ def _sketch(window):
 
 def _placement_menu(window, button, kind):
     menu = QMenu(title(kind), button)
+    menu.setIcon(icon(kind, dark(window)))
     menu.setObjectName("sketch" + title(kind) + "Methods")
     menu.setProperty("methodKind", kind)
     _menu_palette(menu, window)
@@ -195,6 +185,7 @@ def rectangle_menu(window, button):
 
 def constraints_menu(window, button):
     menu = QMenu("Constraints", button)
+    menu.setIcon(icon("sketch_constraints", dark(window)))
     menu.setObjectName("sketchConstraints")
     _menu_palette(menu, window)
 
@@ -204,25 +195,27 @@ def constraints_menu(window, button):
             panel.begin_constraint(kind)
 
     for kind in RELATIONS:
-        item = menu.addAction(method_icon(kind), title(kind))
+        item = menu.addAction(method_icon(kind, dark(window)), title(kind))
         item.setData(kind)
         item.triggered.connect(lambda checked=False, k=kind: select(k))
     menu.addSeparator()
-    sizes = menu.addMenu(icon("rapid_dimension"), "Dimensions")
+    sizes = menu.addMenu(icon("rapid_dimension", dark(window)), "Dimensions")
     _menu_palette(sizes, window)
     for kind in DIMENSIONS:
-        item = sizes.addAction(method_icon(kind), title(kind))
+        item = sizes.addAction(method_icon(kind, dark(window)), title(kind))
         item.setData(kind)
         item.triggered.connect(lambda checked=False, k=kind: select(k))
-    menu.addAction(icon("sketch_navigator"), "Manage constraints…", lambda: select())
+    menu.addAction(icon("sketch_navigator",dark(window)), "Manage constraints…", lambda: select())
     return menu
 
 
 def sketch_context_menu(window, menu, pos):
     """Use the same commands in the sketch shortcut menu and the ribbon."""
+    from ui.selection.selection_art import option_icon, rule_icon
     t = _sketch(window)
     if t is None:
         return
+    night = dark(window)
     local = window.view.mapFromGlobal(pos)
     hit = None
     if not t.drawing and not t.pending_pick() and not t.pick_role and not t.quick.mode:
@@ -238,15 +231,15 @@ def sketch_context_menu(window, menu, pos):
             t.scroll.ensureWidgetVisible(t.selection)
 
         name = title(t.elements[hit]["type"])
-        menu.addAction(icon("edit"), f"Edit {name} {hit + 1}…", edit_geometry)
-        menu.addAction(icon("rapid_dimension"), "Dimension here", lambda: t.rapid.direct(local))
+        menu.addAction(icon("edit",night), f"Edit {name} {hit + 1}…", edit_geometry)
+        menu.addAction(icon("rapid_dimension",night), "Dimension here", lambda: t.rapid.direct(local))
     if t.rapid.active:
-        menu.addAction("Done dimensioning", t.rapid.end)
+        menu.addAction(option_icon("complete",night), "Done dimensioning", t.rapid.end)
     elif t.quick.mode:
-        menu.addAction("End quick edit", t.quick.end)
+        menu.addAction(option_icon("complete",night), "End quick edit", t.quick.end)
     elif t.drawing:
         if t.element_type == "line":
-            chain = menu.addAction(icon("sketch_profile"), "Chain curves")
+            chain = menu.addAction(rule_icon("Connected",night), "Chain curves")
             chain.setCheckable(True)
             chain.setChecked(t.chain.enabled.isChecked() or t.chain.profile)
             def change_chain(on):
@@ -256,31 +249,31 @@ def sketch_context_menu(window, menu, pos):
 
             chain.toggled.connect(change_chain)
         if t.element_type in ("spline", "pole_spline", "polyline"):
-            menu.addAction("End open", t.open_path.click).setEnabled(t.open_path.isEnabled())
+            menu.addAction(icon("spline_end",night), "End open", t.open_path.click).setEnabled(t.open_path.isEnabled())
             if t.element_type != "pole_spline":
-                menu.addAction("Close loop", t.close_path.click).setEnabled(t.close_path.isEnabled())
+                menu.addAction(rule_icon("Loop",night), "Close loop", t.close_path.click).setEnabled(t.close_path.isEnabled())
         if t.clicks:
-            menu.addAction("Back one point", t.back_point)
+            menu.addAction(option_icon("remove_last",night), "Back one point", t.back_point)
         else:
             for factory in (arc_menu, circle_menu, rectangle_menu):
                 menu.addMenu(factory(window, menu))
-    menu.addAction(icon("sketch"), "Sketch parameters…", t.show_parameters)
+    menu.addAction(icon("sketch",night), "Sketch parameters…", t.show_parameters)
     menu.addMenu(constraints_menu(window, menu))
-    menu.addAction(icon("sketch_navigator"), "Sketch Navigator", lambda: t.tool("sketch_navigator"))
-    menu.addAction(icon("sketch_view"), "Look at sketch plane", t.orient)
+    menu.addAction(icon("sketch_navigator",night), "Sketch Navigator", lambda: t.tool("sketch_navigator"))
+    menu.addAction(icon("sketch_view",night), "Look at sketch plane", t.orient)
     for key, label, visible in (
         ("sketch_grid", "Sketch grid", t.show_grid),
         ("sketch_axes", "Sketch axes", t.show_axes),
     ):
-        item = menu.addAction(icon(key), label)
+        item = menu.addAction(icon(key,night), label)
         item.setCheckable(True)
         item.setChecked(visible)
         item.triggered.connect(lambda checked=False, k=key: t.tool(k))
-    snap = menu.addAction(icon("sketch_grid"), "Snap to sketch grid")
+    snap = menu.addAction(icon("sketch_snap_grid",night), "Snap to sketch grid")
     snap.setCheckable(True)
     snap.setChecked(t.snap_grid)
     snap.setEnabled(t.show_grid and t.snap.isChecked())
     snap.toggled.connect(lambda on: setattr(t, "snap_grid", on))
-    menu.addAction(icon("finish_sketch"), "Finish Sketch", t.ok.click).setEnabled(t.ok.isEnabled())
-    menu.addAction(icon("cancel_sketch"), "Cancel Sketch", t.cancel.click)
+    menu.addAction(icon("finish_sketch",night), "Finish Sketch", t.ok.click).setEnabled(t.ok.isEnabled())
+    menu.addAction(icon("cancel_sketch",night), "Cancel Sketch", t.cancel.click)
     menu.addSeparator()

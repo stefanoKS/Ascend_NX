@@ -20,7 +20,7 @@ def _message(p, text):
     p.window.prompt.setText(text)
 
 
-def _update(p):
+def update_steps(p):
     for key, row in p.extent_rows.items():
         value = p.value(key)
         row.update_step(p.active == key, len(value) if isinstance(value, list) else int(bool(value)),
@@ -41,7 +41,7 @@ def arm(p, key):
     mode = "point" if key in ("origin", "position", "point_refs") else "all"
     p.window.set_filter(mode)
     p.window.display()
-    _update(p)
+    update_steps(p)
     if p.change:
         p.window.view.handle = None
     if key == "section_keys":
@@ -55,9 +55,11 @@ def arm(p, key):
         _message(p, "Choose an axis, a cylindrical face or a plane normal")
     else:
         _message(p, "Select " + p.extent_rows[key].title.lower().removeprefix("select "))
+    if getattr(p, "collector", None):
+        p.collector.update()
 
 
-def _clear(p, key):
+def clear_input(p, key):
     if key == "section" and p.extent_owner:
         extent_sections.reset(p)
     if key == "section_keys":
@@ -70,10 +72,22 @@ def _clear(p, key):
     arm(p, key)
 
 
+def remove(p, uid):
+    """Shift removes an actual reference, without ever creating a new pick."""
+    key = p.active
+    owner, _, _ = uid.partition(":")
+    value = p.value(key)
+    if isinstance(value, list):
+        if owner in value:
+            p.set_value(key, [item for item in value if item != owner])
+    elif value and (value == uid or value == owner):
+        clear_input(p, key)
+
+
 def _step(p, key, title, *, detail=True):
     step = SelectRow(p, key, title, lambda: arm(p, key))
     step.clear.clicked.disconnect()
-    step.clear.clicked.connect(lambda: _clear(p, key))
+    step.clear.clicked.connect(lambda: p.collector.clear(key))
     step.details.toggled.disconnect()
     step.details.setChecked(detail)
     step.details.toggled.connect(lambda *_: p.input_changed())
@@ -176,7 +190,11 @@ def take(p, uid):
             _snap(p, key[5:], uid)
             return True
         if key == "section_keys":
-            return extent_sections.select(p, uid)
+            if p.value("extent_rule") == "Infer" and sub.startswith("Face"):
+                key = "section"
+            else:
+                from .section_bar import pick_edge
+                return pick_edge(p, uid)
         if key == "point_refs":
             if len(p.value(key)) >= 2 or not p.fields[key].add(uid):
                 raise ValueError("Choose two distinct points. Clear the list to start again.")
@@ -194,7 +212,8 @@ def take(p, uid):
                 raise ValueError("Remove the additional target before making it primary")
         elif key == "section":
             if sub.startswith("Edge") and owner in p.d.active.shapes and p.d.active.shapes[owner].Faces:
-                return extent_sections.select(p, uid)
+                from .section_bar import pick_edge
+                return pick_edge(p, uid)
             ref = p.window.face_support(uid) if sub.startswith("Face") else owner
         elif sub.startswith("Face"):
             if key in ("direction", "axis") and owner in p.d.active.shapes:
@@ -205,6 +224,8 @@ def take(p, uid):
                     ref = p.window.face_support(uid)
             elif key in ("start_ref", "end_plane"):
                 ref = p.window.face_support(uid)
+        if key == "section" and ref and p.extent_owner == ref and p.fields[key].findData(ref) >= 0:
+            extent_sections.reset(p)
         if not ref or not p.set_value(key, ref):
             raise ValueError("Choose an earlier object for this input")
         if key == "section" and "." in ref:
@@ -213,7 +234,7 @@ def take(p, uid):
                 p.set_value("plane", ref)
         p.window.set_filter(p.original_filter)
         p.refresh()
-    except (ValueError, KeyError, IndexError, Part.OCCError) as exc:
+    except (ValueError, KeyError, IndexError, RuntimeError, Part.OCCError) as exc:
         _message(p, str(exc))
     return True
 
@@ -331,5 +352,5 @@ def sync(p, visible):
         p.form.setRowVisible(p.infer_boolean, p.value("output") == "Solid" and p.value("boolean") == "New")
     if p.active in ("snap_start", "snap_end") and not p.form.isRowVisible(getattr(p, p.active)):
         p.active = ""
-    _update(p)
+    update_steps(p)
     p.edge_hover.sync()

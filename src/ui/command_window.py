@@ -54,6 +54,10 @@ class CommandWindowHost(QDockWidget):
             self._heading.hide()
         if hasattr(panel, "group_inputs"):
             panel.group_inputs()
+            if (panel.kind in ("sketch", "pcb_layout", "strip_layout", "mold_split", "shell", "draft")
+                    and not hasattr(panel, "input_rows")):
+                from .selection.field_rows import NativeRows
+                panel.input_rows = NativeRows(panel)
         elif hasattr(panel, "scroll"):
             # The datum Editor builds its own controls and keeps rebuilding the
             # scroll contents. Only adjust its outer layout and existing footer.
@@ -66,6 +70,8 @@ class CommandWindowHost(QDockWidget):
                 actions.layout().insertStretch(0)
                 for control in (panel.ok, panel.apply, panel.cancel):
                     control.setMinimumWidth(62)
+        from .selection.selection_art import decorate_shortcuts
+        decorate_shortcuts(panel, self._owner.tabs.dark)
         self._update_title()
         compact = bool(getattr(panel, "compact_window", False))
         self.bar.compact(compact)
@@ -338,7 +344,9 @@ class _Title(QFrame):
         self.dock.setVisible(not active)
         self.collapse.setVisible(not active)
         self.layout().insertWidget(0,self.options)
-        self.options.setIcon(_symbol("settings"))
+        from .style import icon
+        plate = icon(self.host.panel.kind, True)
+        self.options.setIcon(_symbol("settings") if plate.isNull() else plate)
 
     def _button(self, symbol, name, action):
         button = QToolButton()

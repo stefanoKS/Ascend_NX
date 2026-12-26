@@ -7,6 +7,7 @@ from core.geometry_datums import edge_token
 from core.selection_rules import resolve
 from modeling.surface.thicken_selection import chain_shape
 from ui.editor import button, combo, label, row
+from .surface_picks import pick_row
 
 
 class Chains:
@@ -26,8 +27,10 @@ class Chains:
         self.back = button("Undo pick", self.undo)
         self.stop = button("Cancel chain", self.cancel)
         self.controls = row(self.done, self.back, self.stop)
+        self.step = pick_row(p, "chain", "Select Boundary", button("Select Boundary", self.filter), self.filter)
         self.info = label("")
         p.form.addRow(row(self.method, self.add))
+        p.form.addRow(self.step)
         p.form.addRow(self.controls)
         p.form.addRow(self.info)
 
@@ -39,7 +42,7 @@ class Chains:
 
     def refresh(self):
         p = self.p
-        for widget in (self.controls, self.info):
+        for widget in (self.controls, self.info, self.step):
             p.form.setRowVisible(widget, self.active)
         self.add.setEnabled(not self.active)
         self.back.setEnabled(bool(self.members))
@@ -53,6 +56,8 @@ class Chains:
         if not self.active:
             self.sets.pick_loop.setEnabled(bool(self.sets.loops))
             self.sets.show()
+        if getattr(p,"collector",None):
+            p.collector.update()
 
     def start(self):
         from .thicken_tasks import _arm

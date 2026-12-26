@@ -83,6 +83,10 @@ def work_layer(design):
 
 def configure_display(model, design):
     model.display = design[ROOT].get("display", {})
+    # A sketch used as a section retains its exact shape, but no longer
+    # belongs to the product outputs. Keep this optional display intent
+    # separate from the geometry graph, including during edit previews.
+    model.shown_sketches = {}
     if type(work_layer(design)) is not int:
         raise ValueError("Invalid work layer")
     _layer(work_layer(design))
@@ -102,6 +106,11 @@ def configure_display(model, design):
     model.subsets = {}
     for owner, p in design.items():
         for item in (*p["features"], *p["components"]):
+            if "show_consumed" in item:
+                if item.get("op")!="sketch" or type(item["show_consumed"]) is not bool:
+                    raise ValueError("Expected a sketch visibility switch")
+                if item["show_consumed"] and not item.get("suppressed"):
+                    model.shown_sketches.setdefault(owner,{})[item["id"]] = item
             if "layer" in item and type(item["layer"]) is not int:
                 raise ValueError("Invalid object layer")
             if "layer" in item:
@@ -119,10 +128,10 @@ def _subset(model, path):
         return model.subsets.get((assignment["owner"], assignment["name"]))
 
 
-def apply_display(model, item):
+def apply_display(model, item, record=None):
     """Filter only viewport entries. Measurements and STEP still use the full product graph."""
     path, fid = item["path"], item["feature"]
-    body = model.parts[model.owners[path]].outputs[fid]
+    body = record if record is not None else model.parts[model.owners[path]].outputs[fid]
     styles = model.display.get("appearance", {})
     layers = [body.get("layer", 1)]
     parent = ""

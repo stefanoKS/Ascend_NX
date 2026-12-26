@@ -4,8 +4,8 @@ from PySide6.QtWidgets import (
     QCheckBox, QFrame, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QToolButton,
 )
 from ui.editor import combo
-from ui.style import icon
-from .pick_controls import add_controls, recolor, TypeSelector
+from .pick_controls import add_controls, recolor, show_options, TypeSelector
+from .selection_art import decorate_rules, option_icon
 
 
 class SelectRow(QFrame):
@@ -116,12 +116,17 @@ class IntentBar(QFrame):
         self.kind = QLabel()
         line.addWidget(self.kind)
         self.rule = combo([])
-        self.rule.setMinimumWidth(163)
+        self.rule.setMinimumWidth(190)
         self.rule.currentIndexChanged.connect(self.changed)
         self.rule.activated.connect(self.reselect)
         line.addWidget(self.rule)
+        self.options = QToolButton()
+        self.options.setAccessibleName("Selection Options")
+        self.options.setToolTip("Selection Options…")
+        self.options.clicked.connect(self.settings)
+        line.addWidget(self.options)
         self.reverse = QToolButton()
-        self.reverse.setText("⇄")
+        self.reverse.setCheckable(True)
         self.reverse.setToolTip("Reverse chain direction")
         self.reverse.setAccessibleName("Reverse chain direction")
         self.reverse.clicked.connect(self.flip)
@@ -130,7 +135,6 @@ class IntentBar(QFrame):
         self.total.setAlignment(Qt.AlignCenter)
         line.addWidget(self.total)
         self.back = QToolButton()
-        self.back.setIcon(icon("undo"))
         self.back.setIconSize(QSize(16, 16))
         self.back.setToolTip("Remove the last pick in this input")
         self.back.setAccessibleName("Remove last pick")
@@ -142,9 +146,27 @@ class IntentBar(QFrame):
         self.result.setToolTip("Switch between source selections and the proposed geometry")
         self.result.toggled.connect(self.toggle)
         line.addWidget(self.result)
+        self.setProperty("selectionArtwork", "panel")
+        self.refresh_artwork(False)
         self.setFocusPolicy(Qt.NoFocus)
         self.hide()
         window.view.installEventFilter(self)
+
+    def refresh_artwork(self, dark):
+        for item, key in ((self.reverse, "reverse"), (self.back, "back"),
+                          (self.options, "selection_options"),
+                          (self.result, "input" if self.result.isChecked() else "result")):
+            item.setIcon(option_icon(key, dark))
+
+    def source_row(self):
+        if not self.target:
+            return None
+        return getattr(self.target, "rows", {}).get(self.target.field)
+
+    def settings(self):
+        source = self.source_row()
+        if source is not None:
+            show_options(source, arm=False)
 
     def eventFilter(self, obj, event):
         if event.type() == QEvent.Resize:
@@ -155,6 +177,14 @@ class IntentBar(QFrame):
 
     def place(self):
         view = self.parentWidget()
+        # Prefer the full label. On a narrow viewport retain the icon, its
+        # screen-reader name and the click target, and drop redundant text.
+        width = view.width()
+        self.kind.setVisible(width >= 525)
+        self.total.setVisible(width >= 395 and bool(self.total.text()))
+        self.result.setToolButtonStyle(Qt.ToolButtonTextBesideIcon if width >= 560
+                                       else Qt.ToolButtonIconOnly)
+        self.rule.setMinimumWidth(max(96, min(195, width-195)))
         self.adjustSize()
         room = view.width()-self.width()-8
         # Stay clear of a floating command window when it overlaps the scene.
@@ -176,22 +206,35 @@ class IntentBar(QFrame):
         self.kind.setText(title)
         self.rule.setAccessibleName(title)
         with QSignalBlocker(self.rule):
-            if [self.rule.itemData(i) for i in range(self.rule.count())] != [k for k, _ in choices]:
+            if (self.rule.property("selectionFamily") != collector.family or
+                    [self.rule.itemData(i) for i in range(self.rule.count())] != [k for k, _ in choices]):
                 self.rule.clear()
                 for key, label in choices:
                     self.rule.addItem(label, key)
+                decorate_rules(self.rule, self.window.tabs.dark, family=collector.family)
             self.rule.setCurrentIndex(self.rule.findData(current))
         self.rule.setToolTip(hint)
-        self.reverse.setVisible(current == "Chain")
+        self.options.setVisible(self.source_row() is not None)
+        reverse = getattr(collector, "reversed", False)
+        reversible = current == "Chain" or getattr(collector, "bounded", False)
+        if collector.family == "section":
+            hover = collector.panel.edge_hover
+            reversible = current == "Loop" or (current in ("Connected", "Tangent", "Chain")
+                                                and hover.bounded)
+            reverse = hover.settings.get("reverse", False)
+        self.reverse.setVisible(reversible)
+        self.reverse.setChecked(reverse)
         self.total.setText(count)
         self.total.setToolTip(hint)
-        self.back.setVisible(collector.family != "section")
+        self.back.setVisible(current not in ("region_pick", "region_toggle"))
         self.back.setEnabled(last)
         self.result.setVisible(collector.supports_review)
         self.result.setEnabled(bool(collector.panel.change))
         with QSignalBlocker(self.result):
             self.result.setChecked(collector.show_result)
         self.result.setText("Select Input" if collector.show_result else "Show Result")
+        self.result.setAccessibleName(self.result.text())
+        self.refresh_artwork(self.window.tabs.dark)
         self.show()
         self.place()
 

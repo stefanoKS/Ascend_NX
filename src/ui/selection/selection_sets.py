@@ -33,7 +33,18 @@ class PickSet:
         w = self.w
         if w.editor:
             step = getattr(w.editor, "collector", None)
-            if not step or step.family == "section":
+            if not step or getattr(w.editor, "applied", False):
+                return ()
+            # Resolve actual picked objects. Path keys may be private tokens,
+            # and a section can contain edges on more than one owner.
+            if step.family == "section":
+                return (step.panel.edge_hover.member_ids
+                        if step.field == "section_keys" and not step.another_input() else ())
+            if step.family == "explicit":
+                return step.members if step.panel.active == "edges" else ()
+            if step.family in ("path_input", "composite"):
+                return getattr(step, "member_ids", ()) if step.field else ()
+            if "target" not in step.panel.fields:
                 return ()
             names = step.stops if step.field == "boundary_faces" else step.chosen
             return tuple(step.panel.value("target")+":"+name for name in names)
@@ -68,7 +79,6 @@ class PickSet:
     def apply(self, ids, *, append=None, remove=False):
         w = self.w
         incoming = self.normalize(ids)
-        old = self.current()
         append = self.additive if append is None else append
         if w.editor:
             step = getattr(w.editor, "collector", None)
@@ -81,6 +91,7 @@ class PickSet:
                 w.prompt.setText(str(exc))
                 return False
             return True
+        old = self.current()
         if remove:
             discarded = set(incoming)
             picked = tuple(uid for uid in old if uid not in discarded)

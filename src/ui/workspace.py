@@ -418,7 +418,7 @@ class Workspace:
             from core.feature_groups import expand
             import json
             group_selection=set(expand(index(json.loads(preview.design)[d.target]["groups"]),[uid]))
-        for item in model.scene(d.work,uid):
+        for item in model.scene(d.work,uid,include_sketches=True):
             path,fid=item["path"],item["feature"]
             sid=item["id"]
             if rolled is not None and sid==rolled.uid:

@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 
 from PySide6.QtCore import Qt, QSize
-from PySide6.QtGui import QFontMetrics
+from PySide6.QtGui import QFontMetrics, QIcon
 from PySide6.QtWidgets import QFrame, QLabel, QMenu, QToolButton, QSizePolicy
 
 from ui.catalog import CATEGORIES
@@ -177,15 +177,33 @@ SHORT = {"boolean": "Unite", "point": "Point", "curve_line": "Line", "curve_arc"
          "sheet_bend": "Bend"}
 
 
+def dark_icons(owner):
+    return getattr(getattr(owner, "tabs", None), "dark", False)
+
+
+def route_icon(route, dark=False):
+    """Use the invoked method's symbol. Unrecognized methods stay blank."""
+    kind, sep, option = route.partition("/")
+    if not sep:
+        return icon(route, dark)
+    if kind == "constraint":
+        from ..parameters.relation_art import ART, artwork
+        return QIcon(artwork(option, dark)) if option in ART else QIcon()
+    if kind == "extract_geometry":
+        from ..selection.selection_art import filter_icon, rule_icon
+        if option == "Edges":
+            return filter_icon("edge", dark)
+        return rule_icon(option, dark, family="extract")
+    datum = kind.removeprefix("geometry_")
+    if datum in ("csys", "plane", "axis", "point", "wcs"):
+        from ..parameters.method_art import PLATES, GEOMETRY, artwork
+        choices = GEOMETRY if datum != kind else PLATES[datum]
+        return QIcon(artwork(datum, option, dark)) if option in choices else QIcon()
+    return icon(route, dark)
+
+
 def command_action(menu, owner, name, key):
-    kind,sep,option = key.partition("/")
-    dark = getattr(getattr(owner, "tabs", None), "dark", False)
-    if kind=="constraint" and sep:
-        from ..parameters.relation_art import artwork
-        plate=artwork(option,dark)
-    else:
-        plate=icon(kind,dark)
-    action = menu.addAction(plate, name)
+    action = menu.addAction(route_icon(key, dark_icons(owner)), name)
     action.setData(key)
     action.triggered.connect(lambda checked=False: owner.command(key))
     return action
@@ -195,9 +213,9 @@ def constraint_menu(menu, owner):
     from assembly.solver import KINDS
     for name in ("Align", "Touch", "Distance", "Coaxial", "Angle", "Parallel", "Perpendicular"):
         command_action(menu, owner, name, "constraint/" + name)
-    group = menu.addMenu("More Constraints")
+    group = menu.addMenu(icon("constraint", dark_icons(owner)), "More Constraints")
     command_action(group, owner, "Align / Lock", "constraint/Align/Lock")
-    joints=menu.addMenu("Joints")
+    joints=menu.addMenu(route_icon("constraint/Hinge", dark_icons(owner)), "Joints")
     listed = {action.data() for action in menu.actions()}
     for name in KINDS:
         if name in ("Hinge","Slide","Cylindrical","Ball","Planar"):
@@ -212,11 +230,11 @@ def build_menu(menu, owner, section, names, whole):
         for key in section.buttons:
             command_action(menu, owner, names[key], key)
             if key == "constraint":
-                constraint_menu(menu.addMenu(icon(key), "Constraint Type"), owner)
+                constraint_menu(menu.addMenu(icon(key, dark_icons(owner)), "Constraint Type"), owner)
     for title, keys in section.more:
         target = menu
         if len(section.more)>1 or len(keys)>5:
-            target = menu.addMenu(icon(keys[0]), title)
+            target = menu.addMenu(icon(keys[0], dark_icons(owner)), title)
         for key in keys:
             command_action(target, owner, names[key], key)
 
@@ -468,7 +486,7 @@ def resize(owner):
         group.present(mode)
         s = group.spec
         if mode == 3:
-            build_menu(menu.addMenu(icon(s.commands[0]), s.name), owner, s, group.names, True)
+            build_menu(menu.addMenu(icon(s.commands[0], dark_icons(owner)), s.name), owner, s, group.names, True)
         button = group.fold if mode == 2 else group.more
         keys = s.commands if mode == 2 else tuple(key for _, row in s.more for key in row)
         owner.ribbon_groups.append((keys, group, button, s.priority, s.name))
