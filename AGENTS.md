@@ -4,7 +4,7 @@ Read [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) first. Use the task ID to fin
 
 ## Standing delegation
 
-The owner authorizes the lead to use all three project specialists together for requested Ascend NX work. Verify the live roster at the start of a cycle. Use the existing assignments when available. No fresh owner confirmation is needed for routine delegation within the requested scope.
+The owner authorizes the lead to use all three project specialists together for requested Ascend NX work. Start native Codex subagents for new assignments and verify their live status. The owner can work through the lead alone. The named ChatGPT Work conversations below contain prior assignments and handoffs. Check for active work there before assigning the same files. No fresh owner confirmation is needed for routine delegation within the requested scope.
 
 | Specialist | First responsibility | Evidence to return |
 | --- | --- | --- |

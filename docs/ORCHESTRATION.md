@@ -6,6 +6,8 @@
 
 The owner has authorized the lead to involve all three [project specialists](../AGENTS.md#standing-delegation) in parallel. The lead starts and follows through on the assignments. The owner can work through the lead alone.
 
+Use native Codex subagents for new assignments. Verify them in the lead’s live agent roster. The three named project conversations used on U13 and U14 are ChatGPT Work chats. Their titles identify roles. They do not establish a Codex model or reasoning effort. Their edits share the working directory with the lead. Accept a handoff only after checking the actual files and test evidence. At U15 the lead assigned Law Extension, Thicken and Edge Blend plus Chamfer to separate native Codex subagents, each responsible for the geometry, dialog and selection feedback in its command family. The lead owns shared integration and review.
+
 1. Check the live roster, current branch, pending changes, accepted evidence and the requested workflow. Give each specialist the same part, build identifier and pass criteria. Include the permitted files, the shared interfaces reserved for the lead and the escalation rule.
 2. Reproduce the issue before editing. Have the geometry specialist calculate the expected result, the front end reproduce the user action, and the visual specialist compare the visible controls. Keep measurements, transient display evidence and saved geometry distinct.
 3. Assign one writer to each correction. Record changes to shared fields and saved references with the lead before implementation. If an issue crosses ownership boundaries, serialize the dependent edits and keep independent tests running.

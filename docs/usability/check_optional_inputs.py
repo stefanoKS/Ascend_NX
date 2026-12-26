@@ -71,7 +71,7 @@ MODES = {
             "+sections=Segment;+sections=Bore;section_alignment=Points",
     "through_curves":LOFT+";section_match=Angle;section_match=Spine curve;start_continuity=G1;flow=Vector",
     "curve_mesh":LOFT+";mesh_method=Fitted network",
-    "thicken":"!Add chain;!Cancel chain;boolean=Unite",
+    "thicken":"!Add selected reference;!Add chain;!Cancel chain;boolean=Unite",
     "law_extension":"length_law=By Law Curve;angle_law=By Law Curve;side=Asymmetric;"
                     "opposite_law=By Law Curve;reference=Faces;spine_method=Vector;spine_method=Curve",
     "trim_sheet":"projection=Along axis",
@@ -103,11 +103,15 @@ def change(p, action):
         key, title = action[1:].split("=",1)
         box = p.fields[key]
         index = box.menu.findText(title)
+        if index < 0 or not available(box.menu) or box.menu.itemData(index) in box.value():
+            return
+        # Selecting an unused entry enables Add. The previously added item
+        # correctly leaves its button disabled while it is still current.
+        box.menu.setCurrentIndex(index)
         button = next((b for b in box.findChildren(QPushButton)
                        if available(b) and b.accessibleName() == "Add selected reference"), None)
-        if index < 0 or not available(box.menu) or not button or box.menu.itemData(index) in box.value():
+        if not button:
             return
-        box.menu.setCurrentIndex(index)
         button.click()
         return "Add "+title+" to "+key
     if action.startswith("!"):
