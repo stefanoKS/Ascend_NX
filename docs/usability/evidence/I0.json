@@ -1,0 +1,105 @@
+{
+  "gate": "I0",
+  "date_utc": "2026-12-26",
+  "environment": "Windows 11 AMD64 on the development PC, Windows PowerShell 5.1, private FreeCAD 26.3, Python 3.13.18, OCCT 8.0.2, Qt 6.11.3",
+  "scope": "Installation checkpoint before repository reorganization. Source addresses are permanent revision references. See C0 for the later layout.",
+  "source_sha256": "40940a3633060c182b377f43244119c812587d6c2af1ab70e3faf938af8f9013",
+  "source_inputs": 981,
+  "m0_sha256": "7f2bfdbd85db77e91bc33b339c7811eb358c3c1ccc37f03a4ce0e67aba3d8d31",
+  "published_installer": "https://raw.githubusercontent.com/stefanoKS/Ascend_NX/dcc117112738a77168e13c00eaa16fa44535423f/bat/Install.bat",
+  "installer_sha256": "e4de2d9484d73358b82f73870901d5c5a1ed6bef373353b1ea88554b2ebd431b",
+  "installer_bytes": 5250,
+  "application_commit": "5bd1a8fafa9141989920e3f93f3e9c60ecd3cb95",
+  "application_manifest_sha256": "92eb2cb955b89f14720e27f415e362ad97d14b8570e55d53e9c69fa01ec27a91",
+  "runtime_bytes": 361281290,
+  "runtime_sha256": "097f7bb05e43770583599ed9f079ae3a70649be23a776fa7c426cb33c3413a5a",
+  "automatic": {
+    "status": 0,
+    "elapsed": 73.5084387,
+    "start": "2026-12-26T05:23:50.5147694Z",
+    "end": "2026-12-26T05:25:04.0232081Z",
+    "temp_left": 0,
+    "shortcut": true,
+    "count": 1,
+    "command": "Install.bat -Quiet -Destination \"<new folder>\" -DesktopDirectory \"<empty folder>\"",
+    "context": "Downloaded only Install.bat from GitHub main. The folder and archive cache did not exist. PATH contained Windows tools only. A private temporary folder held the source. Names included spaces, parentheses and an ampersand. The measured time includes the app, FreeCAD download, extraction, Guide launch and link creation.",
+    "windows_shortcut_launch_seconds": {
+      "blank": 2.865,
+      "guide": 4.883,
+      "ur10e": 3.537,
+      "step": 4.609,
+      "working-copy": 3.406
+    },
+    "launch_test": "Copies of the Windows links used --smoke-test and isolated profiles. The last item used a copy of the actual working-copy desktop link. The installed source download had already been removed."
+  },
+  "offline": {
+    "command": "powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File .\\verification\\check_installer.ps1 -Full",
+    "passed": [
+      "cancel before any files are written",
+      "Another shortcut",
+      "unrelated link unchanged",
+      "empty folder",
+      "unrelated destination preserved",
+      "No download was attempted",
+      "failed its checksum",
+      "bad archive leaves no launcher, extraction or partial file",
+      "onboarding opens with offline and shortcut choices",
+      "invalid path shows a recoverable message",
+      "back restores the choices",
+      "background failure reaches the welcome window",
+      "offline install in a fresh folder",
+      "console-free target, arguments, working folder and icon",
+      "Windows shortcut opens Model",
+      "Windows shortcut opens Guide",
+      "Windows shortcut opens Training arm",
+      "Windows shortcut opens STEP",
+      "launch checks isolate settings",
+      "repeat install reuses build and keeps profile",
+      "repair restores the installed icon without temporary files",
+      "only the installation-folder launcher remains when desktop creation is off",
+      "Windows shortcut opens Folder shortcut"
+    ],
+    "desktop": "disposable"
+  },
+  "negative_checks": [
+    "Modified expected application digest stopped setup before installation and removed the temporary files.",
+    "Running the standalone installer with -Offline refused before downloading any files."
+  ],
+  "setup_window": {
+    "choices": "Default desktop option checked. Automatic download offered on a fresh PC.",
+    "content_sizes_px": [
+      [
+        694,
+        529
+      ],
+      [
+        470,
+        390
+      ]
+    ],
+    "result": "Welcome, verification and completion states checked with Windows presentation controls. Small layout scrolls. Captures use an example path."
+  },
+  "startup": "A cold Guide smoke launch once returned exit 2 before the first paint completed. The updated check waits for a visible Qt window and successful close. A 30-second event-loop timeout and a 120-second process limit bound the test.",
+  "installed_workflow": "I0-walkthrough.json",
+  "limits": [
+    "No independent clean Windows x64 system or network packet capture. T14 remains open.",
+    "The automated trials use hidden windows and isolated profiles. Operator review remains open.",
+    "No runtime or private model binaries are published."
+  ],
+  "regression": {
+    "source_sha256": "40940a3633060c182b377f43244119c812587d6c2af1ab70e3faf938af8f9013",
+    "inputs": 981,
+    "command": ".\\run.cmd test",
+    "started_utc": "2026-12-26T05:25:03.4293364Z",
+    "finished_utc": "2026-12-26T05:50:52.3972958Z",
+    "seconds": 1544.023,
+    "status": "OK",
+    "run": 2038,
+    "source_modules": 309,
+    "log_sha256": "863439b6a86523753a58b9f035e1c053aac450ba2f27b61dbbbbff95da12f161",
+    "scope": "Unique passed cases in discovery order. Compared with an independent discovery of the same source. No skips or repeated cases.",
+    "case_file": "I0-tests.json",
+    "case_file_sha256": "a8664f037e93131ee4976c7e823be391d6676d20dbcbb64314e9098498e82afb"
+  },
+  "review_checks": "Chrome at 1360 and 390 pixels. Eight gate pages plus index, first steps and expandable instructions, all topic pages, command and test filters, feedback copy and download. All 4,061 local references resolved before C0."
+}

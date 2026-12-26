@@ -6,6 +6,12 @@ Ascend NX is a local Python desktop application. It runs inside a private FreeCA
 
 For version provenance, use the [integrated test record](usability/evidence/U4.json), [runtime and notices](../runtime/README.md) and [setup script](../runtime/setup.ps1). The [validation record](VALIDATION.md) explains when each snapshot was tested.
 
+## Windows installation
+
+The [single-file installer](../bat/Install.bat) uses Windows PowerShell 5.1 and the system curl client. It fetches a fixed Git revision over HTTPS. The [pin utility](../verification/installer_pin.py) calculates a SHA-256 digest over the sorted relative paths and SHA-256 hashes of every file. This tolerates a change in ZIP compression. The installer compares the manifest before extracting application files. Runtime setup verifies the complete 7z archive separately. Only first-party files and the installer are published in Git.
+
+The [WPF welcome window](../bat/Setup.xaml) and [PowerShell worker](../bat/Install-Core.ps1) install for the current Windows user. The [staging code](../bat/stage.py) copies allowed packages, examples and notices, checks the result and gives each distinct build its own folder. Windows Script Host saves the shortcuts after a successful Guide check. The [launcher](../bat/Launch.pyw) starts the embedded interpreter with a private profile. The [Qt symbol](../ui/branding.py) also supplies [ten Windows icon sizes](../verification/desktop_icon.py) and the [setup artwork](../bat/AscendNX.png). No additional Python package is required.
+
 ## Usability and assembly changes
 
 - The Qt [command window](../ui/command_window.py) hosts the existing editor. The [selection controls](../ui/intent_bar.py), [active selection](../ui/active_selection.py) and [filters](../ui/filtering.py) route picks in the displayed assembly and Work Part. [Ribbon settings](../ui/ribbon_options.py) and the [view toolbar](../ui/view_toolbar.py) share the command registry.

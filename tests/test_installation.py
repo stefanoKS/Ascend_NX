@@ -96,6 +96,25 @@ class InstallationTests(unittest.TestCase):
         self.assertEqual((new / "ui/__init__.py").read_bytes(), b"new release")
         self.assertEqual(len(list(self.builds.iterdir())), 2)
 
+    @unittest.skipUnless(os.name == "nt", "requires Windows command interpreter")
+    def test_single_file_honours_offline_before_fetching_anything(self):
+        downloads = self.builds.parent / "One download & nothing else"
+        downloads.mkdir()
+        target = downloads / "Install.bat"
+        target.write_bytes((ROOT / "bat/Install.bat").read_bytes())
+        cmd = Path(os.environ["SystemRoot"]) / "System32/cmd.exe"
+        for flag in ("-Offline", "-LinkHere"):
+            with self.subTest(option=flag):
+                result = subprocess.run(
+                    [str(cmd), "/d", "/c", "Install.bat", "-Quiet", flag],
+                    cwd=downloads, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                    timeout=15, creationflags=subprocess.CREATE_NO_WINDOW,
+                    env={**os.environ, "HTTPS_PROXY": "http://127.0.0.1:1", "NO_PROXY": ""},
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(b"No download was attempted", result.stdout)
+                self.assertEqual(list(downloads.iterdir()), [target])
+
     @unittest.skipUnless(os.name == "nt", "requires Windows PowerShell and WPF")
     def test_welcome_window_and_offline_failure_paths(self):
         system = Path(os.environ["SystemRoot"]) / "System32"

@@ -4,17 +4,29 @@
 
 Ascend NX runs locally without a paid CAD seat or license server. Siemens NX 2406.1700 provided a workflow reference and a separate STEP translator for the interoperability checks. Only the optional reference trials use NX.
 
+## Install on a new PC
+
+<img src="bat/AscendNX.png" alt="The Ascend NX icon, with a gold insert over a blue and teal socket" width="82" align="right">
+
+1. Open **[Install.bat on GitHub](https://github.com/stefanoKS/Ascend_NX/blob/main/bat/Install.bat)** and choose **Download raw file**. You only need that file.
+2. Double-click **Install.bat**. Keep **Create an Ascend NX desktop shortcut** checked and choose **Install**. Allow 3 GB of free space.
+3. Choose **Open Ascend NX** or **Open Guide assembly**. Use **First steps** for an illustrated exercise.
+
+Setup downloads and checks the app and FreeCAD 26.3 (361 MB) automatically. You can work offline after installation. Windows supplies the setup tools. You do not need to install Git or Python or run setup as administrator.
+
+Already have a copy of the project? Open **[bat/Install.bat](bat/Install.bat)** to use its local files. For development, **[Create Desktop Shortcut.bat](bat/Create%20Desktop%20Shortcut.bat)** launches that working copy directly. See [offline setup, updates and removal](bat/README.md), [first steps](bat/GettingStarted.html) and the [installation review](docs/usability/I0.html).
+
 ## Review the 26 December build
 
-Open the **[design review](docs/usability/index.html)** in a browser from a local copy. Each of the seven reviews shows the current implementation, the next check and the feedback requested. Start with [five surface commands](docs/usability/BASE-COMMANDS.html#five), [search all 472 commands](docs/usability/BASE-COMMANDS.html), or [check specific options](docs/usability/OPTIONS.html). These offline pages include screenshots and the measured limits. Full Siemens NX equivalence remains unverified.
+Open the **[design review](docs/usability/index.html)** in a browser from a local copy. Each of the eight reviews shows the current implementation, the next check and the feedback requested. Start with [five surface commands](docs/usability/BASE-COMMANDS.html#five), [search all 472 commands](docs/usability/BASE-COMMANDS.html), or [check specific options](docs/usability/OPTIONS.html). These offline pages include screenshots and the measured limits. Full Siemens NX equivalence remains unverified.
 
-The [full test run](docs/usability/CHECKS.html) passed 2,030 distinct cases with no skips. Search a case name and open its source to check the exact inputs. The [verification record](docs/VALIDATION.md) explains the scope and the remaining physical checks.
+The [U4 test browser](docs/usability/CHECKS.html) covers the 2,030 cases in the integrated usability run before setup was added. Search a case name and open its source to check the exact inputs. The [installation checks](docs/usability/evidence/I0.json) and [verification record](docs/VALIDATION.md) explain the newer results and remaining physical checks.
 
 The application keeps sketch, solid, sheet and assembly work together. Try the new [command windows](docs/usability/U1.html), [selection rules](docs/usability/U2.html), [ribbon customization and view tools](docs/usability/U3.html) and [continuous workflow](docs/usability/U4.html). The [robot review](docs/usability/B1.html) covers a separate assembly and inverse kinematics trial.
 
 [Handover](HANDOVER.md) · [Technology and libraries](docs/TECHNOLOGY.md) · [All guides](docs/INDEX.md) · [Verification record](docs/VALIDATION.md) · [Printable handover](output/pdf/GPT_NX-holiday-handover-2026-12-23.pdf)
 
-## Start the application
+## Start from a project folder
 
 On Windows x64, open **[Ascend NX.cmd](Ascend%20NX.cmd)** for a blank design or **[Open Guide.cmd](Open%20Guide.cmd)** for an assembly. First launch needs the [pinned FreeCAD archive or a one-time download](runtime/README.md). Double-click **Plate-1**, open **Expressions**, select **HalfSpacing** and type **40 mm** to move both pins. Use **Ctrl+Z** to undo. [Read the integrated guide](docs/INTEGRATED.md) or open the [tested STEP sample](examples/Guide.step).
 

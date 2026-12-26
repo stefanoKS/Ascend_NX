@@ -1,0 +1,159 @@
+{
+  "date_utc": "2026-12-26T05:26:45+00:00",
+  "command": "verification.walkthrough.main() with Windows Qt and the installed build first on the Python module search path",
+  "source_sha256": "40940a3633060c182b377f43244119c812587d6c2af1ab70e3faf938af8f9013",
+  "qt_platform": "windows",
+  "system": "Windows 11",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 23 Model 49 Stepping 0, AuthenticAMD",
+  "python": "3.13.18",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "qt": "6.11.3",
+  "stages": {
+    "W0": "Assembly and Plate Work Part, expression, CSYS, offset, WCS move and reset",
+    "W1": "Preserve plane selection across tabs, sketch inside Extrude, verify blank",
+    "W2": "Section-first sheet, trim, construction, mirrored hole, new pin and revolve",
+    "W3": "Move, constrain, lock, blocked drag, release seat, cancel, resume and conflict",
+    "W4": "Mirror pin, edit linked spacing, undo, compare shared and unique head edits",
+    "W5": "Save, reopen, edit spacing, undo, export STEP, import STEP in the same application",
+    "W6": "Heal and undo, reject invalid offset, raise, enlarge, blend, reopen and revise offset"
+  },
+  "limits": "Scripted Qt command timings with geometry assertions and a viewport capture at each checkpoint. File chooser and transfer confirmations automated. Includes real STEP and native file I/O. One hidden window per sequence, warm process. Excludes application startup and operator time. Asymmetric stop and independent NX tests run separately.",
+  "start": {
+    "working_mib": 109.77,
+    "private_mib": 6099.695,
+    "peak_working_mib": 109.781,
+    "handles": 362,
+    "documents": 0
+  },
+  "warmup_ms": {
+    "W0": 564.96,
+    "W1": 2227.458,
+    "W2": 2120.148,
+    "W3": 6335.844,
+    "W4": 2375.365,
+    "W5": 1417.86,
+    "W6": 1992.642
+  },
+  "after_warmup": {
+    "working_mib": 572.109,
+    "private_mib": 6868.297,
+    "peak_working_mib": 710.461,
+    "handles": 1740,
+    "documents": 0
+  },
+  "trials": [
+    {
+      "stages_ms": {
+        "W0": 519.801,
+        "W1": 900.884,
+        "W2": 2225.204,
+        "W3": 1637.041,
+        "W4": 2363.988,
+        "W5": 1097.748,
+        "W6": 2115.996
+      },
+      "total_ms": 10860.662,
+      "after": {
+        "working_mib": 589.242,
+        "private_mib": 6879.52,
+        "peak_working_mib": 741.258,
+        "handles": 1742,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 544.875,
+        "W1": 1000.477,
+        "W2": 2498.471,
+        "W3": 1801.942,
+        "W4": 2425.884,
+        "W5": 1105.239,
+        "W6": 2052.574
+      },
+      "total_ms": 11429.462,
+      "after": {
+        "working_mib": 598.121,
+        "private_mib": 6897.82,
+        "peak_working_mib": 751.086,
+        "handles": 1740,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 542.255,
+        "W1": 900.745,
+        "W2": 2212.671,
+        "W3": 1642.212,
+        "W4": 2317.193,
+        "W5": 1095.211,
+        "W6": 1992.436
+      },
+      "total_ms": 10702.723,
+      "after": {
+        "working_mib": 631.586,
+        "private_mib": 6916.691,
+        "peak_working_mib": 753.156,
+        "handles": 1737,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 520.97,
+        "W1": 923.971,
+        "W2": 2178.476,
+        "W3": 1617.223,
+        "W4": 2213.143,
+        "W5": 1095.014,
+        "W6": 2127.475
+      },
+      "total_ms": 10676.272,
+      "after": {
+        "working_mib": 641.566,
+        "private_mib": 6943.465,
+        "peak_working_mib": 761.102,
+        "handles": 1739,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 511.37,
+        "W1": 897.174,
+        "W2": 2131.917,
+        "W3": 1560.509,
+        "W4": 2397.803,
+        "W5": 1119.781,
+        "W6": 1987.931
+      },
+      "total_ms": 10606.485,
+      "after": {
+        "working_mib": 644.445,
+        "private_mib": 6935.68,
+        "peak_working_mib": 762.555,
+        "handles": 1739,
+        "documents": 0
+      }
+    }
+  ],
+  "medians_ms": {
+    "W0": 520.97,
+    "W1": 900.884,
+    "W2": 2212.671,
+    "W3": 1637.041,
+    "W4": 2363.988,
+    "W5": 1097.748,
+    "W6": 2052.574
+  },
+  "median_total_ms": 10702.723,
+  "scope": "The installed interpreter loaded 288 application modules from the installed folder. The test harness and verification code ran from a frozen source copy. All 539 staged files matched the tested inputs after normalizing line endings."
+}

@@ -10,6 +10,8 @@ The lead runs ordinary verification in the approved environment where possible a
 
 ## Current handoff
 
+The owner added Windows installation (I0) and repository cleanup (C0) on 26 December. Preserve the [setup instructions](bat/README.md), [desktop icon](bat/AscendNX.ico), [single-file installer](bat/Install.bat) and working-copy shortcut. Only the lead refreshes the application revision for downloads, using the [two-commit procedure](HANDOVER.md#installation-and-updates). Installation checks must use disposable folders and desktop links. Keep local runtimes, settings, converted projects and vendor models out of Git.
+
 The owner resumed usability, part commands and assembly verification on 25–26 December 2026. Use the [gate criteria](docs/usability/GATES.md) and [review](docs/usability/index.html). Check base commands first and the UR10e second. Read the [handover](HANDOVER.md), [file comparison](docs/HANDOVER-FILES.md) and [evidence notes](docs/VALIDATION.md) before touching the ignored prototype or starting a new test run. The separate cross-part prototype, distribution and drafting remain outside this assignment.
 
 For a documentation-only request, check the written artifacts and links. Leave the program, runtime, tests, packages and recorded measurements alone. Keep [FEATURES.md](docs/FEATURES.md) stable because it contributes to the verification fingerprint. [ACTIONS.md](docs/ACTIONS.md) and [COVERAGE.md](docs/COVERAGE.md) describe the earlier generated register. See [current evidence](docs/usability/evidence/U4.json) and the [base command audit](docs/usability/BASE-COMMANDS.html) for this review.

@@ -1,6 +1,8 @@
 # Ascend NX status
 
-**26 December 2026 UTC · Integrated usability review.** The owner reopened development for usability, base commands and the second assembly verification. The [HTML review](docs/usability/index.html) has seven gates. Each includes the current implementation, next test and requested operator input. Full NX equivalence, distribution and M1–M4 release approval remain open. Drafting stays last.
+**26 December 2026 UTC · Windows installation.** The [HTML review](docs/usability/index.html) has eight gates. Each includes the current implementation, next test and requested operator input. Full NX equivalence, distribution and M1–M4 release approval remain open. Drafting stays last.
+
+- **First use.** [Install.bat](https://github.com/stefanoKS/Ascend_NX/blob/main/bat/Install.bat) downloads the application and runtime for a new PC. A complete project supports [offline installation and direct links to a working copy](bat/README.md). Try the [illustrated first steps](bat/GettingStarted.html) and [I0 review](docs/usability/I0.html).
 
 - **Start with the part.** Use the [five surface commands](docs/usability/BASE-COMMANDS.html#five), [option notes](docs/usability/OPTIONS.html) and [searchable catalog](docs/usability/BASE-COMMANDS.html). Of 472 commands, the audit opened 190 part editors, committed and undid 84 operations and checked 189 native edit previews after reopen. The counts overlap. One independent extraction has no editable source link.
 - **Check the interface.** Review [command windows](docs/usability/U1.html), [selection and region intent](docs/usability/U2.html), [customization, icons and view tools](docs/usability/U3.html) and the [shared Guide session](docs/usability/U4.html). The five recorded W0–W6 runs passed. A physical operator comparison remains open.
@@ -12,8 +14,10 @@
 
 | Copy | Evidence | Limit |
 | --- | --- | --- |
+| I0 regression | [2,038 distinct tests](docs/usability/evidence/I0-tests.json) passed in 1,544.023 s on source `40940a363306`. | 309 modules. No skips. |
+| I0 installation | [Verified online and offline setup](docs/usability/evidence/I0.json), including the desktop shortcut and [five W0–W6 workflows on the installed build](docs/usability/evidence/I0-walkthrough.json). | Isolated installation on this PC. Clean Windows qualification is still open. |
 | Ascend NX source | [Integrated tests](docs/usability/evidence/U4.json), [W0–W6](docs/usability/evidence/U4-walkthrough.json) and [base measurements](docs/usability/evidence/B0.json) | Use the pinned runtime. The robot and independent NX measurements identify their own inputs. |
-| Full regression | [2,030 distinct tests passed](docs/usability/CHECKS.html) in 1,494.151 s on source `6d79615871d0`. No skips. | Automated results cover the listed inputs. Physical operator approval and clean-machine testing remain open. |
+| U4 regression | [2,030 distinct tests passed](docs/usability/CHECKS.html) in 1,494.151 s on source `6d79615871d0`. No skips. | This run predates the installer. |
 | Offline source checkout | [Eight hidden Windows launches and 28 focused tests](docs/usability/evidence/U4-offline.json) passed on repeat | Same PC. A first Guide check failed after reporting ready. The exact cause is unresolved. |
 | Start of usability work | [1,521 pre-change passes](docs/usability/evidence/U0.json) on 25 December | Baseline only |
 | Prior Windows offline ZIP | [Private launch and selected tests](docs/evidence/offline.json) from an isolated folder on the same PC | Older than the latest workspace, with no clean-machine sign-off |

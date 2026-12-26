@@ -1,5 +1,7 @@
 # Verification plan
 
+**Windows setup.** See the [I0 installation checks](usability/I0.html) for the published single-file installer, the local runtime and the desktop shortcut. The [five installed workflows](usability/evidence/I0-walkthrough.json) use a private profile on the development PC. A separate clean Windows x64 system with networking off remains necessary for T14. The historical timings below describe earlier snapshots.
+
 **T00 passed.** See [measured results and the 39-row check](M0.md). The [integrated workflow](INTEGRATED.md) and [command verification index](COVERAGE.md) describe later tests. The tables below give independent analytical expectations.
 
 **T16 evidence.** The [individual command log](ACTIONS.md) covers all 306 M1–M4 rows with a specific example, expected and observed outcomes and recovery information. The [structured record](evidence/actions.json) identifies the test and source fingerprint. Read each row's limits, especially read-only operations and checks performed on this machine. For M0, retain the original G4 results. Full release sign-off remains open.

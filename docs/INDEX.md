@@ -1,11 +1,12 @@
 # Ascend NX documentation
 
-**26 December 2026 · Usability and command review**
+**26 December 2026 · Installation, usability and command review**
 
 Open [the offline design review](usability/index.html) in a browser. The owner resumed part and assembly work after the holiday handover. Check [which copy to use](../STATUS.md#which-copy-to-use) before comparing results with the older Windows ZIP.
 
 | I want to | Start here | Supporting material |
 | --- | --- | --- |
+| Set up a Windows PC | [Get Install.bat](https://github.com/stefanoKS/Ascend_NX/blob/main/bat/Install.bat) · [First steps](../bat/GettingStarted.html) | [Install, repair and work offline](../bat/README.md) · [Installation review](usability/I0.html) |
 | Compare command windows and selection | [Windows](usability/U1.html) · [Picking rules](usability/U2.html) | [Original baseline](usability/U0.html) · [Siemens and NXOpen references](usability/NX-REFERENCE.md) |
 | Find a tool or show a hidden command | [Ribbon and view controls](usability/U3.html) | [Icon gallery](usability/U3.html#tools) · [Ribbon locations](RIBBON.md) |
 | Try a complete modeling session | [Guide workflow](usability/U4.html) | [Measurements](usability/evidence/U4-walkthrough.json) · [Test summary](usability/evidence/U4.json) |

@@ -1,11 +1,20 @@
 # Usability review gates
 
+## C0 · Repository layout
+
+The owner requested a clearer codebase after I0. A change in folder layout must preserve the installed user experience.
+
+- **Source and entry points** — Keep the application launcher and `run.cmd` at the root. Put the application packages under `src`, group large implementation folders by responsibility and keep tests, verification and setup separate. Leave the three Windows setup choices easy to find under `bat`.
+- **Examples and documentation** — Keep example launchers with the public models. Consolidate generated reports, remove machine-specific directory names from published paths, group user guides and repair links from documentation and review generators. Keep the dated evidence and original M0 record intact.
+- **Verification** — Compare the full discovered suite, continuous workflow, entry points, desktop link, isolated install and native and STEP operations across the move. Check the GitHub installer on a fresh copy. Keep any private models, ignored prototypes and settings in place.
+- **Owner input** — Flag any external scripts or shortcuts that still depend on a relocated file. Record the new paths and recovery options in the handover.
+
 ## I0 · First installation and desktop identity
 
 The owner added a Windows installation entry point and a letter-free logo on 26 December. This gate follows B1. X3 and T14 govern portability. It does not start a new modeling or release milestone.
 
 - **New PC** — A standard user starts with `Install.bat` alone. It downloads the application from the project. Setup downloads and verifies the pinned runtime, then checks a real workspace before publishing a desktop shortcut. A full checkout can supply all files offline. The user can cancel or change the destination.
-- **Existing checkout** — Provide a shortcut to the live source so updates, the profile and private models stay in place. No upload of installation files, runtime or private CAD.
+- **Existing checkout** — Provide a shortcut to the live source so updates, the profile and private models stay in place. Keep runtime binaries, user profiles, installed copies and private CAD outside the source repository.
 - **Verification** — Test paths containing spaces, independent profile, archive errors, cancellation, reinstallation, preservation of an unrelated shortcut, startup through the shortcut, offline use with the original folder unavailable and the Guide workflow. Inspect the icon at small and large sizes. Retest the full suite with the original datum evidence preserved.
 - **Owner input** — Review first use and legibility. A separate clean Windows x64 machine without an existing CAD environment is required to close all of T14. Record its status independently of local results.
 
@@ -70,4 +79,4 @@ python -IB docs/usability/publish.py
 
 The [test index](CHECKS.html) reads the [complete case list](evidence/U4-tests.json). The generator checks its digest and counts against [the integrated result](evidence/U4.json). It will reject missing sources and mismatched runs.
 
-Check all seven pages at wide and narrow widths. Verify the screenshot buttons and full-size links, icon search, all command filters, each topic, feedback download and copy. Restore a script or figure if it fails before publishing the review.
+Check every page at wide and narrow widths. Verify screenshot buttons and full-size links, icon search, all command filters, each topic, feedback download and copy. Check the [first steps page](../../bat/GettingStarted.html) in an installed build. Restore a script or figure if it fails before publishing the review.

@@ -1,6 +1,6 @@
 # Ascend NX delivery plan
 
-**26 December 2026 UTC.** M0 passed G4 and F4 selected the integrated desktop runtime. The owner authorized the usability and modeling work after the holiday pause. Use [the seven review gates](docs/usability/GATES.md) and [their HTML reports](docs/usability/index.html). Keep the modeling session continuous across ribbon tabs.
+**26 December 2026 UTC.** M0 passed G4 and F4 selected the integrated desktop runtime. The owner authorized usability, modeling and Windows installation work after the holiday pause. Use [the eight review gates](docs/usability/GATES.md) and [their HTML reports](docs/usability/index.html). Keep the modeling session continuous across ribbon tabs.
 
 ## Current checkpoint
 
@@ -8,6 +8,7 @@
 2. Check the [base commands](docs/usability/B0.html) first. Preserve per-setting evidence and documented limits. A command name, visible control or successful translation alone cannot establish feature parity.
 3. Review the [UR10e benchmark](docs/usability/B1.html) second. Compare the tip, six joints, undo and native reopen, then inspect assembly structure and STEP return measurements. Exclude vendor CAD from the repository.
 4. Collect operator input on the first unexpected command, selection or placement. Close each limitation with a reproducible fixture. Keep release approval separate.
+5. Review [I0 installation](docs/usability/I0.html). Verify the single download, local archive, update, launch and recovery paths. The remaining T14 trial needs a separate Windows x64 environment with networking off, no previous CAD software and a standard account. Repeat W0–W5 there and reopen the result.
 
 ## Earlier holiday recovery plan
 
@@ -20,7 +21,7 @@ The [verification record](docs/VALIDATION.md) separates the completed 1,508-test
 | 3. Qualify one integrated copy | Prior regression, operator examples and 37 external STEP returns | Finish discovery, the W0–W6 measurement, focused exchange checks and package validation against one source fingerprint. Explain every difference. |
 | 4. Close release gaps | M1–M4 examples exist and restrictions remain | Check individual limitations against requirements. Complete clean-machine, operator and dependency reviews before a release decision. |
 
-A stopped run leaves its gate open until a completed replacement is recorded. The prototype and installer remain separate work. Drafting stays last.
+A stopped run leaves its gate open until a completed replacement is recorded. I0 now covers Windows setup. The separate extraction prototype remains on hold. Drafting stays last.
 
 ## Scope and milestones
 

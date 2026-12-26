@@ -1,7 +1,7 @@
 {
   "date": "26 Dec 2026",
   "revision": "6d79615871d0",
-  "focus": 5,
+  "focus": 7,
   "environment": "Windows 11 x64 · FreeCAD 26.3 · Qt 6.11.3",
   "gates": [
     {
@@ -797,6 +797,117 @@
           "evidence/B1-nx.json"
         ]
       ]
+    },
+    {
+      "key": "I0",
+      "label": "Installation",
+      "title": "Start on a new PC",
+      "state": "Review ready",
+      "owner": "Desktop setup and integration",
+      "date": "26 Dec 2026",
+      "rev": "40940a363306",
+      "intro": "Save one file from GitHub, choose Install and open a blank part or the Guide assembly. The installer can also use a project folder and a local copy of FreeCAD while offline.",
+      "now": "Install.bat checks the program and the 361 MB CAD runtime. It opens Guide in an isolated profile before saving your shortcuts. A gold insert over a teal socket marks the installer, desktop and application.",
+      "next": "Repeat setup without networking on a separate clean Windows x64 PC. Try the Guide workflow through saving, reopening and STEP import. The current trials used fresh folders on the development PC.",
+      "input": "Try the default options and check whether the icon is easy to spot on your desktop. Report any unclear message or unexpected step. No setup decision is waiting.",
+      "question": "What, if anything, made installation or the first launch difficult?",
+      "metrics": [
+        [
+          "1 file",
+          "Needed to start online"
+        ],
+        [
+          "73.5 s",
+          "Fresh install on this PC"
+        ],
+        [
+          "5 / 5",
+          "Installed workflows passed"
+        ]
+      ],
+      "shot": "evidence/i0-welcome.png",
+      "caption": "The setup window proposes a private folder and a desktop shortcut. The username in these captures is an example.",
+      "extra": [
+        [
+          "evidence/i0-starting.png",
+          "Setup checks a real assembly before saving the launcher. Cancelling at an earlier step preserves verified downloads."
+        ],
+        [
+          "evidence/i0-ready.png",
+          "Open a blank part, try the Guide assembly or read the illustrated First steps page."
+        ]
+      ],
+      "views": [
+        "Welcome",
+        "Startup check",
+        "Ready"
+      ],
+      "links": [
+        [
+          "First steps",
+          "../../bat/GettingStarted.html"
+        ],
+        [
+          "Setup guide",
+          "../../bat/README.md"
+        ],
+        [
+          "Check results",
+          "evidence/I0.json"
+        ]
+      ],
+      "checks": [
+        [
+          "Verified",
+          "One-file download",
+          "A 5,250-byte installer downloaded from the published repository was the only file in its folder. It obtained and checked the application and runtime, created the Windows shortcuts and removed the temporary source."
+        ],
+        [
+          "Verified",
+          "Existing project and offline setup",
+          "The separate working-copy launcher uses the local runtime. Installation with a cached archive, skipping the desktop copy, a repeat installation and icon repair all passed."
+        ],
+        [
+          "Verified",
+          "Recovery",
+          "A changed application checksum stopped setup before any installation. A bad runtime, missing offline files, an unrelated shortcut and an occupied folder were rejected. The setup window returned to its choices after an invalid path."
+        ],
+        [
+          "Verified",
+          "Installed work",
+          "Windows shortcut copies opened a blank design, Guide, the training arm and a STEP file. Five W0–W6 trials used 288 modules from the installed build, including native reopen and STEP exchange."
+        ],
+        [
+          "Open",
+          "Independent machine",
+          "The development computer already has CAD software. T14 still needs a separate clean system without network access. No physical operator sign-off is recorded."
+        ]
+      ],
+      "refs": [
+        [
+          "Installer on GitHub",
+          "https://github.com/stefanoKS/Ascend_NX/blob/main/bat/Install.bat"
+        ],
+        [
+          "Workflow trials",
+          "evidence/I0-walkthrough.json"
+        ],
+        [
+          "Runtime notices",
+          "../../runtime/README.md"
+        ],
+        [
+          "Windows checks",
+          "../../verification/check_installer.ps1"
+        ]
+      ],
+      "trial": [
+        "On a new Windows x64 PC with 3 GB free, open Install.bat on GitHub. Choose Download raw file. Save the file and double-click it.",
+        "Review the destination and leave the desktop option checked. Choose Install, then Open Guide assembly.",
+        "Double-click Plate-1. In Expressions set HalfSpacing to 40 mm. Check both pins, undo and close the model.",
+        "Open Ascend NX from the desktop. Use First steps to make a 60 × 36 × 16 mm block. Save it in Documents and reopen it."
+      ],
+      "run": "powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File .\\verification\\check_installer.ps1 -Full"
     }
   ]
 }

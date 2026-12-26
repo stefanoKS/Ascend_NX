@@ -2,6 +2,14 @@
 
 **26 December 2026 · Start here.** The owner resumed development after the holiday handover. Use the [review](docs/usability/index.html), [gate definitions](docs/usability/GATES.md) and [verification record](docs/VALIDATION.md) for current decisions. The December 23 material below preserves the older evidence and recovery steps.
 
+## Installation and updates
+
+Use the [Windows setup guide](bat/README.md) and [I0 review](docs/usability/I0.html). A new user needs only **Install.bat** from the repository. It checks the downloaded source and opens setup. The normal installation copies public application files into an independent folder, uses its own settings and keeps existing application versions. A development shortcut follows the working folder in place, including its private models. Both use the [letter-free Windows icon](bat/AscendNX.ico).
+
+The lead owns the installer revision. For a new build, commit the reviewed application files first, then run `python -IB verification/installer_pin.py HEAD --write` and commit the updated batch file as a second change. Publish both together. The download points to the immutable first commit so it can verify itself without a circular dependency. A fresh copy of the installer is required to select a new revision. A complete checkout uses the adjacent local source.
+
+Before publication, run `.\run.cmd test` and the [offline installer checks](verification/check_installer.ps1) with `-Full`. After publication, fetch the raw file from GitHub into an empty folder. Verify the checksum, an unattended install into new paths and the shortcut after the temporary source has gone. Save results in the current review. A local test leaves T14 open until an independent offline system completes the same workflow.
+
 ## Working copy
 
 1. Use [Ascend NX.cmd](Ascend%20NX.cmd) or [Open Guide.cmd](Open%20Guide.cmd) with the [pinned Windows runtime](runtime/README.md). No paid CAD software is needed. Keep the old offline ZIP separate.
@@ -14,7 +22,7 @@
 
 The lead owns integration and publication. The front end, geometry and visual specialists completed their current packets. All three acknowledged [lead review before permission requests](docs/ORCHESTRATION.md#lead-confirmation-before-escalation). Keep ownership explicit and send the exact proposed action to the lead first. Each new gate needs a browser-readable report with current behavior, next test and requested input.
 
-Prioritize model changes that produce unexpected geometry or lose picks. Record each tool's settings, required picks and limitations in the [option sheets](docs/usability/BASE-OPTIONS.md). Review the [separate STEP measurements](docs/UR10E.md#independent-nx-import-and-return) before accepting mass-property claims. Keep the cross-part prototype isolated. No new installer, drafting, live robot control or operator sign-off is part of this checkpoint.
+Prioritize model changes that produce unexpected geometry or lose picks. Record each tool's settings, required picks and limitations in the [option sheets](docs/usability/BASE-OPTIONS.md). Review the [separate STEP measurements](docs/UR10E.md#independent-nx-import-and-return) before accepting mass-property claims. Keep the cross-part prototype isolated. Drafting, live robot control and operator sign-off remain outside this checkpoint.
 
 ## Historical holiday record
 

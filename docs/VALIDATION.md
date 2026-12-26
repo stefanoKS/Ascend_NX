@@ -2,7 +2,17 @@
 
 ## 26 December 2026 · Ascend NX
 
-The [current test record](usability/evidence/U4.json) identifies the source by the hash of the inputs in [snapshot.py](../verification/snapshot.py). This includes the code, tests, launchers and selected evidence and fixtures. Review text and a Git commit ID identify different artifacts. The original [datum record](evidence/m0.json) is unchanged. Tests used a private Windows profile and the [pinned runtime](TECHNOLOGY.md).
+### I0 · Windows setup
+
+The [I0 measurements](usability/evidence/I0.json) cover a published installer downloaded into an otherwise empty folder on the development PC. It fetched and checked its source and the official 361,281,290-byte archive. Setup took 73.5 seconds. After the temporary source was removed, copies of the resulting Windows shortcut opened a blank design, Guide, an analytic training arm and a STEP file. The working-copy shortcut also passed. A separate wrong-checksum trial stopped before extracting the application.
+
+The [isolated setup checks](../verification/check_installer.ps1) passed 23 assertions using a local archive. The [installed walkthrough](usability/evidence/I0-walkthrough.json) completed all five trials using 288 application modules from the installed build. All 539 staged files matched the snapshot after normalizing line endings. Test inputs came from an isolated copy. The development machine already has NX. T14 remains open.
+
+The [I0 regression](usability/evidence/I0-tests.json) passed 2,038 distinct tests in 1,544.023 seconds with no skips. The test list matched an independent discovery of all 309 test modules in order. It includes seven installation tests. One previous glyph test now checks the new icon and another checks the generated Windows artwork.
+
+### U4 · Integrated usability
+
+The [U4 test record](usability/evidence/U4.json) identifies the source by the hash of the inputs in [snapshot.py](../verification/snapshot.py). This includes the code, tests, launchers and selected evidence and fixtures. Review text and a Git commit ID identify different artifacts. The original [datum record](evidence/m0.json) is unchanged. Tests used a private Windows profile and the [pinned runtime](TECHNOLOGY.md).
 
 | Check | Measured result | Limits |
 | --- | --- | --- |

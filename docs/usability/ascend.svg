@@ -1,8 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
   <title>Ascend NX</title>
-  <path fill="#06486b" d="M16 1 30 8V24L16 31 2 24V8Z"/>
-  <path fill="#009b9c" d="M2 8 16 1 30 8 16 15Z"/>
-  <path fill="#006d96" d="M2 8 16 15V31L2 24Z"/>
-  <path fill="#ffab22" d="M9 25 11 20.5 19.5 16.25 21 19Z"/>
-  <path fill="#ffffff" d="M5 23 14 7H18L27 23 23 25 16 11 9 25Z"/>
+  <path fill="#074F91" d="M16 4 30 11.5V23.5L16 31 2 23.5V11.5Z"/>
+  <path fill="#1089CD" d="M2 11.5 16 19V31L2 23.5Z"/>
+  <path fill="#24DECF" d="M16 4 30 11.5 16 19 2 11.5Z"/>
+  <path fill="#00BEB8" d="M16 4 30 11.5 16 19Z"/>
+  <path fill="#043960" d="M16 6.6 25.2 11.5 16 16.4 6.8 11.5Z"/>
+  <path fill="#092F54" d="M16 6.6 25.2 11.5 16 16.4Z"/>
+  <path fill="#114F8F" d="M2 17 16 24.5V31L2 23.5Z"/>
+  <path fill="#083E72" d="M16 24.5 30 17V23.5L16 31Z"/>
+  <path fill="#EAFBFF" d="M2 15.3 8 18.5V20.5L16 24.8 24 20.5V18.5L30 15.3V17.9L26.4 19.8V21.8L16 27.4 5.6 21.8V19.8L2 17.9Z"/>
+  <path fill="#FF8116" d="M16 1 22.4 4.4V10.8L16 14.2 9.6 10.8V4.4Z"/>
+  <path fill="#FFAC17" d="M9.6 4.4 16 7.8V14.2L9.6 10.8Z"/>
+  <path fill="#FFDA64" d="M16 1 22.4 4.4 16 7.8 9.6 4.4Z"/>
 </svg>
