@@ -25,6 +25,8 @@ class ExplicitEdges(Collector):
         self.choices = EDGES if p.kind in GROW else EDGES[:1]
         self.supports_review = True
         self.show_result = bool(p.value("edges"))
+        self.requested = self.show_result
+        self.support_ids = self._owners()
         self.batches = []
         self.members = ()
         with QSignalBlocker(p.edge_rule):
@@ -54,6 +56,7 @@ class ExplicitEdges(Collector):
 
     def arm_edges(self):
         self.panel.collector = self
+        self.requested = True
         super().arm_edges()
         if self.pending_chain:
             self.panel.refresh()
@@ -63,7 +66,35 @@ class ExplicitEdges(Collector):
         # Empty legacy lists mean every edge. Never allow that implicit
         # default while the user is picking a specific edge or chain.
         p = self.panel
-        return super().pending_chain or (p.active == "edges" and not p.value("edges"))
+        rows = p.value("edges")
+        return (super().pending_chain or (self.requested and not rows)
+                or (self.pair and len(rows) == 1))
+
+    def _owners(self):
+        p = self.panel
+        return p.value("target"), p.value("tool") if self.paired and "tool" in p.fields else None
+
+    def sync_owners(self):
+        """Invalidate dependent input before planning, even for identical shapes."""
+        p = self.panel
+        target, tool = self._owners()
+        previous, other = self.support_ids
+        self.support_ids = target, tool
+        rows = p.value("edges")
+        if previous != target:
+            self.reset_chain()
+            keep = []
+        elif self.pair and other != tool:
+            keep = rows[:1]
+        else:
+            return
+        self.members = self.chosen = ()
+        self.batches.clear()
+        self.show_result = False
+        if keep != rows:
+            self.requested = True
+            with QSignalBlocker(p.fields["edges"]):
+                p.set_value("edges", keep)
 
     def selection_types(self, key):
         if key == "edges":
@@ -122,6 +153,7 @@ class ExplicitEdges(Collector):
         self._write(old, current)
 
     def _write(self, old, current):
+        self.requested = True
         if old == current:
             self.panel.refresh()
             return
@@ -219,10 +251,6 @@ class ExplicitEdges(Collector):
             return self.w.intent.detach(p)
         self.frozen = True
         try:
-            if self.previous_target is not None and self.previous_target != p.value("target"):
-                self.reset_chain()
-                self.batches.clear()
-            self.previous_target = p.value("target")
             values = p.value("edges")
             active = p.active == "edges"
             p.edge_step.update_step(active and not self.show_result, len(values),
@@ -249,8 +277,8 @@ class ExplicitEdges(Collector):
             except PICK_ERRORS:
                 self.members = ()
                 marks = []
-            # Stored lists may involve two supporting sheets. The quick Single
-            # seed widget is reserved for collectors that can replay the rule.
+            # Paired supports have separate owners. Only a single support
+            # can supply the active selection menu with a replayable seed.
             self.chosen = (() if self.pair else
                            tuple(uid.partition(":")[2] for uid in self.members))
             self.w.view.selection_marks = () if self.show_result else tuple(marks)

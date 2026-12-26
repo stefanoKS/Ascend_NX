@@ -169,6 +169,42 @@ class RuleBar(unittest.TestCase):
         self.assertFalse(self.v.intent_preview)
         self.assertTrue(p.ok.isEnabled())
 
+    def test_extract_edge_quick_rule_applies_the_preview_to_the_same_seed(self):
+        original = self.d.state(), self.d.depth
+        self.w.select(self.b)
+        self.w.command("extract_edge")
+        p = self.w.editor
+        p.edge_step.select.click()
+        self.v.fit()
+        self.pump()
+        self.pick((18, 0, 10))
+        self.assertTrue(self.m.isVisible())
+        self.assertEqual(len(p.value("edges")), 1)
+        self.m.preview("Body edges")
+        self.assertEqual(len(self.v.intent_preview[0][3]), 11)
+        self.m.buttons["Body edges"].click()
+        self.pump()
+        self.assertEqual(len(p.value("edges")), 12)
+        self.assertEqual(len(self.w.gestures.picks.current()), 12)
+        self.assertTrue(p.ok.isEnabled(), p.feedback.text())
+        self.assertFalse(self.v.intent_preview)
+        self.w.intent.back.click()
+        self.assertEqual(len(p.value("edges")), 1)
+        self.w.cancel()
+        self.assertEqual(original, (self.d.state(), self.d.depth))
+
+    def test_one_edge_only_has_no_empty_expansion_menu(self):
+        self.w.select(self.b)
+        self.w.command("blend_corner")
+        p = self.w.editor
+        p.edge_step.select.click()
+        self.v.fit()
+        self.pump()
+        self.pick((18, 0, 10))
+        self.assertEqual(len(p.value("edges")), 1)
+        self.assertEqual(self.w.intent.rule.count(), 1)
+        self.assertFalse(self.m.isVisible())
+
     def test_region_by_mouse_persists_and_rejects_changed_side(self):
         d,b,w = self.d,self.b,self.w
         c = d.create("curve_circle","Circle",x=12,y=9,z=10,radius=5)

@@ -99,6 +99,8 @@ class Artwork(TestCase):
                          art.rule_icon("Parallel faces").cacheKey())
         self.assertNotEqual(art.rule_icon("Feature").cacheKey(),
                             art.rule_icon("Feature",family="edge").cacheKey())
+        self.assertEqual(art.rule_icon("Feature",family="explicit").cacheKey(),
+                         art.rule_icon("Feature",family="edge").cacheKey())
         self.assertEqual(art.rule_icon("region_pick").cacheKey(),
                          art.rule_icon("Region Boundary").cacheKey())
 

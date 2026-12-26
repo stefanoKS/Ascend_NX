@@ -226,6 +226,31 @@ class InputRows(Panel):
         self.assertFalse(p.ok.isEnabled())
         self.dismiss(p)
 
+    def test_changing_support_drops_old_points_instead_of_reusing_coincident_edges(self):
+        a = self.ids["Housing"]
+        b = self.d.create("block", "Coincident", length=30, width=20, height=10)
+        self.w.sync()
+        self.start = self.d.state(), self.d.depth
+        p = self.panel("extract_edge", a)
+        self.click(p.edge_step.select)
+        self.w.select(a + ":Edge1")
+        self.assertEqual(p.explicit_edges.members, (a + ":Edge1",))
+        self.click(p.input_rows.rows["target"].target)
+        self.w.select(b)
+        self.assertEqual(p.value("target"), b)
+        self.assertEqual(p.value("edges"), [])
+        self.assertFalse(p.ok.isEnabled())
+        self.click(p.edge_step.select)
+        self.w.select(b + ":Edge2")
+        self.assertEqual(p.explicit_edges.members, (b + ":Edge2",))
+        self.assertTrue(p.ok.isEnabled())
+        self.click(self.w.intent.back)
+        self.assertEqual(p.value("edges"), [])
+        self.click(p.input_rows.rows["target"].target)
+        p.name.setText("Chosen path")
+        self.assertFalse(p.ok.isEnabled())
+        self.dismiss(p)
+
     def test_keyboard_search_never_accepts_an_old_or_ambiguous_candidate(self):
         p = self.panel("block")
         step = p.input_rows.rows["plane"]

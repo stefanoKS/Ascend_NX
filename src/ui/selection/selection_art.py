@@ -179,7 +179,7 @@ def rule_key(rule, family="curve"):
     """Resolve stable data before labels. Edge Feature is a feature's edges."""
     if not isinstance(rule,str):
         return ""
-    if rule == "Feature" and family in ("edge","edges","extract","surface"):
+    if rule == "Feature" and family in ("edge","edges","explicit","extract","surface"):
         return "Feature edges"
     if family in ("face","faces") and rule in ("Single","Tangent","Connected","Feature"):
         return "Faces" if rule == "Single" else rule + " faces"

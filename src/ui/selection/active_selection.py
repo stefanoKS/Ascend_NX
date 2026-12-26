@@ -101,7 +101,7 @@ class ActiveSelection(QFrame):
             return
         rule = self.w.intent.rule
         single = "Faces" if c.field=="face" else "Single"
-        if rule.currentData()!=single:
+        if rule.currentData()!=single or rule.count() < 2:
             return
         self.identity = (body,self.w.doc.revision,self.w.doc.work)
         self.owner,self.seed,self.field,self.rule = c,sub,c.field,single
@@ -210,6 +210,10 @@ class ActiveSelection(QFrame):
                 result = c.edge_expansion(key, seed)
                 if c.family == "extract":
                     c.edge_rows(result.edges)
+                elif c.family == "explicit":
+                    # These tools store the actual edge list. Validate and
+                    # replace it as one batch before switching the rule.
+                    c.write_edges(result.edges, replace=True)
             c.choose_rule(key)
             # Explicit extraction stores edge lists. Re-expand the same seed
             # instead of requiring a second pick when changing the rule.

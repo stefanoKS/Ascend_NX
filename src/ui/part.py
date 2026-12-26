@@ -891,6 +891,8 @@ class PartTask(Task):
             self.translation.bind()
 
     def prepare(self):
+        if hasattr(self, "explicit_edges"):
+            self.explicit_edges.sync_owners()
         picks = getattr(self, "collector", None)
         if (getattr(picks, "family", None) in ("explicit", "edge", "extract")
                 and picks.pending_chain):
