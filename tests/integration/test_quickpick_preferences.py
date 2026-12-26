@@ -158,6 +158,22 @@ class QuickPickSettings(unittest.TestCase):
         self.assertEqual(self.menu.objectName(),"quickPick")
         self.assertFalse(self.v.selected)
 
+    def test_candidates_keep_their_selection_order_below_the_controls(self):
+        self.open()
+        m = self.display()
+        self.assertEqual([a for a in m.actions() if not a.isSeparator()],
+                         [a for a,_ in m.candidates])
+        first = m.candidates[0][0]
+        self.assertGreater(m.actionGeometry(first).top(),m.footer.geometry().bottom())
+        m.search.setText("no-such-reference-in-this-model")
+        self.pump()
+        self.assertTrue(m.no_matches.isVisible())
+        self.assertTrue(m.rect().contains(m.no_matches.geometry()))
+        m.search.clear()
+        self.pump()
+        self.assertFalse(m.no_matches.isVisible())
+        self.assertGreater(m.actionGeometry(first).top(),m.footer.geometry().bottom())
+
     def test_title_button_menu_clears_hidden_filters_and_preserves_live_command(self):
         w = self.open()
         w.command("block")

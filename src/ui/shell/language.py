@@ -164,6 +164,7 @@ LABELS = {
     "Drag one object onto another or select two objects":"オブジェクトを相手までドラッグするか、2つのオブジェクトを選択",
     "Reverse Last Constraint":"直前の拘束を反転",
     "Pin Position":"位置を固定", "See-Thru on Hover":"ポインタを合わせるとシースルー表示",
+    "Candidates":"選択候補", "No matching objects":"一致するオブジェクトがありません",
     "Use the center or axis of a round face or edge for the next pick.":"次に選択する曲面や円周の中心または軸を使用します。",
     "Drag from one object onto the other object":"一方のオブジェクトからもう一方へドラッグしてください",
     "Drag from a moving component to a different component or the Work Part":"移動側の構成部品から別の構成部品またはワークパートへドラッグしてください",

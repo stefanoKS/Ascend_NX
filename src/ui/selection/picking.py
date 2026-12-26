@@ -1,7 +1,7 @@
 """Top Border controls and a disambiguation list for the current viewport."""
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtWidgets import (
-    QComboBox, QCompleter, QFrame, QHBoxLayout, QLabel, QLineEdit, QMenu, QToolButton, QWidgetAction,
+    QComboBox, QCompleter, QFrame, QHBoxLayout, QLabel, QLineEdit, QMenu, QToolButton,
 )
 from ui.editor import combo
 from ui.style import icon
@@ -222,6 +222,10 @@ class QuickPick(QMenu):
         self.view = w.view
         self.hover_uid = ""
         title_bar(self,controls,len(hits))
+        self.addSection("Candidates")
+        self.no_matches = QLabel("No matching objects", self)
+        self.no_matches.setAlignment(Qt.AlignCenter)
+        self.no_matches.hide()
         self.candidates = []
         self.context = (w.doc.owner, w.doc.revision, w.doc.work)
         panel = self.panel = w.editor
@@ -277,17 +281,34 @@ class QuickPick(QMenu):
         self.search.completer().setCaseSensitivity(Qt.CaseInsensitive)
         self.aboutToHide.connect(self.remember)
         row.addWidget(self.search, 1)
-        footer = self.footer = QWidgetAction(self)
-        footer.setDefaultWidget(box)
-        self.insertAction(self.candidates[0][0] if self.candidates else None,footer)
+        self.footer = box
+        box.setParent(self)
         self.search.setVisible(controls.list_settings["search"])
         self.filter.setVisible(controls.list_settings["filter"])
         self.footer.setVisible(controls.list_settings["search"] or controls.list_settings["filter"])
+        self.place_controls()
         self.search.textChanged.connect(self.narrow)
         self.filter.currentIndexChanged.connect(self.narrow)
         self.search.returnPressed.connect(self.choose_unique)
         if not controls.list_settings["highlight"]:
             self.view.set_hover("")
+
+    def place_controls(self):
+        # Keep the draggable title and filters out of the candidate menu's
+        # action order, including when every candidate is filtered away.
+        title = self.title_frame.sizeHint().height()
+        filters = 0 if self.footer.isHidden() else self.footer.sizeHint().height()
+        note = 0 if self.no_matches.isHidden() else self.no_matches.sizeHint().height()+8
+        self.setContentsMargins(0, title + filters + note, 0, 0)
+        self.setMinimumHeight(title + filters + note + 3)
+        self.title_frame.setGeometry(1, 1, self.width()-2, title)
+        self.footer.setGeometry(1, 1+title, self.width()-2, filters)
+        self.no_matches.setGeometry(1, 1+title+filters, self.width()-2, note)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self, "footer"):
+            self.place_controls()
 
     def hover_candidate(self, action=None):
         w = self.controls.window
@@ -346,6 +367,7 @@ class QuickPick(QMenu):
                 self.filter.setCurrentIndex(0)
         flags = self.controls.list_settings
         self.footer.setVisible(flags["search"] or flags["filter"])
+        self.place_controls()
         self.adjustSize()
         self.save_preferences()
 
@@ -356,6 +378,9 @@ class QuickPick(QMenu):
         for action, kind in self.candidates:
             match = needle in (action.text() + " " + action.data()).casefold()
             action.setVisible(match and (not which or kind == which))
+        available = any(a.isVisible() for a,_ in self.candidates)
+        self.no_matches.setVisible(not available)
+        self.place_controls()
         self.adjustSize()
 
     def choose_unique(self):

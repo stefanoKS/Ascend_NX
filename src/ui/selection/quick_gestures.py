@@ -1,7 +1,7 @@
 """Delayed target indication and a movable, session-scoped QuickPick list."""
 from PySide6.QtCore import Qt, QPointF, QTimer
 from PySide6.QtGui import QCursor, QPainter, QPixmap, QColor, QPen, QActionGroup
-from PySide6.QtWidgets import QHBoxLayout, QFrame, QLabel, QMenu, QToolButton, QWidgetAction
+from PySide6.QtWidgets import QHBoxLayout, QFrame, QLabel, QMenu, QToolButton
 
 
 def list_cursor():
@@ -137,7 +137,7 @@ class Title(QLabel):
 def title_bar(popup,controls,count):
     from .pick_controls import symbol
     from .quick_preferences import DELAYS
-    frame=QFrame()
+    frame=popup.title_frame=QFrame(popup)
     layout=QHBoxLayout(frame)
     layout.setContentsMargins(2,2,2,2)
     layout.setSpacing(0)
@@ -151,9 +151,6 @@ def title_bar(popup,controls,count):
     options=popup.options=QMenu(button)
     button.setMenu(options)
     layout.addWidget(button)
-    header=QWidgetAction(popup)
-    header.setDefaultWidget(frame)
-    popup.addAction(header)
     for key,caption in (("search","Show Search"),("filter","Show Filter"),("highlight","Highlight Object"),
                         ("pin","Pin Position"),("see_thru","See-Thru on Hover"),("delay","QuickPick on Delay")):
         a=options.addAction(caption)
