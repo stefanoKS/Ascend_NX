@@ -9,8 +9,8 @@ if exist "%~dp0..\src\core\product.py" if exist "%~dp0..\src\ui\main.py" if exis
 
 rem A single downloaded file pins the full set of paths and file digests.
 rem Maintainers refresh these two values with verification\installer_pin.py.
-set "ASCEND_REVISION=139b5a2e5d3b460c64df9a77a016e286f8df0ded"
-set "ASCEND_SHA256=de459806843a01875a3146adbe1169318a57c661661e16fe16b896e54d639954"
+set "ASCEND_REVISION=14a97a8fc36d47a69a3c12a0fc95e10ce24abf9e"
+set "ASCEND_SHA256=71d00ea1c9377c820e8c8f8998bcad7847488f8208da6adfde9427853430280d"
 set "ASCEND_QUIET="
 set "ASCEND_NO_DESKTOP="
 set "ASCEND_DEST="
