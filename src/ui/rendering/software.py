@@ -6,9 +6,10 @@ import numpy as np
 from PySide6.QtCore import QLineF
 from PySide6.QtGui import QColor, QImage, QPainter, QPen
 from .lighting import DEFAULT, for_view
+from ..viewport.see_thru import LAYERS, ORIGINAL, SHELL
 
 
-def _shade(image, depth, mesh, pixels, rgb, camera, lighting=DEFAULT):
+def _shade(image, depth, mesh, pixels, rgb, camera, lighting=DEFAULT, *, alpha=255, ceiling=None):
     h, w = depth.shape
     a, b, c = pixels[mesh.triangles.T]
     u, v = b - a, c - a
@@ -47,8 +48,38 @@ def _shade(image, depth, mesh, pixels, rgb, camera, lighting=DEFAULT):
             cell = depth[row:stop, left:right]
             values = z + s * u[i, 2] + t * v[i, 2]
             mask = (s >= -1e-10) & (t >= -1e-10) & (s + t <= 1 + 1e-10) & (values > cell)
+            if ceiling is not None:
+                mask &= values < ceiling[row:stop, left:right] - 1e-9
             cell[mask] = values[mask]
-            image[row:stop, left:right][mask] = (*color[i], 255)
+            image[row:stop, left:right][mask] = (*color[i], alpha)
+
+
+def _dimmed(view, bodies, depth, lighting):
+    """Peel a shared depth buffer so a hidden body cannot bleed through a shell."""
+    h, w = depth.shape
+    raw = np.zeros((h, w, 4), dtype=np.uint8)
+    image = QImage(w, h, QImage.Format.Format_RGBA8888_Premultiplied)
+    image.fill(0)
+    painter = QPainter(image)
+    first, ceiling = depth, None
+    try:
+        painter.setCompositionMode(QPainter.CompositionMode_DestinationOver)
+        # Bound the cost of deep assemblies in the fallback renderer.
+        for level in range(8 if bodies[0][0].emphasis == LAYERS else 1):
+            current = depth.copy()
+            raw.fill(0)
+            for item, points, fill, opacity in bodies:
+                _shade(raw, current, item.mesh, points, fill, view.camera, lighting,
+                       alpha=round(255 * opacity), ceiling=ceiling)
+            if not raw[:, :, 3].any():
+                break
+            if level == 0:
+                first = current
+            painter.drawImage(0, 0, QImage(raw.data, w, h, 4 * w, QImage.Format.Format_RGBA8888))
+            ceiling = current
+    finally:
+        painter.end()
+    return image, first
 
 
 def _strokes(painter, depth, segments, colors, width, tolerance):
@@ -91,23 +122,29 @@ class Renderer:
         depth = np.full((h, w), -np.inf)
         strokes = []
         translucent = []
+        dimmed = []
         lighting = for_view(view)
         for item, pts in zip(items, pixels):
+            if item.opacity <= 0:
+                continue
             fill, lines, width = item.style(view.selected, view.hover, lighting.surface[0],
                                             getattr(view, "selection_marks", ()))
             style = getattr(view, "display_style", "Shaded with Edges")
             if item.mesh.triangles.size and style != "Wireframe":
                 opacity = item.opacity * (0.65 if item.mesh.kind == "sheet" else 1.0)
-                if opacity < 1:
+                if item.emphasis:
+                    dimmed.append((item, pts, fill, opacity))
+                elif opacity < 1:
                     translucent.append((float(np.mean(pts[:, 2])), item, pts, fill, opacity))
                 else:
                     _shade(raw, depth, item.mesh, pts, fill, view.camera,lighting)
             if style not in ("Shaded", "Studio") or not item.mesh.triangles.size:
-                strokes.append((pts[item.mesh.segments], lines, width, item.opacity))
+                strokes.append((pts[item.mesh.segments], lines, width, item.opacity,
+                                item.emphasis in (SHELL, ORIGINAL)))
             else:
                 mask = item.active_edges(view)
                 if mask is not None and mask.any():
-                    strokes.append((pts[item.mesh.segments[mask]],lines[mask],max(width,2.6),1.0))
+                    strokes.append((pts[item.mesh.segments[mask]],lines[mask],max(width,2.6),1.0,False))
         image = QImage(raw.data, w, h, w * 4, QImage.Format.Format_RGBA8888).copy()
         painter = QPainter(image)
         try:
@@ -119,9 +156,14 @@ class Renderer:
                 painter.drawImage(
                     0, 0, QImage(raw.data, w, h, w * 4, QImage.Format.Format_RGBA8888)
                 )
-            for segments, colors, width, opacity in strokes:
+            shell_depth = depth
+            if dimmed:
+                surface, shell_depth = _dimmed(view, dimmed, depth, lighting)
+                painter.setOpacity(1.0)
+                painter.drawImage(0, 0, surface)
+            for segments, colors, width, opacity, shell in strokes:
                 painter.setOpacity(opacity)
-                _strokes(painter, depth, segments, colors, width, 1 / view.scale)
+                _strokes(painter, shell_depth if shell else depth, segments, colors, width, 1 / view.scale)
         finally:
             painter.end()
         return image

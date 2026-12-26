@@ -27,6 +27,8 @@ FILTERS = ("All", "Active", "Suppressed", "Inactive", "Redundant", "Driven", "Ch
 
 def fields(record):
     kind = record["kind"]
+    if kind == "Cylindrical":
+        return [key for key in ("distance", "angle") if key in record]
     values = []
     if kind in OFFSET_KINDS:
         values.append("distance")

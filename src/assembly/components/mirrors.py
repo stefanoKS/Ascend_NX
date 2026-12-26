@@ -8,7 +8,8 @@ from core.frames import ABS, Frame, mul
 from core.rigid import compose, inverse, mirrored, pose, relative
 from .arrays import Driver
 from assembly.constraints.constraint_refs import resolve
-from assembly.kinematics.hands import _mirror_motion, anchor, opposite
+from assembly.kinematics.hands import _mirror_motion, anchor, opposite, mirror_cylindrical
+from assembly.constraints.cylindrical import FIELDS as CYLINDRICAL_FIELDS
 from assembly.constraints.relations import category
 
 METHODS = ("Reuse", "Linked hand", "Independent hand", "Existing hand")
@@ -157,7 +158,15 @@ def _mates(doc, p, design, selected, created, mapping):
             if new["motion"].get("source") and new["motion"]["source"] not in included:
                 raise ValueError("Include the driving joint for " + old["name"])
             _mirror_motion(new, included, originals)
-        if internal and selected[cid] in GENERATED and selected[old["reference"]] in GENERATED:
+        reflected_pair = internal and selected[cid] in GENERATED and selected[old["reference"]] in GENERATED
+        if new["kind"] == "Cylindrical":
+            if reflected_pair:
+                mirror_cylindrical(new)
+            elif any(field in new for field in CYLINDRICAL_FIELDS):
+                raise ValueError(
+                    old["name"] + " · Mirror both hands or add the cylindrical limits and values after placement"
+                )
+        if reflected_pair:
             if (
                 new.get("about")
                 or new.get("lock")
@@ -281,7 +290,7 @@ def mirror(
         from assembly.actions import independent_parameters
 
         records = [m for key in memos["Independent hand"].values() for m in design[key]["mates"]]
-        quantities = [{k: m[k] for k in ("angle", "distance", "motion") if k in m} for m in records]
+        quantities = [{k: m[k] for k in (*CYLINDRICAL_FIELDS, "motion") if k in m} for m in records]
         copied, parameters = independent_parameters(doc, name, quantities)
         for record, settings in zip(records, copied):
             record.update(settings)

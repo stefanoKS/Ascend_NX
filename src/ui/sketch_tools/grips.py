@@ -73,10 +73,40 @@ class Grips(QObject):
 
     def eventFilter(self, obj, event):
         t = self.task
+        if (
+            event.type() == QEvent.Type.MouseButtonRelease
+            and event.button() == Qt.MouseButton.MiddleButton
+            and event.modifiers() == Qt.KeyboardModifier.NoModifier
+            and not self.view.rotated and not t.live.locked()
+            and t.drawing and t.element_type == "line" and not t.chain.profile
+            and not t.pick_role and t.rules.target is None and not t.rapid.active
+        ):
+            self.view.drag = None
+            t.chain.enabled.click()
+            t.window.prompt.setText(
+                "Chain curves on · pick consecutive endpoints."
+                if t.chain.enabled.isChecked() else "Chain curves off."
+            )
+            return True
+        if (
+            event.type() == QEvent.Type.MouseButtonPress
+            and event.button() == Qt.MouseButton.RightButton
+            and event.modifiers() == Qt.KeyboardModifier.NoModifier
+            and t.chain.profile and t.chain.first is not None
+            and not t.pick_role and t.rules.target is None and not t.rapid.active
+        ):
+            t.chain.switch_segment()
+            t.overlay.move(t.window.view, event.position())
+            return True
         if event.type() in (QEvent.Type.ShortcutOverride, QEvent.Type.KeyPress):
             action = None
             if event.key() == Qt.Key.Key_Escape and t.quick.mode:
                 action = t.quick.advance
+            elif event.key() == Qt.Key.Key_Escape and t.rules.target is not None:
+                def action():
+                    t.rules.collecting = False
+                    t.rules.arm(None)
+                    t.prompt()
             if t.chain.profile and not t.live.locked():
                 if (event.key() == Qt.Key.Key_A and t.chain.first is not None
                         and event.modifiers() == Qt.KeyboardModifier.NoModifier):
@@ -91,6 +121,20 @@ class Grips(QObject):
                 return True
         if t.quick.mode:
             return False
+        if (
+            event.type() == QEvent.Type.MouseButtonDblClick
+            and event.button() == Qt.MouseButton.LeftButton
+            and t.drawing and t.element_type in ("spline", "pole_spline", "polyline")
+            and t.clicks and not t.pick_role and t.rules.target is None and not t.rapid.active
+        ):
+            # A normal desktop double-click delivers the first press separately.
+            # Accept the last point exactly once, including on touchpad emulation.
+            last = self.view.project(t.frame().point((*t.clicks[-1], 0)))
+            if (last - event.position()).manhattanLength() > 6:
+                t.place_from_view(event.position())
+            if t.drawing and len(t.clicks) >= 2:
+                t.end_path(False)
+            return True
         if (
             event.type() == QEvent.Type.MouseButtonDblClick
             and event.button() == Qt.MouseButton.LeftButton

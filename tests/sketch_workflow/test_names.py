@@ -257,7 +257,9 @@ class NamedSketch(unittest.TestCase):
         self.assertEqual(t.dims.boxes["D1"][1].property("dimensionKind"), "length")
         edit = t.dims.boxes["D1"][1]
         self.edit(edit, "Across = 30 mm")
-        self.assertAlmostEqual(t.solved[0]["width"], 30)
+        self.assertEqual(edit.text(), "Across = 30 mm")
+        self.assertAlmostEqual(t.solved[0]["width"], 28)
+        self.assertEqual(t.preview_q.values["Across"], (28, "length"))
         self.key(ESC)
         self.assertAlmostEqual(t.solved[0]["width"], 28)
         self.key(Qt.Key.Key_D)
@@ -321,6 +323,7 @@ class NamedSketch(unittest.TestCase):
     def test_angles_crossing_zero_and_scalar_polygon_count(self):
         d = self.d
         t = self.start("arc")
+        t.method.setCurrentIndex(t.method.findData("center"))
         self.pick(0, 0)
         self.type("ArcR = 10 mm")
         self.key(TAB)

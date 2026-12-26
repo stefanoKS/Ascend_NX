@@ -1,14 +1,16 @@
 """Direct editing of one solid using exact OCCT face offsets and defeaturing."""
 
+from math import hypot, isfinite
+
 from . import face_edit, face_rules, driving
 import Part
 
-from modeling.sections import Inputs
-from .details import detail
+from modeling.sections import Inputs, TOL
+from .details import _sides, _wall, detail
 from .fields import DEFAULTS, DUAL_FACE, MULTI_FACE
 from .planes import planar_edit
 from .reuse import coaxial, repeat
-from .seeds import face_options, face_seed, resolve
+from .seeds import _encode, cylinder_kind, face_options, face_seed, key, resolve
 from . import advanced, refine, transitions
 
 __all__ = ["build", "face_options", "face_seed"]
@@ -28,6 +30,84 @@ def _solid(shape):
     ):
         raise ValueError("The edit needs one valid closed solid. Check the target and dimensions")
     return shape.Solids[0]
+
+
+def _round_walls(body, face):
+    height, _ = _wall(face)
+    if cylinder_kind(face) not in ("Round", "InsideRound"):
+        raise ValueError("Select a straight quarter-round for the radius")
+    return _sides(body, face, height)
+
+
+def radius_source(shape, seed, supports=None):
+    """Identify a donor by its two tangent planes as well as its original cylinder."""
+    if shape is None or not isinstance(seed, str) or not seed:
+        raise ValueError("Select a blend to inherit its radius")
+    body = _solid(shape)
+    if supports is None:
+        face = resolve(body, seed)
+        supports = sorted(_encode(key(side)) for side in _round_walls(body, face))
+    if (not isinstance(supports, (list, tuple)) or len(supports) != 2
+            or not all(isinstance(s, str) and s.startswith("Plane ") for s in supports)):
+        raise ValueError("The radius source needs two tangent support planes")
+    # Plane keys include the signed position, so moving just one wall must fail.
+    sides = [resolve(body, token) for token in supports]
+    if abs(sides[0].normalAt(0, 0).dot(sides[1].normalAt(0, 0))) > TOL:
+        raise ValueError("Select two independent perpendicular radius supports")
+    parts = seed.split()
+    if len(parts) != 8 or parts[0] not in ("Round", "InsideRound"):
+        raise ValueError("Select a straight quarter-round for the radius")
+    radius, *cylinder = map(float, parts[1:])
+    if (radius <= TOL or not all(map(isfinite, (radius, *cylinder)))
+            or abs(hypot(*cylinder[3:])-1) > TOL):
+        raise ValueError("Invalid radius source")
+    # Plane normals point out of the solid. A convex arc lies on the
+    # material side of both planes, an internal arc on the opposite side.
+    # Checking only the magnitude would also accept a reflected cylinder.
+    expected = -radius if parts[0] == "Round" else radius
+    for side in sides:
+        nx, ny, nz, distance = key(side)[1]
+        normal = (nx, ny, nz)
+        old_distance = sum(a*b for a,b in zip(normal, cylinder))-distance
+        slope = sum(a*b for a,b in zip(normal, cylinder[3:]))
+        if abs(old_distance-expected) > TOL or abs(slope) > TOL:
+            raise ValueError("The saved blend no longer matches its radius supports")
+
+    matches = []
+    for i, candidate in enumerate(body.Faces, 1):
+        if not isinstance(candidate.Surface, Part.Cylinder) or cylinder_kind(candidate) != parts[0]:
+            continue
+        try:
+            walls = _round_walls(body, candidate)
+        except ValueError:
+            continue
+        if all(any(wall.isSame(side) for wall in walls) for side in sides):
+            matches.append((candidate, i))
+    if len(matches) != 1:
+        raise ValueError("Missing or ambiguous radius source. Select the blend again")
+    donor, i = matches[0]
+    return donor, face_seed(body, f"Face{i}"), list(supports)
+
+
+def _replace_round(body, face, args, shapes, q):
+    if args["replacement"] != "Round":
+        raise ValueError("Unknown blend replacement method")
+    if "face2" in args:
+        if "radius" in args:
+            raise ValueError("Use either an inherited or an explicit radius")
+        source = args.get("base") or args["target"]
+        same = source == args["target"]
+        donor, _, _ = radius_source(body if same else shapes.get(source),
+                                    args["face2"], args.get("radius_supports"))
+        if same and donor.isSame(face):
+            raise ValueError("Select a different blend to inherit its radius")
+        # OCCT exposes the fitted radius in millimeters regardless of the part unit.
+        radius = f"{donor.Surface.Radius:.17g} mm"
+    else:
+        if "base" in args or "radius_supports" in args:
+            raise ValueError("Select the face supplying the radius")
+        radius = args.get("radius", "")
+    return detail(body, face, "resize_blend", Inputs({"radius": radius}, q))
 
 
 def build(op, args, q, frames, shapes):
@@ -109,7 +189,10 @@ def build(op, args, q, frames, shapes):
             result = _solid(advanced.cut(solid, faces))
         elif op == "paste_face":
             result = _solid(advanced.paste(solid, faces[0], reference, ref, values, frames))
+        elif op == "replace_blend" and "replacement" in raw:
+            result = _solid(_replace_round(solid, faces[0], raw, shapes, q))
         elif op in ("resize_chamfer", "replace_blend"):
+            # Unmarked native features always mean the original two-setback bevel.
             result = _solid(transitions.transition(solid, faces[0], op, values))
         elif op == "reorder_blends":
             result = _solid(transitions.reorder(solid, faces, values))

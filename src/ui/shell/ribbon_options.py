@@ -124,10 +124,10 @@ class RibbonOptions:
         bar = owner.tabs
         with QSignalBlocker(bar):
             for i in range(bar.count()):
-                if bar.tabText(i) not in layout["tabs"]:
+                if bar.key(i) not in layout["tabs"]:
                     bar.setTabVisible(i, True)
             for i in range(bar.count()):
-                if bar.tabText(i) in layout["tabs"]:
+                if bar.key(i) in layout["tabs"]:
                     bar.setTabVisible(i, False)
             if not bar.isTabVisible(bar.currentIndex()):
                 bar.setCurrentIndex(next(i for i in range(bar.count()) if bar.isTabVisible(i)))
@@ -139,7 +139,7 @@ class RibbonOptions:
             owner.render_tab()
 
     def current_tab(self):
-        return self.owner.tabs.tabText(self.owner.tabs.currentIndex())
+        return self.owner.tabs.key(self.owner.tabs.currentIndex())
 
     def hidden(self, tab):
         return set(self.layout["hidden"].get(tab, []))

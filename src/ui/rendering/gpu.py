@@ -4,9 +4,9 @@ from math import atan, degrees
 import numpy as np
 from .lighting import DEFAULT, for_view
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QImage
+from PySide6.QtGui import QImage, QPainter
 from vtkmodules.util.numpy_support import numpy_to_vtk, vtk_to_numpy
-from vtkmodules.vtkCommonCore import vtkPoints, vtkUnsignedCharArray
+from vtkmodules.vtkCommonCore import vtkFloatArray, vtkPoints, vtkUnsignedCharArray
 from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData
 from vtkmodules.vtkRenderingCore import (
     vtkActor,
@@ -16,6 +16,7 @@ from vtkmodules.vtkRenderingCore import (
     vtkRenderWindow,
 )
 import vtkmodules.vtkRenderingOpenGL2  # noqa: F401  Register the platform render window.
+from ..viewport.see_thru import LAYERS, ORIGINAL, SHELL
 
 
 def _actor(points, cells, normals=None):
@@ -72,6 +73,7 @@ class Renderer:
             self.scene.AddLight(light)
             self.lights.append(light)
         self.buffer = vtkUnsignedCharArray()
+        self.depth = vtkFloatArray()
         self.clear()
 
     def clear(self):
@@ -79,6 +81,7 @@ class Renderer:
         self.actors = []
         self.spans = {}
         self.highlight = None
+        self.shells = {}
 
     def close(self):
         self.clear()
@@ -88,15 +91,23 @@ class Renderer:
         bounds = np.vstack([item.mesh.bounds for item in items])
         self.center = (bounds.min(axis=0) + bounds.max(axis=0)) / 2
         self.extent = max(1.0, np.linalg.norm(np.ptp(bounds, axis=0)))
-        self.scene.SetUseSSAO(any(item.mesh.kind == "solid" for item in items))
+        layers = any(item.emphasis == LAYERS for item in items)
+        self.scene.SetUseDepthPeeling(layers)
+        self.scene.SetMaximumNumberOfPeels(8)
+        self.scene.SetOcclusionRatio(0.0)
+        # A shadow cast by a discarded, hidden facet would reveal it through
+        # a shell. Resume ordinary ambient occlusion when the effect clears.
+        self.scene.SetUseSSAO(not any(item.emphasis for item in items)
+                              and any(item.mesh.kind == "solid" for item in items))
         self.scene.SetSSAORadius(0.04 * self.extent)
         self.scene.SetSSAOBias(0.0008 * self.extent)
         # Coalesce geometry with identical transparency and primitive style.
         # Keep exact per-item cell ranges for subshape highlighting.
         groups={}
         for item in items:
-            groups.setdefault((item.mesh.kind,item.opacity),[]).append(item)
-        for (kind,opacity),batch in groups.items():
+            shell = item.emphasis in (SHELL, ORIGINAL) and item.opacity > 0
+            groups.setdefault((item.mesh.kind,item.opacity,shell),[]).append(item)
+        for (kind,opacity,shell),batch in groups.items():
             points = vtkPoints()
             vertices=[]
             normals=[]
@@ -124,8 +135,93 @@ class Renderer:
                 edge = _actor(points,np.vstack(segments))
                 edge.GetProperty().SetOpacity(opacity)
                 self.scene.AddActor(edge)
+            if shell:
+                # An opaque draw is essential. ForceOpaque alone can leave
+                # hardware blending active and leak the hidden back surface.
+                for actor in (body, edge):
+                    if actor:
+                        material = actor.GetProperty()
+                        self.shells[actor] = round(255 * material.GetOpacity())
+                        material.SetOpacity(1.0)
             self.actors.append((body,edge,np.empty((face_start,3),dtype="uint8"),
                                np.empty((edge_start,3),dtype="uint8"),kind,len(batch)))
+
+    def _pixels(self, w, h):
+        self.window.Render()
+        self.window.GetRGBACharPixelData(0, 0, w - 1, h - 1, 0, self.buffer)
+        return vtk_to_numpy(self.buffer)
+
+    def _depth(self, w, h):
+        self.window.GetZbufferData(0, 0, w - 1, h - 1, self.depth)
+        return vtk_to_numpy(self.depth).reshape(-1)
+
+    def _opacity_mask(self, w, h, shells):
+        """For mixed original opacities, draw a matching unlit depth-tested mask."""
+        saved = []
+        try:
+            for actor, alpha in shells.items():
+                mapper, material = actor.GetMapper(), actor.GetProperty()
+                saved.append((mapper, material, material.GetColor(), material.GetLighting(),
+                              material.GetAmbient(), material.GetDiffuse()))
+                mapper.ScalarVisibilityOff()
+                material.LightingOff()
+                # The unlit VTK shader still scales by ambient + diffuse.
+                material.SetAmbient(0.0)
+                material.SetDiffuse(1.0)
+                value = alpha / 255.0
+                material.SetColor(value, value, value)
+            return self._pixels(w, h)[:, 0]
+        finally:
+            for mapper, material, color, lit, ambient, diffuse in saved:
+                mapper.ScalarVisibilityOn()
+                material.SetLighting(lit)
+                material.SetAmbient(ambient)
+                material.SetDiffuse(diffuse)
+                material.SetColor(*color)
+
+    def _shell_image(self, w, h):
+        """One closest dim fragment across all occurrences, clipped by the focus pass."""
+        visible = [
+            actor for body, edge, *_ in self.actors
+            for actor in (body, edge) if actor and actor.GetVisibility()
+        ]
+        shells = {actor: alpha for actor, alpha in self.shells.items() if actor.GetVisibility()}
+        main = None
+        try:
+            if len(visible) > len(shells):
+                for actor in visible:
+                    actor.SetVisibility(actor not in shells)
+                base = self._pixels(w, h)
+                main = QImage(base.data, w, h, 4 * w, QImage.Format.Format_RGBA8888_Premultiplied).copy()
+                if not shells:
+                    return main.flipped()
+                depth = self._depth(w, h).copy()
+                for actor in visible:
+                    actor.SetVisibility(actor in shells)
+            raw = self._pixels(w, h)
+            if main is not None:
+                # Test visibility before drawing any optional opacity mask.
+                raw[self._depth(w, h) >= depth, 3] = 0
+            alphas = set(shells.values())
+            if len(alphas) == 1:
+                np.minimum(raw[:, 3], alphas.pop(), out=raw[:, 3])
+            elif alphas:
+                raw = raw.copy()
+                # The mask may include a shaded item's inactive edge cells.
+                # Never let them create new visible pixels.
+                np.minimum(raw[:, 3], self._opacity_mask(w, h, shells), out=raw[:, 3])
+            surface = QImage(raw.data, w, h, 4 * w, QImage.Format.Format_RGBA8888)
+            if main is None:
+                return surface.flipped()
+            painter = QPainter(main)
+            try:
+                painter.drawImage(0, 0, surface)
+            finally:
+                painter.end()
+            return main.flipped()
+        finally:
+            for actor in visible:
+                actor.SetVisibility(True)
 
     def render(self, view, items, pixels):
         if not self.actors:
@@ -222,12 +318,13 @@ class Renderer:
             cam.SetWindowCenter(-2 * view.pan.x() / view.width(), 2 * view.pan.y() / view.height())
             cam.SetClippingRange(eye * 0.1, eye * 2)
         cam.SetViewUp(*y)
-        self.window.Render()
-        self.window.GetRGBACharPixelData(0, 0, w - 1, h - 1, 0, self.buffer)
-        raw = vtk_to_numpy(self.buffer)
-        result = QImage(
-            raw.data, w, h, 4 * w, QImage.Format.Format_RGBA8888_Premultiplied
-        ).flipped()
+        if self.shells:
+            result = self._shell_image(w, h)
+        else:
+            raw = self._pixels(w, h)
+            result = QImage(
+                raw.data, w, h, 4 * w, QImage.Format.Format_RGBA8888_Premultiplied
+            ).flipped()
         if multiplier > 1:
             result = result.scaled(
                 width_px, height_px, mode=Qt.TransformationMode.SmoothTransformation

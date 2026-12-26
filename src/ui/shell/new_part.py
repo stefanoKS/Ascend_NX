@@ -55,8 +55,11 @@ class NewPart(QDialog):
 
     def changed(self,idx):
         name = TEMPLATES[idx]
-        self.note.setText(NOTES[name])
-        self.title.setPlaceholderText("Assembly" if name=="Assembly" else "Untitled")
+        caption = self.parentWidget().tabs.caption
+        self.note.setProperty("sourceCaption",NOTES[name])
+        self.title.setProperty("sourceHint","Assembly" if name=="Assembly" else "Untitled")
+        self.note.setText(caption(NOTES[name]))
+        self.title.setPlaceholderText(caption("Assembly" if name=="Assembly" else "Untitled"))
 
     def create(self):
         return new_project(TEMPLATES[self.templates.currentRow()],self.units.currentData(),self.title.text())
@@ -73,7 +76,7 @@ def present(owner,template="Model"):
         if box.templates.currentRow()==1:
             owner.resources.show_page("assembly")
             for i in range(owner.tabs.count()):
-                if owner.tabs.tabText(i)=="Assembly":
+                if owner.tabs.key(i)=="Assembly":
                     owner.tabs.setCurrentIndex(i)
                     break
     finally:

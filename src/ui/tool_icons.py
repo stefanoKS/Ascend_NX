@@ -138,13 +138,17 @@ _SELECTION_ART = {
 @lru_cache(maxsize=1024)
 def svg_for(key, light=False):
     """Return a standalone SVG. Unregistered keys raise KeyError."""
-    palette = LIGHT if light else NORMAL
     if key in _SELECTION_ART:
         layers = _SELECTION_ART[key]
     elif key in _VIEW_ART:
         layers = _VIEW_ART[key]
     else:
         layers = ART[key]
+    return svg_layers(layers, light)
+
+
+def svg_layers(layers, light=False):
+    palette = LIGHT if light else NORMAL
     paths = "".join(
         f'<path d="{layer.path}" fill="{palette[layer.fill]}" '
         f'stroke="{palette[layer.stroke]}" stroke-width="{layer.width}"/>'

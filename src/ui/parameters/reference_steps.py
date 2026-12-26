@@ -1,16 +1,20 @@
 """Compact reference controls. Picking and keyboard focus are independent."""
 
-from PySide6.QtCore import QEvent, Qt
+from PySide6.QtCore import QEvent, Qt, QSize
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QHBoxLayout, QSizePolicy, QToolButton, QWidget
+from ui.selection.pick_controls import add_controls, recolor, symbol
 
 
 class ReferenceStep(QWidget):
     """A pick button paired with the existing reference combo and one reset action."""
 
     def __init__(self, key, title, box, arm, reset, *, required=True, empty_valid=False,
-                 reset_tip="Clear selection", restore=False):
+                 reset_tip="Clear selection", restore=False, panel=None, compact=False):
         super().__init__()
         self.key = key
+        self.panel = panel or getattr(arm, "__self__", None)
+        self.compact = compact
         self.box = box
         self.required = required
         self.empty_valid = empty_valid
@@ -23,6 +27,8 @@ class ReferenceStep(QWidget):
         self.pick = QToolButton()
         self.pick.setObjectName("pick_" + key)
         self.pick.setCheckable(True)
+        self.pick.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
+        self.pick.setIconSize(QSize(16,16) if compact else QSize(14,14))
         self.pick.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.pick.clicked.connect(lambda: arm(key))
         self.clear = QToolButton()
@@ -34,11 +40,12 @@ class ReferenceStep(QWidget):
         for button in (self.pick, self.clear):
             button.setFocusPolicy(Qt.FocusPolicy.TabFocus)
             layout.addWidget(button)
+        add_controls(self, layout)
         self.setStyleSheet("""
             QToolButton { color:#16495c; background:#eaf1f4; border:0;
-                          padding:3px; border-radius:0; min-height:19px; }
+                          padding:2px; border-radius:0; min-height:19px; }
             QToolButton:checked, QToolButton[armed="true"] {background:#ffda59; color:#202c35;}
-            QToolButton:hover, QToolButton:focus {border:1px solid #006681; padding:2px;}
+            QToolButton:hover, QToolButton:focus {border:1px solid #006681; padding:1px;}
             QToolButton:disabled {color:#627781;}
         """)
         box.setStyleSheet(box.styleSheet() + """
@@ -59,11 +66,28 @@ class ReferenceStep(QWidget):
     def text(self):
         return self._title
 
+    def arm_row(self):
+        self._arm(self.key)
+        if self.panel:
+            self.panel.window.intent.pointer.bind(self)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if self.panel and self.pick.isChecked():
+            self.panel.window.intent.pointer.bind(self)
+
+    def hideEvent(self, event):
+        if self.panel:
+            self.panel.window.intent.pointer.detach(self)
+        super().hideEvent(event)
+
     def setText(self, title):
         if getattr(self, "_title", None) == title:
             return
         self._title = title
-        self.pick.setAccessibleName("Select " + title)
+        self.pick.setAccessibleName(title if self.compact else "Select " + title)
+        self.more.setAccessibleName("Selection Options · " + title)
+        self.target.setAccessibleName("Select " + title + " in graphics window")
         self.clear.setAccessibleName(self.clear.toolTip() + " — " + title)
         self.box.setAccessibleName(title)
         self.sync()
@@ -74,16 +98,25 @@ class ReferenceStep(QWidget):
 
     def sync(self):
         selected = self.complete
-        mark = "✓ " if selected else "* " if self.required else ""
+        mark = "* " if self.required and not selected else ""
+        self.pick.setIcon(symbol("complete") if selected else QIcon())
+        if self.compact:
+            self.pick.setIcon(symbol("complete" if selected else "required"))
+            self.clear.hide()
+            mark = ""
         self.pick.setText(f"{mark}{self._title} ({int(selected)})")
         current = self.box.currentText() if selected else "Required" if self.required else "Optional"
-        self.pick.setToolTip(f"Select {self._title} in the view or navigator\n{current}")
+        self.pick.setToolTip(self.pick.accessibleName()+f" in the view or navigator\n{current}")
         self.pick.setAccessibleDescription(current)
         self.setEnabled(self.box.isEnabled())
         self.clear.setEnabled(selected)
 
     def active(self, on):
         self.pick.setChecked(on)
+        recolor(self.target, on)
+        if self.panel:
+            pointer = self.panel.window.intent.pointer
+            pointer.bind(self) if on else pointer.detach(self)
         for widget, prop in ((self.box, "pickActive"), (self.clear, "armed")):
             if widget.property(prop) != on:
                 widget.setProperty(prop, on)

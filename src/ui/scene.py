@@ -11,6 +11,7 @@ from PySide6.QtGui import QColor, QPen, QRadialGradient
 
 from core.frames import ABS
 from .rendering.section import clipped
+from .viewport import see_thru
 
 
 @dataclass
@@ -104,6 +105,7 @@ class Item:
     context: bool
     pickable: bool
     opacity: float = 1.0
+    emphasis: str = ""
 
     def active_edges(self,view):
         """In a shaded view only display picked, preselected and rule-preview edges."""
@@ -121,12 +123,21 @@ class Item:
     def style(self, selected, hover, tint=None, marks=()):
         """RGB cell colors use transient face and edge numbers only for feedback."""
         rgb = np.asarray(tint if tint and self.mesh.kind in ("solid","sheet") else self.color)
-        if self.context:
+        if self.emphasis:
+            if self.emphasis == see_thru.ORIGINAL:
+                rgb = np.asarray(self.color)
+            elif self.emphasis == "Wireframe":
+                rgb = 0.30 * rgb + 0.70 * np.array((0.62, 0.72, 0.80))
+            else:
+                rgb = np.array((0.56, 0.68, 0.77))
+        elif self.context:
             rgb = 0.42 * rgb + 0.58 * np.array((0.74, 0.79, 0.84))
         if self.preview:
             rgb = np.array((0.12, 0.76, 0.71))
         curve = self.mesh.kind == "curve"
         edge = rgb if curve else rgb * 0.24 + (0.03, 0.06, 0.09)
+        if self.emphasis == "Wireframe":
+            edge = rgb
         body = np.tile(rgb, (len(self.mesh.faces), 1))
         line = np.tile(edge, (len(self.mesh.edges), 1))
         width = 2.6 if curve else 1.3
@@ -215,6 +226,8 @@ class Scene:
         self._projection = None
         self._image = None
         self._renderer = None
+        self._emphasis = ()
+        self._drawing = self.items
 
     def close(self):
         if self._renderer is not None:
@@ -262,6 +275,7 @@ class Scene:
         self._packed = None
         self._ranges = []
         self._display, self._clip = entries, None
+        self._emphasis, self._drawing = (), entries
         self._projection = self._image = None
         self._corners = [tuple(map(float, p)) for item in entries for p in item.mesh.bounds]
         if self._renderer:
@@ -283,6 +297,7 @@ class Scene:
                 ]
             )
             self._clip = clip
+            self._emphasis, self._drawing = (), self._display
             self._packed = None
             self._projection = self._image = None
             if self._renderer:
@@ -349,7 +364,7 @@ class Scene:
         v = -delta.y() / view.scale
         return add(view.focus,view.camera.vector((u/divisor, v/divisor, z/divisor)))
 
-    def hits(self, view, pos, mode="Body"):
+    def hits(self, view, pos, mode="Body", *, front_only=False):
         """Return all candidates from nearest to farthest, including coincident picks."""
         if not self.items:
             return []
@@ -385,7 +400,13 @@ class Scene:
                         continue
                     suffix = f":Face{index}" if mode == "face" else ""
                     found.append((-depth, 0, item.uid + suffix))
-        return list(dict.fromkeys(uid for _, _, uid in sorted(found)))
+        ranked = sorted(found)
+        if front_only and ranked:
+            # Preserve all equally near surfaces for disambiguation. Depth is
+            # a property of this view only, never stored as a CAD reference.
+            depth = ranked[0][0]
+            ranked = [item for item in ranked if abs(item[0]-depth) <= 1.e-7]
+        return list(dict.fromkeys(uid for _, _, uid in ranked))
 
     def _studio_shadow(self, paint):
         # Soft, camera-space grounding cue. Never enters the depth or pick buffers.
@@ -412,6 +433,12 @@ class Scene:
         pixels = self._project(view)
         if not self._display:
             return
+        effect = see_thru.emphasis(view, self._display)
+        if self._emphasis != effect:
+            self._drawing = see_thru.display_items(self._display, effect)
+            self._emphasis = effect
+            if self._renderer:
+                self._renderer.clear()
         key = (
             view.width(),
             view.height(),
@@ -421,6 +448,7 @@ class Scene:
             view.hover,
             getattr(view, "selection_marks", ()),
             view.p.device().devicePixelRatioF(),
+            effect,
         )
         if not self._image or self._image[0] != key:
             if not self._renderer:
@@ -433,15 +461,17 @@ class Scene:
                     from .rendering.software import Renderer
 
                     self._renderer = Renderer()
-            image = self._renderer.render(view, self._display, pixels)
+            image = self._renderer.render(view, self._drawing, pixels)
             self._image = key, image
         if key[2] == "Studio":
             self._studio_shadow(view.p)
         view.p.drawImage(QPointF(), self._image[1])
-        for item, pts in zip(self._display, pixels):
+        for item, pts in zip(self._drawing, pixels):
             if item.mesh.kind == "point":
                 view.p.save()
                 color = "#c7620a" if item.uid in (view.hover, view.selected) else "#116671"
+                if item.emphasis and item.uid not in (view.hover, view.selected):
+                    color = "#8298a9"
                 view.p.setPen(QPen(QColor(color), 2))
                 view.p.setBrush(QColor("#fbffff"))
                 for x, y, z in pts:

@@ -15,10 +15,14 @@ TITLES = {
     "distance_y": "Signed Y distance",
     "normal_distance": "Signed normal distance",
     "angle": "Angle from X or line",
+    "sweep": "Sweep angle",
     "point_on_curve": "Point on curve",
     "equal": "Equal length or radius",
     "fix": "Fix position",
+    "coincident": "Coincident · G0",
     "smooth": "Smooth join · G1",
+    "curvature": "Match curvature · G2",
+    "curvature_rate": "Match curvature rate · G3",
     "pole_spline": "Spline by poles",
     "trace": "Section trace",
 }
@@ -44,6 +48,7 @@ class Rules(QWidget):
         super().__init__()
         self.task = t
         self.target = None
+        self.collecting = False
         self.show_rules = button("Relations and dimensions", self.toggle)
         self.show_rules.setCheckable(True)
         t.form.addRow(self.show_rules)
@@ -60,8 +65,20 @@ class Rules(QWidget):
             [(k, title(k)) for k in RELATIONS]
             + [(k, "Dimension · " + title(k)) for k in DIMENSIONS]
         )
+        from .menus import MethodPalette, method_icon
+
+        for i in range(self.kind.count()):
+            self.kind.setItemIcon(i, method_icon(self.kind.itemData(i)))
+        self.icon_palette = MethodPalette(t.window, self.kind)
         self.kind.currentIndexChanged.connect(self.fill)
         f.addRow(self.kind)
+        self.automatic = QCheckBox("Automatic selection progression")
+        self.automatic.setChecked(True)
+        self.automatic.setToolTip(
+            "Select the next input and create the constraint after the last pick. "
+            "Clear to choose Pick for each input, then Add."
+        )
+        f.addRow(self.automatic)
         self.inputs = []
         self.picks = []
         self.lines = []
@@ -72,10 +89,12 @@ class Rules(QWidget):
             self.inputs.append(field)
             self.picks.append(pick)
             field.currentIndexChanged.connect(self.suggest)
+            field.activated.connect(self.collect_next)
             self.lines.append(row(field, pick))
             f.addRow(chr(ord("A") + i), self.lines[-1])
         self.value = QLineEdit()
         bind_edit(self.value, t.quantities)
+        self.value.returnPressed.connect(self.accept)
         self.value.setMinimumWidth(48)
         self.value.setPlaceholderText("Value or expression")
         self.reference = QCheckBox("Reference")
@@ -95,6 +114,7 @@ class Rules(QWidget):
         self.sync()
 
     def toggle(self):
+        self.collecting = False
         self.task.form.setRowVisible(self, self.show_rules.isChecked())
         self.arm(None)
         if self.show_rules.isChecked():
@@ -106,15 +126,72 @@ class Rules(QWidget):
             b.setChecked(j == self.target)
         if self.task.live:
             self.task.live.visible_stage()
+            self.task.overlay.clear_hover()
         self.task.window.view.update()
+
+    def begin(self, kind):
+        """Start an explicit, ordered selection from the Constraints menu."""
+        if not self.show_rules.isChecked():
+            self.show_rules.click()
+        self.collecting = False
+        self.arm(None)
+        if not kind:
+            self.task.window.prompt.setText("Choose a constraint or dimension to inspect or edit.")
+            return
+        self.rows.setCurrentIndex(0)
+        self.kind.setCurrentIndex(self.kind.findData(kind))
+        self.fill()
+        self.collecting = True
+        self.layout_form.setRowVisible(self.automatic, kind in RELATIONS)
+        spec = (RELATIONS | DIMENSIONS)[kind]
+        for i, role in enumerate(spec):
+            if not role.endswith("?"):
+                self.inputs[i].setCurrentIndex(-1)
+        self.value.clear()
+        self.collect_next()
+
+    def collect_next(self, *_):
+        if not self.collecting:
+            return
+        kind = self.kind.currentData()
+        spec = (RELATIONS | DIMENSIONS)[kind]
+        self.arm(None)
+        automatic = kind in DIMENSIONS or self.automatic.isChecked()
+        for i, role in enumerate(spec):
+            if self.inputs[i].currentIndex() < 0 and not role.endswith("?"):
+                msg = f"{title(kind)} · Pick {chr(65 + i)} ({role.replace('|', ' or ')})."
+                if self.inputs[i].count() and (automatic or not self.keys()):
+                    self.arm(i)
+                elif self.inputs[i].count():
+                    msg = f"{title(kind)} · Choose Pick for {chr(65 + i)} or select from its list."
+                else:
+                    self.collecting = False
+                    msg = f"{title(kind)} needs a {role.replace('|', ' or ')}. Draw one first."
+                self.task.window.prompt.setText(msg)
+                self.task.feedback.setText(msg)
+                return
+        self.collecting = False
+        if automatic and kind in RELATIONS:
+            self.accept(check=True)
+            return
+        msg = f"{title(kind)} · Choose Add to create the constraint."
+        if kind in DIMENSIONS:
+            msg = "Type a dimension and press Enter, or choose Reference and Add."
+            self.value.setFocus()
+            self.value.selectAll()
+        self.task.window.prompt.setText(msg)
+        self.task.feedback.setText(msg)
 
     def choose(self, ref):
         field = self.inputs[self.target]
         index = field.findData(ref)
         if index < 0:
             raise ValueError("Pick a compatible reference")
+        if self.collecting and ref in self.keys() and field.currentData() != ref:
+            raise ValueError("Pick a different reference for the next constraint input.")
         field.setCurrentIndex(index)
         self.arm(None)
+        self.collect_next()
 
     def local(self):
         return [dict(type=e["type"], **resolved(e, self.task.preview_q)) for e in self.task.solved]
@@ -157,6 +234,7 @@ class Rules(QWidget):
         self.suppress.setText("Resume" if r and r.get("suppressed") else "Suppress")
 
     def fill(self, *_, record=None):
+        self.collecting = False
         self.arm(None)
         t = self.task
         kind = self.kind.currentData()
@@ -165,6 +243,7 @@ class Rules(QWidget):
         if dimension:
             set_kind(self.value, kind)
         self.layout_form.setRowVisible(self.dimension, dimension)
+        self.layout_form.setRowVisible(self.automatic, False)
         self.layout_form.setRowVisible(self.internal, kind == "tangent")
         available = refs(t.elements)
         previous = []
@@ -210,12 +289,12 @@ class Rules(QWidget):
         if kind in DIMENSIONS and len(keys) >= len(DIMENSIONS[kind]) - int(kind == "angle"):
             try:
                 m = measure(self.local(), kind, keys)
-                scale = UNITS["deg" if kind == "angle" else self.task.d.units][0]
+                scale = UNITS["deg" if kind in ("angle", "sweep") else self.task.d.units][0]
                 self.value.setText(f"{m / scale:.12g}")
             except (ValueError, IndexError, KeyError):
                 self.value.clear()
 
-    def accept(self):
+    def accept(self, *, check=False):
         t = self.task
         kind = self.kind.currentData()
         keys = self.keys()
@@ -234,7 +313,15 @@ class Rules(QWidget):
             validate(r, refs(t.elements), DIMENSIONS if dim else RELATIONS)
             if kind == "fix":
                 r["target"] = fixed(self.local(), keys[0])
-        except (ValueError, IndexError, KeyError) as exc:
+            if check or kind in ("curvature", "curvature_rate"):
+                raw = t.inputs()
+                selected = self.rows.currentData()
+                if selected:
+                    rows = raw["relations" if selected.startswith("R") else "dimensions"]
+                    rows.pop(int(selected[1:]) - 1)
+                raw["relations"].append(r)
+                t.plan_sketch(raw)
+        except (ValueError, RuntimeError, ArithmeticError, IndexError, KeyError) as exc:
             t.feedback.setText(str(exc))
             return
         selected = self.rows.currentData()
@@ -279,7 +366,7 @@ class Rules(QWidget):
                 continue
             a, b = anchors(local, r["type"], r["refs"])
             dx, dy = (-76, 0) if abs(b[1] - a[1]) > abs(b[0] - a[0]) else (0, -43)
-            if r["type"] == "angle":
+            if r["type"] in ("angle", "sweep"):
                 dx, dy = 58, 40
             values[f"D{i}"] = (
                 frame.point((*a, 0)),
@@ -291,7 +378,7 @@ class Rules(QWidget):
         measures = []
         for k, x in result["measurements"].items():
             r = self.task.dimensions[int(k[1:]) - 1]
-            unit = "°" if r["type"] == "angle" else " " + self.task.d.units
+            unit = "°" if r["type"] in ("angle", "sweep") else " " + self.task.d.units
             suffix = " (ref)" if r.get("reference") else ""
             if r.get("reference") and k in self.task.dims.boxes:
                 self.task.dims.boxes[k][2].setText(f"{x:.7g}{unit}")

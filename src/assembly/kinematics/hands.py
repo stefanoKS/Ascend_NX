@@ -133,6 +133,8 @@ def opposite(doc, design, source, name, linked, *, memo=None, display_ids=None):
                             mate[field] = anchor(doc, design, memo[old], old, m[field], False)
                 if mate.get("bond"):
                     mate["bond"] = pose(reflected(unpack(mate["bond"])))
+                if mate["kind"] == "Cylindrical":
+                    mirror_cylindrical(mate)
                 if (
                     mate["kind"] in ("Lock rotation", "Rigid", "Slide")
                     or mate.get("lock")
@@ -197,6 +199,18 @@ def update_placements(p, build, design):
 
 def _negative(value):
     return -value if isinstance(value, (int, float)) else "-(" + value + ")"
+
+
+def mirror_cylindrical(mate):
+    """Both reference frames have changed handedness. Axial travel keeps its sign."""
+    if "angle" in mate:
+        mate["angle"] = _negative(mate["angle"])
+    lo = mate.pop("angle_minimum", None)
+    hi = mate.pop("angle_maximum", None)
+    if hi is not None:
+        mate["angle_minimum"] = _negative(hi)
+    if lo is not None:
+        mate["angle_maximum"] = _negative(lo)
 
 
 def _mirror_motion(mate, ids, original):

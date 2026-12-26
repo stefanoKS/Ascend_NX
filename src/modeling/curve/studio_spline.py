@@ -4,11 +4,13 @@ from FreeCAD import Vector
 import Part
 
 from core.geometry_datums import edge_by_token
-from modeling.curves import _curvature, _spline, endpoint
+from modeling.curves import _spline, endpoint, parameter
 from modeling.sections import Inputs, TOL
+from modeling.surface.bridge import _jet
 
 METHODS = ("Through points", "By poles")
-ENDS = ("Free", "Direction", "Tangent", "Curvature")
+MATCHES = ("Position", "Tangent", "Curvature", "Curvature derivative")
+ENDS = ("Free", "Direction", *MATCHES)
 SPACING = ("Chord", "Centripetal", "Uniform")
 MAX_POINTS = 2048
 
@@ -59,7 +61,7 @@ def positions(data, q, frames, edge=None):
         result.append(Vector(*pos))
     if edge is not None and result:
         for last in (False, True):
-            if condition(data, last) in ("Tangent", "Curvature"):
+            if condition(data, last) in MATCHES:
                 result[-1 if last else 0] = endpoint(edge, last)[0]
     return result
 
@@ -74,7 +76,7 @@ def _connection(data, frames, shapes, last):
         f = frames.get(data.get("axis2" if last else "axis"))
         if f is None:
             raise ValueError("Choose an axis for the end direction")
-        return None, Vector(*f.z), None
+        return [None, Vector(*f.z)]
     key = "second" if last else "source"
     body = shapes.get(data.get(key))
     pin = data.get("contact2" if last else "contact", "Start" if last else "End")
@@ -87,13 +89,11 @@ def _connection(data, frames, shapes, last):
     if edge.isClosed():
         raise ValueError("Select an open curve for the end connection")
     end = pin == "End"
-    point, tangent = endpoint(edge, end)
     # At the start leave the prior curve. At the end travel into the next curve.
-    return (
-        point,
-        -tangent if end == last else tangent,
-        _curvature(edge, end) if kind == "Curvature" else None,
-    )
+    # The bridge and spline builders use the same arc-length derivatives.
+    # Their signs follow edge orientation, including the odd-order G3 term.
+    u = parameter(edge, edge.Length if end else 0)
+    return _jet(edge, u, MATCHES.index(kind), flip=end == last)
 
 
 def _poles(points, v, degree, closed):
@@ -134,17 +134,17 @@ def _interpolate(points, v, degree, closed, connections, spacing):
         conditions = []
         for last, connection in enumerate(connections):
             jets = []
-            if connection:
+            if connection and len(connection) > 1:
                 scale = v.number("end_influence" if last else "influence", None)
                 if not 0.01 <= scale <= 20:
                     raise ValueError("Tangent scale must be between 0.01 and 20")
                 reverse = v.flag("reverse_second" if last else "reverse")
-                _, t, k = connection
                 i = -1 if last else 0
                 speed = float(lengths[i] / np.diff(u)[i]) * scale
-                jets.append((1, tuple(t * (-speed if reverse else speed))))
-                if k is not None:
-                    jets.append((2, tuple(k * (speed**2))))
+                if reverse:
+                    speed = -speed
+                for order, derivative in enumerate(connection[1:], 1):
+                    jets.append((order, tuple(derivative * (speed**order))))
             conditions.append(jets)
         # Average the ordered interpolation parameters with endpoint repetitions
         # for each specified derivative. These knots set a clamped Hermite basis.
@@ -173,12 +173,12 @@ def _interpolate(points, v, degree, closed, connections, spacing):
     edge = curve.toShape()
     for last, connection in enumerate(connections):
         if connection:
-            _, t, k = connection
-            signed = -1 if v.flag("reverse_second" if last else "reverse") else 1
-            if endpoint(edge, bool(last))[1].dot(t) * signed < 1 - 1e-8:
-                raise ValueError("Could not hold the tangent direction")
-            if k is not None and (_curvature(edge, bool(last)) - k).Length > 1e-6:
-                raise ValueError("Could not hold the end curvature")
+            u_end = parameter(edge, edge.Length if last else 0)
+            reverse = v.flag("reverse_second" if last else "reverse")
+            actual = _jet(edge, u_end, len(connection) - 1, flip=reverse)
+            for order, (a, expected) in enumerate(zip(actual, connection)):
+                if expected is not None and (a - expected).Length > 1e-6:
+                    raise ValueError(f"Could not hold G{order} at the spline endpoint")
     return edge
 
 
@@ -210,7 +210,7 @@ def build(v, frames, shapes):
         and not degree
         and not single
         and spacing == "Chord"
-        and not any(k in ("Tangent", "Curvature") for k in end_modes)
+        and not any(k in MATCHES for k in end_modes)
         and not v.flag("reverse")
         and not v.flag("reverse_second")
         and all(n == 1 for n in scales.values())
@@ -237,13 +237,13 @@ def build(v, frames, shapes):
     conditions = 0
     for last, connection in enumerate(connections):
         if connection:
-            p, t, k = connection
+            p = connection[0]
             if p is not None:
                 i = len(points) - 1 if last else 0
                 if i in links(data):
                     raise ValueError("Release the endpoint datum before matching a curve")
                 points[i] = p
-            conditions += 1 if k is None else 2
+            conditions += len(connection) - 1
     if closed and (points[0] - points[-1]).Length <= TOL:
         if poles:
             raise ValueError("A periodic pole list must omit the repeated seam pole")
@@ -255,10 +255,11 @@ def build(v, frames, shapes):
     max_degree = len(points) + conditions - 1
     if single and degree and degree != max_degree:
         raise ValueError(f"Single segment needs degree {max_degree} or Auto")
-    degree = degree or (max_degree if single else min(3, max_degree))
+    minimum = max(len(c or [None]) for c in connections)
+    degree = degree or (max_degree if single else min(max(3, minimum), max_degree))
     if not 1 <= degree <= min(12, max_degree):
         raise ValueError(f"Use degree 1 to {min(12, max_degree)} for these inputs")
-    if any(c and degree <= (2 if c[2] is not None else 1) for c in connections):
+    if degree < minimum:
         raise ValueError("Increase the degree for the requested endpoint derivatives")
     if poles:
         return _poles(points, v, degree, closed)

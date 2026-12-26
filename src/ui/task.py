@@ -90,6 +90,7 @@ class _Section(QToolButton):
             QToolButton:hover, QToolButton:focus {background:#dcebf2;}
         """)
         self.setCheckable(True)
+        self.primary_group=bool(expanded)
         self.setChecked(expanded)
         self._arrow(expanded)
         if not expanded:

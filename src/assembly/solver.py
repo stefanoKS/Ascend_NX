@@ -12,9 +12,10 @@ from core.design import index,token
 from core.rigid import compose,unpack
 from .components.deform import component_state
 from .constraints.constraint_refs import resolve as reference_frame
+from .constraints import cylindrical
 
 KINDS=("Coaxial","Touch","Align","Distance","Parallel","Perpendicular","Angle",
-       "Concentric","Coincident","Lock rotation","Rigid","Slide","Hinge","Ball","Planar","Bond","Center","Auto Align")
+       "Concentric","Coincident","Lock rotation","Rigid","Slide","Hinge","Cylindrical","Ball","Planar","Bond","Center","Auto Align")
 
 
 class MateConflict(ValueError):
@@ -72,6 +73,9 @@ def constraints(p,result,parts,q,cid,cs,records,*,local_refs=()):
             else:
                 a=reference_frame(local_part,m["local"])
                 b=reference_frame(remote_part,m["remote"])
+            if k=="Cylindrical":
+                a=cylindrical.station(local_part,a,m.get("local2"))
+                b=cylindrical.station(remote_part,b,m.get("remote2"))
             if k=="Center":
                 if m.get("local2"):
                     a=middle(a,local[m["local2"]])
@@ -96,6 +100,9 @@ def constraints(p,result,parts,q,cid,cs,records,*,local_refs=()):
             raise ValueError(m["name"]+" · Reselect the missing component or geometry") from exc
         if m.get("reverse") and k!="Directed angle":
             b=b.reversed()
+        if k=="Cylindrical":
+            rows.append(cylindrical.row(m,q,a,b))
+            continue
         angle=q.read(m.get("angle",90 if k=="Perpendicular" else 0),"angle")
         offset=q.read(m.get("distance",0),"length")
         if k=="Angle" and not 0<=angle<=3.141592653589794:
@@ -104,10 +111,13 @@ def constraints(p,result,parts,q,cid,cs,records,*,local_refs=()):
     return rows
 
 
-def residuals(frame,rows):
+def residuals(frame,rows,*,mobility=False):
     r=[]
     for k,a,b,angle,offset,lock in rows:
         f=compose(frame,a)
+        if k=="Cylindrical":
+            r.extend(cylindrical.errors(f,b,angle,offset,mobility))
+            continue
         delta=sub(f.o,b.o)
         if k in ("Align","Touch","Distance","Coaxial","Concentric","Parallel","Rigid","Slide","Hinge","Planar"):
             r.extend(sub(f.z,b.z))
@@ -135,6 +145,12 @@ def residuals(frame,rows):
 def seed_pose(pose,rows):
     """An exact solution for a common chain, also avoids singular starts at 180°."""
     for k,a,b,angle,offset,lock in rows:
+        if k=="Cylindrical":
+            pose=seed_pose(pose,[("Coaxial",a,b,0,0,False)])
+            aligned=compose(pose,a)
+            angle=angle.project(cylindrical.clocking(aligned,b))
+            offset=offset.project(dot(sub(aligned.o,b.o),b.z))
+            k="Rigid"
         f=compose(pose,a)
         if k=="Directed angle":
             x,y=_azimuth(f.z,b)
@@ -178,7 +194,7 @@ def tangent(pose,rows):
     """Residual Jacobian for parent-frame translation and rotation about the body origin."""
     import numpy as np
     def sample(delta):
-        return np.asarray(residuals(perturb(pose,delta),rows),dtype=float)
+        return np.asarray(residuals(perturb(pose,delta),rows,mobility=True),dtype=float)
     eps=1e-6
     return np.array([(sample(d)-sample(-d))/(2*eps) for d in np.eye(6)*eps]).T
 

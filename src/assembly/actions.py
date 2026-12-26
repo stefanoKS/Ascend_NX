@@ -50,6 +50,12 @@ def constrain(doc,kind,moving,reference="",local="ABS.Z",remote="ABS.Z",*,uid=No
             raise ValueError("Choose an existing relation")
         existing=refs[uid]
         arrange_mate(doc,m,existing)
+        if kind=="Cylindrical" or existing["kind"]=="Cylindrical":
+            from .constraints.cylindrical import FIELDS
+            # An unchecked coordinate becomes free. Never leave the previous
+            # driver or a limit behind when changing relation type.
+            for field in (*FIELDS,"lock"):
+                existing.pop(field,None)
         for field in ("local2","remote2","inferred","opposed","bond","about"):
             existing.pop(field,None)
         existing.update(m)

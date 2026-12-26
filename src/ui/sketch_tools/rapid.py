@@ -1,6 +1,6 @@
 """Dimension the picked geometry and place its label without leaving the view."""
 
-from PySide6.QtCore import QEvent, QPointF, QSignalBlocker, Qt, QTimer
+from PySide6.QtCore import QEvent, QPointF, QSignalBlocker, Qt
 from PySide6.QtGui import QColor, QPen, QPolygonF
 from PySide6.QtWidgets import QCheckBox, QLineEdit, QToolButton, QLabel
 
@@ -33,12 +33,6 @@ class Rapid(CanvasBar):
         self.options.setFixedWidth(102)
         self.options.activated.connect(self.choose_option)
         self.value = QLineEdit()
-        self.trial = None
-        self.timer = QTimer(self)
-        self.timer.setSingleShot(True)
-        self.timer.setInterval(125)
-        self.timer.timeout.connect(self.preview_value)
-        self.value.textEdited.connect(lambda _: self.timer.start())
         self.value.setFixedWidth(150)
         bind_edit(self.value, t.quantities)
         self.value.setAccessibleName("Rapid dimension value")
@@ -49,7 +43,6 @@ class Rapid(CanvasBar):
         self.release.setToolTip(
             "Suppress just this inferred alignment when accepting the angle. Resume it in Relations."
         )
-        self.release.toggled.connect(self.preview_value)
         self.apply = QToolButton()
         self.apply.setText("Place")
         self.apply.setToolTip("Press Enter to accept or click in the view to place the label")
@@ -150,6 +143,8 @@ class Rapid(CanvasBar):
                 self.reset()
 
     def alternatives(self):
+        if self.kind in (*ROUND, "sweep") and item(self.task.rules.local(), self.keys[0])["type"] == "arc":
+            return (*ROUND, "sweep")
         if self.kind in ROUND:
             return ROUND
         if self.kind in ("distance", "distance_x", "distance_y"):
@@ -214,17 +209,22 @@ class Rapid(CanvasBar):
         spec = DIMENSIONS[mode]
         return len(self.selected) < len(spec) and accepts(roles, spec[len(self.selected)])
 
-    def pick(self, pos):
+    def at(self, pos):
         hits = candidates(self.task, pos, self._allows)
         if not hits:
+            return []
+        hits.sort(key=lambda h: (h[1], h[0]))
+        gap, priority, _ = hits[0]
+        return [k for distance, rank, k in hits if rank == priority and distance - gap < 0.5]
+
+    def pick(self, pos):
+        tied = self.at(pos)
+        if not tied:
             if self.kind:
                 self.accept(pos=pos)
             else:
                 self.task.feedback.setText("Pick compatible geometry for the selected dimension.")
             return
-        hits.sort(key=lambda h: (h[1], h[0]))
-        gap, priority, first = hits[0]
-        tied = [k for distance, rank, k in hits if rank == priority and distance - gap < 0.5]
         if len(tied) > 1:
             self.options.clear()
             self.options.addItem("Select…", "")
@@ -236,7 +236,7 @@ class Rapid(CanvasBar):
                 "Several references overlap. Choose the intended one by name."
             )
             return
-        self.choose(first)
+        self.choose(tied[0])
 
     def choose_option(self, *_):
         if self.options.currentData():
@@ -304,9 +304,8 @@ class Rapid(CanvasBar):
             self.enabled()
             self.position()
             return
-        number = (
-            measure(local, kind, keys) / UNITS["deg" if kind == "angle" else self.task.d.units][0]
-        )
+        angular = kind in ("angle", "sweep")
+        number = measure(local, kind, keys) / UNITS["deg" if angular else self.task.d.units][0]
         self.record = None
         text = f"{number:.12g}"
         for i, r in enumerate(self.task.dimensions):
@@ -348,7 +347,7 @@ class Rapid(CanvasBar):
                 "distance_y": "ΔY",
                 "normal_distance": "Normal",
             }.get(kind, title(kind))
-            + (" °" if kind == "angle" else " " + self.task.d.units)
+            + (" °" if angular else " " + self.task.d.units)
         )
         help_text = (
             "Type a value or expression. Enter accepts, or click in empty space to place the label."
@@ -367,35 +366,10 @@ class Rapid(CanvasBar):
             self.value.setFocus()
             self.value.selectAll()
 
-    def dispose(self):
-        self.timer.stop()
-        self.trial = None
-        super().dispose()
-
     def restore(self):
-        self.timer.stop()
-        if self.trial is not None:
-            self.task.window.display(self.task.change)
-            self.trial = None
         self.value.setStyleSheet("")
         if self.active:
             self.task.feedback.setText(self.previous_message)
-
-    def preview_value(self):
-        if not self.active or not self.kind or self.reference.isChecked():
-            return
-        t = self.task
-        try:
-            _, _, change = self.candidate()
-        except (ValueError, RuntimeError, ArithmeticError) as exc:
-            self.restore()
-            self.value.setStyleSheet("color:#a73119")
-            t.feedback.setText(str(exc))
-            return
-        self.value.setStyleSheet("")
-        self.trial = change
-        t.window.display(change)
-        t.feedback.setText("Dimension preview · Enter to keep, Esc to discard.")
 
     def candidate(self, pos=None):
         t = self.task
@@ -440,18 +414,16 @@ class Rapid(CanvasBar):
         if not self.kind:
             return
         t = self.task
-        self.timer.stop()
         try:
             i, record, _ = self.candidate(pos)
         except (ValueError, RuntimeError, ArithmeticError) as exc:
             self.restore()
-            t.feedback.setText(str(exc))
+            t.report(exc)
             self.value.setFocus()
             self.value.selectAll()
             return
         t.dimensions[i : i + 1] = [record]
         self.suppress_alignment(t.relations)
-        self.trial = None
         self.end()
         t.rules.changed(f"D{i + 1}")
 
@@ -484,7 +456,7 @@ class Rapid(CanvasBar):
                 line = b - a
                 norm = QPointF(-line.y(), line.x())
                 size = QPointF.dotProduct(norm, norm)
-                if size > 1e-6 and self.kind != "angle":
+                if size > 1e-6 and self.kind not in ("angle", "sweep"):
                     shift = norm * (QPointF.dotProduct(norm, self.cursor - a) / size)
                     view.p.drawLine(a, a + shift)
                     view.p.drawLine(a + shift, b + shift)

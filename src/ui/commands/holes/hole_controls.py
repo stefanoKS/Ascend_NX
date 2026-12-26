@@ -396,7 +396,7 @@ def extend(p):
         if key in titles:
             item.labelItem.widget().hide()
             item.labelItem.widget().deleteLater()
-            step = ReferenceStep(key, titles[key], widget, lambda k: arm(p, k), lambda k: reset(p, k),
+            step = ReferenceStep(key, titles[key], widget, lambda k: arm(p, k), lambda k: reset(p, k), panel=p,
                                  required=key != "position", restore=key == "plane")
             p.hole_steps[key] = step
             p.form.insertRow(i, step, widget)

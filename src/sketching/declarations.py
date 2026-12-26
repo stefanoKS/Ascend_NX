@@ -7,7 +7,7 @@ from .geometry import ELEMENTS
 
 
 def dimension(key):
-    if key in ("rotation", "start", "end", "angle", *SKETCH_ROTATIONS):
+    if key in ("rotation", "start", "end", "angle", "sweep", *SKETCH_ROTATIONS):
         return "angle"
     if key in ("weight", "sides", "count", "fraction"):
         return "scalar"

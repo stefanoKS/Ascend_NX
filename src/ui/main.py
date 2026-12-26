@@ -17,6 +17,8 @@ from ui.window import Window
 
 def main():
     app = QApplication(sys.argv[:1])
+    from ui.shell.theme import apply_desktop
+    apply_desktop(app)
     app.setApplicationName(NAME)
     app.setApplicationDisplayName(NAME)
     app.setWindowIcon(app_icon())

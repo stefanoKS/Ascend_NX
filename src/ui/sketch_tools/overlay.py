@@ -11,6 +11,7 @@ from core.features import reference_type
 from sketching.geometry import resolved
 from sketching.extras import members, cut_corners
 from .geometry import from_picks, geometry, intersect
+from .mode import grid_pitch, paint_grid
 
 
 class Overlay:
@@ -21,10 +22,16 @@ class Overlay:
         self.paths = []
         self.issues = []
         self.scale = UNITS[task.d.units][0]
+        self.hover = self.hover_ref = None
+        self.preview_key = self.preview_stroke = None
+        self.marker_active = False
 
     def update_geometry(self):
         t = self.task
+        self.marker_active = False
         self.paths = []
+        self.hover = self.hover_ref = None
+        self.preview_key = self.preview_stroke = None
         self.points = [((0, 0), "Origin")]
         try:
             frame = t.frame()
@@ -111,6 +118,11 @@ class Overlay:
                 hit = frame.local_point(grid)[:2]
                 if distance(hit) <= 5:
                     return hit, "Grid"
+        elif t.show_grid and t.snap_grid:
+            step = grid_pitch(view.scale, self.scale)
+            grid = tuple(round(n / step) * step for n in point)
+            if distance(grid) <= 7:
+                return grid, "Grid"
         if t.clicks and t.element_type in ("line", "polyline", "slot", "spline"):
             x, y = t.clicks[-1]
             h = (point[0], y)
@@ -155,24 +167,90 @@ class Overlay:
             raise ValueError("Overlapping elements. Choose the element by number in the panel.")
         return hits[0][1] if hits else None
 
+    def arc_markers(self, view):
+        """Cross either small circle to exchange the roles of picks two and three."""
+        t = self.task
+        if (
+            not t.drawing or t.element_type != "arc" or t.pick_role or t.rules.target is not None
+            or t.method.currentData() not in ("ends", "three")
+            or len(t.clicks) != 2 or t.live.locked()
+        ):
+            return ()
+        frame = t.frame()
+        a, b = (view.project(frame.point((*xy, 0))) for xy in t.clicks)
+        delta = b - a
+        length = hypot(delta.x(), delta.y())
+        if length < 1:
+            return ()
+        offset = QPointF(-delta.y(), delta.x()) * (26 / length)
+        return b + offset, b - offset
+
     def move(self, view, pos):
+        from .grips import pick
+
+        t = self.task
+        self.hover = self.hover_ref = None
         if self.task.quick.mode:
             self.task.quick.hover(pos)
             view.update()
             return
-        if self.task.rapid.active:
-            self.task.rapid.cursor = QPointF(pos)
-            view.update()
-            return
         try:
-            self.cursor = (
-                self.task.live.cursor(*self.point(view, pos))
-                if self.task.drawing and not self.task.pick_role
-                else None
-            )
-        except ValueError:
+            if t.rapid.active:
+                t.rapid.cursor = QPointF(pos)
+                hits = t.rapid.at(pos)
+                if len(hits) == 1:
+                    self.hover_ref = hits[0]
+            elif not t.pick_role:
+                if t.rules.target is not None:
+                    self.hover_ref = pick(t, pos)
+                elif t.drawing:
+                    over = any(
+                        hypot(p.x() - pos.x(), p.y() - pos.y()) <= 7 for p in self.arc_markers(view)
+                    )
+                    if over and not self.marker_active:
+                        t.switch_arc_order()
+                    self.marker_active = over
+                    self.cursor = t.live.cursor(*self.point(view, pos))
+                elif t.change:
+                    self.hover = t.hit_element(pos)
+        except (KeyError, IndexError, ValueError):
             self.cursor = None
         view.update()
+
+    def hover_cursor(self):
+        if self.task.pick_role:
+            return None
+        if self.hover is not None or self.hover_ref is not None:
+            return Qt.CursorShape.PointingHandCursor
+        if self.task.drawing or self.task.rules.target is not None or self.task.rapid.active:
+            return Qt.CursorShape.CrossCursor
+        return Qt.CursorShape.ArrowCursor
+
+    def clear_hover(self):
+        self.hover = self.hover_ref = None
+
+    def spline_preview(self, picks):
+        """Draw a disposable kernel curve through the picks or its control poles."""
+        import Part
+
+        from core.frames import ABS
+        from modeling.sections import sketch
+
+        t = self.task
+        key = (t.element_type, tuple(map(tuple, picks)))
+        if key != self.preview_key:
+            self.preview_key = key
+            self.preview_stroke = []
+            try:
+                raw = from_picks(t.element_type, picks, t.d.units)
+                curve = sketch([raw], ABS, t.preview_q)
+                self.preview_stroke = [
+                    (v.x, v.y) for v in curve.Edges[0].discretize(Number=100)
+                ]
+            except (Part.OCCError, RuntimeError, ValueError, IndexError):
+                # A coincident cursor can temporarily leave no valid spline.
+                pass
+        return self.preview_stroke
 
     def paint(self, view):
         t = self.task
@@ -193,6 +271,8 @@ class Overlay:
         painter.save()
         try:
             painter.setBrush(Qt.BrushStyle.NoBrush)
+            if t.show_grid:
+                paint_grid(view, frame, t)
             if t.show_axes:
                 center = project((0, 0))
                 for axis, name, color in (((1, 0), "X", "#b64537"), ((0, 1), "Y", "#248449")):
@@ -209,6 +289,8 @@ class Overlay:
                     path(stroke, "#55789b", Qt.PenStyle.DashLine)
                 elif i == t.current:
                     path(stroke, "#09787e")
+                elif t.change:
+                    path(stroke, "#85411d" if i + 1 in t.navigator.mobile else "#181818")
                 if i in t.navigator.failed:
                     path(stroke, "#bf4329")
                 if i in t.navigator.marked:
@@ -224,6 +306,11 @@ class Overlay:
                     for p in points:
                         painter.drawEllipse(project(p), 3.7, 3.7)
                     painter.setBrush(Qt.BrushStyle.NoBrush)
+                if i == self.hover:
+                    path(stroke, "#db6500")
+                    if len(stroke) == 1:
+                        painter.setPen(QPen(QColor("#db6500"), 2))
+                        painter.drawEllipse(project(stroke[0]), 6, 6)
             if t.quick.mode:
                 path(t.quick.highlight, "#ca3827" if t.quick.mode == "quick_trim" else "#008b90")
                 return
@@ -234,40 +321,62 @@ class Overlay:
                     painter.drawEllipse(project(issue), 7, 7)
                 if len(self.issues) == 2:
                     path(self.issues, "#bd391e", Qt.PenStyle.DashLine)
-            if t.rapid.active:
-                t.rapid.paint(view)
-                return
             candidate = t.suggestions.currentData()
-            if candidate and not t.drawing:
+            marks = ([self.hover_ref] if self.hover_ref else
+                     candidate["refs"] if candidate and not t.drawing and not t.rapid.active else [])
+            if marks:
                 from sketching.geometry import point, refs, segment
 
                 try:
                     local = t.rules.local()
                     roles = refs(local)
                     painter.setPen(QPen(QColor("#bd671a"), 2.2))
-                    for name in candidate["refs"]:
+                    for name in marks:
                         if "point" in roles[name]:
                             painter.drawEllipse(project(point(local, name)), 6, 6)
                         elif "segment" in roles[name]:
                             painter.drawLine(*(project(p) for p in segment(local, name)))
-                        elif "circular" in roles[name]:
+                        else:
                             for index, _, stroke, _ in self.paths:
                                 if str(index + 1) == name:
                                     path(stroke, "#bd671a")
                 except (ValueError, KeyError, IndexError):
                     pass
-            if not t.drawing or t.pick_role:
+            if t.rapid.active:
+                t.rapid.paint(view)
+                return
+            if not t.drawing or t.pick_role or t.rules.target is not None:
                 return
             origin = project((0, 0))
             painter.setPen(QPen(QColor("#637d89"), 1.4))
             for axis in (QPointF(7, 0), QPointF(0, 7)):
                 painter.drawLine(origin - axis, origin + axis)
-            path(t.clicks, "#008b90")
+            spline = t.element_type in ("spline", "pole_spline")
+            if spline:
+                if t.element_type == "pole_spline":
+                    path(t.clicks, "#607b8d", Qt.PenStyle.DotLine)
+                painter.setPen(QPen(QColor("#09787e"), 1.7))
+                for chosen in t.clicks:
+                    painter.drawEllipse(project(chosen), 3.5, 3.5)
+            else:
+                path(t.clicks, "#008b90")
+            for marker in self.arc_markers(view):
+                painter.setBrush(QColor("#ffe0a2" if self.marker_active else "#f6fffd"))
+                painter.setPen(QPen(QColor("#985b09" if self.marker_active else "#086977"), 1.6))
+                painter.drawEllipse(marker, 6, 6)
+                painter.drawLine(marker - QPointF(3, 0), marker + QPointF(3, 0))
+                painter.setBrush(Qt.BrushStyle.NoBrush)
             if self.cursor is None:
+                if spline and len(t.clicks) >= 2:
+                    path(self.spline_preview(t.clicks), "#008b90", Qt.PenStyle.DashLine)
                 return
             pt, hint = self.cursor
             picks = t.clicks + [pt]
             draft = picks
+            if spline and len(picks) >= 2:
+                draft = self.spline_preview(picks)
+                if t.element_type == "pole_spline":
+                    path(picks[-2:], "#607b8d", Qt.PenStyle.DotLine)
             if t.method.currentData() == "tangent":
                 try:
                     raw = t.continuation(pt)
@@ -277,7 +386,7 @@ class Overlay:
             if t.element_type not in ("polyline", "spline", "pole_spline") and len(picks) >= 2:
                 three = (
                     t.element_type in ("arc", "slot", "sketch_ellipse", "sketch_conic")
-                    or t.method.currentData() == "oriented"
+                    or t.method.currentData() in ("oriented", "circle_three")
                 )
                 if not three or len(picks) == 3:
                     try:

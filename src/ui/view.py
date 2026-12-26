@@ -109,6 +109,7 @@ class View(QWidget):
         self.sizing = None
         self.symmetric = True
         self.handle = None
+        self.quick_delay = None
         self.triad = None
         self.placing = None
         self.moving = None
@@ -237,10 +238,13 @@ class View(QWidget):
             positions.append(self.wcs.o)
         return positions or [ZERO]
 
-    def fit(self):
+    def fit(self, *, positions=None):
         if not self.result:
             return
-        positions = self._fit_positions()
+        selected = positions is not None
+        positions = list(positions) if selected else self._fit_positions()
+        if not positions:
+            return
         coords = [self.camera.local_vector(o) for o in positions]
         limits = [(min(v), max(v)) for v in zip(*coords)]
         self.focus = self.camera.vector(tuple((a + b) / 2 for a, b in limits))
@@ -250,7 +254,8 @@ class View(QWidget):
             limits = [
                 (0, 2 * max(abs(p[i]) / max(1e-6, 1 - p[2] / eye) for p in local)) for i in (0, 1)
             ]
-        self._fit_extents=tuple(max(32.0,b-a) for a,b in limits[:2])
+        minimum = 1e-6 if selected and any(b-a>1e-6 for a,b in limits[:2]) else 32.0
+        self._fit_extents=tuple(max(minimum,b-a) for a,b in limits[:2])
         self._apply_fit_scale()
         self.pan = QPointF()
         self.update()
@@ -339,7 +344,10 @@ class View(QWidget):
                 return
             self.pick_modifiers = event.modifiers()
             try:
-                self.picked.emit(self.candidates(event.position()), event.globalPosition().toPoint())
+                hits=self.candidates(event.position())
+                if self.quick_delay and self.quick_delay.press(event,hits):
+                    return
+                self.picked.emit(hits, event.globalPosition().toPoint())
             finally:
                 self.pick_modifiers = Qt.NoModifier
 
@@ -363,6 +371,8 @@ class View(QWidget):
             self.dimensions.position()
 
     def mouseReleaseEvent(self, event):
+        if event.button() == Qt.LeftButton and self.quick_delay:
+            self.quick_delay.release(event)
         if self.placing and event.button() == Qt.MouseButton.LeftButton:
             if self.drag is not None and (event.position() - self.drag).manhattanLength() > 2:
                 self.placing.move(self, event.position(), event.modifiers())
@@ -389,6 +399,11 @@ class View(QWidget):
                 return
         if self.overlay and not event.buttons():
             self.overlay.move(self, p)
+            cursor = self.overlay.hover_cursor() if hasattr(self.overlay, "hover_cursor") else None
+            if cursor is not None:
+                self.set_hover("")
+                self.setCursor(cursor)
+                return
         can_drag = self.handle_at(p) or (self.handle and self.handle.hit(p))
         if self.triad:
             key = self.triad.hit(p)
@@ -415,6 +430,8 @@ class View(QWidget):
         else:
             hits = self.candidates(p)
             self.set_hover(hits[0] if hits else "")
+            if self.quick_delay and not event.buttons():
+                self.quick_delay.hover(p,hits)
 
     def set_hover(self, uid):
         if uid != self.hover:
@@ -423,6 +440,11 @@ class View(QWidget):
             self.update()
 
     def leaveEvent(self, event):
+        if self.quick_delay:
+            self.quick_delay.stop()
+        if self.overlay and hasattr(self.overlay, "clear_hover"):
+            self.overlay.clear_hover()
+            self.update()
         if self.triad:
             self.triad.hover = None
             self.update()
@@ -607,6 +629,8 @@ class View(QWidget):
         paint_annotations(self)
         if self.motion_trace:
             self.motion_trace.paint(self)
+        if not self.overlay and getattr(self, "constraint_painter", None):
+            self.constraint_painter.paint(self)
         if self.overlay:
             self.overlay.paint(self)
         if self.dimensions:

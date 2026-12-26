@@ -235,7 +235,9 @@ def solve(args, q, *, drag=None):
     measurements = {}
     for label, (kind, keys) in measures.items():
         value = measure(space.elements, kind, keys)
-        measurements[label] = degrees(value) if kind == "angle" else value / UNITS[q.units][0]
+        measurements[label] = (
+            degrees(value) if kind in ("angle", "sweep") else value / UNITS[q.units][0]
+        )
     return space.output(values), dict(
         dof=dof,
         movable=sorted({space.slots[i][0] + 1 for i in mobile}),

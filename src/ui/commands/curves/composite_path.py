@@ -6,7 +6,8 @@ from PySide6.QtCore import Qt
 from core.cad_values import point
 from modeling.curve.composite_path import JOIN
 from .curve_inputs import _pick_key
-from ui.editor import button, label
+from ui.editor import label
+from ui.selection.intent_bar import SelectRow
 
 dimensions = (("tolerance", 0, -80, -50),)
 
@@ -57,13 +58,6 @@ def _reverse(p, on):
         p.input_changed()
 
 
-def _arm(p):
-    p.active = "sections"
-    p.window.set_filter("edge")
-    p.window.display()
-    p.window.prompt.setText("Pick individual edges, including edges of the same body.")
-
-
 def mount(p):
     d = p.path_extra
     box = p.fields["sections"]
@@ -76,8 +70,10 @@ def mount(p):
     box.list.currentRowChanged.connect(lambda *_: _select(p))
     box.changed.connect(lambda: _select(p))
     _select(p)
-    p.pick_edge = button("Pick edges", lambda: _arm(p))
-    p.form.addRow(p.pick_edge)
+    p.path_step = SelectRow(p, "sections", "Pick sections", lambda: p.collector.activate())
+    p.pick_edge = p.path_step.select
+    p.form.insertRow(p.form.getWidgetPosition(box)[0], p.path_step)
+    p.path_step.details.setChecked(True)
     p.form.addRow(p.reverse_row)
     p.field("auto_orient", d.get("auto_orient", False), text="Orient in order")
     p.field("reverse", d.get("reverse", False), text="Reverse result")
@@ -99,7 +95,9 @@ def take(p, uid):
     if ":Edge" not in uid:
         return False
     try:
-        token = _option(p, *_pick_key(p, uid))
+        owner, witness = _pick_key(p, uid)
+        shape = p.d.active.shapes[owner]
+        token = _option(p, owner, witness if shape.Faces or len(shape.Edges) > 1 else "")
         if not p.fields["sections"].add(token):
             p.window.prompt.setText("This edge is already in the path")
     except (KeyError, ValueError, RuntimeError, AttributeError) as exc:

@@ -72,6 +72,8 @@ class References(WindowCase):
         self.assertTrue(p.value("remote").startswith(block + "."))
         self.assertTrue(p.ok.isEnabled(), p.feedback.text())
         self.assertFalse(w.advance_selection())
+        self.click(p.pair_controls.details)
+        self.assertTrue(p.steps["local"].pick.isVisible())
         self.click(p.steps["local"].pick)
         w.select(f"{second}@{block}:Face1")
         self.assertEqual(p.value("moving"), first)

@@ -6,7 +6,7 @@ Planar face supports carry orientation. Repeated coplanar patches are ambiguous.
 """
 from math import dist
 from .cad_values import axis,center as read_center,center_of_mass
-from .frames import along, sub, mul, dot, unit, cross, ZERO
+from .frames import Frame, along, sub, mul, dot, unit, cross, ZERO
 
 
 def label_number(n):
@@ -121,11 +121,27 @@ def all_planes(shape):
 def add_supports(built,fid,shape):
     import Part
     driven=list(named_axes(built,fid))
+    centers = {}
     for name,f,_ in all_planes(shape):
         built.frames[fid+"."+name]=f
     for face in shape.Faces:
+        if isinstance(face.Surface, Part.Sphere):
+            center=tuple(read_center(face.Surface))
+            centers[encode(center)] = center
         if isinstance(face.Surface,(Part.Cylinder,Part.Cone)):
             frame=line_frame(face.Surface)
             if any(same_line(frame,axis) for _,axis in driven):
                 continue
             built.anchors[line_key(fid,frame)]=frame
+    for key,center in centers.items():
+        suffix = "Point Sphere" if len(centers)==1 else "Point Sphere "+key
+        built.anchors[fid+"."+suffix]=Frame(center)
+
+
+def sphere_reference(state,fid,face):
+    point=tuple(read_center(face.Surface))
+    matches=[ref for ref,f in state.frames.items()
+             if ref.startswith(fid+".Point Sphere") and dist(f.o,point)<1e-7]
+    if len(matches)!=1:
+        raise ValueError("Reselect a unique spherical center")
+    return matches[0]

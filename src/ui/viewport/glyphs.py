@@ -227,6 +227,10 @@ draw("sketch_navigator",
      line("M4 9h24M9 9v20M13 15h11M13 23h11"),
      wire("M5 19l4-6m-4 13q2-6 5-2"))
 draw("sketch_axes", wire("M7 2v23h23M3 7l4-5 4 5m14 13 5 5-5 5"), points((7, 25)), line("M13 19 21 6 27 19Z"))
+draw("sketch_grid", line("M2 6h28M2 16h28M2 26h28M6 2v28M16 2v28M26 2v28", "blue", 1.5),
+     wire("M6 16V6h10"), points((6, 6), (16, 16), (26, 26)))
+draw("sketch_constraints", wire("M4 5V27H29"), line("M6 17H15V26", "ink", 2.4),
+     glass(oval(21, 10, 7)), hot(oval(21, 10, 3)), points((4, 27)))
 
 draw = register("Modeling")
 draw("block", box(16, 16, 14, 9))
@@ -624,6 +628,10 @@ draw("constraint",
      hot("M21 7h9v18h-9Z"),
      mark("M3 16h10l-4-4m4 4-4 4M29 16H19l4-4m-4 4 4 4"),
      line("M16 4v24"))
+draw("assembly_align",
+     metal("M3 4h9v24H3Z"), hot("M20 9h9v14h-9Z"),
+     line("M16 2v28", "blue", 1.8),
+     mark("M5 9h6L8 6m3 3-3 3M22 15h6l-3-3m3 3-3 3", "ink", 1.7))
 draw("fix", box(16, 11, 10, 8, hot), line("M2 20H30M3 27l6-7M10 27l6-7M17 27l6-7M24 27l6-7", "ink", 2.3))
 draw("work_part", STACK, CHECK)
 draw("parent_part", BRANCH, hot("M2 21h10v8H2Z"), mark("M25 26V7l-4 4m4-4 4 4", "blue"))
@@ -649,6 +657,9 @@ draw("arrangements", box(7, 9, 5, 6, hot), box(17, 9, 5, 6), box(25, 20, 5, 6), 
      line("M2 18 29 13", "blue"))
 draw("suppression_rule", PAIR, mark("M3 28 29 3", "red"), line("M18 24h11m-11 4h11"))
 draw("related_constraints", TWIN, LINK)
+draw("show_component_constraints", box(12, 13, 10, 7),
+     line("M12 21v6h14M24 11v7", "blue", 2.2),
+     hot("M19 17h10v5H19ZM19 25h10v5H19Z"))
 draw("reuse_constraints", line("M3 4v16h17V4M9 4v10h5V4"), hot("M3 4h6v10H3ZM14 4h6v10h-6Z"), PIVOT)
 draw("fit_constraint",
      PLATE,

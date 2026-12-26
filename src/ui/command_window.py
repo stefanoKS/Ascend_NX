@@ -6,6 +6,7 @@ from PySide6.QtWidgets import (
     QDockWidget, QFrame, QHBoxLayout, QLabel, QMenu, QSizeGrip, QSizePolicy, QToolButton,
     QVBoxLayout, QWidget,
 )
+from .shell.dialog_layouts import DialogLayouts, snap_position
 
 
 class CommandWindowHost(QDockWidget):
@@ -19,6 +20,7 @@ class CommandWindowHost(QDockWidget):
         )
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         self._owner = window
+        self.layouts = DialogLayouts(self)
         self._cancel = on_cancel
         self._cancelling = False
         self.panel = None
@@ -65,6 +67,9 @@ class CommandWindowHost(QDockWidget):
                 for control in (panel.ok, panel.apply, panel.cancel):
                     control.setMinimumWidth(62)
         self._update_title()
+        compact = bool(getattr(panel, "compact_window", False))
+        self.bar.compact(compact)
+        self._size_key = getattr(panel, "window_key", panel.kind)
         width = panel.minimumWidth() or panel.sizeHint().width()
         if panel.maximumWidth() == panel.minimumWidth():
             panel.setMaximumWidth((1 << 24) - 1)  # Qt's default QWidget maximum
@@ -77,8 +82,8 @@ class CommandWindowHost(QDockWidget):
         if self.isFloating():
             self._layout.activate()
             height = panel.sizeHint().height() + self.bar.sizeHint().height() + 2
-            hint = QSize(max(320, width), min(620, max(320, height)))
-            self.resize(self._sizes.get(panel.kind, hint))
+            hint = QSize(max(272, width), max(186, height)) if compact else QSize(max(320, width), min(620, max(320, height)))
+            self.resize(self._sizes.get(self._size_key, hint))
             self._place(self._position)
         self.show()
         # Opening a modeless task must leave the view ready for direct entry.
@@ -119,7 +124,7 @@ class CommandWindowHost(QDockWidget):
             return
         if self.isFloating():
             self._position = self.pos()
-            self._sizes[panel.kind] = self._expanded_size or self.size()
+            self._sizes[self._size_key] = self._expanded_size or self.size()
         self.hide()
         self.set_collapsed(False)
         panel.removeEventFilter(self)
@@ -179,18 +184,13 @@ class CommandWindowHost(QDockWidget):
         p = self.panel
         if p is None:
             return
+        self.layouts.populate(menu)
         headers = p.findChildren(_Section)
         if headers:
-            def reveal(visible):
-                p.hide_folded_groups = not visible
-                for header in headers:
-                    header.hide_collapsed = not visible
-                    header.setVisible(header.isChecked() or visible)
-
             action = menu.addAction("Show Collapsed Groups")
             action.setCheckable(True)
             action.setChecked(not getattr(p,"hide_folded_groups",False))
-            action.toggled.connect(reveal)
+            action.toggled.connect(self.layouts.reveal)
             for state,text in ((True,"Expand All Groups"),(False,"Collapse All Groups")):
                 def toggle(checked=False,on=state):
                     for header in headers:
@@ -264,6 +264,13 @@ def _symbol(name):
         if name == "options":
             for i in (4,8,12):
                 painter.drawLine(2,i,14,i)
+        elif name == "settings":
+            painter.drawEllipse(3,3,10,10)
+            painter.drawEllipse(6,6,4,4)
+            painter.translate(8,8)
+            for _ in range(8):
+                painter.drawLine(0,5,0,7)
+                painter.rotate(45)
         elif name == "help":
             painter.drawArc(5,2,6,6,-90*16,270*16)
             painter.drawLine(8,8,8,10)
@@ -308,16 +315,22 @@ class _Title(QFrame):
         self.caption.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.caption.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         layout.addWidget(self.caption, 1)
-        self.help = self._button("help","Command Help (F1)",host.help)
         self.options = self._button("options","Dialog Options",lambda:None)
         self.options.setStyleSheet("QToolButton::menu-indicator {image:none;}")
         self.options.setPopupMode(QToolButton.InstantPopup)
         self.options.setMenu(QMenu(self.options))
         self.options.menu().aboutToShow.connect(host.options)
         self.reset = self._button("reset", "Reset command", lambda: host._owner.reset_command())
+        self.help = self._button("help","Command Help (F1)",host.help)
         self.collapse = self._button("collapse", "Collapse command", self._toggle)
         self.dock = self._button("dock", "Dock command", lambda: host.set_docked(host.isFloating()))
         self._button("close", "Cancel command", host.close).setObjectName("commandClose")
+
+    def compact(self, active):
+        self.dock.setVisible(not active)
+        self.collapse.setVisible(not active)
+        self.layout().insertWidget(0,self.options)
+        self.options.setIcon(_symbol("settings"))
 
     def _button(self, symbol, name, action):
         button = QToolButton()
@@ -364,10 +377,7 @@ class _Title(QFrame):
             event.ignore()
             return
         pos = event.globalPosition().toPoint() - self._drag
-        anchor = self.host._anchor()
-        if (pos - anchor).manhattanLength() <= 22:
-            pos = anchor
-        self.host.move(pos)
+        self.host.move(snap_position(self.host,pos,event.modifiers()))
 
     def mouseReleaseEvent(self, event):
         if self._drag is None:

@@ -18,7 +18,7 @@ PLANES={
 }
 REFERENCES=("section","tool","base","target","guide","second","source","profile","path","other")
 REFERENCES+=tuple(f"{law}_{ref}" for law in ("length","opposite","angle") for ref in ("curve","baseline"))
-FRAME_KEYS=("plane","x_plane","y_plane","head_plane","start_plane","axis","horizontal","direction","frame","end_plane","axis2","start_ref","end_ref","origin","position","destination")
+FRAME_KEYS=("plane","x_plane","y_plane","head_plane","start_plane","axis","horizontal","direction","frame","end_plane","axis2","start_ref","end_ref","origin","position","destination","station_point")
 
 
 def support_planes(shape):

@@ -29,6 +29,8 @@ RELATIONS = {
     "concentric": ("circular", "circular"),
     "tangent": ("segment|circular", "segment|circular"),
     "smooth": ("end", "end"),
+    "curvature": ("end", "end"),
+    "curvature_rate": ("end", "end"),
     "midpoint": ("point", "segment"),
     "symmetric": ("point", "point", "segment"),
 }
@@ -39,6 +41,7 @@ DIMENSIONS = {
     "distance_y": ("point", "point"),
     "normal_distance": ("point", "segment"),
     "angle": ("segment", "segment?"),
+    "sweep": ("arc",),
     "diameter": ("round",),
     "radius": ("round",),
     "width": ("width",),
@@ -172,8 +175,15 @@ def equation(record, initial, roles, group, q, joins=()):
     a = keys[0]
     b = keys[1] if len(keys) > 1 else None
     if group is DIMENSIONS:
-        angle = kind == "angle"
+        angle = kind in ("angle", "sweep")
         value = q.read(record.get("value"), "angle" if angle else "length")
+        if kind == "sweep":
+            if not 1e-9 < value < tau - 1e-9:
+                raise ValueError("Use a sweep greater than 0° and less than 360°.")
+            # Preserve the picked direction across 0° and for major arcs.
+            arc = item(initial, a)
+            sign = 1 if arc["end"] > arc["start"] else -1
+            return lambda v: (sign * (item(v, a)["end"] - item(v, a)["start"]) - value,)
         if kind not in ("distance_x", "distance_y", "normal_distance", "angle") and value <= 1e-7:
             raise ValueError("Enter a positive dimension")
         if angle and abs(value) > tau:
@@ -194,6 +204,10 @@ def equation(record, initial, roles, group, q, joins=()):
         return lambda v: (direction(v, a)[int(kind == "horizontal")],)
     if kind in ("coincident", "concentric"):
         return lambda v: difference(point(v, a), point(v, b))
+    if kind in ("curvature", "curvature_rate"):
+        from .continuity import join
+
+        return join(initial, a, b, kind, frozenset((a, b)) in joins)
     if kind == "smooth":
         if a.partition(".")[0] == b.partition(".")[0]:
             raise ValueError("Select two different curves to join")

@@ -1,15 +1,24 @@
 """Top Border controls and a disambiguation list for the current viewport."""
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtWidgets import (
-    QComboBox, QFrame, QHBoxLayout, QLabel, QLineEdit, QMenu, QToolButton, QWidgetAction,
+    QComboBox, QCompleter, QFrame, QHBoxLayout, QLabel, QLineEdit, QMenu, QToolButton, QWidgetAction,
 )
 from ui.editor import combo
 from ui.style import icon
+from .quick_gestures import DelayedPick, title_bar
+from .quick_preferences import DELAYS, QuickPickPreferences
 
 
 class SelectionControls:
     def __init__(self, w):
         self.window = w
+        self.preferences = QuickPickPreferences()
+        self.list_position = self.preferences.position
+        self.list_settings = self.preferences.flags
+        self.list_searches=[]
+        self.delay=w.view.quick_delay=DelayedPick(self)
+        self.delay.enabled = self.list_settings["delay"]
+        self.delay.delay = self.preferences.delay_ms
         self.scope = combo([
             ("all", "Entire Assembly"),
             ("work", "Within Work Part Only"),
@@ -112,8 +121,11 @@ class SelectionControls:
 
     def order(self, candidates, pos):
         w = self.window
+        ranked = getattr(w.editor,"graphics_candidates",None)
+        if ranked is not None:
+            candidates = ranked(candidates,pos)
         preferred = self.priority.currentData()
-        if preferred in ("edge", "face") and w.view.pick_filter == "all":
+        if preferred in ("edge", "face") and w.view.pick_filter == "all" and ranked is None:
             details = w.view.scene.hits(w.view, pos, preferred)
             candidates = list(dict.fromkeys(details + candidates))
         if (getattr(w.editor, "accepts_pick", None) is not None
@@ -149,14 +161,20 @@ class SelectionControls:
         if uid and not remove and point is not None:
             w.active_selection.offer(uid,point)
 
-    def at_cursor(self,menu,point):
+    def list_at(self,point):
         """Offer the precise hits under a right-click, including subobjects in All."""
         w = self.window
         view = w.view
         hits = view.candidates(point)
-        if view.pick_filter=="all":
-            hits += view.scene.hits(view,point,"face")+view.scene.hits(view,point,"edge")
-        choices = tuple(uid for uid in dict.fromkeys(hits) if self.accepts(uid))
+        if view.pick_filter in ("all","face"):
+            hits += view.scene.hits(view,point,"face")
+        if view.pick_filter in ("all","edge"):
+            hits += view.scene.hits(view,point,"edge")
+        return tuple(uid for uid in dict.fromkeys(hits) if self.accepts(uid))
+
+    def at_cursor(self,menu,point):
+        w=self.window
+        choices=self.list_at(point)
         if not choices:
             return
         epoch = w.doc.owner,w.doc.work,w.doc.revision,w.editor
@@ -168,8 +186,15 @@ class SelectionControls:
             self.quick_pick(choices)
         menu.addAction(icon("selection_sets"),"Select from List",choose)
 
+    def constrain_position(self, point, size):
+        """A saved offset must remain reachable on a smaller viewport."""
+        view = self.window.view
+        return QPoint(max(0,min(point.x(),view.width()-size.width())),
+                      max(0,min(point.y(),view.height()-size.height())))
+
     def quick_pick(self, hits, remove=False, *, consume=None):
         w = self.window
+        self.delay.stop()
         old = getattr(w, "popup", None)
         if isinstance(old, QuickPick):
             old.close()
@@ -177,7 +202,10 @@ class SelectionControls:
         popup = w.popup = QuickPick(self, hits, remove, consume=consume)
         # The default location is stable even if the geometry is crowded.
         view = w.view
-        at = view.mapToGlobal(QPoint(max(0, view.width()-popup.sizeHint().width()-8), 8))
+        local=self.list_position
+        if local is None:
+            local=QPoint(max(0, view.width()-popup.sizeHint().width()-8), 8)
+        at=view.mapToGlobal(self.constrain_position(local,popup.sizeHint()))
         popup.popup(at)
 
 
@@ -190,13 +218,17 @@ class QuickPick(QMenu):
         self.setAccessibleName("QuickPick")
         self.setMinimumWidth(274)
         self.setStyleSheet("QMenu::item {padding:5px 18px 5px 28px;} QMenu::item:selected {background:#cdeaf6;}")
-        self.addSection("QuickPick  ·  " + str(len(hits)))
+        self.controls=controls
+        self.view = w.view
+        self.hover_uid = ""
+        title_bar(self,controls,len(hits))
         self.candidates = []
         self.context = (w.doc.owner, w.doc.revision, w.doc.work)
-        panel = w.editor
+        panel = self.panel = w.editor
         regions = getattr(panel,"region_list",None)
         partition = regions.cells if regions else None
         def accept(uid):
+            self.hover_candidate()
             if regions and (partition is not regions.cells or
                     (uid.partition(":")[0] in regions.ids and uid.partition(":")[0] not in w.scene_ids)):
                 w.prompt.setText("Body regions have changed. Pick again.")
@@ -218,20 +250,20 @@ class QuickPick(QMenu):
                 "annotation": "annotation_dimension", "body": "block",
             }.get(category, op or "csys")
             action = self.addAction(icon(symbol), w.title_for(uid).replace("&", "&&"))
+            action.setProperty("userLabel",True)
             action.setData(uid)
             action.setToolTip(uid)
             action.triggered.connect(lambda checked=False, k=uid: accept(k))
             self.candidates.append((action, category))
-        self.hovered.connect(lambda a: w.view.set_hover(a.data() or ""))
-        self.aboutToHide.connect(lambda: w.view.set_hover(""))
-        self.addSeparator()
+        self.hovered.connect(self.hover_candidate)
+        self.aboutToHide.connect(self.hover_candidate)
         box = QFrame()
         row = QHBoxLayout(box)
         row.setContentsMargins(4, 3, 4, 3)
         self.filter = QComboBox()
         self.filter.setAccessibleName("QuickPick category")
         self.filter.addItem("All Objects", "")
-        for key, name in (("construction","Construction"), ("feature","Features"), ("body","Bodies"),
+        for key, name in (("construction","Construction Objects"), ("feature","Features"), ("body","Body Objects"),
                           ("face","Faces"), ("edge","Edges"), ("component","Components"),
                           ("annotation","Annotations")):
             if any(kind==key for _,kind in self.candidates):
@@ -241,19 +273,86 @@ class QuickPick(QMenu):
         self.search.setPlaceholderText("Search")
         self.search.setAccessibleName("Search QuickPick")
         self.search.setClearButtonEnabled(True)
+        self.search.setCompleter(QCompleter(controls.list_searches,self.search))
+        self.search.completer().setCaseSensitivity(Qt.CaseInsensitive)
+        self.aboutToHide.connect(self.remember)
         row.addWidget(self.search, 1)
-        footer = QWidgetAction(self)
+        footer = self.footer = QWidgetAction(self)
         footer.setDefaultWidget(box)
-        self.addAction(footer)
+        self.insertAction(self.candidates[0][0] if self.candidates else None,footer)
+        self.search.setVisible(controls.list_settings["search"])
+        self.filter.setVisible(controls.list_settings["filter"])
+        self.footer.setVisible(controls.list_settings["search"] or controls.list_settings["filter"])
         self.search.textChanged.connect(self.narrow)
         self.filter.currentIndexChanged.connect(self.narrow)
         self.search.returnPressed.connect(self.choose_unique)
-        self.view = w.view
+        if not controls.list_settings["highlight"]:
+            self.view.set_hover("")
+
+    def hover_candidate(self, action=None):
+        w = self.controls.window
+        valid = (w.doc.owner,w.doc.revision,w.doc.work)==self.context and self.panel is w.editor
+        self.hover_uid = action.data() if valid and action and action.data() else ""
+        self.update_preview()
+
+    def update_preview(self):
+        flags = self.controls.list_settings
+        self.view.set_hover(self.hover_uid if flags["highlight"] else "")
+        target = self.hover_uid.partition(":")[0] if flags["see_thru"] else ""
+        if target or hasattr(self.view, "see_thru"):
+            from ui.viewport.see_thru import settings
+            state = settings(self.view)
+            if state.quick_pick_uid != target:
+                state.quick_pick_uid = target
+                self.view.update()
+
+    def remember(self):
+        term=self.search.text().strip()
+        if term:
+            self.controls.list_searches=[term]+[t for t in self.controls.list_searches if t!=term][:19]
+
+    def save_preferences(self):
+        try:
+            self.controls.preferences.save(self.controls.list_position)
+        except OSError as exc:
+            self.controls.window.prompt.setText("QuickPick options apply to this session only. "+str(exc))
+
+    def set_delay(self, ms):
+        if ms not in DELAYS:
+            return
+        self.controls.delay.stop()
+        self.controls.delay.delay = self.controls.preferences.delay_ms = ms
+        self.save_preferences()
+
+    def setting(self,key,enabled):
+        self.controls.list_settings[key]=enabled
+        if key in ("highlight","see_thru"):
+            self.update_preview()
+        elif key=="pin":
+            if enabled:
+                local = self.view.mapFromGlobal(self.pos())
+                self.controls.list_position = self.controls.constrain_position(local,self.size())
+            self.title_drag.set_pinned(enabled)
+        elif key=="delay":
+            self.controls.delay.enabled=enabled
+            self.controls.delay.stop()
+        elif key=="search":
+            self.search.setVisible(enabled)
+            if not enabled:
+                self.search.clear()
+        elif key=="filter":
+            self.filter.setVisible(enabled)
+            if not enabled:
+                self.filter.setCurrentIndex(0)
+        flags = self.controls.list_settings
+        self.footer.setVisible(flags["search"] or flags["filter"])
+        self.adjustSize()
+        self.save_preferences()
 
     def narrow(self):
         needle = self.search.text().strip().casefold()
         which = self.filter.currentData()
-        self.view.set_hover("")
+        self.hover_candidate()
         for action, kind in self.candidates:
             match = needle in (action.text() + " " + action.data()).casefold()
             action.setVisible(match and (not which or kind == which))

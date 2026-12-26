@@ -4,9 +4,10 @@ from PySide6.QtWidgets import QPushButton
 import Part
 
 from core.geometry_datums import face_by_token, face_token
-from core.selection_rules import resolve, FACE_EDGE_RULES
+from core.selection_rules import resolve, FACE_EDGE_RULES, SelectionResult
 from core.units import UNITS
 from direct.seeds import face_seed
+from modeling.curve.path_selection import DEFAULT_TANGENT_ANGLE, ordered_picks, tangent_limit
 from modeling.detail.edge_selections import midpoint, seed_names
 from ui.commands.extents import extent_options
 from ui.commands.modeling import extract_tasks
@@ -62,7 +63,29 @@ def _unit(count, noun):
     return f"{count} {noun}" + ("" if count == 1 else "s")
 
 
+def open_picker(panel, field=""):
+    """Show the current collector's real rule menu from a command input."""
+    target = getattr(panel, "collector", None)
+    if target is None or panel.window.editor is not panel or panel.applied:
+        return False
+    if field and field != target.field:
+        return False
+    target.update()
+    bar = panel.window.intent
+    if bar.target is not target or bar.rule.count() < 2 or bar.isHidden():
+        return False
+    bar.place()
+    bar.rule.showPopup()
+    return True
+
+
 def mount(p):
+    if p.kind == "composite":
+        from ui.commands.curves.composite_selection import CompositeCollector
+        return CompositeCollector(p)
+    if p.kind in ("bridge", "divide_curve", "swept", "through_curves", "curve_mesh"):
+        from ui.commands.curves.source_rules import PathInputs
+        return PathInputs(p)
     if p.kind in ("extrude", "revolve"):
         kind = "section"
     elif p.kind == "extract_geometry":
@@ -86,6 +109,7 @@ class Collector:
         self.direct_rule = "Faces"
         self.previous_target = None
         self.special = ""
+        self.modifiers = {}
         self.marks = ()
         self.result = ()
         self.chosen = ()
@@ -150,6 +174,94 @@ class Collector:
         self.rim_faces = []
         self.reversed = False
         self.last_segment = None
+
+    def selection_options(self, rule=None):
+        """Return supported controls for the live or proposed rule, without arming it."""
+        if self.family == "composite":
+            current = self.rule
+        elif self.family in ("edge", "extract") and self.field == "edges":
+            current = self.special or self.panel.edge_rule.currentData()
+        else:
+            return ()
+        if rule is None:
+            rule = current
+        if rule not in ("Tangent", "Connected"):
+            return ()
+        fields = []
+        if rule == "Tangent":
+            fields.append(("tangent_angle", "Tangent Angle (Degrees)", DEFAULT_TANGENT_ANGLE))
+        if self.family == "composite":
+            fields.extend((("within_feature", "Chain within Feature", False),
+                           ("follow_fillet", "Follow Fillet", False)))
+        if self.family in ("composite", "extract"):
+            fields.append(("boundary_only", "Boundary Edges Only", False))
+        return tuple((key, label, self.modifiers.get(key, default))
+                     for key, label, default in fields)
+
+    def set_selection_options(self, values):
+        """Validate the entire draft before changing either the rule settings or preview."""
+        self.fresh()
+        allowed = {key for key, _, _ in self.selection_options()}
+        if not isinstance(values, dict) or not allowed.issuperset(values):
+            raise ValueError("Choose options supported by the current curve rule")
+        for key, value in values.items():
+            if key == "tangent_angle":
+                tangent_limit(value)
+            elif type(value) is not bool:
+                raise ValueError("Use true or false for curve selection options")
+        proposed = self.modifiers | values
+        if not values or proposed == self.modifiers:
+            return
+        p = self.panel
+        if self.family == "edge" and p.value("edges"):
+            # Live edge details keep their original seed rows until commit.
+            self._expanded_rows(p.value("edges"), self._prior_edges(), proposed)
+        self.modifiers = proposed
+        if self.family == "edge":
+            p.input_changed()
+        self.update()
+
+    def edge_expansion(self, rule, seed, modifiers=None):
+        """Preview, input collection and commit use one resolution of a seed."""
+        opts = self.modifiers if modifiers is None else modifiers
+        shape = self.shape
+        if shape is None:
+            raise ValueError("Select a valid source before picking edges")
+        angle = opts.get("tangent_angle", DEFAULT_TANGENT_ANGLE)
+        if (self.family == "extract" and rule in ("Tangent", "Connected")
+                and opts.get("boundary_only")):
+            owner = self.panel.value("target")
+            path = ordered_picks({owner: shape}, owner + ":" + seed, rule, boundary_only=True,
+                                 tangent_angle=angle if rule == "Tangent" else DEFAULT_TANGENT_ANGLE)
+            return SelectionResult(edges=tuple(uid.partition(":")[2] for uid, _ in path))
+        return resolve(shape, rule, (seed,), face=self.support,
+                       angle_rad=tangent_limit(angle) if rule == "Tangent" else None)
+
+    def _prior_edges(self):
+        p = self.panel
+        if p.value("target") == p.original.get("args", {}).get("target"):
+            return getattr(p, "edge_refs", [])
+        return []
+
+    def _expanded_rows(self, rows, prior, modifiers):
+        if self.shape is None:
+            raise ValueError("Select a valid source before picking edges")
+        seeds = seed_names(self.shape, rows, prior, self.panel.d.result.quantities)
+        extra = dict.fromkeys(name for seed in seeds
+                              for name in self.edge_expansion("Tangent", seed, modifiers).edges
+                              if name not in seeds)
+        expanded = [*rows, *self.edge_rows(extra)] if extra else list(rows)
+        # A generated midpoint must resolve back to exactly the source edge.
+        if seed_names(self.shape, expanded, prior, self.panel.d.result.quantities) != (*seeds, *extra):
+            raise ValueError("These expanded edges need unambiguous picks")
+        return expanded
+
+    def custom_edge_rows(self, args):
+        """The native dynamic Tangent rule carries only its default tolerance."""
+        if (self.family != "edge" or self.panel.edge_rule.currentData() != "Tangent"
+                or self.modifiers.get("tangent_angle", DEFAULT_TANGENT_ANGLE) == DEFAULT_TANGENT_ANGLE):
+            return None
+        return self._expanded_rows(args["edges"], args.get("edge_refs", []), self.modifiers)
 
     def panel_rule(self):
         if not self.frozen:
@@ -384,7 +496,7 @@ class Collector:
             self.first = None
             replace = True
         else:
-            ids = resolve(shape, rule, (name,), face=self.support).edges
+            ids = self.edge_expansion(rule, name).edges
         self.write_edges(ids, replace)
 
     def edge_rows(self,names):
@@ -527,8 +639,7 @@ class Collector:
 
     def _resolve_edges(self, shape):
         p = self.panel
-        prior = getattr(p, "edge_refs", []) if p.value("target")==p.original.get("args",{}).get("target") else []
-        self.chosen = seed_names(shape, p.value("edges"), prior, p.d.result.quantities)
+        self.chosen = seed_names(shape, p.value("edges"), self._prior_edges(), p.d.result.quantities)
         if not self.chosen:
             return
         if self.family == "extract" or self.special or p.edge_rule.currentData() == "Single":
@@ -536,7 +647,7 @@ class Collector:
             return
         result = {}
         for seed in self.chosen:
-            for name in resolve(shape, p.edge_rule.currentData(), (seed,)).edges:
+            for name in self.edge_expansion(p.edge_rule.currentData(), seed).edges:
                 result[name] = None
         self.result = tuple(result)
 
@@ -585,6 +696,12 @@ class Collector:
                         else "Select the start edge on the supporting face")
             elif rule == "Loop":
                 hint = "Pick an edge on the required loop"
+            elif rule in ("Connected", "Tangent"):
+                if self.family == "extract" and self.modifiers.get("boundary_only"):
+                    hint = "Pick a free boundary edge of a sheet. Existing picks stay selected."
+                elif (rule == "Tangent" and
+                      self.modifiers.get("tangent_angle", DEFAULT_TANGENT_ANGLE) != DEFAULT_TANGENT_ANGLE):
+                    hint = "Custom tangent picks are stored as individual edges on commit."
             return "Curve Rule", EDGES, rule, _unit(len(self.result), "edge"), hint
         if field == "target":
             return "Body Rule", (("Body", "Single Body"),), "Body", "", "Select a body in the Work Part"

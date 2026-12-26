@@ -4,6 +4,7 @@ from core.design import index
 from core.rigid import unpack
 from .kinematics.pose_review import difference
 from .solver import KINDS
+from .constraints.cylindrical import COORDINATES
 
 SUPPRESSION = "Suppression"
 VALUES = "Values"
@@ -66,6 +67,8 @@ def settings(mate):
     if kind not in TYPES:
         raise ValueError("Only suppression can be saved for " + mate["name"])
     out = dict(kind=kind, reverse=mate.get("reverse", False), lock=mate.get("lock", False))
+    if kind == "Cylindrical":
+        out.update({key: mate[key] for key in COORDINATES if key in mate})
     for key in fields(kind, out["lock"]) - out.keys():
         out[key] = (
             bool(mate.get("about"))
@@ -82,6 +85,10 @@ def validate(data, q):
         raise ValueError("Choose a supported constraint type")
     kind = data["kind"]
     names = fields(kind, data.get("lock"))
+    if kind == "Cylindrical":
+        if data.get("lock"):
+            raise ValueError("Set the angle on the cylindrical joint")
+        names.update(key for key in COORDINATES if key in data)
     if kind in DRIVES and "driver" in data:
         names.add("driver")
     if names != data.keys():
@@ -140,6 +147,12 @@ def restore(mate, data):
     ):
         raise ValueError(
             mate["name"] + " changed type. Update the arrangement or skip saved values."
+        )
+    if mate["kind"] == "Cylindrical" and any(
+        (key in mate) != (key in data) for key in COORDINATES
+    ):
+        raise ValueError(
+            mate["name"] + " changed driving coordinates. Update the arrangement or skip saved values."
         )
     if "driver" in data and mate.get("motion", {}).get("kind") != "Driver":
         raise ValueError(

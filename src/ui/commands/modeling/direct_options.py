@@ -21,7 +21,7 @@ def direct_note(kind):
         "radiate_face": "Use the wall's center axis. A positive distance increases radius.",
         "edit_cross_section": "Pick two or more prismatic side planes parallel to one common direction. Positive distances expand the section.",
         "resize_chamfer": "Pick a straight exterior bevel. Recognize Chamfers lists the two wall directions for the setbacks.",
-        "replace_blend": "Replace a straight quarter-round with a two-setback bevel.",
+        "replace_blend": "Select a straight quarter-round between two flat walls. Enter a radius or inherit it from another blend.",
         "reorder_blends": "Pick all three outside rounds at one corner, two sharing a radius. Pair first rolls the matching edges before the third.",
         "resize_pattern": "Pick every bore in one equally spaced straight row. The first center along the selected axis stays fixed.",
         "cut_face": "Pick a bore, slot end or cylindrical boss. Paste Face can reuse the original feature as its donor.",

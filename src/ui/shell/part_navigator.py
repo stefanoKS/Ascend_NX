@@ -1,12 +1,75 @@
 """Visibility, timeline, direct dependencies and editable Details under the Part Navigator."""
 
 from PySide6.QtCore import Qt,QSignalBlocker,QTimer,QEvent
-from PySide6.QtGui import QColor,QIcon
+from PySide6.QtGui import QColor,QIcon,QBrush
 from PySide6.QtWidgets import (QAbstractItemView,QHeaderView,QTableWidget,QTableWidgetItem,QStyledItemDelegate,
-                               QToolButton,QWidget,QVBoxLayout)
+                               QToolButton,QWidget,QVBoxLayout,QHBoxLayout,QSlider,QLabel,QTreeWidgetItem)
 from core.part_details import dependencies,details,edit_detail,result_owners
 from ui.editor import label
 from ui.style import icon
+from .navigator_options import NavigatorColumns, suppression_cell
+
+
+class Timeline(QWidget):
+    """Scrub a temporary position, then issue one undoable change on release."""
+    def __init__(self, nav):
+        super().__init__()
+        self.nav = nav
+        self.setAccessibleName("Feature Timeline")
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0,0,0,0)
+        layout.setSpacing(1)
+
+        def step(text, title, callback):
+            button = QToolButton()
+            button.setText(text)
+            button.setToolTip(title)
+            button.setAccessibleName(title)
+            button.setFixedSize(24,22)
+            button.clicked.connect(callback)
+            layout.addWidget(button)
+            return button
+
+        self.first = step("⏮","First Feature",lambda: self.change(1))
+        self.previous = step("◀","Previous Feature",lambda: self.change(self.position-1))
+        self.slider = QSlider(Qt.Horizontal)
+        self.slider.setAccessibleName("Current Feature")
+        self.slider.setTracking(False)
+        self.slider.sliderMoved.connect(self.preview)
+        self.slider.valueChanged.connect(self.change)
+        self.slider.setMinimumWidth(34)
+        layout.addWidget(self.slider,1)
+        self.next = step("▶","Next Feature",lambda: self.change(self.position+1))
+        self.end = step("⏭","Roll Forward",lambda: self.change(len(nav.history)))
+        self.counter = QLabel()
+        self.counter.setAlignment(Qt.AlignCenter)
+        layout.addWidget(self.counter)
+
+    def reload(self):
+        nav = self.nav
+        count = len(nav.history)
+        self.position = nav.history.index(nav.current)+1 if nav.current else 0
+        with QSignalBlocker(self.slider):
+            self.slider.setRange(int(bool(count)),count)
+            self.slider.setValue(self.position)
+        self.first.setEnabled(self.position>1)
+        self.previous.setEnabled(self.position>1)
+        self.next.setEnabled(self.position<count)
+        self.end.setEnabled(self.position<count)
+        self.slider.setEnabled(count>1)
+        self.preview(self.position)
+
+    def preview(self, number):
+        nav = self.nav
+        self.counter.setText(f"{number}/{len(nav.history)}")
+        name = nav.w.title_for(nav.history[number-1]) if number else "No modeling features"
+        self.counter.setToolTip(name)
+        self.slider.setToolTip(name)
+
+    def change(self, position):
+        if 1 <= position <= len(self.nav.history):
+            self.nav.make_current(self.nav.history[position-1])
+        self.reload()
 
 
 class _ValueEditor(QStyledItemDelegate):
@@ -33,31 +96,28 @@ class PartNavigator(QWidget):
         self._busy = False
         tree = w.tree
         tree.setAccessibleName("Part Navigator")
-        tree.setHeaderHidden(False)
-        tree.setColumnCount(3)
-        tree.setHeaderLabels(["Name","Show","Now"])
+        self.ordered = w.nav_settings.get("time_stamp_order",True)
+        self.columns = NavigatorColumns(w,tree,"part_columns",(
+            ("Name",0,True), ("Show",45,True), ("Now",40,True), ("Suppress",64,True),
+            ("Time Stamp",74,False), ("Type",100,False), ("Status",112,False),
+            ("Parents",110,False), ("Children",110,False),
+        ),self.options)
         tree.headerItem().setToolTip(0,"Red indicates a parent and blue a child of the selected feature")
         tree.headerItem().setToolTip(1,"Show or hide the associated object")
         tree.headerItem().setToolTip(2,"Current Feature · click a row to move through history")
-        top = tree.header()
-        top.setStretchLastSection(False)
-        top.setSectionsMovable(False)
-        top.setMinimumSectionSize(32)
-        top.setSectionResizeMode(0,QHeaderView.ResizeMode.Stretch)
-        for col in (1,2):
-            top.setSectionResizeMode(col,QHeaderView.ResizeMode.Fixed)
-            top.resizeSection(col,max(41,tree.fontMetrics().horizontalAdvance(tree.headerItem().text(col))+16))
-            tree.headerItem().setTextAlignment(col,Qt.AlignCenter)
+        tree.headerItem().setToolTip(3,"Suppress or resume a feature and review affected children")
+        tree.headerItem().setToolTip(4,"Position in the modeling history of the Work Part")
         tree.itemClicked.connect(self.click)
-        tree.itemDoubleClicked.connect(lambda item,column:self.w.command("edit") if column==0 else None)
+        tree.itemDoubleClicked.connect(self.activate)
+        self.timeline = Timeline(self)
+        self.timeline.setVisible(w.nav_settings.get("timeline",True))
         self.open = QToolButton()
         self.open.setAccessibleName("Feature Details")
         self.open.setText("Details")
         self.open.setObjectName("featureDetails")
         self.open.setCheckable(True)
         self.open.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
-        self.open.setStyleSheet("QToolButton {border:0;background:#e9eff2;color:#23425d;"
-                                "font-weight:600;text-align:left;padding:3px;}")
+        self.open.setStyleSheet("QToolButton {border:0;font-weight:600;text-align:left;padding:3px;}")
         self.open.toggled.connect(self.toggle)
         self.area = QWidget(self)
         box = QVBoxLayout(self.area)
@@ -85,9 +145,94 @@ class PartNavigator(QWidget):
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0,0,0,0)
         outer.setSpacing(2)
+        outer.addWidget(self.timeline)
         outer.addWidget(self.open)
         outer.addWidget(self.area)
         self.toggle(False)
+
+    def options(self, menu):
+        for text,checked,callback in (
+            ("Time Stamp Order", self.ordered, self.order),
+            ("Show Timeline", not self.timeline.isHidden(), self.show_timeline),
+        ):
+            action = menu.addAction(text)
+            action.setCheckable(True)
+            action.setChecked(checked)
+            action.toggled.connect(callback)
+        menu.addAction("Expand All", self.w.tree.expandAll)
+        menu.addAction("Collapse All", self.w.tree.collapseAll)
+
+    def order(self, on):
+        self.ordered = on
+        self.w.nav_settings.put("time_stamp_order",on)
+        self.arrange()
+
+    def show_timeline(self, on):
+        self.timeline.setVisible(on)
+        self.w.nav_settings.put("timeline",on)
+
+    def activate(self,item,column):
+        uid = item.data(0,Qt.UserRole)
+        if column != 0:
+            return
+        if uid:
+            self.w.activation(uid)
+        elif item.childCount():
+            item.setExpanded(not item.isExpanded())
+
+    def arrange(self):
+        """Switch between history and a result-oriented view without rebuilding the model."""
+        tree = self.w.tree
+        selected = tree.selectedItems()
+        current = tree.currentItem()
+        with QSignalBlocker(tree):
+            for i in reversed(range(tree.topLevelItemCount())):
+                item = tree.topLevelItem(i)
+                if item.data(0,Qt.UserRole+1) == "result":
+                    for child in item.takeChildren():
+                        tree.addTopLevelItem(child)
+                    tree.takeTopLevelItem(i)
+            if self.ordered:
+                for i,item in enumerate(self.original):
+                    location = tree.indexOfTopLevelItem(item)
+                    if location != i:
+                        tree.insertTopLevelItem(i,tree.takeTopLevelItem(location))
+            else:
+                buckets = {}
+                shapes = self.w.doc.active.shapes
+                for key in self.history:
+                    item = self.w.items[key]
+                    if item.parent():
+                        continue  # An explicit feature group takes precedence.
+                    owners = self.links.get(key,set())
+                    if len(owners)==1:
+                        owner = next(iter(owners))
+                        shape = shapes.get(owner)
+                        if shape is not None and shape.Solids:
+                            bucket = ("Body", owner)
+                        elif shape is not None and shape.Faces:
+                            bucket = ("Sheet", owner)
+                        else:
+                            bucket = ("Curves and Sketches", "")
+                    elif self.w.records[key].get("suppressed"):
+                        bucket = ("Inactive Features","")
+                    elif owners:
+                        bucket = ("Shared Features","")
+                    else:
+                        bucket = ("Other Features","")
+                    buckets.setdefault(bucket,[]).append(item)
+                for (label,key),members in buckets.items():
+                    title = label+" · "+self.w.title_for(key) if key else label
+                    group = QTreeWidgetItem(tree,[title])
+                    group.setFlags(group.flags() & ~Qt.ItemIsSelectable)
+                    group.setData(0,Qt.UserRole+1,"result")
+                    for item in members:
+                        group.addChild(tree.takeTopLevelItem(tree.indexOfTopLevelItem(item)))
+                    group.setExpanded(True)
+            if current:
+                tree.setCurrentItem(current)
+            for item in selected:
+                item.setSelected(True)
 
     def toggle(self,on):
         self.open.setArrowType(Qt.DownArrow if on else Qt.RightArrow)
@@ -102,6 +247,7 @@ class PartNavigator(QWidget):
             self.w.tree.scrollToItem(item)
 
     def reload(self):
+        from ui.window import NAMES
         d = self.w.doc
         self.parents,self.children = dependencies(d)
         self.links = result_owners(d)
@@ -115,19 +261,46 @@ class PartNavigator(QWidget):
             if "before_rollback" in self.w.records[key]:
                 break
             self.current = key
-        for key in self.history:
+        for number,key in enumerate(self.history,1):
             item = self.w.items[key]
             active = key==self.current
             item.setText(2,"▶" if active else "○")
             item.setForeground(2,QColor("#08725e" if active else "#8fa5af"))
             item.setTextAlignment(2,Qt.AlignCenter)
             item.setToolTip(2,"Current Feature" if active else "Make Current Feature")
+            item.setText(4,str(number))
+            item.setTextAlignment(4,Qt.AlignCenter)
         for uid,item in self.w.items.items():
+            rec = self.w.records.get(uid,{})
+            if rec:
+                state = suppression_cell(item,3,rec)
+                operation = rec.get("op")
+                if operation:
+                    kind = NAMES.get(operation,operation.replace("_"," ").title())
+                elif "moving" in rec:
+                    kind = rec["kind"]
+                elif "members" in rec:
+                    kind = "Feature Group"
+                else:
+                    kind = "Assembly Cut"
+                item.setText(5,kind)
+                item.setText(6,state)
+            for column,relations in ((7,self.parents),(8,self.children)):
+                if uid in relations:
+                    titles = ", ".join(sorted(self.w.title_for(key) for key in relations[uid]))
+                    item.setText(column,titles)
+                    item.setToolTip(column,titles)
             item.setTextAlignment(1,Qt.AlignCenter)
-            if uid in self.history and self.w.records[uid].get("suppressed"):
+            if "moving" in rec:
+                item.setToolTip(1,"Select the constraint to highlight its components")
+            elif rec.get("suppressed"):
                 item.setToolTip(1,"Roll forward or unsuppress this feature first")
             else:
                 item.setToolTip(1,"Show or hide "+self.w.title_for(uid))
+        self.original = [self.w.tree.topLevelItem(i) for i in range(self.w.tree.topLevelItemCount())]
+        if not self.ordered:
+            self.arrange()
+        self.timeline.reload()
 
     def muted(self,uid,off):
         item = self.w.items[uid]
@@ -136,7 +309,8 @@ class PartNavigator(QWidget):
         else:
             self._muted.discard(uid)
         self.color(uid)
-        available = not self.w.records.get(uid,{}).get("suppressed")
+        rec = self.w.records.get(uid,{})
+        available = not rec.get("suppressed") and "moving" not in rec
         if available and uid not in self.w.doc.model.annotations:
             item.setIcon(1,QIcon() if off else icon("visibility"))
             item.setText(1,"–" if off else "")
@@ -147,10 +321,11 @@ class PartNavigator(QWidget):
     def color(self,uid):
         if uid not in self.w.items:
             return
-        tint = ("#b13328" if uid in self.parents.get(self.uid,()) else
-                "#075ec5" if uid in self.children.get(self.uid,()) else
-                "#93a0ac" if uid in self._muted else "#23425d")
-        self.w.items[uid].setForeground(0,QColor(tint))
+        dark = getattr(getattr(self.w,"appearance",None),"theme","light")=="dark"
+        tint = (("#ff9b86" if dark else "#b13328") if uid in self.parents.get(self.uid,()) else
+                ("#7ac7ff" if dark else "#075ec5") if uid in self.children.get(self.uid,()) else
+                ("#a6b6c3" if dark else "#657987") if uid in self._muted else None)
+        self.w.items[uid].setForeground(0,QBrush(QColor(tint)) if tint else QBrush())
 
     def focus(self):
         w = self.w
@@ -166,6 +341,13 @@ class PartNavigator(QWidget):
             self.color(other)
         self._tinted = hot
         owners = self.links.get(uid,set())-{uid}
+        rec = w.records.get(uid,{})
+        if "moving" in rec:
+            paths = {"/".join(filter(None,(w.doc.work,rec[field]))) for field in ("moving","reference")}
+            owners = {sid for sid,item in w.scene_ids.items() if any(
+                item["path"]==path or path and item["path"].startswith(path+"/") for path in paths
+            )}
+        w.resources.constraints.focus(uid)
         w.view.navigator_marks = () if w.editor else tuple((key,"picked",(),()) for key in owners)
         if self.open.isChecked():
             self.fill(uid)
@@ -184,7 +366,7 @@ class PartNavigator(QWidget):
             title += f"  ·  {len(uses)} shared uses"
         self.note.setText(title)
         self.note.setToolTip("\n".join(d.model.label(p) for p in uses))
-        self.note.setStyleSheet("color:#19445b")
+        self.note.setStyleSheet("")
         self.table.setVisible(bool(rows))
         self.rows = rows
         with QSignalBlocker(self.table):
@@ -235,20 +417,32 @@ class PartNavigator(QWidget):
         w = self.w
         if not uid:
             return
-        if column==0:
+        if column not in (1,2,3):
             w.select(uid)
         elif column==1:
-            if not w.records.get(uid,{}).get("suppressed"):
+            rec = w.records.get(uid,{})
+            if not rec.get("suppressed") and "moving" not in rec:
                 w.view.selected = uid
                 w.visibility("toggle")
-        elif column==2 and uid in self.history and uid!=self.current:
-            if w.editor:
-                w.prompt.setText("Finish the current command before changing model history")
-                return
-            from core.organize import rollback
-            try:
-                w.commit_change(rollback(w.doc,None if uid==self.history[-1] else uid))
-                w.view.selected = uid
+        elif column==2:
+            self.make_current(uid)
+        elif column==3 and uid in w.records:
+            if not w.editor:
                 w.select(uid)
-            except (ValueError,RuntimeError) as exc:
-                w.prompt.setText(str(exc))
+                w.command("suppress")
+            else:
+                w.prompt.setText("Finish the current command before changing suppression")
+
+    def make_current(self, uid):
+        if uid not in self.history or uid==self.current:
+            return
+        w = self.w
+        if w.editor:
+            w.prompt.setText("Finish the current command before changing model history")
+            return
+        from core.organize import rollback
+        try:
+            w.commit_change(rollback(w.doc,None if uid==self.history[-1] else uid))
+            w.select(uid)
+        except (ValueError,RuntimeError) as exc:
+            w.prompt.setText(str(exc))

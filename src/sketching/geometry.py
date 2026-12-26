@@ -112,6 +112,8 @@ def refs(elements):
             points = ["start", "end"]
         if k in ("circle", "arc"):
             roles.extend(["round", "curve", "circular"])
+        if k == "arc":
+            roles.append("arc")
         if k in ("slot", "polygon"):
             roles.append("round")
         if k in ("circle", "arc", "sketch_ellipse", "polygon", "rectangle", "sketch_point"):
@@ -196,6 +198,9 @@ def measure(elements, kind, keys):
     a = keys[0]
     if kind == "length":
         return dist(*segment(elements, a))
+    if kind == "sweep":
+        arc = item(elements, a)
+        return abs(arc["end"] - arc["start"])
     if kind == "angle":
         axis = (1, 0) if len(keys) == 1 else direction(elements, a)
         return turn(axis, direction(elements, keys[-1]))
@@ -218,6 +223,8 @@ def anchors(elements, kind, keys):
     a = keys[0]
     if kind in ("angle", "length"):
         return segment(elements, keys[-1])
+    if kind == "sweep":
+        return point(elements, a + ".start"), point(elements, a + ".end")
     if kind == "normal_distance":
         from .constraints import project
 

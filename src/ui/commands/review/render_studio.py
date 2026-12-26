@@ -77,12 +77,19 @@ class Worker(QThread):
         self.job = job
         self.source = source
         self.stop = Event()
+        self.paused = Event()
+
+    def checkpoint(self):
+        # Wake promptly on cancellation, including a restart while paused.
+        while self.paused.is_set() and not self.stop.wait(.030):
+            pass
+        return self.stop.is_set()
 
     def run(self):
         try:
             from ui.rendering.ray import Scene
             info = self.source
-            cancelled = self.stop.is_set
+            cancelled = self.checkpoint
             if cancelled():
                 return
             start = monotonic()
@@ -153,6 +160,7 @@ class RenderStudio(QWidget):
         self.current = 0
         self.queued = False
         self.raw = None
+        self.filtered = None
         self.complete_sample = False
         self.tick = QTimer(self)
         self.tick.setSingleShot(True)
@@ -192,7 +200,8 @@ class RenderStudio(QWidget):
         form.setFieldGrowthPolicy(QFormLayout.AllNonFixedFieldsGrow)
         form.setVerticalSpacing(6)
         self.mode=QComboBox()
-        self.mode.addItems(("Interactive","Quality","Studio"))
+        for entry in ("Interactive","Quality","Studio"):
+            self.mode.addItem(entry,entry)
         self.widths=QComboBox()
         for px in (320,480,640,960,1280,1920):
             self.widths.addItem(f"{px} px",px)
@@ -201,7 +210,8 @@ class RenderStudio(QWidget):
         self.count.setRange(1,128)
         self.count.setValue(4)
         self.finish=QComboBox()
-        self.finish.addItems(FINISHES)
+        for entry in FINISHES:
+            self.finish.addItem(entry,entry)
         self.finish.setCurrentText(w.view.lighting.finish)
         self.brightness=QSlider(Qt.Horizontal)
         self.brightness.setRange(-200,200)
@@ -219,6 +229,21 @@ class RenderStudio(QWidget):
         self.follow=QCheckBox("Follow the active view")
         self.follow.setChecked(True)
         controls.addWidget(self.follow)
+        self.denoiser=QCheckBox("Denoiser")
+        self.denoiser.setToolTip("Smooth sample noise with a local edge-preserving CPU filter.")
+        self.denoiser.toggled.connect(self.tone)
+        controls.addWidget(self.denoiser)
+        static=QHBoxLayout()
+        self.capture=QPushButton("Start Static Image")
+        self.capture.setToolTip("Render the current model and camera independently of later view changes.")
+        self.erase=QPushButton("Erase")
+        self.erase.setAccessibleName("Erase Static Image")
+        self.erase.setToolTip("Erase Static Image")
+        self.capture.clicked.connect(self.static)
+        self.erase.clicked.connect(self.clear_static)
+        static.addWidget(self.capture,1)
+        static.addWidget(self.erase)
+        controls.addLayout(static)
         self.source=QLabel()
         self.source.setWordWrap(True)
         controls.addWidget(self.source)
@@ -232,12 +257,18 @@ class RenderStudio(QWidget):
         self.message.setTextFormat(Qt.PlainText)
         controls.addWidget(self.message)
         actions=QHBoxLayout()
-        self.render=QPushButton("Render")
+        self.render=QPushButton("Update")
+        self.render.setToolTip("Start a new rendering from the current view.")
+        self.pause=QPushButton("Pause")
+        self.pause.setCheckable(True)
+        self.pause.setEnabled(False)
+        self.pause.toggled.connect(self.set_paused)
         self.stop=QPushButton("Stop")
         self.save=QPushButton("Save Image…")
         self.save.setObjectName("renderSave")
         self.save.setEnabled(False)
         actions.addWidget(self.render)
+        actions.addWidget(self.pause)
         actions.addWidget(self.stop)
         controls.addLayout(actions)
         controls.addWidget(self.save)
@@ -286,6 +317,36 @@ class RenderStudio(QWidget):
         self.current += 1
         if self.worker:
             self.worker.stop.set()
+        self.pause.setEnabled(False)
+        self.pause.setChecked(False)
+
+    def set_paused(self, state):
+        self.pause.setText("Resume" if state else "Pause")
+        if not self.worker or self.worker.stop.is_set():
+            return
+        if state:
+            self.worker.paused.set()
+            self.message.setText("Paused. Resume to continue this image.")
+        else:
+            self.worker.paused.clear()
+            self.message.setText("Refining the image…")
+
+    def static(self):
+        self.follow.setChecked(False)
+        self.start_render()
+
+    def clear_static(self):
+        self.follow.setChecked(False)
+        self.invalidate()
+        self.raw=self.filtered=None
+        self.complete_sample=False
+        self.picture.image=QImage()
+        self.picture.caption("")
+        self.picture.update()
+        self.save.setEnabled(False)
+        self.stop.setEnabled(False)
+        self.progress.setValue(0)
+        self.message.setText("Image cleared. Choose Update to render again.")
 
     def changed(self):
         self.invalidate()
@@ -305,7 +366,7 @@ class RenderStudio(QWidget):
         if self.worker:
             self.queued = True
             return
-        self.raw = None
+        self.raw = self.filtered = None
         self.picture.image=QImage()
         self.picture.update()
         self.source.clear()
@@ -314,8 +375,8 @@ class RenderStudio(QWidget):
         self.progress.setRange(0,self.count.value())
         self.progress.setValue(0)
         try:
-            source = snapshot(self.w,self.widths.currentData(),self.mode.currentText(),
-                              self.finish.currentText(),self.count.value())
+            source = snapshot(self.w,self.widths.currentData(),self.mode.currentData(),
+                              self.finish.currentData(),self.count.value())
         except (ValueError,RuntimeError,ArithmeticError,MemoryError) as exc:
             self.failed(self.current,str(exc) or "Unable to allocate the image.")
             return
@@ -326,12 +387,14 @@ class RenderStudio(QWidget):
         self.worker.frame.connect(self.frame)
         self.worker.error.connect(self.failed)
         self.worker.finished.connect(self.reap)
+        self.pause.setEnabled(True)
         self.worker.start()
 
     def frame(self,job,raw,index,elapsed):
         if job!=self.current or not self.isVisible():
             return
         self.raw=raw
+        self.filtered=None
         self.complete_sample = index>0
         if not index:
             self.picture.caption(f"Framing preview  ·  {elapsed:.1f} s")
@@ -344,14 +407,24 @@ class RenderStudio(QWidget):
         self.save.setEnabled(True)
         finished=index==self.count.value()
         self.stop.setEnabled(not finished)
-        self.message.setText("Rendering complete." if finished else "Refining the image…")
+        if finished:
+            self.pause.setEnabled(False)
+            self.pause.setChecked(False)
+        if not self.pause.isChecked():
+            self.message.setText("Rendering complete." if finished else "Refining the image…")
 
     def tone(self):
         ev=self.brightness.value()/100.
         self.exposure.setText(f"{ev:+.2f} EV")
         if self.raw is None:
             return
-        pixels=np.ascontiguousarray(np.clip(self.raw*(255*2**(ev/2.2))+.5,0,255),dtype=np.uint8)
+        source=self.raw
+        if self.denoiser.isChecked():
+            from ui.rendering.denoise import bilateral
+            if self.filtered is None:
+                self.filtered=bilateral(self.raw)
+            source=self.filtered
+        pixels=np.ascontiguousarray(np.clip(source*(255*2**(ev/2.2))+.5,0,255),dtype=np.uint8)
         h,w = pixels.shape[:2]
         self.picture.image=QImage(pixels.data,w,h,pixels.strides[0],QImage.Format_RGB888).copy()
         self.picture.update()
@@ -359,6 +432,8 @@ class RenderStudio(QWidget):
     def failed(self,job,text):
         if job==self.current:
             self.picture.caption("Render unavailable")
+            self.pause.setEnabled(False)
+            self.pause.setChecked(False)
             self.message.setText(text)
             self.stop.setEnabled(False)
             self.save.setEnabled(False)
@@ -366,7 +441,7 @@ class RenderStudio(QWidget):
     def cancel(self):
         self.invalidate()
         self.stop.setEnabled(False)
-        self.message.setText("Stopped. Choose Render to refresh the image.")
+        self.message.setText("Stopped. Choose Update to refresh the image.")
         self.save.setEnabled(self.raw is not None and self.complete_sample)
 
     def reap(self):
@@ -399,7 +474,7 @@ class RenderStudio(QWidget):
 
     def closeEvent(self,event):
         self.invalidate()
-        self.raw=None
+        self.raw=self.filtered=None
         self.picture.image=QImage()
         event.accept()
 

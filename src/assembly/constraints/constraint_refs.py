@@ -4,7 +4,7 @@ from math import dist
 
 from core.cad_values import axis
 from core.frames import along, mul, unit, sub
-from core.topology import axis_reference, encode, same_line
+from core.topology import axis_reference, encode, same_line, sphere_reference
 
 
 def edge_kind(key):
@@ -60,7 +60,7 @@ def picked(state, fid, subname, kind, *, about=False):
     shape = state.shapes.get(fid)
     if shape is None:
         raise ValueError("Pick geometry on an immediate component or the work part")
-    axis_only = about or kind in ("Coaxial", "Concentric", "Slide", "Hinge")
+    axis_only = about or kind in ("Coaxial", "Concentric", "Slide", "Hinge", "Cylindrical")
     plane_only = not about and kind in ("Touch", "Align", "Center", "Distance", "Planar")
     if (
         subname.startswith("Face")
@@ -68,6 +68,8 @@ def picked(state, fid, subname, kind, *, about=False):
         and 1 <= int(subname[4:]) <= len(shape.Faces)
     ):
         face = shape.Faces[int(subname[4:]) - 1]
+        if isinstance(face.Surface,Part.Sphere) and not about and kind in ("Auto Align","Coincident","Ball"):
+            return sphere_reference(state,fid,face)
         if isinstance(face.Surface, (Part.Cylinder, Part.Cone)) and not plane_only:
             return axis_reference(state, fid, face)
         if axis_only:

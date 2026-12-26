@@ -12,7 +12,11 @@ from .tool_icons import svg_for
 
 @lru_cache(maxsize=1024)
 def _render_icon(key, light):
-    renderer = QSvgRenderer(svg_for(key, light).encode("utf-8"))
+    return render_svg(svg_for(key,light),key)
+
+
+def render_svg(markup, key):
+    renderer = QSvgRenderer(markup.encode("utf-8"))
     if not renderer.isValid():
         raise ValueError(f"Invalid tool SVG for {key}")
     result = QIcon()
@@ -39,7 +43,11 @@ def icon(key, light=False):
 
 STYLE = """
 QWidget {font-family:'Segoe UI'; font-size:13px; color:#223b50;}
-QMainWindow, #shell { background:#f7f9fb; }
+QMainWindow, QDialog, QMessageBox, #shell { background:#f7f9fb; }
+QDialog, QMessageBox, QCheckBox, QRadioButton { color:#223b50; }
+QComboBox QAbstractItemView {background:white; color:#18384f; selection-color:#123d51; selection-background-color:#b8e3f1;}
+QComboBox QAbstractItemView::item {padding:3px; min-height:19px;}
+QToolButton#languageSwitch, QToolButton#themeSwitch {font-size:12px; font-weight:600; padding:3px 8px;}
 QFrame#top {background:#152f45;}
 #top QLabel, #top QToolButton {color:#f5fafc;}
 #brand {font-size:15px; font-weight:700; padding:0 10px 0 2px;}

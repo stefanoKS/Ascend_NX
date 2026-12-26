@@ -33,9 +33,9 @@ def dimension_kind(operation, field):
     if operation == "move_body" and field in ("rx", "ry", "rz"):
         return "angle"
     if operation.startswith("geometry_"):
-        if field in ("fraction", "u", "v"):
+        if field in ("fraction", "u", "v", "parameter", "percent"):
             return "scalar"
-        if field == "station":
+        if field in ("station", "point_offset"):
             return "length"
     if operation == "revolve" and field in ("start_offset", "limit_offset"):
         return "angle"

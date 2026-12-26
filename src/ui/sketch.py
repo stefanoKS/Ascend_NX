@@ -2,7 +2,7 @@
 
 from copy import deepcopy
 
-from PySide6.QtCore import QPointF, QSignalBlocker
+from PySide6.QtCore import QPoint, QPointF, QSignalBlocker, QTimer
 from PySide6.QtWidgets import QCheckBox, QPlainTextEdit, QLineEdit
 
 from core.design import feature, index
@@ -12,6 +12,9 @@ from sketching.declarations import dimension, normalize
 from sketching.geometry import ELEMENTS
 from .parameters.dimension_inputs import attach
 from .sketch_tools.callouts import SketchDimensions
+from .sketch_tools.menus import METHODS, MethodPalette, dark, method_icon, symbol
+from .sketch_tools.mode import SketchMode
+from .sketch_tools.spline import requested_joins
 from .sketch_tools.navigator import Navigator
 from .editor import button, combo, label, row
 from sketching.geometry import resolved
@@ -28,27 +31,17 @@ from .sketch_tools import placement
 from .task import Task
 
 
-METHODS = {
-    "rectangle": [
-        ("corners", "Opposite corners"),
-        ("center", "Center and corner"),
-        ("oriented", "Angled · three points"),
-    ],
-    "arc": [
-        ("center", "Center · anticlockwise"),
-        ("clockwise", "Center · clockwise"),
-        ("three", "Start, through and end"),
-        ("tangent", "Continue previous line"),
-    ],
-}
 PROMPTS = {
     "line": ("Start point", "End point"),
     "rectangle": ("First corner", "Opposite corner"),
     "center": ("Center", "Corner"),
     "oriented": ("First corner", "Next corner", "Point on opposite side"),
     "circle": ("Center", "Point on the circle"),
+    "circle_three": ("First point", "Second point", "Third point on the circle"),
     "arc": ("Center", "Start point", "End direction"),
+    "ends": ("Start point", "End point", "Point on the arc or radius"),
     "three": ("Start point", "Through point", "End point"),
+    "radius": ("Start point", "End point", "Radius and side of the chord"),
     "tangent": ("Arc endpoint",),
     "slot": ("First cap center", "Second cap center", "Point on slot side"),
     "polygon": ("Center", "Vertex"),
@@ -94,6 +87,10 @@ class SketchTask(Task):
         self.dims = None
         self.live = self.rapid = None
         self.show_axes = True
+        self.show_grid = True
+        self.snap_grid = False
+        self.mode_bar = self.return_camera = None
+        self.points_pending = False
         self.overlay = Overlay(self)
         self.pick_role = ""
         self.previous_filter = None
@@ -151,6 +148,7 @@ class SketchTask(Task):
         self.redraw = button("Pick again", self.redraw_element)
         self.form.addRow(row(self.add, self.redraw))
         self.method = combo([])
+        self.icon_palette = MethodPalette(self.window, self.method)
         self.method.currentIndexChanged.connect(self.method_changed)
         self.form.addRow("Placement", self.method)
         self.snap = QCheckBox("Snap")
@@ -185,7 +183,11 @@ class SketchTask(Task):
         self.axes_button = button("Axes", lambda: self.tool("sketch_axes"))
         self.axes_button.setCheckable(True)
         self.axes_button.setChecked(True)
-        self.form.addRow(row(self.dimension_button, self.axes_button))
+        self.grid_button = button("Grid", lambda: self.tool("sketch_grid"))
+        self.grid_button.setToolTip("Show the sketch grid. Right-click in the view to enable grid snapping.")
+        self.grid_button.setCheckable(True)
+        self.grid_button.setChecked(True)
+        self.form.addRow(row(self.dimension_button, self.axes_button, self.grid_button))
         self.navigator = Navigator(self)
         self.references = References(self)
         self.validate_profile = button("Validate profile", self.check_profile)
@@ -202,6 +204,7 @@ class SketchTask(Task):
         self.rules.new.clicked.connect(lambda: self.rules.window().activateWindow())
         self.modify = Modify(self)
         all_fields = {k: v for values in ELEMENTS.values() for k, v in values.items()}
+        self.geometry_fields = tuple(all_fields)
         for key, value in all_fields.items():
             widget = self.field(
                 key,
@@ -225,7 +228,65 @@ class SketchTask(Task):
         self.live.reset()
         self.grips = Grips(self)
         self.attach_dimensions()
+        self.mode_bar = SketchMode(self)
         super().start()
+        self.focus_canvas()
+
+    def enter_sketch(self):
+        """Direct activation edits in the view. Explicit Edit still offers the setup panel."""
+        view = self.window.view
+        if self.return_camera is None:
+            self.return_camera = (
+                view.camera, view.focus, QPointF(view.pan), view.scale, view.perspective,
+                getattr(view, "_fitted", None), getattr(view, "_fit_extents", None),
+            )
+        self.window.command_host.hide()
+        view.set_perspective(False)
+        if self.overlay.paths:
+            from core.frames import Frame, ZERO
+
+            frame = self.frame()
+            view.camera = Frame(ZERO, frame.x, frame.y, frame.z)
+            # Include defining points, translated origins and a margin for
+            # dimensions. A remote component must not shrink the sketch.
+            coordinates = [
+                p for _, points, stroke, _ in self.overlay.paths for path in (points, stroke)
+                for p in path
+            ]
+            bounds = []
+            for values in zip(*coordinates):
+                lo, hi = min(values), max(values)
+                pad = (hi - lo) / 6
+                bounds.append((lo - pad, hi + pad))
+            if bounds:
+                view.fit(positions=[
+                    frame.point((x, y, 0)) for x in bounds[0] for y in bounds[1]
+                ])
+        else:
+            self.orient()
+        self.focus_canvas()
+        self.prompt()
+
+    def show_parameters(self):
+        host = self.window.command_host
+        if host.isHidden() or host.is_collapsed():
+            host.recover()
+
+    def begin_constraint(self, kind=None):
+        if self.clicks or self.points_pending or self.live.locked():
+            self.window.prompt.setText("Finish the current picks or discard them before constraining.")
+            return
+        if self.quick.mode:
+            self.quick.end()
+        if self.chain.profile:
+            self.chain.stop()
+        self.rapid.end()
+        if self.drawing and self.elements:
+            self._load(len(self.elements) - 1)
+        self.arm("")
+        self.show_parameters()
+        self.rules.begin(kind)
+        QTimer.singleShot(0, self, lambda: self.scroll.ensureWidgetVisible(self.rules))
         self.focus_canvas()
 
     def focus_canvas(self):
@@ -233,15 +294,30 @@ class SketchTask(Task):
         view.window().activateWindow()
         view.setFocus()
 
+    def report(self, message):
+        self.feedback.setText(str(message))
+        self.window.prompt.setText(str(message))
+
     def advance_selection(self):
         if self.quick.mode:
             self.quick.advance()
             return True
+        if self.rules.target is not None:
+            self.window.prompt.setText("Pick a constraint reference or press Esc to stop selecting.")
+            return True
         if self.drawing and not self.live.isHidden() and self.live.locked():
             self.live.accept()
             return True
-        if self.chain.profile and self.chain.first is not None:
+        if self.chain.first is not None:
+            if not self.chain.profile and self.chain.enabled.isChecked():
+                self.chain.enabled.setChecked(False)
+                return True
             self.chain.stop()
+            return True
+        if self.drawing and self.open_path.isEnabled() and self.element_type in (
+            "polyline", "spline", "pole_spline"
+        ):
+            self.end_path(False)
             return True
         return False
 
@@ -267,6 +343,7 @@ class SketchTask(Task):
                 "distance_x": "ΔX",
                 "distance_y": "ΔY",
                 "angle": "°",
+                "sweep": "Sweep °",
                 "normal_distance": "Normal",
                 "diameter": "Ø",
                 "radius": "R",
@@ -286,7 +363,7 @@ class SketchTask(Task):
         self.refresh()
 
     def dispose(self):
-        for bar in (self.live, self.rapid):
+        for bar in (self.live, self.rapid, self.mode_bar):
             if bar:
                 bar.dispose()
         if self.grips:
@@ -299,6 +376,11 @@ class SketchTask(Task):
             self.dims = None
         if self.window.view.overlay is self.overlay:
             self.window.view.overlay = None
+        if self.return_camera:
+            view = self.window.view
+            (view.camera, view.focus, view.pan, view.scale, view.perspective,
+             view._fitted, view._fit_extents) = self.return_camera
+            view.changed.emit()
         self.window.view.update()
 
     def frame(self):
@@ -387,8 +469,31 @@ class SketchTask(Task):
             self.prompt()
             self.refresh()
 
+    def switch_arc_order(self):
+        """The circular markers reinterpret the second pick without losing either point."""
+        key = self.method.currentData()
+        if key not in ("ends", "three") or len(self.clicks) != 2 or self.live.locked():
+            return
+        if key == "ends" and self.live.history and self.live.history[-1]:
+            self.window.prompt.setText("The second point is dimensioned. Use Back to change it.")
+            return
+        with QSignalBlocker(self.method):
+            self.method.setCurrentIndex(self.method.findData("three" if key == "ends" else "ends"))
+        self.live.stage()
+        self.prompt()
+
     def tool(self, key):
         if not key or self.building:
+            return
+        if key == "sketch_constraints":
+            control = self.mode_bar.constraints
+            control.menu().popup(control.mapToGlobal(QPoint(0, 0)))
+            return
+        if key == "sketch_grid":
+            self.show_grid = not self.show_grid
+            self.grid_button.setChecked(self.show_grid)
+            self.mode_bar.grid.setChecked(self.show_grid)
+            self.window.view.update()
             return
         if key not in ("sketch_axes", "sketch_navigator"):
             if self.quick.mode:
@@ -396,6 +501,7 @@ class SketchTask(Task):
             if self.chain.profile:
                 self.chain.stop()
         if key in ("quick_trim", "quick_extend"):
+            self.show_parameters()
             self.quick.begin(key)
             return
         if key == "sketch_profile":
@@ -410,7 +516,12 @@ class SketchTask(Task):
             self.window.view.update()
             return
         if key == "sketch_navigator":
-            self.navigator.toggle.click()
+            hidden = self.window.command_host.isHidden()
+            self.show_parameters()
+            if hidden and self.navigator.toggle.isChecked():
+                self.navigator.browse()
+            else:
+                self.navigator.toggle.click()
             return
         if key not in ELEMENTS:
             raise ValueError("Choose a sketch tool")
@@ -442,11 +553,14 @@ class SketchTask(Task):
         self.remove.setText("Discard" if self.current is None else "Delete")
 
     def _load(self, i, kind=None):
+        if self.dims:
+            self.dims.events.restore()
         if self.rapid:
             self.rapid.end()
         busy = self.building
         self.building = True
         self.current = i
+        self.points_pending = False
         self._drivers = {}
         self.chain.first = None
         self.suggestions.clear()
@@ -461,8 +575,10 @@ class SketchTask(Task):
         self.redraw.setEnabled(not driven)
         self.add.setCurrentIndex(0)
         self.method.clear()
+        self.method.setProperty("methodKind", self.element_type)
         for key, text in METHODS.get(self.element_type, []):
-            self.method.addItem(text, key)
+            diagram = method_icon(symbol(self.element_type, key), dark(self.window))
+            self.method.addItem(diagram, text, key)
         for k in self.fields:
             if k in ("name", "construction", *placement.FIELDS):
                 continue
@@ -470,6 +586,8 @@ class SketchTask(Task):
             if k in template:
                 self.fields[k].setEnabled(not driven)
                 default = 0 if i is not None and k in ("x", "y") else template[k]
+                if i is None and k == "points" and self.element_type in ("spline", "pole_spline"):
+                    default = []
                 value = entry.get(k, default)
                 self.initial[k] = value
                 self.set_value(k, value)
@@ -492,7 +610,7 @@ class SketchTask(Task):
             try:
                 self.rules.remove_element(self.current)
             except ValueError as exc:
-                self.feedback.setText(str(exc))
+                self.report(exc)
                 return
             self.elements.pop(self.current)
             self.applied = False
@@ -602,6 +720,7 @@ class SketchTask(Task):
             raise ValueError("Check the sketch element type and fields")
         entry = {"type": type, **deepcopy(ELEMENTS[type]), **deepcopy(values)}
         adding = self.current is None
+        spline_joins = requested_joins(self, entry, drivers)
         self.put(entry)
         joint_rules = [dict(type="coincident", refs=keys) for keys in joins]
         proposals = []
@@ -619,17 +738,25 @@ class SketchTask(Task):
                 for joint in joint_rules:
                     if self.infer.isChecked() and dict(joint, inferred=True) in proposals:
                         joint["inferred"] = True
-                proposals = compatible_inferences(proposals, drivers, joins)
+                explicit = [*joins, *(r["refs"] for r in spline_joins)]
+                proposals = compatible_inferences(proposals, drivers, explicit)
                 if self.infer.isChecked():
                     self.relations.extend(proposals)
             except ValueError:
                 pass
         self.relations.extend(joint_rules)
+        self.relations.extend(spline_joins)
         self._load(self.current)
         if not self.infer.isChecked():
             self.offer(proposals)
 
     def accept_fields(self):
+        if self.element_type in ("spline", "pole_spline"):
+            points = self.value("points")
+            minimum = 3 if self.element_type == "spline" and self.value("closed") else 2
+            if len(points) < minimum or any(len(pt) != 2 for pt in points):
+                self.feedback.setText(f"Enter at least {minimum} rows of X, Y coordinates.")
+                return
         self.offer([])
         if self.current is not None and (
             "link" in self.elements[self.current]
@@ -649,6 +776,12 @@ class SketchTask(Task):
             entry["_turns"] = deepcopy(self.elements[self.current]["_turns"])
         if self.value("construction"):
             entry["construction"] = True
+        try:
+            self.relations.extend(requested_joins(self, entry))
+        except (ValueError, RuntimeError, ArithmeticError) as exc:
+            self.report(exc)
+            return
+        self.points_pending = False
         self.put(entry)
         self.drawing = False
         self.live.reset()
@@ -661,6 +794,15 @@ class SketchTask(Task):
 
     def input_changed(self, *_):
         if self.building:
+            return
+        if self.dims and self.dims.events.editing is self.sender() and self.sender() is not None:
+            return
+        if (self.sender() is self.fields["points"]
+                and self.element_type in ("spline", "pole_spline")):
+            self.points_pending = True
+            self.use_values.show()
+            self.feedback.setText("Check the coordinates, then choose Use values.")
+            self.sync_actions()
             return
         for key, number in self._drivers.items():
             if self.sender() is self.fields[key]:
@@ -691,7 +833,9 @@ class SketchTask(Task):
             "Stop picking" if self.drawing and self.current is not None else "Pick again"
         )
         self.back.setEnabled(bool(self.clicks))
-        self.use_values.setVisible(self.drawing and self.chain.first is None)
+        self.use_values.setVisible(self.points_pending or self.drawing and self.chain.first is None)
+        if self.mode_bar:
+            self.mode_bar.update_path()
         if self.pick_role:
             msg = {
                 "plane": "Pick a plane",
@@ -707,16 +851,20 @@ class SketchTask(Task):
             method = self.method.currentData()
             key = (
                 method
-                if method in ("three", "oriented", "tangent")
+                if method in ("three", "ends", "radius", "oriented", "tangent", "circle_three")
                 or (kind == "rectangle" and method == "center")
                 else kind
             )
             next_pick = f"Point {len(self.clicks) + 1}" if path else PROMPTS[key][len(self.clicks)]
+            if kind == "pole_spline":
+                next_pick = f"Pole {len(self.clicks) + 1}"
             msg = f"{title(kind)} · {next_pick}. Pick or type a value. Tab advances, Enter places the point."
             if self.chain.first is not None:
                 msg = "Pick the next end or type a value. F6 changes inputs. Snap to the start to close. Esc ends the chain."
             elif self.live and self.live.mode.count() > 1:
                 msg += " F6 changes input mode."
+            if method in ("three", "ends") and len(self.clicks) == 2:
+                msg += " Cross a circular marker to switch the third pick."
         elif kind == "pattern":
             msg = "Edit the seed or change the pattern under Modify geometry."
         elif kind == "corner":
@@ -735,7 +883,7 @@ class SketchTask(Task):
             msg = self.quick.hint()
         elif self.chain.profile and self.chain.first is not None:
             next_kind = "arc" if self.element_type == "arc" else "line"
-            msg = f"Profile · Pick the next {next_kind} end. A switches line and arc. Esc ends the profile."
+            msg = f"Profile · Pick the next {next_kind} end. Right-click or A switches line and arc. Esc ends the profile."
         self.help.setText(msg)
         if hasattr(self.window, "prompt"):
             self.window.prompt.setText(msg)
@@ -754,7 +902,10 @@ class SketchTask(Task):
 
     def end_path(self, closed):
         if len(self.clicks) >= (3 if closed else 2):
-            self.complete(self.clicks, closed)
+            try:
+                self.complete(self.clicks, closed)
+            except (ValueError, RuntimeError, ArithmeticError) as exc:
+                self.report(exc)
 
     def complete(self, points, closed=False, joins=()):
         from sketching.driving import dimensions
@@ -871,7 +1022,7 @@ class SketchTask(Task):
             point, _ = self.live.cursor(*self.overlay.point(self.window.view, pos))
             self.place_point(point)
         except ValueError as exc:
-            self.feedback.setText(str(exc))
+            self.report(exc)
         return True
 
     def place_point(self, point):
@@ -917,6 +1068,10 @@ class SketchTask(Task):
                         self.chain.continue_line(first)
                 return True
             pts = self.clicks + [point]
+            if self.element_type == "arc" and len(pts) == 2 and pts[0] == pts[1]:
+                raise ValueError("Choose two distinct arc points.")
+            if self.method.currentData() == "circle_three" and point in self.clicks:
+                raise ValueError("Choose three distinct points on the circle.")
             if self.element_type in ("polyline", "spline", "pole_spline"):
                 if (
                     self.element_type != "pole_spline"
@@ -930,7 +1085,7 @@ class SketchTask(Task):
             elif self.element_type == "sketch_point" or len(pts) == (
                 3
                 if self.element_type in ("slot", "arc", "sketch_ellipse", "sketch_conic")
-                or self.method.currentData() == "oriented"
+                or self.method.currentData() in ("oriented", "circle_three")
                 else 2
             ):
                 self.chain.place(pts)
@@ -942,7 +1097,7 @@ class SketchTask(Task):
             self.prompt()
             self.refresh()
         except ValueError as exc:
-            self.feedback.setText(str(exc))
+            self.report(exc)
         return True
 
     def inputs(self):
@@ -1073,6 +1228,8 @@ class SketchTask(Task):
         self.navigator.sync(
             result, self.feedback.text() if self.elements and not self.change else ""
         )
+        if self.mode_bar:
+            self.mode_bar.status(result)
         if self.elements:
             try:
                 frame = self.frame()
@@ -1132,7 +1289,7 @@ class SketchTask(Task):
         self.sync_actions()
 
     def pending_pick(self):
-        return bool(self.clicks or self.rapid.active or (self.drawing and self.live.locked())
+        return bool(self.points_pending or self.clicks or self.rapid.active or (self.drawing and self.live.locked())
                     or self.chain.profile and self.chain.first is not None)
 
     def sync_actions(self):

@@ -438,21 +438,27 @@ class Resources(QFrame):
             #resourceBar QToolButton:hover {background:#d3e9f4;}
         """)
         self.buttons = {}
-        self.stack = QStackedWidget()
-        self.stack.addWidget(nav)
-        self.stack.addWidget(panel)
+        from ui.shell.navigator_options import NavigatorStack
+        self.stack = NavigatorStack(w)
+        self.stack.add_page(nav)
+        self.stack.add_page(w.assembly_page)
+        self.stack.add_page(panel)
+        from ui.shell.constraint_navigator import ConstraintNavigator
+        self.constraints = ConstraintNavigator(w)
+        self.stack.add_page(self.constraints)
         from ui.shell.resource_pages import Help,History,Visibility
         self.history = History(w)
         self.guide = Help(w)
         self.visibility = Visibility(w)
-        self.stack.addWidget(self.history)
-        self.stack.addWidget(self.guide)
-        self.stack.addWidget(self.visibility)
+        self.stack.add_page(self.history)
+        self.stack.add_page(self.guide)
+        self.stack.add_page(self.visibility)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0,1,1,4)
         layout.setSpacing(2)
         for key, title, glyph in (
-            ("assembly","Assembly Navigator","add_component"), ("part","Part Navigator","group"),
+            ("assembly","Assembly Navigator","add_component"), ("constraints","Constraint Navigator","constraint"),
+            ("part","Part Navigator","group"),
             ("selection","Selection Filters","selection_sets"), ("history","History","recent_history"),
             ("roles","Roles","customize"),("guide","Command Help (F1)","command_help"),
             ("visibility","Show and Hide","show_hide"),
@@ -485,6 +491,7 @@ class Resources(QFrame):
         self.pin.setCheckable(True)
         self.pin.setChecked(True)
         self.pin.toggled.connect(self.pin_bar)
+        choices.addAction("Reset Navigator Width",self.stack.reset)
         for key,b in self.buttons.items():
             if key!="roles":
                 choices.addAction(b.icon(),b.accessibleName(),b.click)
@@ -553,31 +560,26 @@ class Resources(QFrame):
         self.collapse.setText("‹" if state else "›")
 
     def show_page(self, key):
-        if key == "assembly" and self.w.assembly.isHidden():
-            self.w.prompt.setText("No assembly is displayed. Add a component to start.")
-            key = "part"
         for name, b in self.buttons.items():
             b.setChecked(name == key)
         self.stack.show()
         self.collapse.setText("‹")
-        if key in ("guide","history","visibility"):
+        if key == "constraints":
+            self.constraints.reload()
+            self.stack.setCurrentWidget(self.constraints)
+            self.constraints.tree.setFocus()
+        elif key in ("guide","history","visibility"):
             widget = getattr(self,key)
             self.stack.setCurrentWidget(widget)
-            self.stack.setFixedWidth(widget.width())
             if key!="guide":
                 widget.refresh()
         elif key == "selection":
             self.panel.refresh()
             self.panel.search_tree(self.panel.search.text())
             self.stack.setCurrentWidget(self.panel)
-            self.stack.setFixedWidth(self.panel.width())
             if self.panel.rules:
                 self.panel.tree.scrollToItem(self.panel.type_items[next(iter(self.panel.rules))])
         else:
-            self.stack.setCurrentWidget(self.nav)
-            self.stack.setFixedWidth(self.nav.width())
-            layout = self.nav.layout()
-            layout.setStretchFactor(self.w.assembly, 4 if key=="assembly" else 1)
-            layout.setStretchFactor(self.w.tree, 1 if key=="assembly" else 2)
+            self.stack.setCurrentWidget(self.w.assembly_page if key=="assembly" else self.nav)
             (self.w.assembly if key=="assembly" else self.w.tree).setFocus()
         self.flyout()

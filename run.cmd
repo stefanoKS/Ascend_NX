@@ -14,6 +14,7 @@ set "FREECAD_USER_HOME=%CD%\.runtime\profile"
 if /i "%~1"=="test" goto tests
 if /i "%~1"=="verify" goto tests
 if /i "%~1"=="benchmark-base" goto tests
+if /i "%~1"=="check-ui" goto tests
 if /i "%~1"=="check-surfaces" goto tests
 if /i "%~1"=="benchmark-ur10e" goto tests
 if not exist "%FREECAD_USER_HOME%" mkdir "%FREECAD_USER_HOME%"
@@ -75,6 +76,8 @@ set "APPDATA=%FREECAD_USER_HOME%"
 set "LOCALAPPDATA=%FREECAD_USER_HOME%"
 if /i "%~1"=="benchmark-base" (
     "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.base_trials %2
+) else if /i "%~1"=="check-ui" (
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.interactions %2
 ) else if /i "%~1"=="check-surfaces" (
     "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.surface_exchange %2 %3
 ) else if /i "%~1"=="benchmark-ur10e" (

@@ -2,6 +2,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import monotonic
+import numpy as np
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QImage
@@ -129,6 +130,70 @@ class StudioWindow(Panel):
         self.settle(s)
         self.assertTrue(s.save.isEnabled())
         s.close()
+
+    def test_pause_resume_static_freezes_camera_erase_and_cancel_while_paused(self):
+        w=self.w
+        w.command("render_studio")
+        s=w.studio
+        s.widths.setCurrentIndex(0)
+        s.count.setValue(5)
+        s.capture.click()
+        self.assertFalse(s.follow.isChecked())
+        until=monotonic()+10
+        while not s.worker or s.progress.value()<1:
+            self.app.processEvents()
+            if s.worker:
+                s.worker.wait(10)
+            self.assertLess(monotonic(),until,s.message.text())
+        job=s.current
+        thread=s.worker
+        s.pause.click()
+        self.assertTrue(thread.paused.is_set())
+        self.assertEqual(s.pause.text(),"Resume")
+        self.assertFalse(thread.wait(100))
+        self.app.processEvents()
+        progress=s.progress.value()
+        w.command("perspective")
+        self.assertFalse(thread.wait(100))
+        self.app.processEvents()
+        self.assertEqual(s.current,job)
+        self.assertEqual(s.progress.value(),progress)
+        self.assertTrue(s.save.isEnabled())
+        s.pause.click()
+        self.assertIs(s.worker,thread)
+        self.settle(s)
+        self.assertEqual(s.progress.value(),5)
+        self.assertEqual(s.current,job)
+        self.assertFalse(s.pause.isEnabled())
+        old=s.picture.image.copy()
+        raw=s.raw.copy()
+        s.denoiser.click()
+        self.assertNotEqual(old,s.picture.image)
+        self.assertTrue(np.array_equal(s.raw,raw))
+        s.denoiser.click()
+        self.assertEqual(old,s.picture.image)
+        s.erase.click()
+        self.assertTrue(s.picture.image.isNull())
+        self.assertIsNone(s.raw)
+        self.assertFalse(s.save.isEnabled())
+        s.count.setValue(120)
+        s.start_render()
+        s.pause.click()
+        s.stop.click()
+        self.settle(s)
+        self.assertFalse(s.pause.isChecked())
+        s.close()
+
+    def test_bilateral_filter_suppresses_noise_preserves_edges_and_invalid_data(self):
+        from ui.rendering.denoise import bilateral
+        image=np.random.default_rng(31).normal(0,.02,(120,186,3))
+        image[:,:93]+=.12
+        image[:,93:]+=.91
+        smooth=bilateral(image)
+        self.assertLess(smooth[:,:93].std(),image[:,:93].std()*.65)
+        self.assertGreater((smooth[:,93]-smooth[:,92]).mean(),.77)
+        with self.assertRaises(ValueError):
+            bilateral(np.full((1,5,3),np.nan))
 
     def test_snapshot_is_detached_clipped_and_never_uses_highlight_colors(self):
         w=self.w

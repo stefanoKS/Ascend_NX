@@ -181,7 +181,10 @@ class ActiveSelection(QFrame):
                 if key=="Tangent faces":
                     options["angle_rad"] = c.panel.d.result.quantities.read(
                         c.panel.value("angle_tolerance"),"angle")
-            result = resolve(c.shape,key,() if key=="All faces" else (self.seed,),**options)
+            if c.field == "edges":
+                result = c.edge_expansion(key, self.seed)
+            else:
+                result = resolve(c.shape,key,() if key=="All faces" else (self.seed,),**options)
             n = len(result.faces)+len(result.edges)
             faces = tuple(int(k[4:]) for k in result.faces if k!=self.seed)
             edges = tuple(int(k[4:]) for k in result.edges if k!=self.seed)
@@ -200,11 +203,12 @@ class ActiveSelection(QFrame):
         self.dismiss()
         try:
             c.fresh()
-            if c.family=="extract" and c.field=="edges" and key in ("Tangent","Connected","Body edges","Feature"):
+            if c.field=="edges" and key in ("Tangent","Connected","Body edges","Feature"):
                 # Resolve an expansion before replacing the existing edge list.
                 # A rejected or ambiguous expansion must retain the first pick.
-                result = resolve(c.shape,key,(seed,))
-                c.edge_rows(result.edges)
+                result = c.edge_expansion(key, seed)
+                if c.family == "extract":
+                    c.edge_rows(result.edges)
             c.choose_rule(key)
             # Explicit extraction stores edge lists. Re-expand the same seed
             # instead of requiring a second pick when changing the rule.

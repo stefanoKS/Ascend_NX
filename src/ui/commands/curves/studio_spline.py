@@ -3,13 +3,20 @@
 from math import isfinite
 
 import Part
+from PySide6.QtCore import QPointF
 
+from core.geometry_datums import edge_by_token
 from core.units import UNITS
-from modeling.curve.studio_spline import METHODS, ENDS, SPACING, condition, positions, links
+from modeling.curves import parameter
+from modeling.curve.studio_spline import METHODS, MATCHES, SPACING, condition, positions, links
 from ui.editor import row, button, label
-from .spline_points import Rows, Grips, number, edit_rows, insert_at
+from .curve_context import studio
+from .spline_points import Rows, Grips, number, edit_rows, append_point, insert_at
 
 
+END_CHOICES = (("Free", "Free"), ("Direction", "Direction")) + tuple(
+    (kind, f"G{order} · {kind}") for order, kind in enumerate(MATCHES)
+)
 END_FIELDS = (
     ("start_condition", "axis", "source", "contact", "influence", "reverse"),
     ("end_condition", "axis2", "second", "contact2", "end_influence", "reverse_second"),
@@ -18,10 +25,65 @@ END_FIELDS = (
 
 def _arm_edge(p, key):
     p.active = key
+    p.spline_pick = key
+    p.spline_cursor = None
     p.add_points.setChecked(False)
     p.window.set_filter("edge")
     p.window.display()
-    p.window.prompt.setText("Choose one open curve or edge to match.")
+    p.window.prompt.setText("Pick near the desired end of an open curve or edge.")
+
+
+def _choose_mode(p, mode, source):
+    if p.value(mode) in MATCHES and not p.value(source):
+        _arm_edge(p, source)
+    elif p.spline_pick == source:
+        p.spline_pick = ""
+        p.window.set_filter(p.original_filter)
+        p.add_points.setChecked(p.fields["points"].rowCount() < 2)
+
+
+def _ends(p, body, token):
+    edge = edge_by_token(p.d.active.shapes[body], token)
+    if edge.isClosed():
+        raise ValueError("Select an open curve for the end connection")
+    return [edge.valueAt(parameter(edge, station)) for station in (0, edge.Length)]
+
+
+def _support_selected(p, key, pos=None):
+    """Let a support provide a real first or last point, even with an empty table."""
+    last = key == "second"
+    contact = "contact2" if last else "contact"
+    body = p.value(key)
+    if not body:
+        return
+    uid, token = p.curve_supports.get(key, ("", ""))
+    ends = _ends(p, body, token if uid == body else "")
+    if pos is not None:
+        a, b = [(p.window.view.project(tuple(pt)) - QPointF(pos)).manhattanLength() for pt in ends]
+        if abs(a - b) >= 1:
+            p.set_value(contact, "Start" if a < b else "End")
+    table = p.fields["points"]
+    rows = table.records()
+    if not rows or len(rows) == 1 and key != p.single_anchor and (last or p.spline_end_locked):
+        base = p.d.active.frames[p.value("frame")]
+        pt = ends[p.value(contact) == "End"]
+        xyz = [number(n, p.d.units) for n in base.local_point(tuple(pt))]
+        i = len(rows) if last else 0
+        rows.insert(i, (xyz, 1, ""))
+        table.fill(rows, i)
+    p.single_anchor = key if table.rowCount() == 1 else ""
+    p.spline_pick = ""
+    p.window.set_filter(p.original_filter)
+    p.add_points.setChecked(table.rowCount() < 2)
+    if p.add_points.isChecked():
+        _toggle(p)
+
+
+def _connect(p, key, pos=None):
+    try:
+        _support_selected(p, key, pos)
+    except (KeyError, ValueError, IndexError, RuntimeError, Part.OCCError) as exc:
+        p.window.prompt.setText(str(exc))
 
 
 def _link(p, ref):
@@ -32,16 +94,17 @@ def _link(p, ref):
     rows = table.records()
     i = table.currentRow()
     if i < 0 or p.add_points.isChecked():
-        rows.append(([0, 0, 0], 1, ref))
-        i = len(rows) - 1
+        i = append_point(p, [0, 0, 0], ref)
     else:
         rows[i] = (*rows[i][:2], ref)
-    table.fill(rows, i)
+        table.fill(rows, i)
     p.window.prompt.setText("Linked row " + str(i + 1) + " to " + p.window.title_for(ref))
 
 
 def _toggle(p):
     if p.add_points.isChecked():
+        p.spline_pick = ""
+        p.window.set_filter(p.original_filter)
         p.window.prompt.setText(
             "Click to append points. Toggle Add in view again to finish placing."
         )
@@ -52,9 +115,21 @@ def _toggle(p):
 def mount(p):
     from .curve_inputs import _support
 
-    data = p.curve_values
+    # Keep legacy defaults for API callers. A newly opened task always starts
+    # empty. Re-editing uses every saved point, reference and expression.
+    data = p.curve_values if p.uid else dict(p.curve_values, points=[])
+    p.spline_pick = ""
+    p.spline_cursor = None
+    p.spline_end_locked = False
+    p.single_anchor = ""
+    p.curve_context = lambda menu, pos: studio(p, menu, pos)
     p.field("method", data.get("method", METHODS[0]), METHODS, text="Definition")
     p.field("frame", data["frame"], p.options("frame"), text="Frame")
+    for last, (mode, axis, source, *rest) in enumerate(END_FIELDS):
+        choice = p.field(mode, condition(data, last), END_CHOICES, text="End" if last else "Start")
+        choice.setToolTip("Free or axis direction. G0 matches position, G1 adds tangency, "
+                          "G2 adds curvature and G3 adds its rate of change.")
+        choice.activated.connect(lambda _, m=mode, s=source: _choose_mode(p, m, s))
     p.field("degree", data.get("degree", 0), text="Degree").setToolTip(
         "Enter 0 for automatic degree or 1 through 12."
     )
@@ -72,6 +147,8 @@ def mount(p):
 
     p.add_points = button("Add in view", lambda: _toggle(p))
     p.add_points.setCheckable(True)
+    p.add_points.setChecked(not p.uid)
+    table.replaced.connect(lambda: p.add_points.setChecked(not table.rowCount()))
     p.spline_tools = {}
     for op, name in (
         ("clear", "New path"),
@@ -117,9 +194,9 @@ def mount(p):
     ]
     for last, (mode, axis, source, contact, scale, reverse) in enumerate(END_FIELDS):
         title = "End" if last else "Start"
-        p.field(mode, condition(data, last), ENDS, text=title)
-        p.field(axis, data.get(axis, ""), axes, text="Direction")
-        p.field(source, data.get(source, ""), curves, text="Curve")
+        p.field(axis, data.get(axis, ""), axes, text=title + " direction")
+        curve = p.field(source, data.get(source, ""), curves, text=title + " curve")
+        curve.activated.connect(lambda _, key=source: _connect(p, key))
         if data.get(source) and data.get(source + "_key"):
             _support(p, source, data[source], data[source + "_key"])
         pick = button("Pick " + title.lower() + " edge", lambda key=source: _arm_edge(p, key))
@@ -147,10 +224,17 @@ def dispose(p):
 def _update(p, args, frames, q, edge=None):
     table = p.fields["points"]
     pts = positions(args, q, frames, edge)
+    # Even before the second point can produce a preview, changing the contact
+    # in the dialog must move the one locked grip to the selected endpoint.
+    if len(pts) == 1 and p.single_anchor and not table.refs[0]:
+        for mode, axis, source, contact, *_ in END_FIELDS:
+            if source == p.single_anchor and args.get(mode) in MATCHES and args.get(source):
+                ends = _ends(p, args[source], args.get(source + "_key", ""))
+                pts[0] = ends[args[contact] == "End"]
     p.grips.xyz = [tuple(pt) for pt in pts]
     base = frames[args["frame"]]
     for i in table.locked:
-        if table.refs[i] or edge is not None:
+        if table.refs[i] or edge is not None or len(pts) == 1 and p.single_anchor:
             table.update_xyz(
                 i, [number(x, p.d.units) for x in base.local_point(tuple(pts[i]))], False
             )
@@ -185,18 +269,32 @@ def arguments(p):
         if yes:
             args[k] = p.value(k)
 
+    if table.rowCount() != 1:
+        p.single_anchor = ""
+    p.grips.constraints = {}
     for last, (mode, axis, source, contact, scale, reverse) in enumerate(END_FIELDS):
         show(mode, not poles and not closed)
         kind = args.get(mode, "Free")
-        match = kind in ("Tangent", "Curvature")
+        match = kind in MATCHES
         show(axis, kind == "Direction")
         show(source, match)
         p.form.setRowVisible(p.curve_buttons[source], match)
         show(contact, match)
-        show(scale, kind != "Free")
-        show(reverse, kind != "Free")
-        if match and len(table.refs):
-            locked.add(len(table.refs) - 1 if last else 0)
+        show(scale, kind not in ("Free", "Position"))
+        show(reverse, kind not in ("Free", "Position"))
+        if p.single_anchor == source and not (match and args.get(source)):
+            p.single_anchor = ""
+        if p.spline_pick == source and not match:
+            p.spline_pick = ""
+            p.window.set_filter(p.original_filter)
+            p.add_points.setChecked(table.rowCount() < 2)
+        if last:
+            p.spline_end_locked = match and bool(args.get(source))
+        if match and args.get(source):
+            if len(table.refs):
+                index = len(table.refs) - 1 if last else 0
+                locked.add(index)
+                p.grips.constraints[index] = "G" + str(MATCHES.index(kind))
             uid, token = p.curve_supports.get(source, ("", ""))
             if token and args[source] == uid:
                 args[source + "_key"] = token
@@ -209,8 +307,13 @@ def arguments(p):
     p.spline_hint.setText(
         "Weights pull the curve toward each pole. A periodic definition joins the first and last spans."
         if poles
-        else "Direction follows an axis. Tangent and Curvature position the end on a neighboring curve. Scale adjusts tangent strength."
+        else "Select a start or end condition to match a curve. Scale adjusts tangent strength."
     )
+    if table.rowCount() < 2:
+        if p.spline_pick:
+            raise ValueError("Pick near the desired end of a curve or edge.")
+        raise ValueError("Click in the view or link a datum to add the "
+                         + ("next point." if table.rowCount() else "first point."))
     return args
 
 
@@ -239,20 +342,24 @@ def take(p, uid):
             return True
     sources = [name for _, _, name, *_ in END_FIELDS if p.form.isRowVisible(p.fields[name])]
     if sources:
-        key = (
-            p.active
-            if p.active in sources
-            else next((k for k in sources if not p.value(k)), sources[0])
-        )
+        key = p.spline_pick or p.active
+        if key not in sources:
+            key = next((k for k in sources if not p.value(k)), sources[0])
         try:
-            _support(p, key, *_pick_key(p, uid))
-        except (KeyError, RuntimeError, ValueError, AttributeError) as exc:
+            body, token = _pick_key(p, uid)
+            _ends(p, body, token)
+            _support(p, key, body, token)
+            _connect(p, key, p.spline_cursor)
+        except (KeyError, RuntimeError, ValueError, AttributeError, Part.OCCError) as exc:
             p.window.prompt.setText(str(exc))
+        finally:
+            p.spline_cursor = None
     return True
 
 
 def place(p, pos):
     if not p.add_points.isChecked():
+        p.spline_cursor = pos if p.spline_pick else None
         return False
     try:
         insert_at(p, pos)

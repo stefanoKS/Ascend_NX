@@ -45,7 +45,7 @@ def from_picks(kind, points, units, method="", closed=False, sides=6):
     scale = UNITS[units][0]
 
     def length(v):
-        return float(f"{v / scale:.13g}")
+        return float(f"{v / scale:.13g}") or 0.0
 
     def coords(seq):
         return [[length(x), length(y)] for x, y in seq]
@@ -85,7 +85,8 @@ def from_picks(kind, points, units, method="", closed=False, sides=6):
             height=length(abs(dy)),
         )
     elif kind == "circle":
-        values.update(diameter=length(2 * dist(a, b)))
+        center = _third_point_arc(a, b, points[2])[0] if method == "circle_three" else a
+        values.update(x=length(center[0]), y=length(center[1]), diameter=length(2 * dist(center, b)))
     elif kind == "polygon":
         values.update(radius=length(dist(a, b)), sides=sides, rotation=degrees(atan2(dy, dx)))
     elif kind == "sketch_ellipse":
@@ -97,7 +98,9 @@ def from_picks(kind, points, units, method="", closed=False, sides=6):
     elif kind == "arc":
         c = points[2]
         clockwise = method == "clockwise"
-        if method == "three":
+        if method in ("three", "ends", "radius"):
+            if method in ("ends", "radius"):
+                b, c = c, b
             center, clockwise = _third_point_arc(a, b, c)
             a, b = center, a
         if dist(a, c) < 1e-7:

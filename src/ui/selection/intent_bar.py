@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (
 )
 from ui.editor import combo
 from ui.style import icon
+from .pick_controls import add_controls, recolor, TypeSelector
 
 
 class SelectRow(QFrame):
@@ -14,9 +15,10 @@ class SelectRow(QFrame):
         self.key = field
         self.setObjectName("collector_" + field)
         self.title = title
+        self.activate = activate
         line = QHBoxLayout(self)
-        line.setContentsMargins(3, 1, 2, 1)
-        line.setSpacing(2)
+        line.setContentsMargins(2, 0, 0, 0)
+        line.setSpacing(1)
         self.indicator = QLabel()
         self.indicator.setAlignment(Qt.AlignCenter)
         self.indicator.setFixedWidth(15)
@@ -50,6 +52,7 @@ class SelectRow(QFrame):
             widget.setStyleSheet("QToolButton {padding:0; color:#0f3444; font-size:14px;}"
                                  "QToolButton:hover {background:#cce5ee;}")
             line.addWidget(widget)
+        add_controls(self, line)
         self.update_step(False, 0)
         self.setToolTip("Select geometry in the graphics window. Shift-click to remove a pick.")
 
@@ -57,7 +60,23 @@ class SelectRow(QFrame):
         self.details.setText("▾" if show else "▸")
         self.panel.show_field(self.key, show and not self.isHidden())
 
+    def arm_row(self):
+        if self.activate:
+            self.activate()
+        else:
+            self.select.click()
+        self.panel.window.intent.pointer.bind(self)
+
     def update_step(self, active, count, required=True):
+        for widget in (self.indicator,self.select,self.count,self.details,self.clear):
+            widget.setProperty("keepContrast",active)
+            if not hasattr(widget,"_normal_style"):
+                widget._normal_style = getattr(widget,"_untinted",(widget.styleSheet(),))[0]
+            css = widget._normal_style
+            if active:
+                css += widget.metaObject().className()+" {color:#162933;}"
+            if widget.styleSheet() != css:
+                widget.setStyleSheet(css)
         self.indicator.setText("✓" if count else "✱" if required else "")
         self.indicator.setStyleSheet(
             "color:#007347; font-weight:700;" if count else "color:#a82d00;"
@@ -66,6 +85,9 @@ class SelectRow(QFrame):
         self.clear.setEnabled(bool(count))
         self.setAccessibleName(self.title + " · " + str(count) + " selected")
         self.setProperty("collecting", active)
+        recolor(self.target, active)
+        pointer = self.panel.window.intent.pointer
+        pointer.bind(self) if active else pointer.detach(self)
         bg, border = ("#ffda59", "#cc9d06") if active else ("#edf2f5", "#c5d0d6")
         css = "QFrame#" + self.objectName() + "{background:" + bg + ";border:1px solid " + border + ";}"
         if self.styleSheet() != css:
@@ -77,6 +99,7 @@ class IntentBar(QFrame):
     def __init__(self, window):
         super().__init__(window.view)
         self.window = window
+        self.pointer = TypeSelector(window)
         self.target = None
         self.setObjectName("intentBar")
         self.setAccessibleName("Selection intent")
@@ -124,8 +147,10 @@ class IntentBar(QFrame):
         window.view.installEventFilter(self)
 
     def eventFilter(self, obj, event):
-        if event.type() == QEvent.Resize and self.isVisible():
-            self.place()
+        if event.type() == QEvent.Resize:
+            if self.isVisible():
+                self.place()
+            self.pointer.place()
         return super().eventFilter(obj, event)
 
     def place(self):
@@ -141,6 +166,7 @@ class IntentBar(QFrame):
                 start = max(start, edge)
         self.move(max(4, min(start, room)), 7)
         self.raise_()
+        self.pointer.place()
 
     def bind(self, collector, title, choices, current, count, last, hint):
         self.target = collector
@@ -170,6 +196,8 @@ class IntentBar(QFrame):
         self.place()
 
     def detach(self, panel):
+        if self.pointer.source and self.pointer.source.panel is panel:
+            self.pointer.detach()
         if self.target and self.target.panel is panel:
             self.window.active_selection.dismiss()
             self.target = None

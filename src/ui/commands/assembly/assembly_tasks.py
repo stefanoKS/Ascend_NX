@@ -55,7 +55,77 @@ def anchor_filter(relation):
     return None
 
 
-class AssemblyTask(Task):
+class AssemblyReferences:
+    """Resolve an exact local anchor in the current Work Part and occurrence path."""
+
+    def owner(self, cid):
+        return self.cs[cid]["definition"] if cid else self.d.target
+
+    def anchors(self, cid, required=None):
+        owner = self.owner(cid)
+        names = {uid: n["name"] for uid, n in self.nodes.items()}
+        names.update({f["id"]: f["name"] for f in self.graph[owner]["features"]})
+        names.update({r["key"].partition(".")[0]:r["name"] for r in self.graph[owner].get("hand_anchors",[])})
+        out = []
+        state=component_state(self.d.active,self.d.model.parts,self.cs[cid]) if cid in self.cs else self.d.active
+        for key in state.frames:
+            if required and anchor_type(self.nodes, key) != required:
+                continue
+            uid, sep, subname = key.partition(".")
+            text = names.get(uid, uid) + (" · " + display_name(subname) if sep else "")
+            out.append((key, text))
+        if required in (None,"axis"):
+            for key in sorted(self.picked_edges.get(cid,())):
+                fid,_,suffix=key.partition(".")
+                values=suffix.removeprefix(edge_kind(key)).strip().split(",")
+                point=", ".join(f"{float(x):.5g}" for x in values[:3])
+                out.append((key,names.get(fid,fid)+" · "+edge_kind(key)+f" at ({point})"))
+        return out
+
+    def component_at(self, path):
+        if self.kind in _PICK_FIELDS:
+            cid = path.rpartition("/")[2]
+            full = self.parent_path + "/" + cid if self.parent_path else cid
+            return cid if path == full and cid in self.cs else ""
+        if path in self.cs:
+            return path
+        if self.kind == "replace_component":
+            parent, _, cid = path.rpartition("/")
+            return cid if parent == self.parent_path and cid in self.cs else ""
+        if self.d.work:
+            if not path.startswith(self.d.work + "/"):
+                return ""
+            path = path[len(self.d.work) + 1 :]
+        first = path.split("/")[0]
+        return first if first in self.cs else ""
+
+    def _resolve_pick(self, uid):
+        if (self.d.owner, self.d.revision, self.d.work) != self.epoch:
+            raise ValueError("The Work Part or model changed. Reopen the command.")
+        path, sep, item = uid.partition("@")
+        cid = self.component_at(path)
+        if sep:
+            if not path or not item or (not cid and path != self.parent_path):
+                raise ValueError("Choose geometry on an immediate component or the Work Part")
+        elif not cid:
+            item = uid
+        state = component_state(self.d.active, self.d.model.parts, self.cs[cid]) if cid else self.d.active
+        fid, suffix, sub = item.partition(":")
+        if suffix:
+            shape = state.shapes.get(fid)
+            if shape is None or sub[:4] not in ("Face", "Edge") or not sub[4:].isdecimal():
+                raise ValueError("Choose an existing face or edge")
+            count = len(shape.Faces if sub.startswith("Face") else shape.Edges)
+            if not 1 <= int(sub[4:]) <= count:
+                raise ValueError("The selected face or edge no longer exists")
+        elif item and item not in state.frames and item not in state.shapes:
+            raise ValueError("Select an immediate component or a valid reference in the Work Part")
+        if not cid and not item:
+            raise ValueError("Select a component or reference")
+        return cid, item, state
+
+
+class AssemblyTask(AssemblyReferences, Task):
     def __init__(self, window, kind, uid=None):
         super().__init__(window, kind, uid if kind == "constraint" else None)
         self.steps = {}
@@ -73,6 +143,7 @@ class AssemblyTask(Task):
         self.mates = index(self.part["mates"])
         self.picked_edges={}
         self.values=None
+        self.pair_controls = None
         self.placement = None
         self.members = {}
         self.source = ""
@@ -99,7 +170,8 @@ class AssemblyTask(Task):
         definitions = [(k, p["name"]) for k, p in self.graph.items() if k not in ancestors]
         if kind == "constraint":
             route = (getattr(window, "_opening", None) or ("",))[0].partition("/")[2]
-            self.field("kind", current.get("kind", route if route in KINDS else "Coaxial"), KINDS)
+            kinds = tuple(k for k in KINDS if k != "Cylindrical")
+            self.field("kind", current.get("kind", route if route in kinds else "Coaxial"), kinds)
             self.field("name", current.get("name", "")).setPlaceholderText("Use relation name")
         if kind not in ("add_component", "subassembly"):
             self.field("moving", chosen, [("", "Select component")] + components)
@@ -153,13 +225,15 @@ class AssemblyTask(Task):
                 if edge_kind(key):
                     self.picked_edges.setdefault(current.get(role,""),set()).add(key)
             self.relation_options(current)
+            self.field("delay_position", False, text="Delay Position Update")
             from .constraint_values import Values
             self.values=Values(self)
-            self.form.addRow(
-                label(
+            if route == "Auto Align":
+                self.form.addRow(label("Drag one object onto another or select two objects"))
+            elif route not in ("Parallel","Perpendicular","Concentric","Coaxial","Coincident"):
+                self.form.addRow(label(
                     "Pick faces, circular rims or straight edges. Drag the handle or edit the value in view. Formulas stay linked until edited."
-                )
-            )
+                ))
         elif kind == "mirror_component":
             from ui.commands.modeling.mirror_options import Options
             self.mirror_options=Options(self,chosen,definitions)
@@ -230,6 +304,10 @@ class AssemblyTask(Task):
             self.form.setRowVisible(box, visible)
             self.steps[key] = step
             box.activated.connect(lambda _, key=key: self._picked(key))
+        if kind == "constraint" and not self.uid:
+            from .relation_collectors import PAIRED, RelationCollectors
+            if route in PAIRED:
+                self.pair_controls = RelationCollectors(self, route)
         if kind == "move_component":
             self.fields["motion"].currentIndexChanged.connect(lambda: self.arm(self.first_pick()))
         elif kind == "mirror_component" and "several" in self.fields:
@@ -266,6 +344,8 @@ class AssemblyTask(Task):
         return super().eventFilter(obj, event)
 
     def clear_pick(self, key):
+        if self.pair_controls and key == "reference":
+            return self.pair_controls.clear_reference()
         box = self.fields[key]
         default = ""
         if key in ("local", "remote"):
@@ -290,7 +370,9 @@ class AssemblyTask(Task):
         if key in ("moving", "local", "local2") and self.kind == "constraint":
             key = "reference" if self.value("moving") else "moving"
         elif key in ("reference", "remote") and self.kind == "constraint":
-            if self.value("kind") == "Bond":
+            if self.pair_controls:
+                self.pair_controls.confirm_reference()
+            if self.pair_controls or self.value("kind") == "Bond":
                 key = "reference"
             elif self.value("kind") == "Center" and not self.value("remote2"):
                 key = "remote2"
@@ -321,6 +403,8 @@ class AssemblyTask(Task):
         if self.steps and not self.building:
             for step in self.steps.values():
                 step.sync()
+            if self.pair_controls:
+                self.pair_controls.refresh()
             if self.active in self.steps and not self.form.isRowVisible(self.fields[self.active]):
                 self.arm(self.first_pick())
 
@@ -365,30 +449,6 @@ class AssemblyTask(Task):
         self.source_notice.setText(notice)
         self.source_notice.setToolTip(str(path))
         self.input_changed()
-
-    def owner(self, cid):
-        return self.cs[cid]["definition"] if cid else self.d.target
-
-    def anchors(self, cid, required=None):
-        owner = self.owner(cid)
-        names = {uid: n["name"] for uid, n in self.nodes.items()}
-        names.update({f["id"]: f["name"] for f in self.graph[owner]["features"]})
-        names.update({r["key"].partition(".")[0]:r["name"] for r in self.graph[owner].get("hand_anchors",[])})
-        out = []
-        state=component_state(self.d.active,self.d.model.parts,self.cs[cid]) if cid in self.cs else self.d.active
-        for key in state.frames:
-            if required and anchor_type(self.nodes, key) != required:
-                continue
-            uid, sep, subname = key.partition(".")
-            text = names.get(uid, uid) + (" · " + display_name(subname) if sep else "")
-            out.append((key, text))
-        if required in (None,"axis"):
-            for key in sorted(self.picked_edges.get(cid,())):
-                fid,_,suffix=key.partition(".")
-                values=suffix.removeprefix(edge_kind(key)).strip().split(",")
-                point=", ".join(f"{float(x):.5g}" for x in values[:3])
-                out.append((key,names.get(fid,fid)+" · "+edge_kind(key)+f" at ({point})"))
-        return out
 
     def reset_options(self,ref,options,default,initial=None):
         box=self.fields[ref]
@@ -529,6 +589,8 @@ class AssemblyTask(Task):
                 cid, self.placement_frame(v, cid), duplicate=v["copy"], more=members
             )
         if k == "constraint":
+            if self.pair_controls and not (v["reference"] or self.steps["reference"].empty_valid):
+                raise ValueError("Select the stationary object")
             return actions.constrain(
                 d,
                 v["kind"],
@@ -538,7 +600,7 @@ class AssemblyTask(Task):
                 v["remote"],
                 uid=self.uid,
                 name=v["name"] or v["kind"],
-                reverse=v["reverse"],
+                reverse=v["reverse"] and (not self.pair_controls or self.pair_controls.can_reverse()),
                 distance=v["distance"] if self.form.isRowVisible(self.fields["distance"]) else 0,
                 angle=v["angle"] if self.form.isRowVisible(self.fields["angle"]) else 0,
                 lock=v["lock"] and v["kind"]!="Bond" and not self.values.signed,
@@ -558,6 +620,11 @@ class AssemblyTask(Task):
         raise ValueError("Unknown assembly command")
 
     def preview(self, change):
+        if self.values and self.value("delay_position"):
+            self.window.display()
+            self.values.drag = self.window.view.handle = None
+            self.values.dimensions.locate({})
+            return
         super().preview(change)
         if self.values:
             self.values.display(change)
@@ -569,6 +636,12 @@ class AssemblyTask(Task):
             self.values.adjust(value)
 
     def invalid(self,exc):
+        if self.pair_controls and str(exc) in ("Select a component in the work part", "Select the stationary object"):
+            super().invalid(exc)
+            if not self.value("moving"):
+                self.feedback.setText("Select the moving component or its geometry")
+            self.feedback.setStyleSheet("")
+            return
         if self.placement and (self.d.owner,self.d.revision,self.d.work)!=self.epoch:
             self.checks.clear()
         if self.values:
@@ -597,7 +670,10 @@ class AssemblyTask(Task):
         if self.kind=="constraint" and self.value("kind")=="Auto Align":
             import json
             m=index(json.loads(change.design)[self.d.target]["mates"])[change.uid]
-            text=m["inferred"]+" · "+text
+            inferred=m["inferred"]
+            if inferred=="Align" and bool(m.get("opposed")) != bool(m.get("reverse")):
+                inferred="Touch"
+            text=inferred+" · "+text
         if self.kind=="constraint" and self.value("suppress_uid"):
             text+="\nWill suppress "+self.mates[self.value("suppress_uid")]["name"]
         if self.kind=="move_component" and self.checks.note:
@@ -612,6 +688,8 @@ class AssemblyTask(Task):
 
     def arm(self, key):
         self.active = key
+        if self.pair_controls:
+            self.pair_controls.arm(key)
         if not self.steps:
             self.applied = False
             return
@@ -621,51 +699,11 @@ class AssemblyTask(Task):
             prompt = "Select " + self.steps[key].text().lower()
             if key == "moving" and self.kind == "constraint":
                 prompt = "Select the moving component or its geometry"
+                if self.value("kind") == "Auto Align" and self.pair_controls:
+                    prompt = "Drag one object onto another or select two objects"
             elif key == "reference":
                 prompt = "Select geometry on another component or the Work Part"
             self.window.prompt.setText(prompt)
-
-    def component_at(self, path):
-        if self.kind in _PICK_FIELDS:
-            cid = path.rpartition("/")[2]
-            full = self.parent_path + "/" + cid if self.parent_path else cid
-            return cid if path == full and cid in self.cs else ""
-        if path in self.cs:
-            return path
-        if self.kind == "replace_component":
-            parent, _, cid = path.rpartition("/")
-            return cid if parent == self.parent_path and cid in self.cs else ""
-        if self.d.work:
-            if not path.startswith(self.d.work + "/"):
-                return ""
-            path = path[len(self.d.work) + 1 :]
-        first = path.split("/")[0]
-        return first if first in self.cs else ""
-
-    def _resolve_pick(self, uid):
-        if (self.d.owner, self.d.revision, self.d.work) != self.epoch:
-            raise ValueError("The Work Part or model changed. Reopen the command.")
-        path, sep, item = uid.partition("@")
-        cid = self.component_at(path)
-        if sep:
-            if not path or not item or (not cid and path != self.parent_path):
-                raise ValueError("Choose geometry on an immediate component or the Work Part")
-        elif not cid:
-            item = uid
-        state = component_state(self.d.active, self.d.model.parts, self.cs[cid]) if cid else self.d.active
-        fid, suffix, sub = item.partition(":")
-        if suffix:
-            shape = state.shapes.get(fid)
-            if shape is None or sub[:4] not in ("Face", "Edge") or not sub[4:].isdecimal():
-                raise ValueError("Choose an existing face or edge")
-            count = len(shape.Faces if sub.startswith("Face") else shape.Edges)
-            if not 1 <= int(sub[4:]) <= count:
-                raise ValueError("The selected face or edge no longer exists")
-        elif item and item not in state.frames and item not in state.shapes:
-            raise ValueError("Select an immediate component or a valid reference in the Work Part")
-        if not cid and not item:
-            raise ValueError("Select a component or reference")
-        return cid, item, state
 
     def _pair(self, member, cid, ref, key, category):
         """Resolve the owner and local reference together before changing either input."""
@@ -703,7 +741,8 @@ class AssemblyTask(Task):
         if relation != "Bond" and item:
             fid, sep, sub = item.partition(":")
             if sep:
-                key = geometry_pick(state, fid, sub, relation, about=ref == "about")
+                pick_kind = self.pair_controls.pick_kind() if self.pair_controls else relation
+                key = geometry_pick(state, fid, sub, pick_kind, about=ref == "about")
             elif item in state.frames:
                 key = item
             elif active not in ("moving", "reference"):

@@ -5,6 +5,7 @@ from modeling.curve.curve_division import METHODS, source_path, station_at
 from modeling.curve.curve_limits import nearest_on_view
 from .curve_inputs import _pick_key, _support
 from ui.editor import button, label
+from ui.selection.intent_bar import SelectRow
 from ui.selection.selections import ObjectList
 
 dimensions = (("count", 0, -90, -58), ("spacing", 0, -90, -58), ("distance", 0, -90, -58))
@@ -14,19 +15,14 @@ def split(p):
     p.curve_supports = {}
 
 
-def _arm(p):
-    p.active = "source"
-    p.window.set_filter("edge")
-    p.window.display()
-    p.window.prompt.setText("Choose a curve or a single edge")
-
-
 def mount(p):
     d = p.path_extra
     if p.uid and d.get("source_key"):
         _support(p, "source", p.args["source"], d["source_key"])
-    p.pick_edge = button("Pick source edge", lambda: _arm(p))
-    p.form.addRow(p.pick_edge)
+    p.source_step = SelectRow(p, "source", "Pick source edge", lambda: p.collector.arm_edge("source"))
+    p.pick_edge = p.source_step.select
+    p.form.insertRow(p.form.getWidgetPosition(p.fields["source"])[0], p.source_step)
+    p.source_step.details.setChecked(True)
     p.field("method", d.get("method", METHODS[0]), METHODS, text="Divide by")
     p.field("one_only", d.get("one_only", False), text="Use numbered location")
     p.field("spacing", d.get("spacing", 10), text="Step")

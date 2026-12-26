@@ -1,7 +1,7 @@
 """Ordered weighted rows, linked point selection and work-frame grip movement."""
 
 from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, Signal
-from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF
+from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF, QBrush
 from PySide6.QtWidgets import QHeaderView, QTableWidget, QTableWidgetItem, QWidget
 
 from core.frames import Frame, add, basis, cross, mul, sub
@@ -17,6 +17,7 @@ def number(n, units):
 
 class Rows(QTableWidget):
     changed = Signal()
+    replaced = Signal()
 
     def __init__(self, records):
         super().__init__(0, 4)
@@ -50,6 +51,7 @@ class Rows(QTableWidget):
         ):
             return False
         self.fill([(v, 1, "") for v in values], 0)
+        self.replaced.emit()
         return True
 
     def fill(self, records, select):
@@ -89,7 +91,7 @@ class Rows(QTableWidget):
                     item = self.item(i, j)
                     flag = Qt.ItemFlag.ItemIsEditable
                     item.setFlags(item.flags() & ~flag if i in locked else item.flags() | flag)
-                    item.setBackground(QColor("#daf0f1" if i in locked else "#ffffff"))
+                    item.setBackground(self.palette().alternateBase() if i in locked else QBrush())
                     item.setToolTip("Controlled by a datum or end condition" if i in locked else "")
             self.locked = locked
         finally:
@@ -103,6 +105,12 @@ def edit_rows(p, action):
     if action == "clear":
         rows.clear()
         p.add_points.setChecked(True)
+        p.spline_pick = ""
+        p.window.set_filter(p.original_filter)
+        for key in ("source", "second"):
+            p.set_value(key, "")
+        for key in ("start_condition", "end_condition"):
+            p.set_value(key, "Free")
     elif action == "insert":
         if not rows:
             xyz = [0, 0, 0]
@@ -147,16 +155,23 @@ def plane(p, local, origin):
     )
 
 
+def append_point(p, xyz, ref=""):
+    """New stations go before an attached end, including a first end picked alone."""
+    table = p.fields["points"]
+    rows = table.records()
+    i = len(rows) - int(bool(rows and p.spline_end_locked))
+    rows.insert(i, (xyz, 1, ref))
+    table.fill(rows, i)
+    return i
+
+
 def insert_at(p, pos):
     base = p.d.active.frames[p.value("frame")]
     support = plane(p, p.value("draw_plane"), base.o)
     h = quantities(p).read(p.value("level"), "length")
     coords = support.point(plane_point(p.window.view, pos, support, h))
     xyz = [number(n, p.d.units) for n in base.local_point(coords)]
-    table = p.fields["points"]
-    rows = table.records()
-    rows.append((xyz, 1, ""))
-    table.fill(rows, len(rows) - 1)
+    append_point(p, xyz)
 
 
 class Grips(QWidget):
@@ -171,6 +186,7 @@ class Grips(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_NoSystemBackground)
         self.setGeometry(self.view.rect())
         self.xyz = []
+        self.constraints = {}
         self.poles = []
         self.samples = []
         self.drag = None
@@ -207,6 +223,8 @@ class Grips(QWidget):
             kind in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonDblClick)
             and event.button() == Qt.MouseButton.LeftButton
         ):
+            if self.panel.spline_pick:
+                return False
             pos = event.position()
             hit = sorted(
                 ((self.view.project(p) - pos).manhattanLength(), i) for i, p in enumerate(self.xyz)
@@ -324,8 +342,18 @@ class Grips(QWidget):
                     painter.drawRect(QRectF(q.x() - size, q.y() - size, 2 * size, 2 * size))
                 else:
                     painter.drawEllipse(q, size, size)
-                if len(self.xyz) < 41 or active:
-                    painter.setPen(QColor("#213849"))
-                    painter.drawText(q + QPointF(7, -6), str(i + 1))
+                if len(self.xyz) < 41 or active or i in self.constraints:
+                    tag = str(i + 1)
+                    if i in self.constraints:
+                        tag += "  " + self.constraints[i]
+                    metrics = painter.fontMetrics()
+                    width = metrics.horizontalAdvance(tag) + 8
+                    height = metrics.height() + 2
+                    region = QRectF(q.x() + 7, q.y() - height - 4, width, height)
+                    painter.setPen(Qt.PenStyle.NoPen)
+                    painter.setBrush(QColor("#125b65" if i in self.constraints else "#304657"))
+                    painter.drawRoundedRect(region, 2, 2)
+                    painter.setPen(QColor("white"))
+                    painter.drawText(region, Qt.AlignCenter, tag)
         finally:
             painter.end()

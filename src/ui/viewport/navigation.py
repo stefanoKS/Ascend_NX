@@ -12,6 +12,7 @@ from core.frames import Frame, ZERO, along, dot, mul
 from ui.shell.interaction_options import DEFAULTS, PIVOTS, Settings, path, read
 from ui.shell.radial import Pivot, Wheel
 from ui.view import VIEWS
+from .rotation_reference import RotationReference
 
 
 def _rolls(frame):
@@ -81,6 +82,13 @@ class Navigation(QObject):
         self.delay = QTimer(self)
         self.delay.setSingleShot(True)
         self.delay.timeout.connect(self.held)
+        self.context_delay = QTimer(self)
+        self.context_delay.setSingleShot(True)
+        self.context_delay.timeout.connect(self.held_context)
+        self.pending_context = None
+        self.wheel_target = None
+        self.lock_rotations = False
+        self.rotation = RotationReference(self)
         self.middle = None
         self.tool = ""
         self.left_drag = False
@@ -137,6 +145,25 @@ class Navigation(QObject):
 
     def command(self, key):
         w = self.window
+        if key in ("set_rotation_reference","set_rotation_axis","clear_rotation_reference"):
+            if key=="clear_rotation_reference":
+                self.rotation.clear()
+            else:
+                self.rotation.start(key=="set_rotation_axis")
+            return True
+        if key in ("hide_selected","show_selected","one_pick_hide","show_all"):
+            if w.editor:
+                w.prompt.setText("Finish the active command before changing object visibility")
+            elif key=="one_pick_hide":
+                w.gestures.stop()
+                self.set_tool("" if self.tool=="hide" else "hide")
+            else:
+                self.abort()
+                w.visibility({"hide_selected":"hide","show_selected":"show","show_all":"all"}[key])
+            return True
+        if key=="rotate_view" and self.lock_rotations:
+            w.prompt.setText("Unlock rotations in the View shortcut menu first")
+            return True
         tools = {"rotate_view":"rotate", "pan_view":"pan", "zoom_view":"zoom", "window_zoom":"window_zoom"}
         if key in tools:
             self.set_tool("" if self.tool == tools[key] else tools[key])
@@ -160,6 +187,8 @@ class Navigation(QObject):
                 w.prompt.setText("Select a sketch or start editing its section.")
         elif key == "reset_view":
             self.orient(VIEWS["Trimetric"])
+        elif key == "fit_selection":
+            self.fit_selection()
         elif key == "fit":
             self.remember()
             self.view.fit()
@@ -167,20 +196,45 @@ class Navigation(QObject):
             return False
         return True
 
+    def fit_selection(self, ids=None):
+        from .visibility import fit_positions,selection
+        w = self.window
+        positions = list(fit_positions(w,selection(w) if ids is None else ids))
+        if not positions:
+            w.prompt.setText("Select visible geometry to fit")
+            return
+        self.remember()
+        self.view.fit(positions=positions)
+
+    def hide_at(self,point):
+        w,v = self.window,self.view
+        uid = next((k for k in v.candidates(point) if w.selection.accepts(k)),"")
+        if not uid:
+            w.prompt.setText("Select a visible object to hide  ·  Esc to finish")
+            return
+        w.visibility("hide",targets=(uid,))
+        w.prompt.setText("Select another object to hide  ·  Esc to finish")
+
     def shortcut_menu(self, pos):
         from ui.window import menu_item
 
         w = self.window
         menu = QMenu(w)
         w.popup = menu
+        if w.editor and hasattr(w.editor,"curve_context"):
+            w.editor.curve_context(menu, QPointF(w.view.mapFromGlobal(pos)))
         for key in ("fit", "snap_view", "prior_view", "sketch_view"):
             action = menu_item(menu, self.names[key], lambda k=key: w.command(k))
+            if key=="fit":
+                menu_item(menu,"Fit All",lambda:w.command("fit"))
+                menu_item(menu,"Fit View to Selection",self.fit_selection)
             if key == "prior_view":
                 action.setEnabled(
                     self.previous is not None and self.previous[:2] == self.snapshot()[:2]
                 )
         w.view_menu(menu.addMenu("Orientation"), "standard")
         w.view_menu(menu.addMenu("Display"), "visibility")
+        self.rotation.menu(menu)
         filters = menu.addMenu("Selection filter")
         for i in range(w.filter.count()):
             action = menu_item(
@@ -193,7 +247,10 @@ class Navigation(QObject):
         menu.popup(pos)
 
     def abort(self):
-        active = self.wheel.isVisible() or self.middle is not None or bool(self.tool)
+        active = self.wheel.isVisible() or self.middle is not None or bool(self.tool) or self.pending_context is not None
+        self.context_delay.stop()
+        self.pending_context = None
+        self.wheel_target = None
         self.left_drag = False
         self.zoom_box.hide()
         if self.tool:
@@ -204,9 +261,53 @@ class Navigation(QObject):
         self.wheel.reset()
         return active
 
+    def toggle_rotation_lock(self):
+        self.lock_rotations = not self.lock_rotations
+        if self.lock_rotations and self.tool=="rotate":
+            self.abort()
+
+    def context_epoch(self):
+        w = self.window
+        return w.doc.owner,w.doc.work,w.doc.revision,w.editor
+
+    def held_context(self):
+        """A short MB3 release opens the list. A hold opens a single radial palette."""
+        if self.pending_context is None:
+            return
+        from ui.shell.context_actions import viewport_target
+        epoch,point = self.pending_context
+        self.pending_context = None
+        if self.context_epoch()!=epoch:
+            return
+        w = self.window
+        target = viewport_target(w,point)
+        key = target.partition(":")[0]
+        path = key.partition("@")[0]
+        bank,commands = 2,self.data["commands"][2]
+        if path in w.assembly_records and path.rpartition("/")[0]==w.doc.work:
+            bank = 1
+            commands = ("move_component","constraint","show_component_constraints","related_constraints",
+                        "freedom","mirror_component","work_part","display_part")
+        elif key in w.part_nav.history:
+            bank = 0
+            commands = ("edit","dimension","rename","group","properties","measure","fit","expressions")
+        elif key.partition(".")[0] in w.doc.local_nodes:
+            bank = 0
+            commands = ("edit","translate","rotate","orient","align","group","rename","measure")
+        if bank!=2:
+            self.wheel_target = epoch,target
+        self.wheel.present(bank,commands,self.names,point)
+
     def set_tool(self, mode):
         """An explicit drag tool consumes left drags without sending CAD picks."""
         v, w = self.view, self.window
+        if (mode=="hide")!=(self.tool=="hide"):
+            for tree in (w.tree,w.assembly):
+                for widget in (tree,tree.viewport()):
+                    if mode=="hide":
+                        widget.installEventFilter(self)
+                    else:
+                        widget.removeEventFilter(self)
         self.tool = mode
         self.left_drag = False
         self.middle = None
@@ -220,9 +321,12 @@ class Navigation(QObject):
             v.installEventFilter(self)
             v.setFocus()
             v.set_hover("")
-            v.setCursor({"rotate": Qt.SizeAllCursor, "pan": Qt.OpenHandCursor,
+            v.setCursor({"rotate": Qt.SizeAllCursor, "pan": Qt.OpenHandCursor, "hide": Qt.PointingHandCursor,
+                         "pivot_point":Qt.CrossCursor,"pivot_axis":Qt.CrossCursor,
                          "zoom": Qt.SizeVerCursor, "window_zoom": Qt.CrossCursor}[mode])
-            hint = {"rotate":"Drag to rotate", "pan":"Drag to pan",
+            hint = {"rotate":"Drag to rotate", "pan":"Drag to pan", "hide":"Select an object to hide",
+                    "pivot_point":"Select a rotation point on a face, datum or in the background",
+                    "pivot_axis":"Select a datum axis, curve or edge for rotation",
                     "zoom":"Drag up or down to zoom", "window_zoom":"Drag a rectangle to zoom"}[mode]
             w.prompt.setText(hint + "   ·   Esc to return to selection")
         else:
@@ -315,6 +419,9 @@ class Navigation(QObject):
         self.moved = False
         self.pinned = False
         self.pivot = v.focus if self.data["pivot"] == PIVOTS[3] else v.pivot()
+        if self.rotation.current() is not None:
+            self.pivot = self.rotation.current()[0]
+            return
         if self.mode == "orbit":
             if self.data["pivot"] == PIVOTS[0]:
                 self.delay.start(self.data["delay"])
@@ -354,8 +461,10 @@ class Navigation(QObject):
             delta = diff.y() * (1 if self.data["reverse"] else -1)
             v.zoom(exp(max(-6, min(6, delta * 0.012))), self.middle)
         else:
+            if self.lock_rotations:
+                return
             speed = self.data["rotation"]
-            v.orbit(self.pivot, diff.x() * speed, diff.y() * speed)
+            self.rotation.orbit(self.pivot, diff.x() * speed, diff.y() * speed)
 
     def release(self, event):
         self.motion(event)
@@ -367,6 +476,16 @@ class Navigation(QObject):
         self.click(self.data["control" if self.mode == "zoom" else "click"])
 
     def dispatch(self, key):
+        if self.wheel_target:
+            epoch,target = self.wheel_target
+            self.wheel_target = None
+            if epoch!=self.context_epoch():
+                self.window.prompt.setText("The model changed. Open the radial menu again.")
+                return
+            if self.view.selected!=target:
+                self.window.select(target)
+                if self.view.selected!=target:
+                    return
         if key.startswith("@"):
             self.orient(VIEWS[key[1:]])
         else:
@@ -412,11 +531,31 @@ class Navigation(QObject):
         if kind in (QEvent.Type.ShortcutOverride, QEvent.Type.KeyPress):
             if self.wheel.isVisible():
                 return self.palette_key(event)
-            if (self.middle is not None or self.tool) and event.key() == Qt.Key_Escape:
+            if (self.middle is not None or self.tool or self.pending_context) and event.key() == Qt.Key_Escape:
                 event.accept()
                 if kind == QEvent.Type.KeyPress:
                     self.abort()
                 return True
+        if obj is not self.view:
+            # Immediate Hide also accepts a navigator row. Leave scrolling and
+            # branch expansion alone, but never edit or suppress on this click.
+            if self.tool!="hide" or kind not in (QEvent.Type.MouseButtonPress,
+                    QEvent.Type.MouseButtonDblClick,QEvent.Type.MouseButtonRelease):
+                return False
+            w = self.window
+            tree = next((t for t in (w.tree,w.assembly) if obj is t.viewport()),None)
+            if tree is None or event.button()!=Qt.LeftButton:
+                return False
+            point = event.position().toPoint()
+            item = tree.itemAt(point)
+            if not item or not tree.visualItemRect(item).contains(point):
+                return False
+            uid = item.data(0,Qt.UserRole)
+            if not uid:
+                return False
+            if kind==QEvent.Type.MouseButtonPress:
+                w.visibility("hide",targets=(uid,))
+            return True
         if kind in (QEvent.Type.Hide, QEvent.Type.WindowDeactivate):
             self.abort()
             return False
@@ -449,6 +588,19 @@ class Navigation(QObject):
             return False
         w, v = self.window, self.view
         if self.tool and not self.wheel.isVisible():
+            if self.tool in ("pivot_point","pivot_axis") and event.button()==Qt.LeftButton:
+                if press:
+                    self.rotation.choose(event.position(),self.tool=="pivot_axis")
+                return True
+            if self.tool=="hide":
+                if (press or release or double) and event.button()==Qt.LeftButton:
+                    if press:
+                        self.hide_at(event.position())
+                    return True
+                if move and self.middle is None:
+                    candidates = v.candidates(event.position())
+                    v.set_hover(next((k for k in candidates if w.selection.accepts(k)),""))
+                    return True
             if (press or double) and event.button() == Qt.LeftButton:
                 return self.left(event, press=True)
             if self.left_drag and (move or release and event.button() == Qt.LeftButton):
@@ -465,6 +617,32 @@ class Navigation(QObject):
                 key = self.wheel.release(event.position())
                 if key:
                     self.dispatch(key)
+            return True
+        if self.pending_context:
+            if move:
+                return True
+            epoch,point = self.pending_context
+            self.context_delay.stop()
+            if (release and event.button()==Qt.RightButton and
+                    (event.position()-point).manhattanLength()>=24):
+                # A quick directional gesture uses the exact same bank and
+                # press target as a held radial palette, even before its timer.
+                self.held_context()
+                if self.wheel.isVisible():
+                    key = self.wheel.release(event.position())
+                    if key:
+                        self.dispatch(key)
+                return True
+            self.pending_context = None
+            if release and event.button()==Qt.RightButton:
+                if self.context_epoch()==epoch:
+                    v.options.emit(v.mapToGlobal(point.toPoint()))
+                return True
+        if press and self.middle is not None and event.button() in (Qt.LeftButton,Qt.RightButton):
+            self.mode = "pan" if event.button()==Qt.RightButton else "zoom"
+            self.delay.stop()
+            self.marker.hide()
+            self.pinned = True  # Do not confirm a command on release of this chord.
             return True
         if move and self.middle is not None:
             if event.buttons() & Qt.MiddleButton:
@@ -493,6 +671,11 @@ class Navigation(QObject):
             if control and button == Qt.RightButton:
                 self.shortcut_menu(event.globalPosition().toPoint())
                 return True
+            if button==Qt.RightButton and not event.modifiers() and not w.editor and self.data["radial"]:
+                self.wheel_target = None
+                self.pending_context = self.context_epoch(),QPointF(event.position())
+                self.context_delay.start(self.data["delay"])
+                return True
             if button == Qt.MiddleButton:
                 if event.modifiers() & Qt.AltModifier and w.editor:
                     self.abort()
@@ -505,7 +688,7 @@ class Navigation(QObject):
                 and button == Qt.LeftButton
                 and self.data["double_fit"]
                 and not w.editor
-                and not v.candidates(event.position())
+                and (control or not v.candidates(event.position()))
             ):
                 self.command("fit")
                 return True

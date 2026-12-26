@@ -92,16 +92,16 @@ def _pattern_order(group, driven):
     return order
 
 
-def _equation(poses, m, row):
+def _equation(poses, m, row, *, mobility=False):
     # External reference frames have already been placed in parent coordinates.
     f = poses[m["moving"]]
     if m["reference"] in poses:
         f = relative(poses[m["reference"]], f)
-    return solver.residuals(f, [row])
+    return solver.residuals(f, [row], mobility=mobility)
 
 
-def _errors(poses, rules):
-    return [value for m, row in rules for value in _equation(poses, m, row)]
+def _errors(poses, rules, *, mobility=False):
+    return [value for m, row in rules for value in _equation(poses, m, row, mobility=mobility)]
 
 
 def _pattern(poses, patterns, parents):
@@ -236,7 +236,7 @@ def _freedom(poses, free, rules, patterns, parents, result):
             def sample(delta):
                 frame = solver.perturb(poses[cid], delta)
                 updated = _pattern({**poses, cid: frame}, patterns, parents)
-                return np.asarray(_errors(updated, rules))
+                return np.asarray(_errors(updated, rules, mobility=True))
 
             columns.append((sample(direction) - sample(-direction)) / (2 * step))
     jac = np.asarray(columns).T

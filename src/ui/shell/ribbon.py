@@ -36,32 +36,46 @@ ORDER = {
     "Modeling": (CONSTRUCTION, BASE, SYNCHRONOUS, ORGANIZE, EDIT, ("Feature Replay", "replay_history", "")),
     "Curve": (
         CONSTRUCTION,
-        ("Base", "curve_line curve_arc curve_circle", "ellipse point_set blend_curve",
-            ("Conic", "parabola hyperbola conic curve_point arc_length")),
-        ("Advanced", "studio_spline helix", "text_curve law_curve bridge"),
-        ("Derived", "project_curve curve_on_surface", "intersection_curve composite offset_curve",
-            ("From Objects", "extract_edge iso_curve section_curve offset_in_face wrap_curve mirror_curve scale_curve offset_3d"),
-            ("On Face", "surface_fillet_curve isocline_curve revolve_outline virtual_curve"),
-            ("Projection", "shadow_curve combined_projection spine_curve")),
-        ("Edit", "trim_curve", "divide_curve extend_curve fit_curve",
-            ("Refine", "simplify_curve reverse_curve smooth_chain smooth_spline rebuild_spline shape_template optimize_curve")),
+        ("Base", "point_set curve_line curve_arc studio_spline text_curve", "curve_circle ellipse curve_point"),
+        ("Advanced", "curve_on_surface helix", "",
+            ("Advanced", "conic law_curve spine_curve fit_curve")),
+        ("Derived", "project_curve intersection_curve", "shadow_curve offset_curve offset_in_face bridge composite",
+            ("Blend", "blend_curve surface_fillet_curve"),
+            ("From Curve", "combined_projection wrap_curve"),
+            ("From Body", "iso_curve isocline_curve section_curve virtual_curve revolve_outline extract_edge"),
+            ("Copy", "mirror_curve"), ("Offset", "offset_3d scale_curve")),
+        ("Edit", "trim_curve arc_length", "extend_curve reverse_curve rebuild_spline",
+            ("Smooth", "smooth_chain")),
+        ("Non-associative", "parabola hyperbola divide_curve", "",
+            ("Shape", "shape_template"), ("Smooth", "smooth_spline simplify_curve optimize_curve")),
         ("Sketch Curves", "line", "rectangle arc circle", ("More Curves", "slot polyline spline")),
     ),
     "Surface": (
         CONSTRUCTION,
-        ("Base", "extrude swept through_curves curve_mesh", "fillet face_blend offset_surface thicken studio_surface law_extension",
-            ("Construct", "bounded_plane fill through_points bridge_surface mid_surface bisector_surface"),
-            ("Loft", "ruled ribbon_surface styled_sweep variational_sweep section_surface swept_volume")),
-        ("Sweep", "sweep tube", "revolve"),
-        ("Combine", "sew", "combine_sheets quilt unsew"),
-        ("Edit", "trim_sheet", "extend_sheet snip_surface reverse_surface",
-            ("Modify", "sheet_faces patch_openings untrim delete_edge surface_pole change_uv edit_boundary change_edge")),
-        ("Realize Shape", "subdivision_shape", "interactive_form edge_symmetry overcrown"),
+        ("Base", "extrude swept through_curves curve_mesh",
+            "fillet face_blend offset_surface thicken studio_surface law_extension sweep tube revolve",
+            ("Sweep", "styled_sweep variational_sweep section_surface swept_volume"),
+            ("Mesh", "ruled"),
+            ("Blend", "advanced_face_blend styled_blend bridge_surface blend_corner styled_corner"),
+            ("Fill", "through_points fill bounded_plane patch_openings ribbon_surface"),
+            ("Fit", "rapid_surface point_cloud fit_surface reverse_engineering"),
+            ("Offset", "variable_offset_surface variable_offset_face"),
+            ("Flange", "extend_surface surface_flange"),
+            ("Midsurface", "mid_surface bisector_surface")),
+        ("Combine", "combine_sheets trim_sheet", "extend_sheet trim_extend sew",
+            ("Trim", "trim snip_surface untrim delete_edge"),
+            ("Combine", "sheet_faces unsew quilt")),
+        ("Edit", "surface_pole interactive_form", "match_edge edge_symmetry",
+            ("Shape", "overcrown global_deform flatten_form heal_surface"),
+            ("Direction", "reverse_surface change_uv"),
+            ("Boundary", "enlarge_surface untrim_extend edit_boundary change_edge split_patches"),
+            ("Smooth", "regularize_poles refit_face change_degree change_stiffness")),
+        ("Realize Shape", "subdivision_shape", ""),
     ),
     "Assembly": (
         ("Base", "add_component", "replace_component remove_component subassembly"),
-        ("Position", "move_component constraint", "fix arrangements related_constraints",
-            ("Constraints", "reuse_constraints fit_constraint relation_settings seat_components")),
+        ("Position", "move_component constraint", "assembly_align fix show_component_constraints arrangements",
+            ("Constraints", "related_constraints reuse_constraints fit_constraint relation_settings seat_components")),
         ("Component", "component_pattern mirror_component", "edit_pattern make_unique reparent",
             ("Options", "suppression_rule reference_sets assign_reference_set find_component")),
         ("Context", "work_part", "display_part parent_part make_displayed",
@@ -77,7 +91,8 @@ ORDER = {
         ("Curve", "sketch_profile line rectangle circle arc", "slot polyline spline"),
         ("Edit", "quick_trim", "quick_extend"),
         ("Profile", "sketch_point polygon", "sketch_ellipse pole_spline sketch_conic"),
-        ("Dimension", "rapid_dimension", ""), ("Display", "sketch_navigator", "sketch_axes"),
+        ("Constraints", "sketch_constraints", ""),
+        ("Dimension", "rapid_dimension", ""), ("Display", "sketch_navigator", "sketch_axes sketch_grid"),
         ("View", "", "fit standard"),
     ),
     "Sheet Metal": (("Base", "sheet_tab sheet_flange sheet_bend", "sheet_cutout sheet_hem sheet_relief"),
@@ -157,22 +172,47 @@ def break_label(title, metrics):
 SHORT = {"boolean": "Unite", "point": "Point", "curve_line": "Line", "curve_arc": "Arc",
          "curve_circle": "Circle", "constraint": "Assembly Constraints", "fix": "Fix",
          "move_component": "Move Component", "add_component": "Add Component",
-         "standard": "Views", "sweep": "Sweep Along Guide", "draft_body": "Draft",
+         "standard": "Views", "sweep": "Sweep Along Guide", "draft_body": "Draft Body",
          "replay_history": "Replay", "sheet_tab": "Tab", "sheet_flange": "Flange",
          "sheet_bend": "Bend"}
 
 
 def command_action(menu, owner, name, key):
-    action = menu.addAction(icon(key.partition("/")[0]), name)
+    kind,sep,option = key.partition("/")
+    dark = getattr(owner.tabs,"dark",False)
+    if kind=="constraint" and sep:
+        from ..parameters.relation_art import artwork
+        plate=artwork(option,dark)
+    else:
+        plate=icon(kind,dark)
+    action = menu.addAction(plate, name)
     action.setData(key)
     action.triggered.connect(lambda checked=False: owner.command(key))
     return action
+
+
+def constraint_menu(menu, owner):
+    from assembly.solver import KINDS
+    for name in ("Align", "Touch", "Distance", "Coaxial", "Angle", "Parallel", "Perpendicular"):
+        command_action(menu, owner, name, "constraint/" + name)
+    group = menu.addMenu("More Constraints")
+    command_action(group, owner, "Align / Lock", "constraint/Align/Lock")
+    joints=menu.addMenu("Joints")
+    listed = {action.data() for action in menu.actions()}
+    for name in KINDS:
+        if name in ("Hinge","Slide","Cylindrical","Ball","Planar"):
+            label={"Slide":"Slider"}.get(name,name)+" Joint"
+            command_action(joints,owner,label,"constraint/"+name)
+        elif "constraint/"+name not in listed:
+            command_action(group, owner, name, "constraint/" + name)
 
 
 def build_menu(menu, owner, section, names, whole):
     if whole:
         for key in section.buttons:
             command_action(menu, owner, names[key], key)
+            if key == "constraint":
+                constraint_menu(menu.addMenu(icon(key), "Constraint Type"), owner)
     for title, keys in section.more:
         target = menu
         if len(section.more)>1 or len(keys)>5:
@@ -205,15 +245,16 @@ class RibbonGroup(QFrame):
             button.hide()
             button.ensurePolished()
             fm = QFontMetrics(button.font())
-            title = SHORT.get(key, names[key])
+            title = owner.tabs.caption(SHORT.get(key, names[key]))
             wrapped = break_label(title, fm)
             extra = 13 if button.popupMode() == QToolButton.MenuButtonPopup else 0
             self.sizes[key] = (max(47, max(map(fm.horizontalAdvance, wrapped.splitlines())) + 12 + extra),
                                fm.horizontalAdvance(title) + 35, wrapped)
-        self.more = self.dropdown("More", "More\n▾", False)
-        self.fold = self.dropdown(spec.name, break_label(spec.name, self.fontMetrics()), True)
+        self.more = self.dropdown("More", owner.tabs.caption("More") + "\n▾", False)
+        heading = owner.tabs.caption(spec.name)
+        self.fold = self.dropdown(spec.name, break_label(heading, self.fontMetrics()), True)
         self.stacks = [spec.stack[i:i+3] for i in range(0, len(spec.stack), 3)]
-        self.widths = [max(self.heading.fontMetrics().horizontalAdvance(spec.name) + 15,
+        self.widths = [max(self.heading.fontMetrics().horizontalAdvance(heading) + 15,
                            self.arrange(n)) for n in range(3)]
 
     def make_button(self, key):
@@ -223,13 +264,23 @@ class RibbonGroup(QFrame):
         button.setProperty("command", key)
         button.setAccessibleName(self.names[key])
         button.setToolTip(self.names[key] + "\n" + self.spec.name)
-        button.setIcon(icon(key))
+        button.setIcon(icon(key, getattr(owner.tabs,"dark",False)))
         button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         button.setContextMenuPolicy(Qt.CustomContextMenu)
         button.customContextMenuRequested.connect(
             lambda pos: owner.favorites.context(button, key, pos)
         )
-        if key in ("standard", "visibility"):
+        if key in ("arc", "circle", "rectangle", "sketch_constraints"):
+            from ..sketch_tools.menus import arc_menu, circle_menu, rectangle_menu, constraints_menu
+            if key != "sketch_constraints":
+                make_menu = {"arc":arc_menu,"circle":circle_menu,"rectangle":rectangle_menu}[key]
+                button.setMenu(make_menu(owner, button))
+                button.setPopupMode(QToolButton.MenuButtonPopup)
+                button.clicked.connect(lambda checked=False: owner.command(key))
+            else:
+                button.setMenu(constraints_menu(owner, button))
+                button.setPopupMode(QToolButton.InstantPopup)
+        elif key in ("standard", "visibility"):
             menu = QMenu(button)
             menu.aboutToShow.connect(lambda: owner.view_menu(menu, key))
             button.setMenu(menu)
@@ -237,11 +288,18 @@ class RibbonGroup(QFrame):
         else:
             button.clicked.connect(lambda checked=False: owner.command(key))
         flyouts = {
+            "assembly_align": ("constraint/Align", "constraint/Align/Lock", "constraint/Auto Align"),
             "plane": ("plane", "axis", "csys", "point", "offsetplane", "angled", "resize", "grid"),
             "boolean": ("boolean/Unite", "boolean/Subtract", "boolean/Intersect"),
             "fillet": ("fillet", "face_blend"),
+            "draft_body": ("draft", "draft_body"),
             "hole": ("hole", "threaded_hole"),
         }
+        if key == "constraint":
+            menu = QMenu(button)
+            constraint_menu(menu, owner)
+            button.setMenu(menu)
+            button.setPopupMode(QToolButton.MenuButtonPopup)
         if key in flyouts:
             menu = QMenu(button)
             for route in flyouts[key]:
@@ -260,7 +318,7 @@ class RibbonGroup(QFrame):
         button.setFocusPolicy(Qt.NoFocus)
         button.setToolTip(label)
         if whole:
-            button.setIcon(icon(self.spec.commands[0]))
+            button.setIcon(icon(self.spec.commands[0],getattr(self.owner.tabs,"dark",False)))
             button.setIconSize(QSize(25, 25))
             button.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
         menu = QMenu(button)
@@ -294,7 +352,7 @@ class RibbonGroup(QFrame):
             for index, key in enumerate(stack):
                 if apply:
                     b = self.buttons[key]
-                    b.setText(SHORT.get(key, self.names[key]))
+                    b.setText(self.owner.tabs.caption(SHORT.get(key, self.names[key])))
                     b.setToolButtonStyle(Qt.ToolButtonIconOnly if compact else Qt.ToolButtonTextBesideIcon)
                     b.setIconSize(QSize(17, 17))
                     b.setGeometry(x, index * 23, w, 23)
@@ -318,7 +376,8 @@ class RibbonGroup(QFrame):
         self.setFixedWidth(width)
         self.heading.setVisible(mode != 2)
         self.heading.setGeometry(3, 69, width-6, 18)
-        self.heading.setText(self.heading.fontMetrics().elidedText(self.spec.name, Qt.ElideRight, width-10))
+        heading = self.owner.tabs.caption(self.spec.name)
+        self.heading.setText(self.heading.fontMetrics().elidedText(heading, Qt.ElideRight, width-10))
         self.fold.setVisible(mode == 2)
         if mode == 2:
             self.fold.setGeometry(1, 0, width-3, 86)
@@ -367,7 +426,7 @@ def render(owner, catalog, names):
     owner.ribbon_buttons = {}
     owner.ribbon_groups = []
     owner._ribbon_modes = None
-    tab = owner.tabs.tabText(owner.tabs.currentIndex())
+    tab = owner.tabs.key(owner.tabs.currentIndex())
     owner._sections = []
     owner.ribbon_options.button.setAccessibleName(tab + " Ribbon Options")
     for spec in sections(tab, catalog[tab], names, owner.ribbon_options.hidden(tab)):

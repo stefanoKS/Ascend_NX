@@ -8,6 +8,7 @@ from .frames import Frame, ZERO, add, sub, mul, dot, cross, unit, along, childre
 from .cad_values import center_of_mass,axis as surface_axis,location as curve_location
 from .features import apply_motions
 from .topology import line_frame
+from .curve_station import ON_CURVE, station_frame
 
 METHODS={
     "geometry_plane":("Planar face","Tangent to face","Normal to curve","At angle along edge","Two planes midway"),
@@ -133,6 +134,8 @@ def compute(args,q,frames,shapes):
         return plane_axis(f,tuple(face.tangentAt(u,v)[0])) if method=="Tangent to face" else f
     if method in EDGES:
         edge=edge_by_token(shape("source"),args.get("edge",""))
+        if method in ON_CURVE:
+            return station_frame(edge,args,q,frames)
         first,last=edge.ParameterRange
         if method in ("Arc center","Circle axis"):
             curve=edge.Curve
@@ -157,17 +160,11 @@ def compute(args,q,frames,shapes):
         else:
             length=edge.Length
             step=length/2
-            if method=="Along curve":
-                step=value("station")
-            elif method in ("Curve tangent","Normal to curve"):
-                step=length*fraction("fraction")
-            if step<0 or step>length:
-                raise ValueError(f"Use a distance within the edge length of {length:.7g} mm")
             if args.get("last"):
                 step=length-step
             t=edge.getParameterByLength(step)
         p=tuple(edge.valueAt(t))
-        if method in ("Endpoint","Midpoint","Along curve","Curve parameter"):
+        if method in ("Endpoint","Midpoint","Curve parameter"):
             return Frame(p)
         z=unit(tuple(edge.tangentAt(t)))
         if method=="At angle along edge":

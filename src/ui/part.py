@@ -69,6 +69,9 @@ def _option_panel(kind):
     if kind=="boolean":
         from .commands.modeling import boolean_tasks
         return boolean_tasks
+    if kind=="replace_blend":
+        from .commands.modeling import replace_blend
+        return replace_blend
 
 
 def _initial_support(window,kind,uid,preset):
@@ -224,7 +227,7 @@ class PartTask(Task):
             if key in ORDERED or key=="face" and isinstance(value,list):
                 widget=ObjectList(opts,value)
                 box=self.field(key,value,widget=widget)
-                if key!="face":
+                if key!="face" and kind!="composite":
                     self.form.addRow(button("Pick "+caption(key).lower(),lambda key=key:self.arm_list(key)))
                 if not self.active:
                     self.active=key
@@ -288,7 +291,7 @@ class PartTask(Task):
             self.fields["group_result"].setText("Create feature group")
             self.fields["keep_original"].setText("Keep originals visible")
             self.form.addRow(label("Each copy is independent. Changes to the source will leave it unchanged. Use Separate objects to edit individual solids, sheets and curves."))
-        if kind in DIRECT:
+        if kind in DIRECT and not getattr(self,"legacy_bevel",False):
             from .commands.modeling.direct_options import direct_note
             if direct_note(kind):
                 self.form.addRow(label(direct_note(kind)))
@@ -313,7 +316,7 @@ class PartTask(Task):
             holes.mount(self)
         if kind=="extract_geometry":
             extract_tasks.mount(self)
-        elif kind in FACE_OPS:
+        elif kind in FACE_OPS and (kind!="replace_blend" or self.legacy_bevel):
             self.form.insertRow(2,button("Pick face in view",self.arm_face))
             if kind in DUAL_FACE:
                 self.drive_reference=button("Pick reference face",self.arm_reference)
@@ -459,6 +462,8 @@ class PartTask(Task):
         self.active=key
         self.window.prompt.setText("Select "+caption(key).lower()+" in order")
         self.window.set_filter("all")
+        if getattr(self, "collector", None) and hasattr(self.collector, "arm_list"):
+            self.collector.arm_list(key)
 
     def arm_center(self):
         self.adding_centers=False

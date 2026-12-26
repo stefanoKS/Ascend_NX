@@ -19,6 +19,8 @@ class CommandNames(QStringListModel):
         title = super().data(index, Qt.DisplayRole)
         route = self.lookup.get(title.lower(), "")
         key = route.split("/")[0]
+        if key == "see_thru":
+            key = "visibility"
         if role == Qt.DecorationRole:
             try:
                 return _render_icon(key, False)
@@ -57,8 +59,15 @@ class Match(QStyledItemDelegate):
 
 
 def attach(owner, names, aliases, methods, tabs):
+    from .language import japanese
     owner.paths = paths(tabs, names)
     labels = list(names.values()) + list(aliases) + list(methods)
+    for title in tuple(labels):
+        translated = japanese(title)
+        route = owner.lookup.get(title.lower())
+        if route and translated != title and translated.lower() not in owner.lookup:
+            owner.lookup[translated.lower()] = route
+            labels.append(translated)
     model = CommandNames(owner.finder, labels, owner.lookup, names, owner.paths)
     completer = QCompleter(model, owner.finder)
     completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)

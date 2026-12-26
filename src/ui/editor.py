@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 from core.features import work_frame
 from core.dimension_inputs import datum,datum_kind,reference
 from .parameters.dimension_inputs import attach as attach_dimension
+from .parameters import datum_methods
 from core.frames import Frame, add, along, children, mul
 from core.options import CHOICES, DISPLAY, FIELDS, MODES, TITLES, WCS_MODES, fields, key
 from core.units import UNITS
@@ -154,6 +155,7 @@ class Editor(QFrame):
         self.infer = None
         self.cursor_pick = None
         if kind in MODES or kind == "wcs":
+            datum_methods.setup(self,self.mode)
             self.infer = QPushButton("Infer")
             self.infer.setCheckable(True)
             self.infer.setFixedWidth(58)
@@ -221,6 +223,8 @@ class Editor(QFrame):
             self.refresh()
 
     def infer_pick(self, uid):
+        if datum_methods.on_curve(self,uid):
+            return
         if (
             uid
             and uid.split(".")[0] != self.uid
@@ -236,6 +240,7 @@ class Editor(QFrame):
         for remaining, mode, title, binding in suggestions(self.kind, self.d.nodes, self.inferred):
             suffix = f"   +{remaining} reference(s)" if remaining else ""
             self.infer_methods.addItem(title + suffix, (mode, binding))
+        datum_methods.decorate(self.infer_methods,self.kind,getattr(self.window.tabs,"dark",False))
         self.use_inferred.setEnabled(self.infer_methods.count() > 0)
         self.feedback.setText(
             "Check the method and choose Use picks."
@@ -298,12 +303,15 @@ class Editor(QFrame):
 
     def next_name(self):
         names = {v["name"] for v in self.d.nodes.values()}
+        names.update(v["name"] for v in self.d.active.geometry_datums.values())
         i = 1
         while f"{TITLES[self.kind]} {i}" in names:
             i += 1
         return f"{TITLES[self.kind]} {i}"
 
     def rebuild(self):
+        if self.mode and datum_methods.change(self,self.mode.currentData()):
+            return
         self.building = True
         if self.placement and self.kind == "wcs":
             self.placement.clear()
@@ -666,6 +674,8 @@ class Editor(QFrame):
         return False
 
     def take(self, uid):
+        if datum_methods.on_curve(self,uid):
+            return
         if self.infer and self.infer.isChecked():
             self.infer_pick(uid)
             return

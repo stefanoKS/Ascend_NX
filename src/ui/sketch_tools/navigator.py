@@ -8,11 +8,14 @@ from PySide6.QtWidgets import (
     QTreeWidgetItem,
     QVBoxLayout,
     QLineEdit,
+    QMenu,
+    QTabBar,
     QWidget,
     QHeaderView,
 )
 
 from ui.editor import button, row
+from ui.style import icon
 from .rules import title
 
 
@@ -23,6 +26,7 @@ class Navigator(QWidget):
         self.selected = ""
         self.marked = set()
         self.failed = set()
+        self.mobile = set()
         self.entries = {}
         self.toggle = button("Sketch Navigator", self.browse)
         self.toggle.setCheckable(True)
@@ -31,6 +35,19 @@ class Navigator(QWidget):
         t.form.setRowVisible(self, False)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 4)
+        self.tabs = QTabBar()
+        self.tabs.setAccessibleName("Sketch Navigator view")
+        self.tabs.setUsesScrollButtons(True)
+        self.tabs.setExpanding(False)
+        for name, groups in (
+            ("All", ()), ("Curves", ("Geometry",)), ("Relations", ("Relations", "Dimensions")),
+            ("Refs", ("References",)), ("Issues", ("Issues",)),
+        ):
+            index = self.tabs.addTab(name)
+            self.tabs.setTabData(index, groups)
+            self.tabs.setTabToolTip(index, "External references" if name == "Refs" else name)
+        self.tabs.currentChanged.connect(self.filter)
+        layout.addWidget(self.tabs)
         self.search = QLineEdit()
         self.search.setPlaceholderText("Find geometry, dimensions or issues")
         self.search.setClearButtonEnabled(True)
@@ -46,6 +63,8 @@ class Navigator(QWidget):
         self.tree.setAlternatingRowColors(True)
         self.tree.currentItemChanged.connect(self.select)
         self.tree.itemActivated.connect(self.open)
+        self.tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.tree.customContextMenuRequested.connect(self.context)
         layout.addWidget(self.tree)
         self.edit = button("Edit", self.open)
         self.suppress = button("Suppress", self.toggle_record)
@@ -65,17 +84,34 @@ class Navigator(QWidget):
 
     def filter(self, *_):
         text = self.search.text().lower().strip()
+        groups = self.tabs.tabData(self.tabs.currentIndex())
         for i in range(self.tree.topLevelItemCount()):
             parent = self.tree.topLevelItem(i)
             any_shown = False
             for j in range(parent.childCount()):
                 child = parent.child(j)
-                visible = text in (parent.text(0) + " " + child.toolTip(0)).lower()
+                visible = (not groups or parent.data(0, Qt.UserRole + 1) in groups) and text in (
+                    parent.text(0) + " " + child.toolTip(0)
+                ).lower()
                 child.setHidden(not visible)
                 any_shown |= visible
             parent.setHidden(not any_shown)
-            if text and any_shown:
+            if (text or groups) and any_shown:
                 parent.setExpanded(True)
+
+    def context(self, pos):
+        item = self.tree.itemAt(pos)
+        key = item.data(0, Qt.ItemDataRole.UserRole) if item else None
+        if not key:
+            return
+        self.tree.setCurrentItem(item)
+        menu = QMenu(self.tree)
+        menu.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        menu.addAction(icon("edit"), "Edit Parameters", self.open)
+        if self.record(key):
+            menu.addAction(icon("suppress"), self.suppress.text(), self.toggle_record)
+            menu.addAction(icon("delete"), "Delete", self.remove_record)
+        menu.popup(self.tree.viewport().mapToGlobal(pos))
 
     def sync(self, status=None, error=""):
         t = self.task
@@ -93,6 +129,7 @@ class Navigator(QWidget):
             def add(group, key, caption, state, description="", warning=False):
                 if group not in groups:
                     groups[group] = QTreeWidgetItem(self.tree, [group])
+                    groups[group].setData(0, Qt.UserRole + 1, group)
                     groups[group].setExpanded(expanded.get(group, True))
                 entry = QTreeWidgetItem(groups[group], [caption, state])
                 entry.setData(0, Qt.ItemDataRole.UserRole, key)
@@ -106,7 +143,7 @@ class Navigator(QWidget):
             issues = set(re.findall(r"\b[DR]\d+\b", error))
             if error and not issues:
                 add("Issues", "", "Sketch", error, warning=True)
-            mobile = set(status.get("movable", []))
+            self.mobile = set(status.get("movable", []))
             for i, e in enumerate(t.elements, 1):
                 key = f"E{i}"
                 label = f"{i}   {title(e['type'])}"
@@ -119,7 +156,7 @@ class Navigator(QWidget):
                 elif e["type"] in ("corner", "pattern", "trace"):
                     state = "Derived"
                 elif status:
-                    state = "Movable" if i in mobile else "Defined"
+                    state = "Movable" if i in self.mobile else "Defined"
                 else:
                     state = "Check"
                 add("Geometry", key, label, state, "Construction" if e.get("construction") else "")
@@ -135,7 +172,7 @@ class Navigator(QWidget):
                     else:
                         m = status.get("measurements", {}).get(key)
                         actual = (f"{m:.7g}" if m is not None else "…") + (
-                            "°" if r["type"] == "angle" else " " + t.d.units
+                            "°" if r["type"] in ("angle", "sweep") else " " + t.d.units
                         )
                         state = "Ref  " + actual if r.get("reference") else str(r.get("value", ""))
                         names += "  ·  " + actual
@@ -221,6 +258,7 @@ class Navigator(QWidget):
                 t.feedback.setText("Finish or discard the current picks before selecting geometry.")
                 return
             t.select(int(key[1:]) - 1)
+            t.scroll.ensureWidgetVisible(t.selection)
             return
         rules = self.load()
         entry = t.dims.boxes.get(key)

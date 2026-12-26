@@ -117,7 +117,11 @@ def arguments(p, args):
             and args["target"] == p.original.get("args", {}).get("target")
         ):
             args["edge_refs"] = p.edge_refs
-        if p.edge_rule.currentData() != "Single":
+        collector = getattr(p, "collector", None)
+        custom = collector.custom_edge_rows(args) if collector else None
+        if custom is not None:
+            args["edges"] = custom
+        elif p.edge_rule.currentData() != "Single":
             args["edge_rule"] = p.edge_rule.currentData()
     partial = p.value("stop_short")
     notes = []

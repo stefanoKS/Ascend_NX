@@ -55,6 +55,7 @@ class Quick:
         t.rules.arm(None)
         t._load(t.current if t.current is not None else len(t.elements)-1)
         self.mode = mode
+        t.dims.position()
         self.stack.clear()
         self.undo.setEnabled(False)
         self.undo.setText("Undo trim" if mode == "quick_trim" else "Undo extend")
@@ -66,6 +67,7 @@ class Quick:
 
     def end(self):
         self.mode = None
+        self.task.dims.position()
         self.highlight = []
         self.stack.clear()
         for widget in (self.limits,self.extend_bound,self.controls):

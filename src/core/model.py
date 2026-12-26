@@ -338,6 +338,9 @@ class Document:
         if count != 1 and (kind != "plane" or mode != "offset" or uid):
             raise ValueError("A series requires a new offset plane")
         view = inputs.pop("view", None)
+        fixed = inputs.pop("fixed_frame", None)
+        if fixed is not None and (not isinstance(fixed, Frame) or mode != "frozen" or uid is not None):
+            raise ValueError("A fixed placement requires a frame on a new fixed datum")
         freezing = mode == "frozen" and uid and old.get("mode") != "frozen"
         motions = inputs.pop("motions", [] if freezing else old.get("motions", []))
         if motions:
@@ -367,7 +370,7 @@ class Document:
             if old.get("mode") == mode and view is None:
                 n["capture"] = old["capture"]
             else:
-                f = self.ref(uid) if freezing else self.wcs
+                f = self.ref(uid) if freezing else self.wcs if fixed is None else fixed
                 if mode == "view":
                     if not isinstance(view, Frame):
                         raise ValueError("Supply the current view")

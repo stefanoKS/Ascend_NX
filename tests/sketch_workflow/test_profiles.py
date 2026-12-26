@@ -211,27 +211,30 @@ class Profiles(unittest.TestCase):
         self.assertAlmostEqual(d.active.shapes[uid].Edges[0].Curve.Radius, 10)
         undo_redo(d, before)
 
-    def test_dimension_trial_changes_geometry_then_escape_restores_it(self):
+    def test_dimension_typing_leaves_geometry_unchanged_until_enter(self):
         d = self.d
         before = d.state()
         t = self.start("line")
         self.draw((0, 4), (10, 4))
         self.pick(5, 4, True)
+        original = self.v.result
         self.type("LengthB = 3 cm")
         QTest.qWait(225)
         self.pump()
-        trial = t.rapid.trial
-        self.assertIsNotNone(trial, t.feedback.text())
-        self.assertAlmostEqual(trial.model.parts[d.target].shapes[trial.uid].Length, 30)
+        self.assertIs(self.v.result, original)
+        self.assertAlmostEqual(t.change.model.parts[d.target].shapes[t.change.uid].Length, 10)
+        self.assertEqual(t.rapid.value.text(), "LengthB = 3 cm")
         self.assertEqual(t.dimensions, [])
         self.assertEqual(d.state(), before)
         self.key(Qt.Key_Escape)
-        self.assertIsNone(t.rapid.trial)
+        self.assertIs(self.v.result, original)
         self.assertNotIn("LengthB", self.v.result.quantities.values)
         self.pick(5, 4, True)
         self.type("InvalidLength")
         QTest.qWait(225)
-        self.assertIsNone(t.rapid.trial)
+        self.assertNotIn("InvalidLength", t.feedback.text())
+        self.key()
+        self.assertIs(self.v.result, original)
         self.assertIn("InvalidLength", t.feedback.text())
         self.key(Qt.Key_Escape)
         uid = t.change.uid
@@ -473,7 +476,8 @@ class Profiles(unittest.TestCase):
         self.assertTrue(t.rapid.active)
         self.assertFalse(t.relations[index].get("suppressed"))
         self.click(t.rapid.release)
-        self.assertTrue(t.rapid.trial, t.feedback.text())
+        self.assertNotIn("Tilt", self.v.result.quantities.values)
+        self.assertTrue(t.rapid.release.isChecked())
         self.assertNotIn("suppressed", t.relations[index])
         self.key(Qt.Key_Escape)
         self.assertNotIn("suppressed", t.relations[index])

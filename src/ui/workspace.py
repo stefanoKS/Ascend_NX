@@ -1,7 +1,8 @@
 """Work and displayed part coordination for one Modeling session."""
+from collections import Counter
 from PySide6.QtCore import Qt,QPointF
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QTreeWidget,QTreeWidgetItem,QAbstractItemView
+from PySide6.QtWidgets import QTreeWidget,QTreeWidgetItem,QAbstractItemView,QVBoxLayout,QFrame
 
 from core.design import ROOT,index
 from core.features import reference_type
@@ -10,32 +11,84 @@ from core.history import face_reference
 from core.topology import kind_of
 from core.rigid import relative
 from .catalog import LIGHTWEIGHT_COMMANDS,STOCK_COMMANDS,STUDY_COMMANDS,COMPOSITE_COMMANDS,ADDITIVE_COMMANDS,STRUCTURE_COMMANDS,ROUTING_COMMANDS,FACET_COMMANDS,ANNOTATION_COMMANDS,NEUTRAL_COMMANDS,AUTOMATION_COMMANDS,SHEET_COMMANDS,RECOGNITION_COMMANDS,REPRESENTATION_COMMANDS,MODULE_COMMANDS,ANALYSIS_COMMANDS,OPERATION_COMMANDS,MOTION_COMMANDS,LINK_COMMANDS,PARTS_COMMANDS,HISTORY_EDIT_COMMANDS,GEOMETRY_COMMANDS,LIBRARY_COMMANDS,DISPLAY_COMMANDS,ASSEMBLY_COMMANDS,HISTORY_COMMANDS,PART_COMMANDS
-from .editor import label
+from .editor import label,button
 from .style import icon
 
 
 class Workspace:
-    def init_design(self,left):
+    def init_design(self):
         self.caller=None
         self.display_root=""
         self.displays=[]
+        self.assembly_page=QFrame()
+        self.assembly_page.setObjectName("nav")
+        left=QVBoxLayout(self.assembly_page)
+        left.setContentsMargins(4,4,4,6)
+        left.setSpacing(3)
         self.assembly_label=label("Assembly Navigator","heading")
         left.addWidget(self.assembly_label)
         self.assembly=QTreeWidget()
         t=self.assembly
-        t.setHeaderHidden(True)
+        from .shell.navigator_options import NavigatorColumns
+        t.setAccessibleName("Assembly Navigator")
+        self.assembly_columns=NavigatorColumns(self,t,"assembly_columns",(
+            ("Component",0,True), ("Show",44,True), ("Work Part",64,True),
+            ("Suppress",64,False), ("Definition",120,False), ("Position",89,False),
+            ("Count",47,False), ("Constraints",78,False), ("Status",92,False),
+        ), self.assembly_options)
+        t.headerItem().setToolTip(2,"Make this occurrence the Work Part")
+        t.headerItem().setToolTip(6,"Number of sibling occurrences sharing this definition")
+        t.headerItem().setToolTip(7,"Show Constraints of Component")
         t.setIndentation(14)
         t.setMinimumHeight(95)
         t.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
         t.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         t.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
-        t.itemClicked.connect(lambda item,_:self.select_occurrence(item.data(0,Qt.UserRole)))
-        t.itemDoubleClicked.connect(lambda item,_:self.switch_work(item.data(0,Qt.UserRole)))
+        t.itemClicked.connect(self.assembly_click)
+        t.itemDoubleClicked.connect(lambda item,col:self.switch_work(item.data(0,Qt.UserRole)) if col==0 else None)
         t.customContextMenuRequested.connect(self.component_menu)
         left.addWidget(t,1)
+        self.assembly_hint=label("")
+        left.addWidget(self.assembly_hint)
+        self.show_mates = button("Show Constraints of Component",self.component_constraints)
+        self.show_mates.setIcon(icon("show_component_constraints"))
+        left.addWidget(self.show_mates)
+        left.addWidget(button("Add Component",lambda: self.command("add_component")))
         self.occ_items={}
         self.scene_ids={}
         self._work_pose=None
+
+    def assembly_options(self,menu):
+        menu.addAction("Expand All",self.assembly.expandAll)
+        menu.addAction("Collapse All",self.assembly.collapseAll)
+
+    def component_constraints(self,path=None):
+        path = self.view.selected.partition("@")[0] if path is None else path
+        if not path or path not in self.occ_items:
+            self.prompt.setText("Select an assembly component first")
+            return
+        self.resources.constraints.show_component(path)
+
+    def assembly_click(self,item,column):
+        path = item.data(0,Qt.UserRole)
+        if column==2:
+            self.switch_work(path)
+        elif column==7 and path:
+            self.component_constraints(path)
+        elif column in (1,3) and path:
+            if column==1:
+                if path in self.doc.model.world and path not in self.doc.model.unloaded:
+                    self.view.selected=path
+                    self.visibility("toggle")
+            elif self.editor:
+                self.prompt.setText("Finish the current command before changing suppression")
+            elif path.rpartition("/")[0] != self.doc.work:
+                self.prompt.setText("Make the parent assembly the Work Part first")
+            else:
+                self.select_occurrence(path)
+                self.command("suppress")
+        else:
+            self.select_occurrence(path)
 
     def set_filter(self,key):
         i=self.filter.findData(key)
@@ -57,27 +110,36 @@ class Workspace:
         components=[p.split("/")[-1] for p in paths if p and p.rpartition("/")[0]==self.doc.work]
         return list(dict.fromkeys([key for key in features+components if key]))
 
-    def select_occurrence(self,path):
+    def select_occurrence(self,path,*,consume=True):
         if path is None:
             return
         self.gestures.picks.clear()
         self.tree.clearSelection()
         self.view.selected=path
-        if path:
+        if path and path in self.doc.model.world:
             self.info.setText(self.doc.model.label(path)+"\nDouble-click to make Work Part")
-        if self.editor and (path or self.editor.kind in LINK_COMMANDS) and (self.editor.kind in ASSEMBLY_COMMANDS or self.editor.kind in ROUTING_COMMANDS or self.editor.kind in STRUCTURE_COMMANDS or self.editor.kind in ANALYSIS_COMMANDS or self.editor.kind in LIBRARY_COMMANDS or self.editor.kind in DISPLAY_COMMANDS):
+        if consume and self.editor and (path or self.editor.kind in LINK_COMMANDS) and (self.editor.kind in ASSEMBLY_COMMANDS or self.editor.kind in ROUTING_COMMANDS or self.editor.kind in STRUCTURE_COMMANDS or self.editor.kind in ANALYSIS_COMMANDS or self.editor.kind in LIBRARY_COMMANDS or self.editor.kind in DISPLAY_COMMANDS):
             self.editor.take(path)
-        else:
+        elif not self.editor:
             self.refresh_scene()
+            self.inspect()
         self.view.update()
 
     def component_menu(self,pos):
         item=self.assembly.itemAt(pos)
+        if not item or not item.data(0,Qt.UserRole):
+            from PySide6.QtWidgets import QMenu
+            menu=self.popup=QMenu(self.assembly)
+            menu.addAction(icon("add_component"),"Add Component",lambda:self.command("add_component"))
+            menu.addAction(icon("display_part"),"Work Root",lambda:self.command("display_part"))
+            menu.addAction(icon("constraint"),"Constraint Navigator",self.resources.constraints.show_all)
+            menu.popup(self.assembly.viewport().mapToGlobal(pos))
+            return
         if item:
             if not item.isSelected():
                 self.assembly.setCurrentItem(item)
-            self.select_occurrence(item.data(0,Qt.UserRole))
-        self.context(self.assembly.viewport().mapToGlobal(pos))
+            self.select_occurrence(item.data(0,Qt.UserRole),consume=False)
+        self.context(self.assembly.viewport().mapToGlobal(pos),graphics=False)
 
     def change_display(self,back=False):
         v,d=self.view,self.doc
@@ -134,16 +196,21 @@ class Workspace:
     def sync_assembly(self):
         d=self.doc
         design=d.design
-        p=design[d.target]
         root=design[ROOT]
         if self.display_root not in d.model.world:
             self.display_root=""
+        collapsed={k for k,i in self.occ_items.items() if i.childCount() and not i.isExpanded()}
         self.assembly.clear()
         self.occ_items={}
         available=bool(root["components"])
-        self.assembly.setVisible(available)
-        self.assembly_label.setVisible(available)
         self.assembly.blockSignals(True)
+        from .shell.navigator_options import suppression_cell
+        from .commands.applications.structure_tasks import _distinct
+        counts={}
+        relations={}
+        self.assembly_records={}
+        self.occurrence_labels={owner:dict(_distinct([(c["id"],c["name"]) for c in design[owner]["components"]]))
+                                for owner in set(d.model.owners.values())}
         def add(path,parent,title,work=False):
             item=QTreeWidgetItem(parent,[title])
             item.setData(0,Qt.UserRole,path)
@@ -152,30 +219,60 @@ class Workspace:
                 font=item.font(0)
                 font.setBold(True)
                 item.setFont(0,font)
-                item.setForeground(0,QColor("#077770"))
-            item.setExpanded(True)
+                item.setText(2,"●")
+                item.setToolTip(2,"Work Part")
+            else:
+                item.setText(2,"○")
+                item.setToolTip(2,"Make Work Part")
+            item.setTextAlignment(2,Qt.AlignCenter)
+            item.setExpanded(path not in collapsed)
             self.occ_items[path]=item
             return item
-        add("",self.assembly,root["name"],not d.work)
+        def details(item,path,c,owner,position):
+            self.assembly_records[path]=c
+            if owner not in counts:
+                counts[owner]=Counter(r["definition"] for r in design[owner]["components"])
+                relations[owner]=Counter(m[k] for m in design[owner]["mates"] for k in ("moving","reference"))
+            state=suppression_cell(item,3,c)
+            if path in d.model.unloaded:
+                state="Unloaded"
+            if state!="Active":
+                item.setText(2,"")
+                item.setToolTip(2,"Load or unsuppress the component first")
+            item.setText(4,design[c["definition"]]["name"])
+            item.setText(5,position)
+            item.setText(6,str(counts[owner][c["definition"]]))
+            item.setText(7,str(relations[owner][c["id"]]))
+            item.setText(8,state)
+            item.setToolTip(7,"Show Constraints of Component")
+        root_item=add("",self.assembly,root["name"],not d.work)
+        root_item.setText(4,root["name"])
         for path,c in d.model.occurrences.items():
             parent=path.rpartition("/")[0]
             pid=d.model.owners[parent]
             dof=d.model.parts[pid].freedom[c["id"]]
-            text=c["name"]+("  ·  Fixed" if c.get("fixed") else f"  ·  {dof} DOF")
+            position="Fixed" if c.get("fixed") else f"{dof} DOF"
+            instance=self.occurrence_labels[pid][c["id"]]
+            text=instance+"  ·  "+position
             if path in d.model.unloaded:
-                text=c["name"]+"  ·  Unloaded"
+                text=instance+"  ·  Unloaded"
             installed=getattr(d.model.at(path),"installed_length",None)
             if installed is not None:
                 text+=f"  ·  {installed:.6g} mm"
             item=add(path,self.occ_items[parent],text,path==d.work)
+            details(item,path,c,pid,position)
             item.setToolTip(0,d.model.label(path)+"\nUses "+design[c["definition"]]["name"])
             if c.get("hidden") or path in d.model.unloaded:
                 item.setForeground(0,QColor("#8499ae"))
-        for c in p["components"]:
-            if c.get("suppressed"):
-                path=(d.work+"/" if d.work else "")+c["id"]
-                add(path,self.occ_items[d.work],c["name"]+"  ·  Suppressed")
+        for parent,owner in d.model.owners.items():
+            for c in design[owner]["components"]:
+                if c.get("suppressed"):
+                    path="/".join(filter(None,(parent,c["id"])))
+                    item=add(path,self.occ_items[parent],self.occurrence_labels[owner][c["id"]]+"  ·  Suppressed")
+                    details(item,path,c,owner,"")
         self.assembly.blockSignals(False)
+        self.assembly_hint.setText("Double-click a component to make it the Work Part." if available
+                                   else "This part has no components. Add a component to create an assembly.")
         if available or root["name"]!="Untitled":
             uses=len(d.model.uses(d.target))
             target=d.model.label(d.work) if d.work else root["name"]
@@ -195,7 +292,8 @@ class Workspace:
             self.names[key]=r["name"]
         def add(rec,parent,kind):
             key=rec["id"]
-            item=QTreeWidgetItem(parent,[rec["name"]+("  ·  Suppressed" if rec.get("suppressed") else "")])
+            suffix="  ·  Rolled Back" if "before_rollback" in rec else "  ·  Suppressed" if rec.get("suppressed") else ""
+            item=QTreeWidgetItem(parent,[rec["name"]+suffix])
             item.setIcon(0,icon(kind))
             self.items[key]=item
             if rec.get("suppressed") or rec.get("hidden"):
@@ -230,8 +328,16 @@ class Workspace:
             item.setExpanded(True)
         for cut in p.get("cuts",[]):
             add(cut,self.tree,"assembly_cut")
-        for m in p["mates"]:
-            add(m,self.tree,"constraint")
+        if p["mates"]:
+            folder=QTreeWidgetItem(self.tree,["Constraints"])
+            folder.setIcon(0,icon("constraint"))
+            folder.setExpanded(True)
+            folder.setFlags(folder.flags() & ~Qt.ItemFlag.ItemIsSelectable)
+            self.constraint_folder=folder
+            for m in p["mates"]:
+                add(m,folder,"constraint")
+        else:
+            self.constraint_folder=None
         if d.model.annotations:
             folder=QTreeWidgetItem(self.tree,["3D Annotations"])
             folder.setIcon(0,icon("annotation_note"))
@@ -342,7 +448,7 @@ class Workspace:
                         item["color"]=color
             self.scene_ids[sid]=item
             entries.append(item)
-        if selecting and self.editor.uid:
+        if selecting and self.editor.uid and "target" in self.editor.fields:
             # Editing a consuming feature may leave the input outside outputs.
             # Replace just that occurrence's result with its retained exact input.
             target = self.editor.value("target")
@@ -354,6 +460,9 @@ class Workspace:
                           "preview": False, "pickable": True}
                 self.scene_ids[target] = source
                 entries.append(source)
+        if selecting and self.editor.uid and getattr(collector,"family",None)=="composite":
+            entries = collector.edit_sources(entries)
+            self.scene_ids = {item["id"]:item for item in entries}
         if boolean:
             entries = boolean_tasks.scene(self.editor,entries)
             self.scene_ids = {entry["id"]:entry for entry in entries}
@@ -365,6 +474,9 @@ class Workspace:
         v.update()
 
     def present_editor(self, panel):
+        if panel.kind=="constraint" and "kind" in getattr(panel,"fields",{}):
+            from .parameters.relation_art import decorate
+            decorate(panel.fields["kind"],getattr(self.tabs,"dark",False))
         self.gestures.stop()
         picks = self.gestures.picks
         previous = picks.current()
@@ -446,6 +558,10 @@ class Workspace:
             if hasattr(panel,"dispose"):
                 panel.dispose()
             self.filters.restore(getattr(panel, "starting_types", None))
+            for box, (original, temporary) in getattr(panel, "pick_overrides", {}).items():
+                # A later change from the main selection bar is a user preference.
+                if box.currentData() == temporary and box.findData(original) >= 0:
+                    box.setCurrentIndex(box.findData(original))
             self.command_host.detach(panel)
             panel.deleteLater()
             # Finish the viewport resize before the next command samples its camera.
@@ -461,7 +577,7 @@ class Workspace:
         self.tabs.setCurrentIndex(self.tabs.count()-1)
 
     def hide_sketch_tab(self):
-        if self.tabs.tabText(self.tabs.count()-1)=="Sketch":
+        if self.tabs.key(self.tabs.count()-1)=="Sketch":
             self.tabs.setCurrentIndex(self.tab_before)
             self.tabs.removeTab(self.tabs.count()-1)
 
@@ -476,6 +592,8 @@ class Workspace:
             if activate(self):
                 return
         self.command("edit")
+        if getattr(self.editor,"kind","")=="sketch":
+            self.editor.enter_sketch()
 
     def commit_change(self,c):
         self.doc.commit(c)
@@ -566,7 +684,7 @@ class Workspace:
             self.install(AdditiveTask(self,k,uid=rec.get("id")))
         elif k in GEOMETRY_COMMANDS:
             from .commands.modeling.geometry_tasks import GeometryTask
-            self.install(GeometryTask(self,k,rec.get("id")))
+            self.install(GeometryTask(self,k,rec.get("id"),route=route))
         elif k=="sketch":
             from .sketch import SketchTask
             if route=="rollback":
@@ -644,6 +762,9 @@ class Workspace:
         elif k=="constraint" and rec.get("kind")=="Fit" and rec.get("id"):
             from .commands.assembly.fit_tasks import FitTask
             self.install(FitTask(self,"fit_constraint",rec["id"]))
+        elif k=="constraint" and (route=="Cylindrical" or rec.get("kind")=="Cylindrical"):
+            from .commands.assembly.cylindrical_task import CylindricalTask
+            self.install(CylindricalTask(self,uid=rec.get("id")))
         elif k=="deform_component":
             from .commands.assembly.deform_tasks import DeformTask
             self.install(DeformTask(self,k))
@@ -694,6 +815,9 @@ class Workspace:
                 self.install(AssociationTask(self))
             else:
                 self.install(LinkTask(self,k,uid))
+        elif k=="constraint" and route in ("Align","Align/Lock") and not rec.get("id"):
+            from .commands.assembly.align_task import Align
+            self.install(Align(self,lock=route=="Align/Lock"))
         elif k in ASSEMBLY_COMMANDS:
             from .commands.assembly.assembly_tasks import AssemblyTask
             panel=AssemblyTask(self,k,uid=rec.get("id"))

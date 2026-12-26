@@ -19,7 +19,6 @@ from PySide6.QtWidgets import (
     QMenu,
     QMessageBox,
     QSizePolicy,
-    QTabBar,
     QToolButton,
     QTreeWidget,
     QTreeWidgetItem,
@@ -100,14 +99,18 @@ ALIASES = {
     "units": "expressions",
 }
 NAMES.update(catalog.NAMES)
+NAMES["show_component_constraints"]="Show Constraints of Component"
+NAMES["assembly_align"]="Align"
 ALIASES.update(catalog.ALIASES)
 NAMES.update({k:k.replace("_"," ").capitalize() for k in ELEMENTS})
 NAMES.update(finish_sketch="Finish Sketch",cancel_sketch="Cancel Sketch")
 SKETCH_OPTIONS={"rapid_dimension":"Rapid Dimension","sketch_navigator":"Sketch Navigator","sketch_axes":"Sketch Axes"}
 SKETCH_OPTIONS.update(sketch_profile="Profile",quick_trim="Quick Trim",quick_extend="Quick Extend")
+SKETCH_OPTIONS.update(sketch_constraints="Constraints",sketch_grid="Sketch Grid")
 NAMES.update(SKETCH_OPTIONS)
 COMMAND_BY_TITLE = {title:key for key,title in NAMES.items()}
 TABS={name:list(groups) for name,groups in catalog.TABS.items()}
+TABS["Assembly"][0]+=" assembly_align show_component_constraints"
 TABS["Sketch"]=["line rectangle circle arc slot polyline spline"," ".join(key for key in ("sketch_point","sketch_ellipse","polygon","pole_spline","sketch_conic") if key in ELEMENTS),"finish_sketch cancel_sketch","fit standard"]
 TABS["Curve"].insert(3,"line rectangle circle arc slot polyline spline")
 TABS["Sketch"].insert(2," ".join(SKETCH_OPTIONS))
@@ -256,21 +259,43 @@ class Window(Workspace,QMainWindow):
             for mode, titles in options.items()
         }
         methods.update({s:s for s in ("Shaded","Wireframe","Shaded with Edges")})
+        # Preserve the existing "Extract Face" alias for Extract Geometry.
+        # The Surface panel must still be reachable by its full ribbon path.
+        methods["Surface / Extract Face"] = "sheet_faces"
+        from core.geometry_datums import METHODS as SUPPORT_METHODS
+        for kind, options in SUPPORT_METHODS.items():
+            for method in options:
+                methods[f"{NAMES[kind.removeprefix('geometry_')]} / {method}"] = kind + "/" + method
+        from .viewport.see_thru import TOGGLES, STYLES as SEE_THRU_STYLES
+        methods.update({caption:"see_thru/"+key for key,caption,_ in TOGGLES})
+        methods.update({"See-Thru / "+style:"see_thru/"+style for style in SEE_THRU_STYLES})
+        from assembly.solver import KINDS
+        for relation in KINDS:
+            methods["Assembly Constraints / "+relation]="constraint/"+relation
+        methods.update({"Align/Lock":"constraint/Align/Lock","Cylindrical Joint":"constraint/Cylindrical"})
         methods.update({"Full Screen":"full_screen", "Rotate View":"rotate_view",
+                        "Fit View to Selection":"fit_selection", "Fit Selection":"fit_selection",
+                        "Fit All Views":"fit", "Fit All":"fit",
+                        "Immediate Hide":"one_pick_hide", "Hide Selected":"hide_selected",
+                        "Show Selected":"show_selected", "Show All":"show_all",
+                        "Set Rotation Reference":"set_rotation_reference","Set Rotation Axis":"set_rotation_axis",
+                        "Clear Rotation Reference":"clear_rotation_reference",
                         "Zoom Window":"window_zoom", "Pan":"pan_view", "Zoom":"zoom_view",
                         "Studio":"studio", "Render Studio":"studio", "Render":"render_studio",
-                        "Ray Tracing":"render_studio"})
+                        "Ray Tracing":"render_studio",
+                        "Part Navigator":"navigator_part","Assembly Navigator":"navigator_assembly",
+                        "Constraint Navigator":"navigator_constraints"})
         from .viewport.gestures import COMMANDS, Gestures
         methods.update(COMMANDS)
         self.lookup.update({name.lower(): route for name, route in methods.items()})
         from .shell import discovery
         discovery.attach(self, NAMES, ALIASES, methods, TABS)
-        h.addSpacing(224)
         layout.addWidget(top)
         tabline, tabs = bar("tabline", (0, 0, 4, 0))
         tabs.setSpacing(0)
         tabs.addWidget(file_button)
-        self.tabs = QTabBar()
+        from .shell.appearance import WorkTabs
+        self.tabs = WorkTabs()
         self.tabs.setObjectName("workTabs")
         self.tabs.setExpanding(False)
         self.tabs.setUsesScrollButtons(True)
@@ -346,11 +371,12 @@ class Window(Workspace,QMainWindow):
         layout.addWidget(stage, 1)
         nav = QFrame()
         nav.setObjectName("nav")
-        nav.setFixedWidth(244)
         left = QVBoxLayout(nav)
         left.setContentsMargins(4, 4, 4, 6)
         left.setSpacing(3)
-        self.init_design(left)
+        from .shell.navigator_options import NavigatorPreferences
+        self.nav_settings = NavigatorPreferences(self)
+        self.init_design()
         left.addWidget(label("Part Navigator", "heading"))
         self.tree = QTreeWidget()
         self.tree.setHeaderHidden(True)
@@ -362,7 +388,7 @@ class Window(Workspace,QMainWindow):
         self.tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.tree.customContextMenuRequested.connect(self.tree_context)
         self.tree.currentItemChanged.connect(self.tree_current)
-        self.tree.itemEntered.connect(lambda i, _: self.view.set_hover(i.data(0, Qt.UserRole)))
+        self.tree.itemEntered.connect(lambda i, _: self.view.set_hover(i.data(0, Qt.UserRole) or ""))
         left.addWidget(self.tree, 1)
         from .shell.part_navigator import PartNavigator
         self.part_nav = PartNavigator(self)
@@ -401,7 +427,7 @@ class Window(Workspace,QMainWindow):
         self.active_selection = ActiveSelection(self)
         self.view.picked.connect(self.pick)
         self.view.activated.connect(self.activation)
-        self.view.options.connect(self.context)
+        self.view.options.connect(lambda pos:self.context(pos,at_pointer=True))
         self.view.resized.connect(lambda *dims: self.editor and self.editor.resize_patch(*dims))
         self.view.adjusted.connect(lambda n: self.editor and self.editor.adjust(n))
         self.view.confirm.connect(self.confirm)
@@ -468,6 +494,8 @@ class Window(Workspace,QMainWindow):
         self.recovery_timer = QTimer(self)
         self.recovery_timer.timeout.connect(self.backup)
         self.recovery_timer.start(120000)
+        from .shell.appearance import Appearance
+        self.appearance = Appearance(self, top)
         self.sync()
         QTimer.singleShot(0, self.view.fit)
 
@@ -489,7 +517,7 @@ class Window(Workspace,QMainWindow):
         if not hasattr(self,"lookup") or not hasattr(self,"tabs"):
             return
         sketch = getattr(getattr(self,"editor",None),"kind",None)=="sketch"
-        spatial = self.tabs.tabText(self.tabs.currentIndex())=="Curve" and not sketch
+        spatial = self.tabs.key(self.tabs.currentIndex())=="Curve" and not sketch
         for title,curve in (("line","curve_line"),("circle","curve_circle"),("arc","curve_arc"),
                             ("spline","studio_spline")):
             self.lookup[title] = curve if spatial else title
@@ -517,6 +545,8 @@ class Window(Workspace,QMainWindow):
             act=menu_item(menu,style,lambda s=style:self.set_style(s))
             act.setCheckable(True)
             act.setChecked(v.display_style==style)
+        from .viewport.see_thru import add_menu
+        add_menu(self, menu)
         menu.addSeparator()
         for name in ("perspective","orthographic","clip_section","clip_off"):
             act=menu_item(menu,NAMES[name],lambda key=name:self.command(key))
@@ -535,6 +565,12 @@ class Window(Workspace,QMainWindow):
             act.setChecked(v.flags[key])
         menu.addSeparator()
         menu_item(menu,NAMES["show_hide"],lambda:self.command("show_hide"))
+        from .viewport.visibility import selection
+        current = selection(self)
+        for title,key in (("Immediate Hide","one_pick_hide"),("Hide Selected","hide_selected"),
+                          ("Show Selected","show_selected")):
+            action = menu_item(menu,title,lambda key=key:self.command(key))
+            action.setEnabled(not self.editor and (key=="one_pick_hide" or bool(current)))
         for title, mode in [
             ("Show / hide", "toggle"),
             ("Isolate", "isolate"),
@@ -556,31 +592,14 @@ class Window(Workspace,QMainWindow):
         self.view.flags[key] = not self.view.flags[key]
         self.view.update()
 
-    def visibility(self, mode):
+    def visibility(self, mode, *, targets=None):
         v = self.view
         selected=v.selected.partition(":")[0]
         if "@" in selected and selected.split("@")[0]:
             selected=selected.split("@")[0]
-        if mode == "toggle" and selected:
-            canonical=self.doc.work+"@"+selected if selected in self.doc.active.shapes else selected
-            linked=self.part_nav.links.get(selected,set())-{selected}
-            if linked:
-                members={self.doc.work+"@"+key for key in linked}
-                if members<=v.hidden:
-                    v.hidden.difference_update(members)
-                else:
-                    v.hidden.update(members)
-            elif selected in v.feature_groups:
-                members={self.doc.work+"@"+key if key in self.doc.active.shapes else key for key in v.feature_groups[selected]}
-                if members<=v.hidden:
-                    v.hidden.difference_update(members)
-                else:
-                    v.hidden.update(members)
-            elif selected in v.hidden or canonical in v.hidden:
-                v.hidden.discard(selected)
-                v.hidden.discard(canonical)
-            else:
-                v.hidden.add(canonical)
+        if mode in ("show","hide","toggle"):
+            from .viewport.visibility import change,selection
+            change(self,mode,selection(self) if targets is None else targets)
         elif mode == "isolate" and selected:
             v.isolation = selected
         elif mode == "restore":
@@ -588,7 +607,6 @@ class Window(Workspace,QMainWindow):
         elif mode == "all":
             v.isolation = None
             v.hidden.clear()
-            v.hidden_layers.clear()
         for uid, item in self.items.items():
             rec=self.records.get(uid,{})
             muted=rec.get("suppressed") or rec.get("hidden") or not v.visible(uid) or self.doc.work+"@"+uid in v.hidden
@@ -598,6 +616,14 @@ class Window(Workspace,QMainWindow):
             if linked:
                 muted=muted or all(self.doc.work+"@"+k in v.hidden for k in linked)
             self.part_nav.muted(uid,muted)
+        from PySide6.QtGui import QIcon
+        for path,rec in self.assembly_records.items():
+            item=self.occ_items[path]
+            available=path in self.doc.model.world and path not in self.doc.model.unloaded
+            off=rec.get("hidden") or any(path==h or path.startswith(h+"/") for h in v.hidden)
+            item.setIcon(1,icon("visibility") if available and not off else QIcon())
+            item.setText(1,"–" if available and off else "")
+            item.setTextAlignment(1,Qt.AlignCenter)
         self.refresh_scene(getattr(self.editor,"change",None) if self.editor and hasattr(getattr(self.editor,"change",None),"model") else None)
         v.update()
 
@@ -700,6 +726,7 @@ class Window(Workspace,QMainWindow):
             v.isolation = None
         if v.selected in self.items:
             self.tree.setCurrentItem(self.items[v.selected])
+        self.resources.constraints.reload()
         self.visibility("refresh")
         previous = self.report.currentData()
         self.report.blockSignals(True)
@@ -721,6 +748,7 @@ class Window(Workspace,QMainWindow):
         if not v.result:
             return
         self.part_nav.focus()
+        self.show_mates.setEnabled(not self.editor and v.selected.partition("@")[0] in self.assembly_records)
         scale = UNITS[d.units][0]
 
         def fmt(vec):
@@ -785,19 +813,29 @@ class Window(Workspace,QMainWindow):
         # consumes a construction pick, so moving through rows is safe.
         if item is not None and item.data(0, Qt.UserRole) in self.items:
             self.gestures.picks.clear()
+            previous_occurrence = self.view.selected in self.assembly_records
             self.view.selected = item.data(0, Qt.UserRole)
-            if not self.editor and (self.view.selected in self.view.feature_groups or (previous and previous.data(0,Qt.UserRole) in self.view.feature_groups)):
+            if not self.editor and (previous_occurrence or self.view.selected in self.view.feature_groups or (previous and previous.data(0,Qt.UserRole) in self.view.feature_groups)):
                 self.refresh_scene()
             self.view.update()
             self.inspect()
 
     def tree_context(self, pos):
         item = self.tree.itemAt(pos)
-        if item:
-            if not item.isSelected():
-                self.tree.setCurrentItem(item)
-            self.tree_current(item)
-        self.context(self.tree.viewport().mapToGlobal(pos),graphics=False)
+        point = self.tree.viewport().mapToGlobal(pos)
+        if item and item is self.constraint_folder:
+            menu = self.popup = QMenu(self.tree)
+            menu.addAction(icon("constraint"),"Constraint Navigator",self.resources.constraints.show_all)
+            menu.addAction(icon("related_constraints"),"Related Constraints",lambda:self.command("related_constraints"))
+            menu.popup(point)
+            return
+        if not item or not item.data(0,Qt.UserRole):
+            self.part_nav.columns.popup(self.tree.header().mapFromGlobal(point))
+            return
+        if not item.isSelected():
+            self.tree.setCurrentItem(item)
+        self.tree_current(item)
+        self.context(point,graphics=False)
 
     def select(self,uid):
         uid=uid or ""
@@ -842,55 +880,11 @@ class Window(Workspace,QMainWindow):
             return
         self.selection.quick_pick(hits, remove)
 
-    def context(self, pos,graphics=True):
-        menu = QMenu(self)
-        self.popup = menu
-        if graphics:
-            self.selection.at_cursor(menu,self.view.mapFromGlobal(pos))
-            self.view_menu(menu.addMenu(icon("standard"),"Orient View"),"standard")
-            self.view_menu(menu.addMenu(icon("visibility"),"Display Style"),"visibility")
-            menu.addSeparator()
-        if self.view.selected:
-            menu.addSection(self.title_for(self.view.selected))
-            from .commands.assembly.drive_pick import choices as dimension_choices
-            for title,command in dimension_choices(self):
-                menu_item(menu,title,lambda command=command:self.command(command))
-            selected=self.selected_id()
-            if self.view.selected in self.occ_items or "@" in self.view.selected:
-                choices=("work_part","make_displayed","display_back","load_component","unload_component","reparent","move_component","constraint","related_constraints","reuse_constraints","seat_components","fix","mirror_component","component_pattern","edit_pattern","make_unique","replace_component","suppression_rule","freedom","rename","suppress","remove")
-            elif selected in self.doc.model.annotations:
-                choices=("edit","manage_annotations","check_annotations")
-            elif selected in self.records and "members" in self.records[selected]:
-                choices=("edit","dimension","rename","group","ungroup","properties","suppress","earlier","later","pattern","body_pattern","reference_sets")
-            elif selected in self.records:
-                choices=("edit","dimension","rename","group","ungroup","properties","renew_feature","suppress","construction","earlier","later","rollback","rollforward","remove")
-                if self.records[selected].get("op")=="sketch":
-                    menu_item(menu,"Edit With Rollback",lambda:self.command("edit/rollback"))
-                if selected in self.doc.active.shapes:
-                    choices=("extrude","revolve","hole","fillet","inspect_body","geometry_plane","geometry_axis","geometry_point","geometry_csys")+choices
-            else:
-                choices=("edit","dimension","orient","align","rename","group")
-            for k in choices:
-                menu_item(menu,NAMES[k],lambda k=k:self.command(k))
-            owner = self.view.selected.split(".")[0]
-            if owner in self.doc.nodes:
-                for choice in ("translate", "rotate"):
-                    menu_item(menu, NAMES[choice], lambda k=choice: self.command(k))
-                if self.doc.nodes[owner]["kind"] == "plane":
-                    menu_item(menu, NAMES["resize"], lambda: self.command("resize"))
-                if self.doc.nodes[owner]["kind"] in ("csys", "plane"):
-                    menu_item(menu, NAMES["grid"], lambda: self.command("grid"))
-            if reference_type(self.doc.nodes, self.view.selected) == "plane":
-                menu_item(menu, "Offset plane", lambda: self.command("offsetplane"))
-                menu_item(menu, "Rotate new plane about axis", lambda: self.command("angled"))
-            menu_item(menu, "Show / hide", lambda: self.visibility("toggle"))
-            menu_item(menu, "Isolate", lambda: self.visibility("isolate"))
-        if self.view.isolation:
-            menu_item(menu, "End isolate", lambda: self.visibility("restore"))
-        menu.addSeparator()
-        for k in ("sketch","extrude","revolve","csys","plane","axis","point","measure","fit"):
-            menu_item(menu, NAMES[k], lambda k=k: self.command(k))
-        menu.popup(pos)
+    def context(self, pos,graphics=True,*,at_pointer=False):
+        if graphics and hasattr(self.editor, "grip_menu") and self.editor.grip_menu(pos):
+            return
+        from .shell.context_actions import open_context
+        open_context(self,pos,graphics,at_pointer=at_pointer)
 
     def search(self, term=None):
         text = (term or self.finder.text()).strip().lower()
@@ -945,6 +939,14 @@ class Window(Workspace,QMainWindow):
             self._opening_types = old_types
 
     def _dispatch(self, k):
+        if k == "assembly_align":
+            k = "constraint/Align"
+        if k.startswith("see_thru/"):
+            from .viewport.see_thru import settings
+            action = settings(self.view).actions.get(k.partition("/")[2])
+            if action is not None:
+                action.trigger()
+            return
         if self.gestures.command(k):
             return
         if k=="confirm" and self.gestures.confirm():
@@ -974,6 +976,13 @@ class Window(Workspace,QMainWindow):
             return self.resources.show_page("history")
         if k=="show_hide":
             return self.resources.show_page("visibility")
+        if k in ("navigator_part","navigator_assembly","navigator_constraints"):
+            return self.resources.show_page(k.partition("_")[2])
+        if k=="show_component_constraints":
+            return self.component_constraints()
+        if k=="suppress" and not self.editor and "moving" in self.records.get(self.selected_id(),{}):
+            from .shell.constraint_navigator import toggle_constraint
+            return toggle_constraint(self,self.selected_id())
         if k=="favorites":
             return self.favorites.menu.popup(self.favorites_button.mapToGlobal(self.favorites_button.rect().bottomLeft()))
         v = self.view

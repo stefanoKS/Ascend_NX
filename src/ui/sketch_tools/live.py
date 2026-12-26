@@ -121,6 +121,20 @@ class CanvasBar(QFrame):
 class LiveInput(CanvasBar):
     def __init__(self, t):
         super().__init__(t)
+        from .menus import MethodPalette
+        from .spline import order_box
+
+        self.placement_method = QComboBox()
+        self.placement_method.setToolTip("Choose how to construct the curve. Changing method resets picks.")
+        self.placement_method.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.placement_method.currentIndexChanged.connect(
+            lambda: t.method.setCurrentIndex(t.method.findData(self.placement_method.currentData()))
+        )
+        self.row.addWidget(self.placement_method)
+        self.orders = [order_box(name) for name in ("Start", "End")]
+        self.icon_palettes = [MethodPalette(t.window, box) for box in (self.placement_method, *self.orders)]
+        for box in self.orders:
+            self.row.addWidget(box)
         self.history = []
         self.raw = None
         self.keys = ()
@@ -172,7 +186,7 @@ class LiveInput(CanvasBar):
         self.row.addWidget(self.place)
 
     def groups(self):
-        return ((self.mode,), *self.controls, (self.repeat, self.place))
+        return ((self.placement_method, self.mode), self.orders, *self.controls, (self.repeat, self.place))
 
     @property
     def edits(self):
@@ -190,6 +204,8 @@ class LiveInput(CanvasBar):
 
     def reset(self):
         self.history = []
+        for box in self.orders:
+            box.setCurrentIndex(0)
         self.stage()
 
     def switch_mode(self, *_):
@@ -206,6 +222,8 @@ class LiveInput(CanvasBar):
             restore.pop("start", None)
             if "start" in locked:
                 restore["start"] = locked["start"]
+        if self.task.method.currentData() == "radius" and "radius" in locked:
+            restore["radius"] = locked["radius"]
         self.stage(restore, switching=True)
         self.raw = raw
         self.view.setFocus()
@@ -269,6 +287,32 @@ class LiveInput(CanvasBar):
 
     def visible_stage(self):
         t = self.task
+        if t.dims:
+            t.dims.position()
+        from .menus import METHODS, SHORT_METHODS, dark, method_icon, symbol
+
+        kind = t.element_type
+        placement = t.drawing and kind in METHODS and not t.chain.profile
+        self.placement_method.setVisible(placement)
+        if placement:
+            with QSignalBlocker(self.placement_method):
+                if self.placement_method.property("methodKind") != kind:
+                    self.placement_method.setProperty("methodKind", kind)
+                    self.placement_method.setAccessibleName(kind.capitalize() + " placement method")
+                    self.placement_method.clear()
+                    for (key, _), name in zip(METHODS[kind], SHORT_METHODS[kind]):
+                        diagram = method_icon(symbol(kind, key), dark(t.window))
+                        self.placement_method.addItem(diagram, name, key)
+                self.placement_method.setCurrentIndex(self.placement_method.findData(t.method.currentData()))
+        spline = t.drawing and t.current is None and t.element_type in ("spline", "pole_spline")
+        if spline:
+            from sketching.geometry import refs
+
+            supported = any("end" in roles for roles in refs(t.elements).values())
+        for box in self.orders:
+            box.setVisible(spline)
+            if spline:
+                box.setEnabled(supported)
         self.repeat.setVisible(
             t.element_type == "line"
             and t.current is None
@@ -352,10 +396,14 @@ class LiveInput(CanvasBar):
         locked = self.locked()
         self.invalid_message = ""
         try:
+            if t.method.currentData() == "circle_three" and any(
+                "=" in value and value.partition("=")[0].strip() for value in locked.values()
+            ):
+                raise ValueError("These points guide placement. Name the center or diameter instead.")
             if (
                 t.element_type == "arc"
-                and t.method.currentData() == "three"
-                and len(t.clicks) == 1
+                and (t.method.currentData(), len(t.clicks)) in (("three", 1), ("ends", 2))
+                and "radius" not in self.keys
                 and any(
                     "=" in value and value.partition("=")[0].strip() for value in locked.values()
                 )
@@ -416,6 +464,9 @@ class LiveInput(CanvasBar):
         picks = self.task.clicks
         if not picks:
             return (0.0, 0.0), ""
+        if self.task.method.currentData() in ("radius", "ends") and len(picks) == 2:
+            (x0, y0), (x1, y1) = picks
+            return ((x0 + x1 + y0 - y1) / 2, (y0 + y1 + x1 - x0) / 2), ""
         a = picks[-1]
         return (a[0] + 1, a[1]), ""
 
@@ -423,7 +474,7 @@ class LiveInput(CanvasBar):
         if self.isHidden():
             return
         if self.raw is None and len(self.locked()) != len(self.keys):
-            self.task.feedback.setText(
+            self.task.report(
                 "Move the cursor to choose a position or enter all the values."
             )
             return
@@ -432,7 +483,7 @@ class LiveInput(CanvasBar):
             self.view.setFocus()
             self.task.place_point(point)
         except ValueError as exc:
-            self.task.feedback.setText(str(exc))
+            self.task.report(exc)
 
     def eventFilter(self, obj, event):
         t = self.task
