@@ -1,6 +1,17 @@
 # Usability review gates
 
-The owner restarted usability work on 25 December 2026 UTC. On 26 December the owner added base command implementation and verification, followed by a UR10e assembly benchmark. The lead may publish the integrated Ascend NX source to the requested repository. Drafting, the separate cross-part extraction prototype and installer packaging stay on hold. This sequence takes priority over the older [holiday handover](../../HANDOVER.md). Use the [HTML review](index.html) for evidence and decisions.
+## I0 · First installation and desktop identity
+
+The owner added a Windows installation entry point and a letter-free logo on 26 December. This gate follows B1. X3 and T14 govern portability. It does not start a new modeling or release milestone.
+
+- **New PC** — A standard user starts with `Install.bat` alone. It downloads the application from the project. Setup downloads and verifies the pinned runtime, then checks a real workspace before publishing a desktop shortcut. A full checkout can supply all files offline. The user can cancel or change the destination.
+- **Existing checkout** — Provide a shortcut to the live source so updates, the profile and private models stay in place. No upload of installation files, runtime or private CAD.
+- **Verification** — Test paths containing spaces, independent profile, archive errors, cancellation, reinstallation, preservation of an unrelated shortcut, startup through the shortcut, offline use with the original folder unavailable and the Guide workflow. Inspect the icon at small and large sizes. Retest the full suite with the original datum evidence preserved.
+- **Owner input** — Review first use and legibility. A separate clean Windows x64 machine without an existing CAD environment is required to close all of T14. Record its status independently of local results.
+
+## Usability and modeling gates
+
+The owner restarted usability work on 25 December 2026 UTC. On 26 December the owner added base command verification, the UR10e assembly benchmark and Windows installation. The lead may publish the integrated Ascend NX source to the requested repository. Drafting, the separate cross-part extraction prototype and distribution of third-party binaries remain outside this work. This sequence takes priority over the older [holiday handover](../../HANDOVER.md). Use the [HTML review](index.html) for evidence and decisions.
 
 The U numbers here identify usability review gates. The [product requirements](../REQUIREMENTS.md) and [acceptance tests](../ACCEPTANCE.md) retain their own IDs. The lead owns verification, integration and this review. Every gate records the current implementation, the next action, and any input needed from the owner. An engineering result does not record operator approval.
 

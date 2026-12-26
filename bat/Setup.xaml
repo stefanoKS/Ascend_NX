@@ -1,0 +1,110 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ascend NX Setup" Width="710" Height="568" MinWidth="470" MinHeight="372"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+        Background="White" FontFamily="Segoe UI" FontSize="14" Foreground="#112F48"
+        TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style TargetType="TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#ADC0CE"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Foreground" Value="#153B54"/>
+      <Setter Property="Height" Value="35"/>
+      <Setter Property="Padding" Value="15,4"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#008787"/><Setter TargetName="Frame" Property="Opacity" Value=".88"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#BA6C07"/><Setter TargetName="Frame" Property="BorderThickness" Value="2"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Frame" Property="Opacity" Value=".55"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Margin" Value="0,5"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Foreground" Value="#16364C"/>
+    </Style>
+  </Window.Resources>
+  <Grid Background="White">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="78"/><RowDefinition Height="*"/><RowDefinition Height="68"/>
+    </Grid.RowDefinitions>
+    <Border Background="#0D2A43" BorderThickness="0,0,0,3" BorderBrush="#10BCB7">
+      <Grid Margin="26,0">
+        <StackPanel Orientation="Horizontal">
+          <Image Name="Mark" Width="50" Height="50" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" Foreground="White" FontWeight="SemiBold" FontSize="23">Ascend NX</TextBlock>
+        </StackPanel>
+        <TextBlock Name="Stage" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#B4D6E9" FontSize="13">Windows x64</TextBlock>
+      </Grid>
+    </Border>
+    <ScrollViewer Grid.Row="1" Name="Body" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="30,21,30,16">
+        <TextBlock Name="Heading" FontSize="26" FontWeight="SemiBold" Margin="0,0,0,6">Install Ascend NX</TextBlock>
+        <TextBlock Name="Intro" Foreground="#466276" LineHeight="20" Margin="0,0,0,16"/>
+        <StackPanel Name="Choices">
+          <TextBlock Name="FolderLabel" FontWeight="SemiBold" Margin="0,0,0,6">Install for this Windows account</TextBlock>
+          <DockPanel>
+            <Button Name="Browse" DockPanel.Dock="Right" Margin="8,0,0,0" Content="Browse..."/>
+            <TextBox Name="Folder" VerticalContentAlignment="Center" Padding="8,4" Height="35" BorderBrush="#ACBDCA" FontSize="13" AutomationProperties.Name="Installation folder"/>
+          </DockPanel>
+          <StackPanel Margin="0,15,0,14">
+            <CheckBox Name="Desktop" IsChecked="True" Content="Create an Ascend NX desktop shortcut"/>
+            <CheckBox Name="Offline" Content="Use local files only"/>
+          </StackPanel>
+          <Border Background="#F1F7FA" CornerRadius="4" Padding="14,13" BorderThickness="3,0,0,0" BorderBrush="#0A8989">
+            <StackPanel>
+              <TextBlock Name="SourceTitle" FontWeight="SemiBold"/>
+              <TextBlock Name="SourceInfo" Foreground="#3B576E" FontSize="13" LineHeight="19" Margin="0,3,0,0"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <StackPanel Name="Progress" Visibility="Collapsed">
+          <TextBlock Name="ActionText" FontSize="15" FontWeight="SemiBold" Margin="0,16,0,8"/>
+          <ProgressBar Name="Bar" Height="9" Foreground="#008379" Background="#E3EDF1" BorderThickness="0" Maximum="100"/>
+          <TextBlock Name="Hint" Foreground="#537286" FontSize="13" Margin="0,10,0,20"/>
+          <TextBlock Name="Info" LineHeight="22" Foreground="#334F67"/>
+        </StackPanel>
+        <StackPanel Name="Done" Visibility="Collapsed">
+          <Border CornerRadius="5" Padding="16" Background="#EBF8F5" BorderBrush="#AEDDD5" BorderThickness="1">
+            <StackPanel>
+              <TextBlock Foreground="#006960" FontWeight="SemiBold" Margin="0,0,0,5">Try the Guide assembly</TextBlock>
+              <TextBlock LineHeight="21">Double-click Plate-1, open Expressions and set HalfSpacing to 40 mm. Watch both pins move, then press Ctrl+Z to undo.</TextBlock>
+              <Button Name="Guide" HorizontalAlignment="Left" Margin="0,12,0,0" Content="Open Guide assembly"/>
+            </StackPanel>
+          </Border>
+          <TextBlock Name="Location" Foreground="#536B7F" FontSize="13" Margin="0,16,0,0"/>
+        </StackPanel>
+        <StackPanel Name="Problem" Visibility="Collapsed">
+          <Border Background="#FFF5E4" Padding="16" CornerRadius="5">
+            <TextBox Name="ErrorText" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                     TextWrapping="Wrap" Foreground="#763D05" AutomationProperties.Name="Setup message"/>
+          </Border>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="#F6F9FB" BorderThickness="0,1,0,0" BorderBrush="#D9E2EA" Padding="26,0">
+      <DockPanel VerticalAlignment="Center" LastChildFill="False">
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+          <Button Name="Cancel" MinWidth="84" Content="Cancel" Margin="0,0,10,0"/>
+          <Button Name="Primary" IsDefault="True" MinWidth="110" FontWeight="SemiBold"
+                  Foreground="White" Background="#006B68" BorderBrush="#006B68" Content="Install"/>
+        </StackPanel>
+        <Button DockPanel.Dock="Left" Name="Help" Content="First steps" BorderThickness="0" Padding="4" Foreground="#006A70" Background="Transparent"/>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

@@ -16,6 +16,10 @@ def sources(base):
             for module in sorted(package.rglob("*.py")):
                 yield module.relative_to(base)
     yield from map(Path,("run.cmd","Ascend NX.cmd","Open UR10e.cmd","runtime/setup.ps1","docs/FEATURES.md",
+                         "bat/Install.bat","bat/Install Offline.bat","bat/Create Desktop Shortcut.bat",
+                         "bat/Setup.ps1","bat/Welcome.ps1","bat/Setup.xaml","bat/Install-Core.ps1",
+                         "bat/Launch.pyw","bat/stage.py","bat/GettingStarted.html","bat/AscendNX.ico",
+                         "bat/AscendNX.png","runtime/README.md","verification/check_installer.ps1",
                          "docs/fixtures/guide-fixture.json","examples/Guide.step",
                          "docs/evidence/nx2406-schemas.json","docs/evidence/nx2406-output.json",
                          "docs/evidence/nx2406-series.json","docs/evidence/nx2406-stage.json",

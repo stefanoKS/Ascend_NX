@@ -1,11 +1,14 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
 *.bat text eol=crlf
+# This file is downloaded directly from GitHub, without a Git checkout.
+bat/Install.bat -text whitespace=cr-at-eol
 # Preserve exporter records, their line padding and the byte digests in evidence.
 *.step -text whitespace=cr-at-eol,-blank-at-eol
 *.stp -text whitespace=cr-at-eol,-blank-at-eol
 *.json -text whitespace=cr-at-eol
 *.png binary
+*.ico binary
 *.mp4 binary
 *.pdf binary
 *.xlsx binary

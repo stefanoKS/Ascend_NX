@@ -76,16 +76,20 @@ def main():
         window.prompt.setText("Edit InputAngle in Expressions to move the four-bar linkage")
     if smoke:
         window.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen)
-        QTimer.singleShot(140, window.close)
-        QTimer.singleShot(3000, lambda: app.exit(2))
-        print(
-            "Workspace ready",
-            document.host.Name,
-            app.platformName(),
-            len(document.nodes),
-            flush=True,
-        )
     window.show()
+    if smoke:
+        # A cold first paint can take several seconds on Windows. Check the
+        # actual open/close cycle, not how quickly the graphics driver starts.
+        def check_workspace():
+            name, count = document.host.Name, len(document.nodes)
+            if not window.isVisible() or not window.close():
+                app.exit(2)
+                return
+            print("Workspace ready", name, app.platformName(), count, flush=True)
+            app.exit(0)
+
+        QTimer.singleShot(140, check_workspace)
+        QTimer.singleShot(30000, lambda: app.exit(2))
     return app.exec()
 
 

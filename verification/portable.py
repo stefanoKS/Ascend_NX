@@ -22,9 +22,9 @@ PROGRAMS={"additive","analysis_tools","annotations3d","assembly","automation_api
 
 def files():
     first_party=set(sources(ROOT))
-    if any(p.suffix==".py" and p.parts[0] not in PROGRAMS for p in first_party):
+    if any(p.suffix==".py" and p.parts[0] not in PROGRAMS and p!=Path("bat/stage.py") for p in first_party):
         raise ValueError("Review the package allowlist before adding more program files")
-    for name in ("README.md","HANDOVER.md","STATUS.md","PLAN.md","AGENTS.md","Open Guide.cmd","Open Four Bar.cmd","Open Linear Stage.cmd","examples/LinearStage.step","Open example.cmd","runtime/README.md",
+    for name in ("README.md","HANDOVER.md","STATUS.md","PLAN.md","AGENTS.md","Open Guide.cmd","Open Four Bar.cmd","Open Linear Stage.cmd","examples/LinearStage.step","Open example.cmd","runtime/README.md","bat/README.md",
                   "automation_api/README.md","output/pdf/CAD-project-plan.pdf",
                   "outputs/01a2a268-b884-78b0-a337-09d3d9ed0a68/CAD-feature-register.xlsx"):
         if (ROOT/name).is_file():
