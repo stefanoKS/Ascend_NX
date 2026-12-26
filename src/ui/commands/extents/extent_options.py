@@ -10,17 +10,17 @@ or None to clear. A scoped event filter supplies this automatically.
 take(p, uid) and place(p, pos) consume navigator and viewport picks.
 """
 
-from math import hypot
-
-from PySide6.QtCore import QEvent, QObject, QPointF
+import Part
+from PySide6.QtCore import QEvent, QObject
 
 from core.feature_inputs import section_center, section_plane
 from core.units import UNITS
 from modeling.limits import profile_source
 from modeling.extents.limits_wall import prepare_regions
+from modeling.extents.region_guard import capture
 from modeling.sections import TOL
-from ui.commands.modeling.primitive_tasks import plane_point
 from .extent_hover import Hover
+from .region_sources import InteriorSearch, curve_sources, locate
 
 PICK_INSIDE = "Pick inside the required region, away from its boundaries"
 
@@ -81,6 +81,9 @@ def _source(p, uid):
 
 
 def _set_section(p, source):
+    from .extent_sections import accept_source
+
+    accept_source(p)
     p.set_value("section", source)
     if "." in source:
         p.support = source
@@ -195,7 +198,16 @@ class RegionPicker(QObject):
         self.chosen = {}
         self.toggle = False
         self.revision = None
+        self.search = None
+        # The newest sketch can be provisionally shown by the command. A
+        # preselection, an edited feature or a deliberate list choice is fixed.
+        self.suggested = (panel.value("section")
+                          if not panel.uid and not panel.window.view.selected else "")
         panel.fields["section"].currentIndexChanged.connect(self.reselect)
+        panel.fields["section"].activated.connect(self.lock_source)
+
+    def lock_source(self):
+        self.suggested = ""
 
     def is_current(self):
         p = self.p
@@ -223,6 +235,21 @@ class RegionPicker(QObject):
             p.window.prompt.setText(str(exc))
             return
         message = "Select a sketch, curve feature or planar face in the Work Part"
+        discover = (not toggle and (not source or source == self.suggested)
+                    and not p.extent_owner and not p.value("sections")
+                    and not p.value("section_keys") and not p.nested
+                    and p.value("region") == "All")
+        if discover:
+            # Restore the inputs hidden by the suggested feature's preview.
+            p.window.display()
+            p.window.set_filter("all")
+            curves = tuple(curve_sources(p))
+            if not source or curves != (source,) or not p.window.selection.accepts(source):
+                self.hint = "Pick inside a visible profile, or select a curve or planar face"
+                self.wait(self.hint)
+                self.search = InteriorSearch(self, curves)
+                p.window.view.installEventFilter(self)
+                return
         if source:
             try:
                 self.prepare(source)
@@ -236,8 +263,10 @@ class RegionPicker(QObject):
     def reselect(self):
         # Changing the combo also requires a new point. Never preview the
         # entire section just because the combo changed during a pick.
-        if self.running and not self.p.building:
-            self.begin(self.p.value("section"), toggle=self.toggle)
+        if not self.p.building:
+            self.lock_source()
+            if self.running:
+                self.begin(self.p.value("section"), toggle=self.toggle)
 
     def wait(self, message):
         p = self.p
@@ -267,6 +296,7 @@ class RegionPicker(QObject):
         finally:
             self.reading_parameters = False
         profile = prepare_regions(shape, plane)
+        self.search = None
         self.source, self.profile, self.plane = source, profile, plane
         self.hover = Hover(profile)
         self.chosen = p.region_cells.resolved(profile, plane) if source == self.original else {}
@@ -290,6 +320,7 @@ class RegionPicker(QObject):
         p = self.p
         p.window.view.removeEventFilter(self)
         self.running = False
+        self.search = None
         self.cell = self.profile = self.revision = self.hover = None
         self.chosen = {}
         p.pick_region.setText("Region Boundary Curves")
@@ -297,14 +328,15 @@ class RegionPicker(QObject):
         p.active = "section"
         p.window.set_filter(p.original_filter)
 
-    def highlight(self, cell):
+    def highlight(self, cell, candidate=None):
         w = self.p.window
         scene = w.view.scene
         if cell is self.cell and self.revision == scene.revision:
             return
         # Show through a stock body or a section face sitting over the
         # profile. Alter only transient display records, never scene_ids.
-        owners = {self.source.partition(".")[0], self.p.value("target"), *self.p.value("targets")}
+        source, profile = candidate if candidate else (getattr(self, "source", ""), self.profile)
+        owners = {source.partition(".")[0], self.p.value("target"), *self.p.value("targets")}
         if "tools" in self.p.fields:
             owners.update(self.p.value("tools"))
         items = []
@@ -314,8 +346,10 @@ class RegionPicker(QObject):
             if uid in owners and item["shape"].Faces:
                 item = dict(item, opacity=min(.22, item.get("opacity", 1.)))
             items.append(item)
-        items.append(dict(id="_section_pick", shape=self.profile.boundary,
-                          color=(1, .68, .06), pickable=False))
+        if profile is not None:
+            neutral = (.66, .76, .83) if w.tabs.dark else (.26, .37, .47)
+            items.append(dict(id="_section_pick", shape=profile.boundary,
+                              color=neutral, pickable=False))
         selected = None
         for i, face in self.chosen.items():
             if face is cell:
@@ -326,12 +360,17 @@ class RegionPicker(QObject):
         if cell is not None:
             dropping = selected is not None and self.toggle
             items.append(dict(id="_region_hover", shape=cell, pickable=False,
-                              color=(.99, .24, .16) if dropping else (.14, .79, .96), opacity=.62))
+                              color=(.99, .24, .16) if dropping else (.02, .66, .86), opacity=.66))
+            stroke = ((1, .29, .14) if dropping else
+                      ((.19, .91, 1) if w.tabs.dark else (.0, .28, .49)))
+            items.append(dict(id="_region_outline", shape=Part.makeCompound(cell.Wires),
+                              color=stroke, pickable=False))
             units = self.p.d.units
             area = cell.Area / UNITS[units][0] ** 2
             action = (f"Remove region {selected+1}" if dropping else "Add cell" if self.toggle
                       else f"Set region {self.p.region_cells.active+1}")
-            self.message(f"Region area {area:,.6g} {units}². {action}.")
+            label = self.p.entries[source]["name"] + " · " if candidate else ""
+            self.message(f"{label}Region area {area:,.6g} {units}². {action}.")
         elif self.cell is not None:
             self.message(self.hint)
         scene.set_items(items)
@@ -347,25 +386,16 @@ class RegionPicker(QObject):
         return False
 
     def locate(self, pos, *, hovering=False):
-        view = self.p.window.view
-        x, y, _ = plane_point(view, pos, self.plane)
-        witness = self.plane.point((x, y, 0))
-        # Project the actual pixel footprint, including oblique views.
-        # This guard never participates in curve splitting or regeneration.
-        uncertainty = TOL
-        for dx, dy in ((-.5, -.5), (-.5, .5), (.5, -.5), (.5, .5)):
-            corner = QPointF(pos.x() + dx, pos.y() + dy)
-            u, v, _ = plane_point(view, corner, self.plane)
-            uncertainty = max(uncertainty, hypot(x - u, y - v))
-        cell = (self.hover.at(witness, uncertainty) if hovering
-                else self.profile.pick(witness, tolerance=uncertainty))
-        return cell, x, y
+        return locate(self.p.window.view, pos, self.plane, self.profile,
+                      self.hover if hovering else None)
 
-    def choose_source(self, pos):
+    def candidates(self, pos, interiors):
         w = self.p.window
         view = w.view
-        candidates = []
+        candidates = list(interiors)
         for mode in ("curve", "face"):
+            if view.pick_filter not in ("all", mode, "feature"):
+                continue
             for uid in view.scene.hits(view, pos, mode):
                 if not w.selection.accepts(uid):
                     continue
@@ -373,14 +403,30 @@ class RegionPicker(QObject):
                     _source(self.p, uid)
                 except ValueError:
                     continue
-                candidates.append(uid)
+                if uid not in candidates:
+                    candidates.append(uid)
+        return candidates
+
+    def choose_source(self, pos):
+        w = self.p.window
+        search = self.search
+        interiors = search.find(pos) if search else {}
+        candidates = self.candidates(pos, interiors)
         if not candidates:
             raise ValueError("Pick a curve or planar face, or choose a sketch in the navigator")
+        def select(uid):
+            if uid in interiors:
+                search.select(uid, pos)
+            elif self.running and self.profile is None and self.search is search:
+                take(self.p, uid)
+            else:
+                self.message("The region selection changed. Pick again.")
         if len(candidates) > 1:
+            self.highlight(None)
             self.message("Several sections are under the pointer. Choose one in QuickPick.")
-            w.selection.quick_pick(candidates)
+            w.selection.quick_pick(candidates, consume=select)
         else:
-            take(self.p, candidates[0])
+            select(candidates[0])
 
     def selection_inputs(self):
         # Limit edits do not invalidate a section. Changes to membership or
@@ -398,8 +444,10 @@ class RegionPicker(QObject):
         if not self.toggle and not fresh and any(i != p.region_cells.active for i in matches):
             raise ValueError("That region is already selected. Pick a different cell.")
         pair = [f"{n / UNITS[p.d.units][0]:.17g} {p.d.units}" for n in (x, y)]
-        p.region_cells.replace(pair, add=self.toggle, fresh=fresh,
-                               remove=matches[-1] if self.toggle and matches else None)
+        remove = matches[-1] if self.toggle and matches else None
+        guard = capture(self.profile, self.plane, cell) if remove is None else None
+        p.region_cells.replace(pair, add=self.toggle, fresh=fresh, remove=remove, guard=guard)
+        self.lock_source()
         self.stop()
         p.building = True
         try:
@@ -448,7 +496,28 @@ def cancel_region(p):
 def hover_region(p, pos):
     """Preview a cell at a viewport-local point, without changing the inputs."""
     picker = p.region_picker
-    if not picker.running or picker.profile is None or not picker.is_current():
+    if not picker.running or not picker.is_current():
+        return False
+    if picker.search:
+        try:
+            hits = picker.search.find(pos) if pos is not None else {}
+        except ValueError:
+            hits = {}
+        if hits:
+            choices = picker.candidates(pos, hits)
+            if len(choices) == 1:
+                source = choices[0]
+                profile, cell = hits[source]
+                picker.highlight(cell, (source, profile))
+                return True
+            picker.highlight(None)
+            picker.message("Several sections are under the pointer. Click to choose in QuickPick.")
+            return False
+        picker.highlight(None)
+        if pos is not None:
+            picker.message(picker.hint)
+        return False
+    if picker.profile is None:
         return False
     cell = None
     if pos is not None:

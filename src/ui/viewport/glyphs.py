@@ -345,7 +345,8 @@ draw("edit_cross_section",
      metal("M2 12 18 3 29 9V21L13 30 2 24Z"),
      hot("M2 12 13 18V30L2 24ZM5 17v5l5 3v-5Z"),
      PEN)
-draw("move_edge", BLOCK, active("M3 10 16 3 29 10"), MOVE)
+draw("move_edge", metal("M4 15 23 4V17L4 28Z"), face("M4 15 23 4 30 8 11 19Z"),
+     line("M4 15 23 4", "rim", 3.5), points((4, 15), (23, 4), r=3.1), MOVE)
 draw("offset_edge", BLOCK, active("M3 10 16 17 29 10"), wire("M3 5 16 12 29 5"), DOWN)
 draw("recognize_chamfers", BEVEL, LENS)
 draw("recognize_notch_blends", metal("M2 5h7v8q0 6 6 6t6-6V5h8v23H2Z"), active("M9 13q0 6 6 6t6-6"), LENS)

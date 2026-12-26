@@ -397,7 +397,10 @@ class Workspace:
         collector = getattr(self.editor, "collector", None)
         selecting = (collector and collector.supports_review and not collector.show_result
                      and not self.editor.applied)
-        if selecting:
+        section = (getattr(collector, "family", None) == "section" and not self.editor.applied
+                   and self.editor.active == "section_keys")
+        section_preview = preview if section else None
+        if selecting or section:
             preview = None
         rolled = getattr(self.editor,"rollback_preview",None)
         if rolled is not None:
@@ -463,6 +466,8 @@ class Workspace:
         if selecting and self.editor.uid and getattr(collector,"family",None)=="composite":
             entries = collector.edit_sources(entries)
             self.scene_ids = {item["id"]:item for item in entries}
+        if section:
+            entries = collector.input_scene(self.scene_ids, section_preview)
         if boolean:
             entries = boolean_tasks.scene(self.editor,entries)
             self.scene_ids = {entry["id"]:entry for entry in entries}

@@ -80,6 +80,8 @@ def _label(p, data):
     if row.get("seed"):
         seed = next(edge_names(p.d.active.shapes[owner], [row["seed"]]))
         title += " · " + seed
+    elif row.get("boundary"):
+        title += " · " + ", ".join(edge_names(p.d.active.shapes[owner], row["boundary"]))
     if row.get("end"):
         scope = [owner, *data.get("sections", ())]
         other = scope[row["end_owner"]]
@@ -127,6 +129,7 @@ def mount(p):
         "For a bounded chain select the start, then the end."
     )
     p.edge_hover = EdgeHover(p, settings)
+    p.fields["section"].activated.connect(lambda index: choose_section(p, index))
     p.fields["extent_rule"].activated.connect(lambda *_: activate_rule(p))
     p.fields["angle"].textChanged.connect(p.edge_hover.angle_changed)
     picked = p.window.view.selected
@@ -206,19 +209,16 @@ def begin(p):
 
     cancel_region(p)
     p.active = "section_keys"
+    # A default sketch is a possible owner, not the result of an edge rule.
+    # The obligation must survive focus moving to limits, axis or direction.
+    if not p.value("section_keys"):
+        p.edge_hover.awaiting = "section_keys"
+        p.input_changed()
+    else:
+        p.edge_hover.awaiting = ""
     w = p.window
     w.display()
     w.view.handle = None
-    if p.uid and p.extent_owner:
-        items = [item for uid, item in w.scene_ids.items() if uid != p.uid]
-        owners = {p.extent_owner}
-        for data in _records(p):
-            owners.update((data["section"], *data.get("sections", ())))
-        for owner in sorted(owners):
-            if owner not in w.scene_ids and owner not in w.view.hidden and p.d.work + "@" + owner not in w.view.hidden:
-                items.append(dict(id=owner, shape=p.d.active.shapes[owner]))
-        w.view.scene.set_items(items)
-        w.view.update()
     rule = p.value("extent_rule")
     p.edge_hover.rule = rule
     w.set_filter("face" if rule in FACE else "all" if rule in ("Infer", "Feature", "Group") else "edge")
@@ -300,15 +300,18 @@ def _assign(p, batches, *, legacy=False, notify=True):
         box.replace_options(rows)
         box.set_value([key for key, _ in rows])
     p.edge_hover.pending = ""
+    p.edge_hover.awaiting = "" if batches else "section_keys"
+    if not batches:
+        p.extent_owner = None
     if notify:
         p.input_changed()
         p.edge_hover.sync()
 
 
-def _legacy(p, batches):
+def _legacy(p, batches, mode=None):
     if not batches or len({item["section"] for item in batches}) > 1:
         return False
-    mode = p.value("extent_rule")
+    mode = mode or p.value("extent_rule")
     rule = mode if mode in GROW else "Single"
     return mode in (*BASIC, "Face edges", "Outer edges of faces") and all(
         _row(item)["rule"] == rule and set(_row(item)) == {"rule", "owners", "seed"}
@@ -342,11 +345,9 @@ def select(p, uid, *, pick=None):
             begin(p)
             return True
         result = _resolve(p, uid, pick)
-        if p.value("extent_rule") in ("Face edges", "Outer edges of faces"):
-            additions = [_basic(p, result.args["section"], key) for key in _row(result.args)["boundary"]]
-        else:
-            additions = [result.args]
-        _apply(p, additions, append=True, toggle=True)
+        # A boundary is one editable collection. Its member count is shown on
+        # the row. Expanding here into unrelated picks loses its rule on edit.
+        _apply(p, [result.args], append=True, toggle=True)
         p.window.prompt.setText(f"{h.count} section edges" if p.value("section_keys")
                                 else "Pick a section edge or clear the selection channel")
     except ERRORS as exc:
@@ -406,18 +407,39 @@ def remove_last(p):
         keep.pop()
     h.last = ()
     _assign(p, keep, legacy=_legacy(p, keep))
+    p.window.prompt.setText(f"{h.count} section edges" if keep else "Pick a section edge")
     return True
+
+
+def accept_source(p):
+    """Release a transient pick only after an explicit source or cell choice."""
+    p.edge_hover.pending = ""
+    p.edge_hover.awaiting = ""
+    if not p.value("section_keys"):
+        p.extent_owner = None
 
 
 def reset(p):
     p.edge_hover.clear()
-    p.edge_hover.pending = ""
+    accept_source(p)
     p.edge_hover.last = ()
     p.edge_hover.count = 0
     p.extent_owner = None
-    with QSignalBlocker(p.fields["section_keys"]):
-        p.set_value("section_keys", [])
-        p.fields["section_keys"].replace_options([])
+    p.fields["section_keys"].replace_options([])
+
+
+def choose_section(p, index=None):
+    """An explicit whole-section choice, including reselecting the same owner."""
+    if p.building or p.region_picker.running or p.window.editor is not p or p.applied:
+        return
+    box = p.fields["section"]
+    if index is not None and (index != box.currentIndex() or not box.isVisibleTo(p)
+                              or p.collector.another_input()):
+        return
+    reset(p)
+    p.active = "section"
+    p.window.set_filter(p.original_filter)
+    p.input_changed()
 
 
 def clear(p):
@@ -430,14 +452,24 @@ def clear(p):
 
 def inputs(p, ref):
     """The region picker, preview, handles and accept all read this exact membership."""
-    if p.edge_hover.pending:
-        raise ValueError("Choose the final edge of the chain")
+    h = p.edge_hover
+    # Preparing a partition reads the source only. The region picker disables
+    # preview and acceptance until the operator supplies an interior witness.
+    if not p.region_picker.reading_parameters:
+        if h.pending:
+            raise ValueError("Choose the final edge of the chain")
+        if h.awaiting == "section_face":
+            raise ValueError("Pick a planar face or choose Complete Section")
+        if h.awaiting == "section_keys" and not p.value("section_keys"):
+            raise ValueError("Pick section edges or choose Complete Section")
     values = {"section": ref}
     if p.value("sections"):
         values["sections"] = p.value("sections")
     if ref and ref == p.extent_owner:
         keys = p.value("section_keys")
         if not keys:
+            if p.region_picker.reading_parameters:
+                return values
             raise ValueError("Pick section edges or choose another profile")
         if keys[0].startswith("@"):
             data = combine_intents(_records(p), extras=p.value("sections"), angle=p.value("angle"))
@@ -464,6 +496,7 @@ class EdgeHover(QObject):
         self.p = p
         self.count = 0
         self.pending = ""
+        self.awaiting = ""
         self.last = ()
         self.marks = ()
         self.member_ids = ()

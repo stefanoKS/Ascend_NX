@@ -59,8 +59,8 @@ RULES = {
     "Infer": (_POINTER, hot(_STAR)),
     "Single": (_trace("M3 25Q8 6 29 7"), points((3,25),(29,7),r=2.6)),
     "Connected": (wire("M3 24 10 8 21 22 29 6"), points((10,8),(21,22),r=3.2)),
-    "Tangent": (active("M3 26Q3 16 15 16"), wire("M15 16Q29 16 29 5"),
-                line("M3 16H29", "ink", 1.6), points((15,16),r=3.2)),
+    "Tangent": (line("M2 16H30", "ink", 1.9), _trace("M3 28Q3 16 16 16"),
+                line("M16 16Q29 16 29 4", "blue", 3.2), points((16,16),r=3.8)),
     "Chain": (line("M2 23H7M25 8H30"), _trace("M7 23H16V8H25"),
               points((7,23),r=3.5), _ring(25,8,3.4)),
     "Feature": (datum("M2 23 7 6H30L25 23Z"), wire("M5 27 11 9H21L16 27Z"),
@@ -81,14 +81,18 @@ RULES = {
                      points((16,17),r=3.7)),
     "Vertex tangent edges": (wire("M3 27 15 16 27 27M15 16Q17 4 30 4"),
                              active("M15 16Q17 4 30 4"), points((15,16),r=3.7)),
-    "Region Boundary": (wire("M2 7H30M25 3V29M6 3V29M2 25H30"),
-                        hot("M6 7H25V25H6Z"), _ring(15.5,16)),
+    # Highlight just the bounded cell. The untrimmed curves extend past it.
+    "Region Boundary": (wire("M2 6H30M26 2 22 30M7 2V30M2 26H30"),
+                        Layer("M7 6H25.43L22.57 26H7Z", "orange", "rim", 2.4),
+                        _ring(15.5,16,3.8)),
     "section": (_band("M3 9H16L26 18 19 28H3Z"), active("M3 9H16L26 18 19 28H3Z"),
                 line("M4 17 12 9M4 25 18 11M10 28 23 15","blue",1.6)),
-    "section_face": (glass("M2 23 11 13H30L21 23Z"), active("M2 23 11 13H30L21 23Z"),
-                     mark("M16 18V3M11 8 16 3 21 8","blue",2.6)),
-    "region_toggle": (glass("M2 7H30V25H2Z"), hot("M2 7H16V25H2Z"),
-                      line("M5 16H13M9 12V20M19 16H27","ink",2.3)),
+    "section_face": (Layer("M2 27 10 13H30L22 27Z", "orange", "rim", 2.4),
+                     mark("M16 20V3M10 9 16 3 22 9","blue",3.2)),
+    "region_toggle": (_band("M2 6H30V26H2Z"), hot("M2 6H16V26H2Z"),
+                      mark("M5 16H13M9 12V20M20 16H26","ink",2.8)),
+    "region_remove": (wire("M2 4H10V28H2"), hot("M10 4H30V28H10Z"),
+                      mark("M14 16H26","ink",4)),
     "Sketch": (datum("M2 24 8 6H30L24 24Z"), wire("M6 27 14 10 20 18 28 7"),
                points((14,10),(20,18),r=2.4)),
 
@@ -467,6 +471,9 @@ def decorate_button(button, key, dark=False):
 
 def decorate_rule_button(button, key, dark=False, *, family="curve"):
     """Legacy pick shortcuts use the same geometry as the selection menu."""
+    if family == "section" and key in ("region_toggle", "region_remove"):
+        # Both actions share one line in the narrow floating command window.
+        button.setStyleSheet("QPushButton {padding:4px 2px; font-size:12px;}")
     button.setProperty("selectionArtwork","ruleButton")
     button.setProperty("artKey",key)
     button.setProperty("selectionFamily",family)

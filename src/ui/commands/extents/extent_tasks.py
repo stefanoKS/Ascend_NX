@@ -107,7 +107,9 @@ def mount(p):
 
     p.region_cells = Cells(p)
     extent_sections.mount(p)
-    from ui.selection.selection_art import decorate_rules
+    from ui.selection.selection_art import decorate_rule_button, decorate_rules
+    decorate_rule_button(p.pick_boundary, "section_face", p.window.tabs.dark, family="section")
+    decorate_rule_button(p.pick_region, "region_pick", p.window.tabs.dark, family="section")
     decorate_rules(p.fields["extent_rule"], p.window.tabs.dark, family="section")
     modes = OFFSETS if linear else ("Single", "Two-Sided", "Symmetric", "Two offsets")
     names = {"Single": "None / Profile shift", "Symmetric per side": "Symmetric",

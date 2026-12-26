@@ -8,6 +8,8 @@ from .sketch_ja import SKETCH, sketch_phrase
 from ..commands.assembly.assembly_ja import ASSEMBLY_JA
 
 LABELS = {
+    "Add or remove cell":"領域を追加・削除", "Remove cell":"領域を削除",
+    "Cancel region pick":"領域選択をキャンセル", "Pick inside region":"領域の内部を選択",
     **ASSEMBLY_JA,
     **SKETCH,
     **DIALOGS,
@@ -191,6 +193,8 @@ LABELS.update({
     "Outer Edges of Faces":"面の外側エッジ", "Outer Loop of Face":"面の外周ループ",
     "Add or Remove Region":"領域の追加または除去", "Reverse Chain Direction":"チェーン方向を反転",
     "Remove Last Pick":"最後の選択を解除", "Stop at Intersection":"交点で停止",
+    "Edit Selection":"選択を編集", "Remove This Curve":"この曲線を除外",
+    "Remove Collection":"選択グループを解除", "All of Intent":"インテント全体",
     "Select Section Edges":"断面エッジを選択", "Add Curve Features":"曲線フィーチャを追加",
     "Curve Rule":"曲線規則", "Face Rule":"面規則", "Body Rule":"ボディ規則",
     "Tangent Angle (Degrees)":"接線角度（度）", "Select Components":"構成部品を選択",

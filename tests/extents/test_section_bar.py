@@ -88,9 +88,15 @@ class SectionBar(base.Panel):
         self.click(row.select)
         self.w.selection.choose(uid + ":Edge999", remove=True)
         self.assertTrue(p.value("section_keys"))
-        # Any member of the resolved group removes the original batch.
+        # Removing a member freezes the other two edges into a simple list.
         self.w.selection.choose(uid + ":Edge2", remove=True)
+        self.assertEqual(set(p.edge_hover.member_ids), {uid + ":Edge1", uid + ":Edge3"})
+        self.assertEqual(self.w.intent.rule.currentData(), "Single")
+        self.assertAlmostEqual(self.preview(p).Area, 16)
+        self.w.selection.choose(uid + ":Edge3", remove=True)
+        self.w.selection.choose(uid + ":Edge1", remove=True)
         self.assertFalse(p.value("section_keys"))
+        self.assertFalse(p.ok.isEnabled())
         self.click(p.cancel)
 
     def test_rule_does_not_consume_an_unrelated_input_or_a_stale_pick(self):

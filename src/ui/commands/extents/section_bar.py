@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from PySide6.QtCore import QPointF
 
 from ui.viewport.curve_grip import CurveGrip
-from . import extent_options, extent_rows, extent_sections
+from . import extent_options, extent_rows, extent_sections, section_edit
 
 
 # Data keys are also used by the row's options dialog and keyboard actions.
@@ -68,12 +68,35 @@ class SectionCollector:
         self.w = p.window
         self.rows = p.extent_rows
         self.frozen = False
+        p.curve_context = lambda menu, pos: section_edit.context(p, menu, pos)
+
+    def input_scene(self, sources, preview):
+        return section_edit.input_scene(self.panel, sources, preview)
+
+    @property
+    def quick_delay(self):
+        return self.panel.active == "section_keys" and not self.panel.applied
+
+    @property
+    def pick_generation(self):
+        p = self.panel
+        if not self.quick_delay:
+            return None
+        h = p.edge_hover
+        return (p.extent_owner, tuple(p.value("section_keys")), p.value("angle"), h.pending,
+                tuple(sorted(h.settings.items())))
+
+    def quick_remove(self, choices):
+        section_edit.quick_remove(self.panel, choices)
 
     @property
     def field(self):
-        p = self.panel
-        return ("section_keys" if p.active in CHANNELS or
-                (p.extent_owner and p.active != "section" and self.rule not in WHOLE) else "section")
+        return "section_keys" if self.rule not in WHOLE else "section"
+
+    @property
+    def pending_chain(self):
+        h = self.panel.edge_hover
+        return bool(h.pending or h.awaiting)
 
     @property
     def rule(self):
@@ -82,8 +105,10 @@ class SectionCollector:
             return "section_face"
         if p.region_picker.running:
             return "region_toggle" if p.region_picker.toggle else "region_pick"
-        if p.active in CHANNELS:
+        if p.active in CHANNELS or p.edge_hover.awaiting == "section_keys":
             return p.value("extent_rule")
+        if p.edge_hover.awaiting == "section_face":
+            return "section_face"
         if p.value("region") in ("Inside point", "Datum point"):
             return "region_pick"
         if p.extent_owner and p.active != "section":
@@ -113,11 +138,12 @@ class SectionCollector:
 
     def set_selection_options(self, values):
         self.fresh()
+        if self.another_input() or self.w.intent.target is not self or self.rule in WHOLE:
+            return
         p = self.panel
         p.edge_hover.set_selection_options(values)
         if not p.value("section_keys") or p.edge_hover.pending:
-            # Rebuilding options may have previewed the entire profile. Make
-            # the source visible again before accepting a new pointer seed.
+            # Keep the original geometry available for the next seed.
             extent_sections.begin(p)
         self.update()
 
@@ -134,6 +160,9 @@ class SectionCollector:
                     extent_options.cancel_region(p)
                 if not p.region_picker.running:
                     extent_options.arm_region(p)
+                    if p.value("section_keys"):
+                        extra = "For the whole profile, choose Complete Section, then Region Boundary Curves."
+                        p.region_picker.message(f"{p.feedback.text()} {extra}")
             else:
                 extent_options.cancel_region(p)
                 if p.value("region") != "All":
@@ -141,7 +170,8 @@ class SectionCollector:
                 if rule == "section_face":
                     extent_options.arm_boundary(p)
                 elif rule == "section":
-                    extent_rows.arm(p, "section")
+                    extent_sections.choose_section(p)
+                    self.w.prompt.setText("Select a complete sketch, curve feature or planar face")
                 else:
                     extent_sections.set_rule(p, rule)
             extent_rows.update_steps(p)
@@ -153,8 +183,12 @@ class SectionCollector:
         # Rows route ordinary whole-object and face references through the same
         # checks as other inputs, including ownership and document revision.
         p = self.panel
-        if p.active in ("extent_rule", "angle") and not p.region_picker.running:
-            p.active = "section_keys"
+        if not p.region_picker.running and not self.another_input() and p.active != "section":
+            if p.edge_hover.awaiting:
+                # Editing a number changes keyboard focus, not the pick request.
+                p.active = p.edge_hover.awaiting
+            elif p.active in ("extent_rule", "angle"):
+                p.active = "section_keys"
         return False
 
     def flip(self):
@@ -198,7 +232,7 @@ class SectionCollector:
             if p.active in self.rows and p.active not in ("section", "section_keys"):
                 extent_rows.remove(p, uid)
             elif p.edge_hover.pending or p.extent_owner:
-                extent_sections.remove(p, uid)
+                section_edit.remove_member(p, uid)
             elif uid.partition(":")[0] == p.value("section").partition(".")[0]:
                 self.clear("section")
         except ValueError as exc:
@@ -226,6 +260,15 @@ class SectionCollector:
         if p.applied:
             bar.detach(p)
             return
+        if p.active == "section_face":
+            p.edge_hover.pending = ""
+            p.edge_hover.awaiting = "section_face"
+            if p.change:
+                p.invalid(ValueError("Choose a planar face to sweep its boundary loops"))
+            extent_rows.update_steps(p)
+        elif p.region_picker.running:
+            p.edge_hover.pending = ""
+            extent_rows.update_steps(p)
         if self.another_input():
             if bar.target is self:
                 bar.detach(p)
@@ -243,6 +286,8 @@ class SectionCollector:
             hint = "Pick an entire sketch or curve feature, or choose a curve selection rule."
             if rule in ("region_pick", "region_toggle"):
                 hint = "Pick inside a closed profile. Add or Remove Region changes one cell at a time."
+                if p.value("section_keys"):
+                    hint += " Choose Complete Section first to use the whole profile."
                 last = False
             elif rule == "section_face":
                 hint = "Pick a planar face to use its complete boundary and normal."
@@ -252,7 +297,7 @@ class SectionCollector:
                 last = bool(p.edge_hover.pending or p.value("section_keys"))
                 hint = ("Pick the end of the chain. Remove Last cancels the start."
                         if p.edge_hover.pending else
-                        "Hover to inspect the result. Shift-click a seed to remove its selection.")
+                        "Right-click a member to edit its rule. Shift-click to remove one curve.")
             bar.bind(self, "Curve Rule", choices, rule, count, last, hint)
         finally:
             self.frozen = False

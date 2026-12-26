@@ -52,6 +52,11 @@ def _point_wires(section, v, support, frames):
     if v.raw["region"] == "Inside point":
         if support is None:
             raise ValueError("Choose a sketch or planar face, or use a datum point")
+        if v.raw.get("region_points") or v.raw.get("region_guards"):
+            from .limits_cells import boundaries, selected
+
+            cells = selected(prepare_regions(section, support), support, v.raw, v.q)
+            return cells[0].Wires if len(cells) == 1 else boundaries(cells)
         witness = Vector(*support.point((v.number("region_x"), v.number("region_y"), 0)))
     else:
         anchor = frames.get(v.raw["position"])
@@ -60,10 +65,6 @@ def _point_wires(section, v, support, frames):
         witness = Vector(*anchor.o)
         support = None
     profile = prepare_regions(section, support)
-    if v.raw.get("region_points"):
-        from .limits_cells import boundaries, selected
-
-        return boundaries(selected(profile, support, v.raw, v.q))
     # A datum can be above the section. Stored local XY can also reference
     # a parallel plane offset from the curves. Preserve normal projection.
     cell = profile.pick(profile.project(witness))

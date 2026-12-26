@@ -4,6 +4,25 @@ from PySide6.QtGui import QCursor, QPainter, QPixmap, QColor, QPen, QActionGroup
 from PySide6.QtWidgets import QHBoxLayout, QFrame, QLabel, QMenu, QToolButton
 
 
+def projection_context(v):
+    """An unchanged screen coordinate must still describe the same ray."""
+    return (v.camera, v.focus, v.width(), v.height(), v.scale, v.pan.x(),
+            v.pan.y(), v.perspective, v.eye_distance)
+
+
+def pick_context(w):
+    """A deferred hit belongs to the row and rule that collected it."""
+    panel = w.editor
+    bar = w.intent
+    target = bar.target
+    return (w.doc.owner, w.doc.revision, w.doc.work, panel,
+            getattr(panel, "active", None), getattr(panel, "applied", False),
+            w.view.pick_filter, target, getattr(target, "field", None),
+            getattr(target, "pick_generation", None),
+            bar.rule.currentData() if target else None, bar.pointer.source,
+            projection_context(w.view), w.view.clip, w.selection.scope.currentData())
+
+
 def list_cursor():
     pix=QPixmap(28,27)
     pix.fill(Qt.transparent)
@@ -35,13 +54,13 @@ class DelayedPick:
         self.delay=550
 
     def epoch(self):
-        w=self.w
-        return w.doc.owner,w.doc.work,w.doc.revision,w.editor,w.view.pick_filter,w.view.camera,w.view.focus,w.view.scale
+        return pick_context(self.w)
 
     def available(self, *, drag=False):
         w=self.w
         capturing = drag and callable(getattr(w.editor,"drag_pair",None))
-        return ((self.enabled or capturing) and (w.editor is None or getattr(w.editor,"allow_quick_delay",False))
+        active = getattr(getattr(w.editor, "collector", None), "quick_delay", False)
+        return ((self.enabled or capturing) and (w.editor is None or active or getattr(w.editor,"allow_quick_delay",False))
                 and hasattr(w,"navigation") and not w.navigation.tool and w.navigation.middle is None
                 and not w.navigation.wheel.isVisible() and w.gestures.mode=="select_pointer")
 
@@ -70,23 +89,28 @@ class DelayedPick:
             self.view.setCursor(self.cursor)
 
     def press(self,event,hits):
-        if not self.available(drag=True) or not hits or event.modifiers()!=Qt.NoModifier:
+        shift = event.modifiers() == Qt.ShiftModifier
+        remove = getattr(self.w.intent.target, "quick_remove", None) if shift else None
+        if (not self.available(drag=True) or not hits
+                or (event.modifiers()!=Qt.NoModifier and not remove)):
             self.stop()
             return False
         pos=QPointF(event.position())
         epoch=self.epoch()
         if not self.armed or self.armed[1]!=epoch or (self.armed[0]-pos).manhattanLength()>4:
             self.stop()
+            if shift:
+                return False  # A normal Shift-click still removes exactly one member.
             self.anchor=pos,epoch
             if self.enabled:
                 self.timer.start(self.delay)
-        self.pending=pos,epoch,hits,event.globalPosition().toPoint()
+        self.pending=pos,epoch,hits,event.globalPosition().toPoint(),remove
         return True
 
     def release(self,event):
         if not self.pending:
             return
-        pos,epoch,hits,screen=self.pending
+        pos,epoch,hits,screen,remove=self.pending
         delayed=bool(self.armed)
         self.stop()
         if self.epoch()!=epoch or not self.available(drag=True):
@@ -100,7 +124,10 @@ class DelayedPick:
             choices=self.selection.list_at(pos)
             if choices:
                 self.selection.cursor_point=pos.toPoint()
-                self.selection.quick_pick(choices)
+                if remove:
+                    remove(choices)
+                else:
+                    self.selection.quick_pick(choices)
         else:
             self.view.picked.emit(hits,screen)
 

@@ -7,7 +7,7 @@ from core.features import reference_type
 from ui.editor import combo
 from ui.style import icon
 from .selection_art import decorate_filters, filter_icon
-from .quick_gestures import DelayedPick, title_bar
+from .quick_gestures import DelayedPick, pick_context, title_bar
 from .quick_preferences import DELAYS, QuickPickPreferences
 
 
@@ -198,9 +198,9 @@ class SelectionControls:
         choices=self.list_at(point)
         if not choices:
             return
-        epoch = w.doc.owner,w.doc.work,w.doc.revision,w.editor
+        epoch = pick_context(w)
         def choose():
-            if epoch!=(w.doc.owner,w.doc.work,w.doc.revision,w.editor):
+            if epoch != pick_context(w):
                 w.prompt.setText("The selection has changed. Pick again.")
                 return
             self.cursor_point = point
@@ -213,14 +213,14 @@ class SelectionControls:
         return QPoint(max(0,min(point.x(),view.width()-size.width())),
                       max(0,min(point.y(),view.height()-size.height())))
 
-    def quick_pick(self, hits, remove=False, *, consume=None):
+    def quick_pick(self, hits, remove=False, *, consume=None, collections=()):
         w = self.window
         self.delay.stop()
         old = getattr(w, "popup", None)
         if isinstance(old, QuickPick):
             old.close()
             old.deleteLater()
-        popup = w.popup = QuickPick(self, hits, remove, consume=consume)
+        popup = w.popup = QuickPick(self, hits, remove, consume=consume, collections=collections)
         # The default location is stable even if the geometry is crowded.
         view = w.view
         local=self.list_position
@@ -232,7 +232,7 @@ class SelectionControls:
 
 class QuickPick(QMenu):
     """A temporary candidate list. Keyboard navigation and hover do not select."""
-    def __init__(self, controls, hits, remove=False, *, consume=None):
+    def __init__(self, controls, hits, remove=False, *, consume=None, collections=()):
         w = controls.window
         super().__init__(w)
         self.setObjectName("quickPick")
@@ -242,29 +242,37 @@ class QuickPick(QMenu):
         self.controls=controls
         self.view = w.view
         self.hover_uid = ""
-        title_bar(self,controls,len(hits))
+        title_bar(self,controls,len(hits)+len(collections))
         self.addSection("Candidates")
         self.no_matches = QLabel("No matching objects", self)
         self.no_matches.setAlignment(Qt.AlignCenter)
         self.no_matches.hide()
         self.candidates = []
-        self.context = (w.doc.owner, w.doc.revision, w.doc.work)
+        self.collection_highlights = {}
+        self.context = pick_context(w)
+        self.used = False
+        point = getattr(controls, "cursor_point", None)
+        controls.cursor_point = None
         panel = self.panel = w.editor
         regions = getattr(panel,"region_list",None)
         partition = regions.cells if regions else None
-        def accept(uid):
+        def accept(uid, action=None):
             self.hover_candidate()
             if regions and (partition is not regions.cells or
                     (uid.partition(":")[0] in regions.ids and uid.partition(":")[0] not in w.scene_ids)):
                 w.prompt.setText("Body regions have changed. Pick again.")
                 return
-            if (w.doc.owner, w.doc.revision, w.doc.work) != self.context or panel is not w.editor:
+            if not self.current():
                 w.prompt.setText("Selection has changed. Pick again.")
                 return
             if controls.accepts(uid):
-                if consume is not None:
+                self.used = True
+                if action is not None:
+                    action()
+                elif consume is not None:
                     consume(uid)
                 else:
+                    controls.cursor_point = point
                     controls.choose(uid, remove)
         for uid in hits:
             category = controls.category(uid)
@@ -281,6 +289,12 @@ class QuickPick(QMenu):
             action.setToolTip(uid)
             action.triggered.connect(lambda checked=False, k=uid: accept(k))
             self.candidates.append((action, category))
+        for uid, caption, picture, select, highlight in collections:
+            action = self.addAction(picture, caption)
+            action.setData(uid)
+            action.triggered.connect(lambda checked=False, k=uid, callback=select: accept(k, callback))
+            self.candidates.append((action, controls.category(uid)))
+            self.collection_highlights[action] = highlight
         self.hovered.connect(self.hover_candidate)
         self.aboutToHide.connect(self.hover_candidate)
         box = QFrame()
@@ -332,11 +346,17 @@ class QuickPick(QMenu):
         if hasattr(self, "footer"):
             self.place_controls()
 
-    def hover_candidate(self, action=None):
+    def current(self):
         w = self.controls.window
-        valid = (w.doc.owner,w.doc.revision,w.doc.work)==self.context and self.panel is w.editor
-        self.hover_uid = action.data() if valid and action and action.data() else ""
+        return not self.used and w.popup is self and self.context == pick_context(w)
+
+    def hover_candidate(self, action=None):
+        self.hover_uid = action.data() if action and self.current() and action.data() else ""
         self.update_preview()
+        if self.hover_uid and self.collection_highlights and self.controls.list_settings["highlight"]:
+            highlight = self.collection_highlights.get(action)
+            if highlight:
+                highlight()
 
     def update_preview(self):
         flags = self.controls.list_settings

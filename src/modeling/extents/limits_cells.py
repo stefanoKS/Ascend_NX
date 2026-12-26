@@ -23,9 +23,14 @@ def locate(profile, support, row, q):
 
 def selected(profile, support, args, q):
     """Resolve every point anew. No face numbers or partition order are saved."""
+    from .region_guard import validate
+
     rows = args.get("region_points", [])
     if not isinstance(rows, (tuple, list)) or len(rows) >= MAX_CELLS:
         raise ValueError(f"Use at most {MAX_CELLS} region points including the first pick")
+    guards = args.get("region_guards", [])
+    if not isinstance(guards, list) or (guards and len(guards) != len(rows) + 1):
+        raise ValueError("Supply one region reference for each inside point")
     if support is None:
         raise ValueError("Choose a section plane for the region coordinates")
     cells = []
@@ -33,6 +38,8 @@ def selected(profile, support, args, q):
     for i, row in enumerate([(args["region_x"], args["region_y"]), *rows], 1):
         try:
             cell = locate(profile, support, row, q)
+            if guards:
+                validate(profile, support, cell, guards[i - 1])
         except (ValueError, TypeError, ArithmeticError) as exc:
             raise ValueError(f"Region {i} · {exc}") from exc
         if id(cell) in seen:

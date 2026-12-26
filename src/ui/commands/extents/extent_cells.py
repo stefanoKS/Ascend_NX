@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QLineEdit
 from core.dimension_inputs import declare
 from core.units import Quantities
 from modeling.extents.limits_cells import MAX_CELLS, locate
+from modeling.extents.region_guard import validate
 from ui.editor import button, combo, label, row
 
 
@@ -13,12 +14,18 @@ class Cells:
     def __init__(self, p):
         self.p = p
         self.extra = [list(pair) for pair in p.extent["region_points"]]
+        self.guards = list(p.extent.get("region_guards", [])) or [None] * (1+len(self.extra))
+        self.recorded = [self.first(), *[pair.copy() for pair in self.extra]]
         self.active = 0
         self.list = combo([])
         self.list.setAccessibleName("Active section region")
         self.list.setToolTip("Choose a region to edit its coordinates or replace it with a new pick.")
         self.toggle = button("Add or remove cell", self.pick)
         self.remove = button("Remove cell", self.drop)
+        from ui.selection.selection_art import decorate_rule_button
+
+        decorate_rule_button(self.toggle, "region_toggle", p.window.tabs.dark, family="section")
+        decorate_rule_button(self.remove, "region_remove", p.window.tabs.dark, family="section")
         self.remove.setToolTip("Remove the active cell. Replace the last one or change Section region.")
         self.actions = row(self.toggle, self.remove)
         self.x, self.y = QLineEdit(), QLineEdit()
@@ -85,35 +92,53 @@ class Cells:
             self.replace(None, remove=self.active)
             self.p.input_changed()
 
-    def replace(self, pair, *, remove=None, add=False, fresh=False):
+    def current_guards(self):
+        # A deliberate edit in X or Y means "use these coordinates". Leave
+        # other picks associative, even if the user edits them out of order.
+        return [guard if pair == recorded else None
+                for pair, recorded, guard in zip([self.first(), *self.extra],
+                                                 self.recorded, self.guards, strict=True)]
+
+    def replace(self, pair, *, remove=None, add=False, fresh=False, guard=None):
         """Update all fields in one batch. The caller requests one preview."""
         p = self.p
         rows = [self.first(), *self.extra]
+        guards = self.current_guards()
         index = self.active
         if remove is not None:
             if len(rows) == 1:
                 raise ValueError("Keep one cell. Pick its replacement or change Section region.")
             rows.pop(remove)
+            guards.pop(remove)
             index = min(remove, len(rows)-1)
         elif fresh:
             rows, index = [pair], 0
+            guards = [guard]
         elif add:
             if len(rows) >= MAX_CELLS:
                 raise ValueError(f"Choose at most {MAX_CELLS} cells")
             index = len(rows)
             rows.append(pair)
+            guards.append(guard)
         else:
             rows[index] = pair
+            guards[index] = guard
         for key, value in zip(("region_x", "region_y"), rows[0]):
             with QSignalBlocker(p.fields[key]):
                 p.set_value(key, value)
         self.extra = rows[1:]
+        self.guards = guards
+        self.recorded = [self.first(), *[row.copy() for row in self.extra]]
         self.reload(index)
 
     def arguments(self, args):
         self.sync()
-        if self.p.value("region") == "Inside point" and self.extra:
-            args["region_points"] = [pair.copy() for pair in self.extra]
+        if self.p.value("region") == "Inside point":
+            if self.extra:
+                args["region_points"] = [pair.copy() for pair in self.extra]
+            guards = self.current_guards()
+            if any(guards):
+                args["region_guards"] = guards
 
     def resolved(self, profile, plane):
         """Keep good cells visible when an individual witness needs correcting."""
@@ -130,9 +155,12 @@ class Cells:
         except ValueError:
             q = p.d.result.quantities
         result = {}
+        guards = self.current_guards()
         for i, pair in enumerate([first, *self.extra]):
             try:
-                result[i] = locate(profile, plane, pair, q)
+                cell = locate(profile, plane, pair, q)
+                validate(profile, plane, cell, guards[i])
+                result[i] = cell
             except (ValueError, ArithmeticError):
                 continue
         return result

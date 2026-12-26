@@ -42,6 +42,7 @@ EXTENSIONS = dict(
     region_x=0,
     region_y=0,
     region_points=[],
+    region_guards=[],
     position="",
     offset_mode="Single",
     thickness=2,
@@ -123,6 +124,11 @@ def _section(op, args, q, frames, shapes, support, axis=None):
         section = prepare(section, v)
     if v.raw["region_points"] and v.raw["region"] != "Inside point":
         raise ValueError("Additional region points require Inside point")
+    guards = v.raw["region_guards"]
+    if not isinstance(guards, list):
+        raise ValueError("Supply a list of region references")
+    if guards and v.raw["region"] != "Inside point":
+        raise ValueError("Region references require Inside point")
     if v.raw["region"] not in REGIONS:
         raise ValueError("Choose a section region method")
     if v.raw["region"] != "All":
@@ -189,6 +195,7 @@ def extrude_inputs(args, plane, frames, shapes, q):
                 "draft_angle",
                 "region",
                 "region_points",
+                "region_guards",
                 "offset_mode",
                 "draft_from",
                 "back_angle",

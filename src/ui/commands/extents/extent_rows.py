@@ -4,7 +4,8 @@ from math import atan2, degrees, tau
 
 from FreeCAD import Vector
 import Part
-from PySide6.QtCore import QSignalBlocker
+from PySide6.QtCore import QEvent, QObject, QSignalBlocker
+from PySide6.QtWidgets import QSizePolicy
 
 from core.feature_inputs import section_center
 from core.topology import axis_reference
@@ -14,16 +15,68 @@ from modeling.extents.revolution_limits import _radial, _turn, axis_frame
 from . import extent_options, extent_sections
 from ui.editor import button
 from ui.selection.intent_bar import SelectRow
+from ui.selection.selection_art import rule_icon
 
 
 def _message(p, text):
     p.window.prompt.setText(text)
 
 
+class _SectionCaption(QObject):
+    """Let the caption yield space before the clear, options and pick buttons."""
+    def __init__(self, row):
+        super().__init__(row)
+        self.row = row
+        row.select.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
+        row.select.installEventFilter(self)
+        self.sync()
+
+    def eventFilter(self, obj, event):
+        if event.type() in (QEvent.Resize, QEvent.Show, QEvent.FontChange):
+            self.sync()
+        return False
+
+    def sync(self):
+        row = self.row
+        p, button = row.panel, row.select
+        tabs = p.window.tabs
+        caption = row.title
+        if row.key == "section":
+            picker = p.region_picker
+            if picker.running:
+                rule = "region_toggle" if picker.toggle else "region_pick"
+                caption = "Pick inside region"
+            else:
+                rule = "section_face" if p.active == "section_face" else "section"
+            short = "Pick region" if picker.running else "Select Curve"
+        elif row.key == "section_keys":
+            rule, short = p.value("extent_rule"), "Pick edges"
+        else:
+            rule, short = None, "Curves"
+        if rule and rule != button.property("artKey"):
+            # Keep the row's transparent button style even for the cell toggle,
+            # whose standalone shortcut has different padding and font metrics.
+            button.setProperty("selectionArtwork", "ruleButton")
+            button.setProperty("selectionFamily", "section")
+            button.setProperty("artKey", rule)
+            button.setIcon(rule_icon(rule, tabs.dark, family="section"))
+        space = button.width() - 8 - (button.iconSize().width() + 4 if rule else 0)
+        if button.fontMetrics().horizontalAdvance(tabs.caption(caption)) > space:
+            caption = short
+        button.setProperty("sourceCaption", caption)
+        button.setText(tabs.caption(caption))
+        button.setProperty("sourceTip", row.title)
+        button.setToolTip(tabs.caption(row.title))
+
+
 def update_steps(p):
+    picking = p.region_picker.running
+    active = "section" if picking or p.active == "section_face" else p.active
     for key, row in p.extent_rows.items():
         value = p.value(key)
-        row.update_step(p.active == key, len(value) if isinstance(value, list) else int(bool(value)),
+        if hasattr(row, "section_caption"):
+            row.section_caption.sync()
+        row.update_step(active == key, len(value) if isinstance(value, list) else int(bool(value)),
                         key not in ("origin", "direction", "targets", "section_keys", "sections", "tools"))
 
 
@@ -60,7 +113,7 @@ def arm(p, key):
 
 
 def clear_input(p, key):
-    if key == "section" and p.extent_owner:
+    if key == "section":
         extent_sections.reset(p)
     if key == "section_keys":
         extent_sections.reset(p)
@@ -86,6 +139,8 @@ def remove(p, uid):
 
 def _step(p, key, title, *, detail=True):
     step = SelectRow(p, key, title, lambda: arm(p, key))
+    if key in ("section", "sections", "section_keys"):
+        step.section_caption = _SectionCaption(step)
     step.clear.clicked.disconnect()
     step.clear.clicked.connect(lambda: p.collector.clear(key))
     step.details.toggled.disconnect()
@@ -179,8 +234,12 @@ def _snap(p, key, uid):
 def take(p, uid):
     key = p.active
     snap = key in ("snap_start", "snap_end")
-    if not snap and (key not in p.extent_rows or p.extent_rows[key].isHidden()):
+    if not snap and key not in p.extent_rows:
         return False
+    if not snap and p.extent_rows[key].isHidden():
+        # Never let the generic part picker redirect a stale row to Section.
+        _message(p, "Activate a visible selection row before picking")
+        return True
     owner, _, sub = uid.partition(":")
     if "@" in owner or p.epoch != (p.d.owner, p.d.revision, p.d.work):
         _message(p, "Choose current geometry in the Work Part")
@@ -224,8 +283,9 @@ def take(p, uid):
                     ref = p.window.face_support(uid)
             elif key in ("start_ref", "end_plane"):
                 ref = p.window.face_support(uid)
-        if key == "section" and ref and p.extent_owner == ref and p.fields[key].findData(ref) >= 0:
+        if key == "section" and ref and p.fields[key].findData(ref) >= 0:
             extent_sections.reset(p)
+            p.active = "section"
         if not ref or not p.set_value(key, ref):
             raise ValueError("Choose an earlier object for this input")
         if key == "section" and "." in ref:
