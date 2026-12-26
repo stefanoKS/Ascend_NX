@@ -14,7 +14,7 @@ from assembly import actions
 from core.frames import ABS, Frame
 from core.model import Document
 from routing import report
-from ui.routing_tasks import RouteTask
+from ui.commands.applications.routing_tasks import RouteTask
 from ui.window import Window
 
 
@@ -143,7 +143,7 @@ class RoutePanels(unittest.TestCase):
         with TemporaryDirectory() as folder:
             path = Path(folder, "Schedule.csv")
             with patch(
-                "ui.routing_tasks.QFileDialog.getSaveFileName", return_value=(str(path), "CSV")
+                "ui.commands.applications.routing_tasks.QFileDialog.getSaveFileName", return_value=(str(path), "CSV")
             ):
                 task.export.click()
             with path.open(encoding="utf-8-sig", newline="") as f:

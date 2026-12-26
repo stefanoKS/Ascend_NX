@@ -1,7 +1,8 @@
 """Verify explicit promotion policies for assembly changes and legacy documents."""
 
 from math import pi
-from assembly import operations, insert
+from assembly import operations
+from assembly.components import insert
 from core.frames import ABS
 from core.organize import modify
 from tests.accept_assembly.trial import Trial, volume

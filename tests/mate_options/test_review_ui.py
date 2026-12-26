@@ -10,7 +10,7 @@ from PySide6.QtWidgets import QPushButton, QTableWidget
 
 from assembly import actions as a
 from assembly.configuration import arrangement
-from assembly.constraint_refs import picked
+from assembly.constraints.constraint_refs import picked
 from core.design import index
 from core.frames import ABS
 from tests.accept_assembly.trial import Trial

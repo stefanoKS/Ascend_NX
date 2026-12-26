@@ -5,7 +5,7 @@ set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
 set "ps=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 set "interactive="
 if "%~1"=="" set "interactive=1"
-if exist "%~dp0..\core\product.py" if exist "%~dp0..\ui\main.py" if exist "%~dp0Setup.ps1" goto local
+if exist "%~dp0..\src\core\product.py" if exist "%~dp0..\src\ui\main.py" if exist "%~dp0setup\Setup.ps1" goto local
 
 rem A single downloaded file pins the full set of paths and file digests.
 rem Maintainers refresh these two values with verification\installer_pin.py.
@@ -78,7 +78,7 @@ echo Downloading Ascend NX from GitHub. Setup will open after verification.
  "} finally { $archive.Dispose(); $sha.Dispose() };" ^
  "$opts=@{}; if ($env:ASCEND_DEST) {$opts.Destination=$env:ASCEND_DEST}; if ($env:ASCEND_DESKTOP) {$opts.DesktopDirectory=$env:ASCEND_DESKTOP};" ^
  "if ($env:ASCEND_NO_DESKTOP) {$opts.NoDesktop=$true}; if ($env:ASCEND_QUIET) {$opts.Quiet=$true};" ^
- "$setup=Join-Path $work ($prefix+'bat/Setup.ps1'); & $setup @opts; $code=$LASTEXITCODE" ^
+ "$setup=Join-Path $work ($prefix+'bat/setup/Setup.ps1'); & $setup @opts; $code=$LASTEXITCODE" ^
  "} catch { [Console]::Error.WriteLine('Ascend NX setup stopped. '+$_.Exception.Message) } finally {" ^
  "if ($created -and (Test-Path -LiteralPath $work)) { $actual=(Resolve-Path -LiteralPath $work).Path;" ^
  "if ($actual -eq $work -and [IO.Path]::GetDirectoryName($actual) -eq $temp.TrimEnd('\') -and [IO.Path]::GetFileName($actual) -match '^AscendNX-[0-9a-f]{32}$') {" ^
@@ -87,7 +87,7 @@ set "status=%ERRORLEVEL%"
 goto finish
 
 :local
-"%ps%" -NoLogo -NoProfile -STA -ExecutionPolicy Bypass -File "%~dp0Setup.ps1" %*
+"%ps%" -NoLogo -NoProfile -STA -ExecutionPolicy Bypass -File "%~dp0setup\Setup.ps1" %*
 set "status=%ERRORLEVEL%"
 :finish
 if "%status%"=="0" exit /b 0

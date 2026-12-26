@@ -9,8 +9,8 @@ from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from assembly.parts_library import preset
-from assembly.parts_placement import place
+from assembly.components.parts_library import preset
+from assembly.components.parts_placement import place
 from core.model import Document
 from ui.window import Window
 
@@ -150,7 +150,7 @@ class PanelTests(TestCase):
             before = d.state()
             e = self.panel("insert_product")
             self.assertFalse(e.ok.isEnabled())
-            with patch("ui.parts_tasks.QFileDialog.getOpenFileName", return_value=(str(path), "")):
+            with patch("ui.commands.assembly.parts_tasks.QFileDialog.getOpenFileName", return_value=(str(path), "")):
                 e.browse()
             e.set_value("quantity", 2)
             e.set_value("pitch", 100)

@@ -11,7 +11,7 @@ import Part
 from core.cad_values import bounds, center_of_mass
 from core.design import packed_shape
 from core.model import Document
-from modeling.pattern_spacing import HELIX
+from modeling.detail.pattern_spacing import HELIX
 
 
 class Patterns(unittest.TestCase):

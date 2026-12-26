@@ -5,8 +5,8 @@ import unittest
 
 from analysis_tools import evaluate
 from assembly.actions import add_component
-from assembly.parts_library import preset
-from assembly.parts_placement import locate, place
+from assembly.components.parts_library import preset
+from assembly.components.parts_placement import locate, place
 from core import library, organize, picks
 from core.library_graph import DependencyGraph, model_check
 from core.model import Document

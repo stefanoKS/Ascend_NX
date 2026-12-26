@@ -10,7 +10,7 @@ from PySide6.QtWidgets import QApplication
 
 from core.design import index
 from core.frames import ABS
-from ui.stock_tasks import StockTask, COLOURS
+from ui.commands.applications.stock_tasks import StockTask, COLOURS
 from ui.view import VIEWS
 from ui.window import Window
 

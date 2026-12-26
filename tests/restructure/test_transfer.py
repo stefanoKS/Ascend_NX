@@ -5,10 +5,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from assembly import actions, links, studies
+from assembly import actions, links
+from assembly.kinematics import studies
 from assembly.configuration import arrangement, edit_pattern
 from assembly.motion import drive
-from assembly.structure import reparent, transfer_impact
+from assembly.components.structure import reparent, transfer_impact
 from core import display
 from core.frames import ABS, Frame
 from core.model import Document

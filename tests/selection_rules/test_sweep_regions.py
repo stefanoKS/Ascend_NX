@@ -13,7 +13,7 @@ from PySide6.QtTest import QTest
 from core.design import index
 from core.model import Document
 from tests.mate_options.test_values import Panel
-from ui import extent_options
+from ui.commands.extents import extent_options
 
 
 def divided(x=5, top=10):

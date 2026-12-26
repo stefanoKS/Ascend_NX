@@ -4,7 +4,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from assembly import actions, insert, links
+from assembly import actions
+from assembly.components import insert
+from assembly import links
 from core.design import index
 from core.model import Document
 from modules import commands as commands, templates

@@ -10,11 +10,12 @@ from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from assembly import actions, studies
+from assembly import actions
+from assembly.kinematics import studies
 from core.frames import ABS
 from core.guide import guide
 from core.model import Document
-from ui.study_tasks import StudyTask
+from ui.commands.applications.study_tasks import StudyTask
 from ui.window import Window
 
 
@@ -107,7 +108,7 @@ class StudyPanelChecks(unittest.TestCase):
             self.assertAlmostEqual(w.view.camera.x[1], -1)
             csv = Path(folder, "Checks.csv")
             with patch(
-                "ui.study_tasks.QFileDialog.getSaveFileName", return_value=(str(csv), "CSV")
+                "ui.commands.applications.study_tasks.QFileDialog.getSaveFileName", return_value=(str(csv), "CSV")
             ):
                 self.click(e.export)
             self.assertEqual(len(csv.read_text(encoding="utf-8-sig").splitlines()), 11)
@@ -173,7 +174,7 @@ class StudyPanelChecks(unittest.TestCase):
         before, camera = w.doc.state(), w.view.camera
         panel.connector.points = []
         w.view.scene.set_items([])
-        with patch("assembly.studies.measure", side_effect=AssertionError("unexpected rerun")):
+        with patch("assembly.kinematics.studies.measure", side_effect=AssertionError("unexpected rerun")):
             self.click(panel.redraw)
             self.assertEqual(w.view.camera, camera)
             self.assertTrue(w.view.scene.items)

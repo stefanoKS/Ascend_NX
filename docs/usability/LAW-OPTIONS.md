@@ -48,6 +48,6 @@ The first three-module run passed 29 checks in 14.634 seconds. After adding stat
 .\run.cmd test tests.surface_options.test_surface_handles tests.surface_options.test_law_options tests.surface_options.test_surface_ui tests.surface_options.test_surfaces
 ```
 
-The [extension](../../modeling/law_extension.py), [law evaluator](../../modeling/extension_law.py), [fit](../../modeling/extension_fit.py) and [view controls](../../ui/surface_handles.py) are separate from the native document transaction.
+The [extension](../../src/modeling/surface/law_extension.py), [law evaluator](../../src/modeling/surface/extension_law.py), [fit](../../src/modeling/surface/extension_fit.py) and [view controls](../../src/ui/commands/surfaces/surface_handles.py) are separate from the native document transaction.
 
 [Base review](B0.html) · [Surface handle tests](../../tests/surface_options/test_surface_handles.py) · [Geometry tests](../../tests/surface_options/test_law_options.py)

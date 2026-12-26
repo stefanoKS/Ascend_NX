@@ -16,22 +16,40 @@ from .snapshot import ROOT,fingerprint,sources
 ARCHIVE=Path(".runtime/FreeCAD_26.3-Windows-x86_64.7z")
 CHECKSUM="097f7bb05e43770583599ed9f079ae3a70649be23a776fa7c426cb33c3413a5a"
 ARTIFACT=ROOT/"dist/Ascend_NX-Windows-x64-offline.zip"
-PROGRAMS={"additive","analysis_tools","annotations3d","assembly","automation_api","composites","pcb","revisions","studies2d","lightweight","cam_review","immersive","core","curve_tools","detailing","direct",
-    "exchange","faceted","forming","machining","modeling","modules","neutral_io","routing","sheetmetal","sketching","structures","tests","tooling","ui","verification"}
+PROGRAMS = {
+    "additive", "analysis_tools", "annotations3d", "assembly", "automation_api",
+    "cam_review", "composites", "core", "curve_tools", "detailing",
+    "direct", "exchange", "faceted", "forming", "immersive",
+    "lightweight", "machining", "modeling", "modules", "neutral_io",
+    "pcb", "revisions", "routing", "sheetmetal", "sketching",
+    "structures", "studies2d", "tooling", "ui",
+}
 
 
 def files():
-    first_party=set(sources(ROOT))
-    if any(p.suffix==".py" and p.parts[0] not in PROGRAMS and p!=Path("bat/stage.py") for p in first_party):
-        raise ValueError("Review the package allowlist before adding more program files")
-    for name in ("README.md","HANDOVER.md","STATUS.md","PLAN.md","AGENTS.md","Open Guide.cmd","Open Four Bar.cmd","Open Linear Stage.cmd","examples/LinearStage.step","Open example.cmd","runtime/README.md","bat/README.md",
-                  "automation_api/README.md","output/pdf/CAD-project-plan.pdf",
-                  "outputs/01a2a268-b884-78b0-a337-09d3d9ed0a68/CAD-feature-register.xlsx"):
-        if (ROOT/name).is_file():
+    first_party = set(sources(ROOT))
+    support = {Path("bat/setup/stage.py"), Path("runtime/entry.py")}
+    for path in first_party:
+        if path.suffix != ".py" or path in support or path.parts[0] in {"tests", "verification"}:
+            continue
+        if path.parts[0] != "src" or path.parts[1] not in PROGRAMS:
+            raise ValueError(f"Review the package allowlist before adding {path}")
+    for name in (
+        "README.md", "HANDOVER.md", "STATUS.md", "PLAN.md", "AGENTS.md",
+        "bat/README.md", "src/README.md", "src/automation_api/README.md", "examples/README.md",
+        "tests/README.md", "verification/README.md", "docs/HANDOVER-SHA256.txt",
+    ):
+        if (ROOT / name).is_file():
             first_party.add(Path(name))
-    for pattern in ("docs/*.md","docs/evidence/*.json","docs/evidence/*.png","docs/evidence/play-stage.mp4","docs/fixtures/*.json",
-                    "docs/usability/*.html","docs/usability/*.md","docs/usability/*.svg","docs/usability/evidence/*.png",
-                    "docs/usability/evidence/*.json"):
+    for pattern in (
+        "docs/*.md", "docs/guides/*.md", "docs/reports/*.pdf", "docs/reports/*.xlsx",
+        "docs/evidence/*.json", "docs/evidence/*.png", "docs/evidence/play-stage.mp4",
+        "docs/fixtures/*.json", "docs/usability/*.py", "docs/usability/*.html",
+        "docs/usability/*.md", "docs/usability/*.svg", "docs/usability/*.css",
+        "docs/usability/reviews.json", "docs/usability/gallery.inc",
+        "docs/usability/evidence/*.png", "docs/usability/evidence/*.svg",
+        "docs/usability/evidence/*.json",
+    ):
         first_party.update(p.relative_to(ROOT) for p in ROOT.glob(pattern))
     return sorted(first_party)
 

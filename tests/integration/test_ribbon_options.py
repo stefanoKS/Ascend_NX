@@ -19,7 +19,7 @@ class RibbonLayouts(TestCase):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.path = Path(directory.name)/"ribbon-layouts.json"
-        override = patch("ui.ribbon_options.profile_path", return_value=self.path)
+        override = patch("ui.shell.ribbon_options.profile_path", return_value=self.path)
         override.start()
         self.addCleanup(override.stop)
         self.w = self.launch()

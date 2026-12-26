@@ -8,7 +8,7 @@ from assembly import actions as a
 from core.frames import ABS
 from assembly.configuration import arrangement
 from assembly.motion import drive
-from assembly.replacement import moved
+from assembly.components.replacement import moved
 from core.design import index
 from core.display import assign_reference_set, reference_set
 from tests.accept_assembly.trial import Trial, volume

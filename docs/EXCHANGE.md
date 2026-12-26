@@ -1,6 +1,6 @@
 # File and exchange contract
 
-Keep an FCStd master for authoring and a separate STEP copy for exchange. The [native workflow](INTEGRATED.md) retains `GPT_NX/Design/1` and the [original AP214 trial](evidence/nx2406-roundtrip.json) is historical. The [current evidence table](VALIDATION.md#independent-step-checks) identifies 37 returned cases in eight families and nine separate NX-authored inputs, including which results postdate the last full regression. The requirements below remain the broader release target.
+Keep an FCStd master for authoring and a separate STEP copy for exchange. The [native workflow](guides/INTEGRATED.md) retains `GPT_NX/Design/1` and the [original AP214 trial](evidence/nx2406-roundtrip.json) is historical. The [current evidence table](VALIDATION.md#independent-step-checks) identifies 37 returned cases in eight families and nine separate NX-authored inputs, including which results postdate the last full regression. The requirements below remain the broader release target.
 
 ## Choose the right file for the job
 
@@ -66,7 +66,7 @@ The product runs offline. The optional middle step below needs a normally licens
 
 The [second Guide transfer](evidence/nx2406-seat.json) checks the entire edit between independent exchanges. Start with the six **Returned.step** files and the matching output report from steps 1–3 above. The checker verifies the SHA-256 digest of each input. Use fresh folders for the second transfer.
 
-1. Run `.\run.cmd check-seats .runtime\trial .runtime\trial-seats --prepare`. For every combination the program reads the first NX export, uses [Seat Components](SEAT-COMPONENTS.md), [drives the two bores](DRIVING.md), raises the plate and the independent stops, saves and reopens a native project and adjusts the spacing. It rejects overlapping bores before writing the revised product to **Guide.step**.
+1. Run `.\run.cmd check-seats .runtime\trial .runtime\trial-seats --prepare`. For every combination the program reads the first NX export, uses [Seat Components](guides/SEAT-COMPONENTS.md), [drives the two bores](guides/DRIVING.md), raises the plate and the independent stops, saves and reopens a native project and adjusts the spacing. It rejects overlapping bores before writing the revised product to **Guide.step**.
 2. Repeat step 2 of the first comparison inside each new folder. Import each revised assembly as its own schema and units. Fully load all components, keep the six native files and export the displayed product as **Returned.step** in AP214 and the same units.
 3. Run `.\run.cmd check-seats .runtime\trial .runtime\trial-seats`. The [checker](../verification/seat_trials.py) repeats the edit on the first inputs, verifies the geometry and placements, then compares the revised outputs and the second NX returns against that reconstruction. Use a disposable checkout to reproduce the measurements if you need to keep an earlier set of hashes.
 
@@ -84,7 +84,7 @@ Preserve the fixed part frame, Datum CSYS, named datum references and associativ
 
 ## Native lifecycle
 
-For M0, the active schema is GPT_NX/M0/2. Revision 1 is read with defaults for the additional settings. Opening leaves the original file unchanged. Save As keeps a copy compatible with the old application. See [datum settings and migration](DATUM-SETTINGS.md).
+For M0, the active schema is GPT_NX/M0/2. Revision 1 is read with defaults for the additional settings. Opening leaves the original file unchanged. Save As keeps a copy compatible with the old application. See [datum settings and migration](guides/DATUM-SETTINGS.md).
 
 1. Open into a staging document. Validate schema, units, identities, references and paths before replacing an active session. Never execute project-supplied scripts automatically.
 2. Preserve original geometry for imported objects and local feature history for subsequent edits. Retain shared part definitions, opposite-hand links and constraint definitions. Validate after a restart in a fresh process. Undo history need not persist across restarts.
@@ -122,7 +122,7 @@ Use the installed NX 2406 as the preferred independent system during ordinary li
 
 Three [hole-series trials](evidence/nx2406-series.json) sent a stack with two counterbores, two intermediate clearances and two blind pilot holes to NX 2406.1700. AP242 mm, AP214 inches and AP203 mm returned as AP214 in the same units. NX produced three items in one part from the original single multi-solid output. Each placed solid matched the independent box-and-cylinder construction. Symbolic thread detail stayed in the native model.
 
-Three [linear stage trials](evidence/nx2406-stage.json) used AP242 inches, AP214 mm and AP203 mm with the [editable assembly](LINEAR-STAGE.md) at 4.25 turns. Each return had six product definitions, seven component occurrences and eight solids. The rail and support pairs retained shared definitions. The maximum origin difference was less than 0.000001 mm. Both Boolean differences measured zero volume for all 24 returned solids at a 0.00001 mm fuzzy tolerance. NX can change instance labels and colors.
+Three [linear stage trials](evidence/nx2406-stage.json) used AP242 inches, AP214 mm and AP203 mm with the [editable assembly](guides/LINEAR-STAGE.md) at 4.25 turns. Each return had six product definitions, seven component occurrences and eight solids. The rail and support pairs retained shared definitions. The maximum origin difference was less than 0.000001 mm. Both Boolean differences measured zero volume for all 24 returned solids at a 0.00001 mm fuzzy tolerance. NX can change instance labels and colors.
 
 To regenerate the trials, choose fresh local folders and use a normally licensed independent NX session. These optional trials do not run during normal builds.
 
@@ -143,7 +143,7 @@ The checks use schema, units, occurrence membership, origin, rotated basis, shar
 
 ## Mixed object copies
 
-[Indexed Plates](MOVE-OBJECT.md) sends three drilled plates and three sheets in a single part. With model curves enabled it also sends three arcs. In [six NX 2406.1700 trials](evidence/nx2406-moves.json), AP242 mm, AP214 inches and AP203 mm each traveled both ways with each curve setting. The return format was AP214 in the original units. Each copy advances 90 mm and rotates 35° about X.
+[Indexed Plates](guides/MOVE-OBJECT.md) sends three drilled plates and three sheets in a single part. With model curves enabled it also sends three arcs. In [six NX 2406.1700 trials](evidence/nx2406-moves.json), AP242 mm, AP214 inches and AP203 mm each traveled both ways with each curve setting. The return format was AP214 in the original units. Each copy advances 90 mm and rotates 35° about X.
 
 The source has one combined copy feature plus three original items, or two originals if paths are excluded. NX returned nine or six separate geometric items in one product. All 18 returned solids gave zero measured symmetric difference at 0.00001 mm Boolean tolerance. Maximum sheet corner and arc endpoint error was below 0.000001 mm. The comparison checks expected positions, areas and arc lengths as well. Names, feature identity and history do not survive this route reliably.
 
@@ -151,7 +151,7 @@ Use `.\run.cmd check-machine .runtime\trial-moves --prepare --moves` to populate
 
 ## Extracted sheets
 
-[Three independent sheet returns](evidence/nx2406-extract.json) cover AP242 in mm, AP214 in inches and AP203 in mm. [Extract Geometry](EXTRACTION.md) produced four side walls, a planar polynomial cubic face with a 6 mm hole and three faces meeting across an R2 fillet. Each assembly-free file opened in one native NX 2406 part. All eight faces per file returned as sheets. The maximum measured area difference per returned face was below 0.000001 mm².
+[Three independent sheet returns](evidence/nx2406-extract.json) cover AP242 in mm, AP214 in inches and AP203 in mm. [Extract Geometry](guides/EXTRACTION.md) produced four side walls, a planar polynomial cubic face with a 6 mm hole and three faces meeting across an R2 fillet. Each assembly-free file opened in one native NX 2406 part. All eight faces per file returned as sheets. The maximum measured area difference per returned face was below 0.000001 mm².
 
 Use `.\run.cmd check-machine .runtime\sheet-trial --extract --prepare`. For each directory import **Guide.step** into a new NX part with surfaces enabled. Export the fully loaded part to **Returned.step** in AP214 with matching units, retaining the native part. Run `.\run.cmd check-machine .runtime\sheet-trial --extract`. The [measurement code](../verification/extract_trials.py) checks each centre, area, loop count, hole circumference and cylinder radius.
 

@@ -5,7 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from PySide6.QtCore import Qt
-from assembly import actions, seating
+from assembly import actions
+from assembly.constraints import seating
 from core.frames import Frame
 from core.model import Document
 from direct.seeds import face_options, resolve

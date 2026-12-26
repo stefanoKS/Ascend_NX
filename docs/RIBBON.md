@@ -7,11 +7,11 @@ Open the [ribbon review](usability/U3.html) or [search the current command list]
 - At the lower right of the ribbon, open **Ribbon Options**. Choose a group, then check or uncheck a command. **Show Tabs**, **Roles**, **Customize Favorites…** and **Minimize Ribbon** change the layout. Recover a command through search, reset the current tab or choose **Reset Current Role**. The current model and its undo history stay unchanged.
 - In the top selection bar, set the object filter and scope. The active command determines suitable collectors and rules. **Region Boundary Curves** with **Add or Remove Region** toggles bounded cells. Review the highlighted result before accepting. See [selection examples](usability/U2.html).
 - The top edge of the graphics view contains framing, orientation, navigation, display and rendering tools. Check the overflow list at small widths. The [integrated test](usability/U4.html) covers transitions with a live command.
-- Under **Surface → Base** compare Swept, Through Curves, Through Curve Mesh, Law Extension and Thicken. Under **Assembly → Motion** use [Inverse Kinematics](UR10E.md) on a driven chain.
+- Under **Surface → Base** compare Swept, Through Curves, Through Curve Mesh, Law Extension and Thicken. Under **Assembly → Motion** use [Inverse Kinematics](guides/UR10E.md) on a driven chain.
 
 ## Shared session
 
-The current [datum workspace](DATUM-SETTINGS.md) exposes Offset plane, At angle, Move datum, Rotate datum and Resize plane in Modeling. View includes Datum grid and Save WCS. [The command registry](../ui/catalog.py) defines the current tabs and aliases. [Ribbon tests](../tests/integration/test_ribbon.py) exercise large and narrow layouts and [panel tests](../tests/integration/test_commands.py) open the modeling catalog and cancel.
+The current [datum workspace](guides/DATUM-SETTINGS.md) exposes Offset plane, At angle, Move datum, Rotate datum and Resize plane in Modeling. View includes Datum grid and Save WCS. [The command registry](../src/ui/catalog.py) defines the current tabs and aliases. [Ribbon tests](../tests/integration/test_ribbon.py) exercise large and narrow layouts and [panel tests](../tests/integration/test_commands.py) open the modeling catalog and cancel.
 
 The tabs organize commands in a single window. Switching between Modeling, Curve, Surface and Assembly changes what is visible on the ribbon. The displayed root, Work Part, selections, camera, active dialog, preview and undo history stay intact. Only an explicit modeling operation changes the document. At narrower widths, open a group arrow or More. Right-click a ribbon action to pin it under the star. Ctrl+K finds commands across tabs.
 
@@ -21,14 +21,14 @@ Press **Ctrl+K** from the current design. Search aliases below resolve to the sa
 
 | Search text | Opens | Check before acceptance |
 | --- | --- | --- |
-| Seat pins | [Seat Components](SEAT-COMPONENTS.md) | Which shafts match, whether to fix the plate and whether rotation stays free |
-| Hole spacing | [Linear Dimension](DRIVING.md) | Moving and fixed bore, shortest spacing or projection |
-| Diameter dimension | [Radial Dimension](DRIVING.md) | Selected bores and diameter or radius convention |
-| Angle from reference | [Angular Dimension](DRIVING.md) | Signed target angle and axis direction |
-| Extract region | [Extract Geometry](EXTRACTION.md) | One seed, excluded boundaries and whether the result follows edits |
-| Play Motion | [Motion playback](LINEAR-STAGE.md#play-motion) | Driver, sampled positions and whether to retain the preview value |
+| Seat pins | [Seat Components](guides/SEAT-COMPONENTS.md) | Which shafts match, whether to fix the plate and whether rotation stays free |
+| Hole spacing | [Linear Dimension](guides/DRIVING.md) | Moving and fixed bore, shortest spacing or projection |
+| Diameter dimension | [Radial Dimension](guides/DRIVING.md) | Selected bores and diameter or radius convention |
+| Angle from reference | [Angular Dimension](guides/DRIVING.md) | Signed target angle and axis direction |
+| Extract region | [Extract Geometry](guides/EXTRACTION.md) | One seed, excluded boundaries and whether the result follows edits |
+| Play Motion | [Motion playback](guides/LINEAR-STAGE.md#play-motion) | Driver, sampled positions and whether to retain the preview value |
 
-See [navigation](NAVIGATION.md) for mouse settings and [the guide index](INDEX.md) for individual operations.
+See [navigation](guides/NAVIGATION.md) for mouse settings and [the guide index](INDEX.md) for individual operations.
 
 ## Command placement
 

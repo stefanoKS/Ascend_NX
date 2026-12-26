@@ -13,7 +13,7 @@ from PySide6.QtWidgets import QApplication, QDialog, QFileDialog, QMessageBox
 
 from core.frames import ABS, ZERO
 from core.templates import TEMPLATES
-from ui.new_part import NewPart
+from ui.shell.new_part import NewPart
 from ui.view import VIEWS
 from ui.window import TABS, Window
 

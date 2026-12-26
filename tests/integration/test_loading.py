@@ -7,7 +7,8 @@ from unittest.mock import patch
 
 from PySide6.QtWidgets import QApplication
 
-from assembly import actions, links, loading
+from assembly import actions, links
+from assembly.components import loading
 from core.guide import guide
 from core.model import Document
 from core.frames import Frame
@@ -77,7 +78,7 @@ class LoadState(unittest.TestCase):
         stop = self.paths["Stops-1"]
         branch = d.model.paths(stop)
         initial = d.state()
-        with patch("assembly.loading.packed_shape", side_effect=ValueError("Pack failure")):
+        with patch("assembly.components.loading.packed_shape", side_effect=ValueError("Pack failure")):
             with self.assertRaises(ValueError):
                 d.set_loaded([stop], False)
         self.assertFalse(d.model.unloaded)

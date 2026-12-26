@@ -12,7 +12,7 @@ import Part
 from exchange._p21 import Table
 from .protocols import require
 from pathlib import Path
-from assembly.loops_example import four_bar
+from assembly.kinematics.loops_example import four_bar
 from core.model import Document
 from core.inspect_design import bodies, metrics
 from core.organize import rename

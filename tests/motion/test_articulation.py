@@ -10,10 +10,10 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 from assembly.actions import add_component, constrain, move
-from assembly.articulation import Study
-from assembly.loops_example import four_bar
+from assembly.kinematics.articulation import Study
+from assembly.kinematics.loops_example import four_bar
 from assembly.motion import drive
-from assembly.stage_example import stage
+from assembly.kinematics.stage_example import stage
 from core.design import index
 from core.frames import Frame
 from core.model import Document

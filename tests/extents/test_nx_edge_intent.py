@@ -9,7 +9,7 @@ from FreeCAD import Vector
 
 from core.design import packed_shape
 from tests.selection_rules import test_sweep_regions as old
-from ui import extent_options
+from ui.commands.extents import extent_options
 from .test_nx_cells import bands
 
 

@@ -24,7 +24,7 @@ class GraphicsBar(TestCase):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.path = Path(directory.name)
-        stored = patch("ui.ribbon_options.profile_path", return_value=self.path/"roles.json")
+        stored = patch("ui.shell.ribbon_options.profile_path", return_value=self.path/"roles.json")
         stored.start()
         self.addCleanup(stored.stop)
         self.w = w = Window()

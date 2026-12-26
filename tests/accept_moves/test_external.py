@@ -9,9 +9,10 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox
 
-from assembly import actions as a, insert
+from assembly import actions as a
+from assembly.components import insert
 from annotations3d import records as annotations
-from assembly.replacement_source import prepare
+from assembly.components.replacement_source import prepare
 from core.model import Document
 from core.frames import Frame, ABS
 from core.display import reference_set, assign_reference_set

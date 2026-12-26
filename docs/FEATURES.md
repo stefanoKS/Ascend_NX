@@ -1,6 +1,6 @@
 # Mechanical CAD feature register
 
-**Implementation status** · The 39 M0 rows passed [G4 verification](M0.md). The [command verification index](COVERAGE.md) tracks test evidence, limitations and open work row by row. The [Excel register](../outputs/01a2a268-b884-78b0-a337-09d3d9ed0a68/CAD-feature-register.xlsx) is the baseline 3 planning snapshot. Read the [delivery plan](../PLAN.md) and [ribbon design](RIBBON.md) before assigning work.
+**Implementation status** · The 39 M0 rows passed [G4 verification](M0.md). The [command verification index](COVERAGE.md) tracks test evidence, limitations and open work row by row. The [Excel register](reports/CAD-feature-register.xlsx) is the baseline 3 planning snapshot. Read the [delivery plan](../PLAN.md) and [ribbon design](RIBBON.md) before assigning work.
 
 | Stage | Purpose | Items | Matched local entries |
 | --- | --- | ---: | ---: |

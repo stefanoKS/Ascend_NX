@@ -10,7 +10,7 @@ import Part
 
 from core.model import Document
 from core.units import Quantities
-from modeling.degree import bound
+from modeling.curve.degree import bound
 from modeling.kernel import build
 from modeling.picks import side_token
 from modeling.refine import report

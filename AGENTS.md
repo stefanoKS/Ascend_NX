@@ -16,6 +16,12 @@ The owner resumed usability, part commands and assembly verification on 25–26 
 
 For a documentation-only request, check the written artifacts and links. Leave the program, runtime, tests, packages and recorded measurements alone. Keep [FEATURES.md](docs/FEATURES.md) stable because it contributes to the verification fingerprint. [ACTIONS.md](docs/ACTIONS.md) and [COVERAGE.md](docs/COVERAGE.md) describe the earlier generated register. See [current evidence](docs/usability/evidence/U4.json) and the [base command audit](docs/usability/BASE-COMMANDS.html) for this review.
 
+## Repository layout
+
+Start at the [source map](src/README.md). Application packages live under `src`. Keep existing top-level package imports, such as `from core.model import Document`. Use the [test guide](tests/README.md) and [verification guide](verification/README.md). Place example launchers in `examples`, user guides in `docs/guides` and published reports in `docs/reports`. Preserve the distinction between the tracked `runtime` scripts and the local `.runtime` data.
+
+The installer code lives in `bat/setup`. The three Windows setup commands remain in `bat`. Use `runtime/entry.py` for source-tree commands and `bat/Launch.pyw` for the installed app. A new application package needs review in both `bat/setup/stage.py` and `verification/portable.py`.
+
 ## Product invariants
 
 - M0 passed G4. For authorized implementation, run `./run.cmd test` and preserve the [datum evidence](docs/M0.md) before downstream changes. A passed gate does not authorize a new milestone.

@@ -13,7 +13,7 @@ from core.model import Document
 from exchange.scope import visible_items
 from exchange.step import read_step
 from ui.window import Window
-from ui.representation_tasks import InspectionView
+from ui.commands.assembly.representation_tasks import InspectionView
 from .test_representations import fixture
 
 

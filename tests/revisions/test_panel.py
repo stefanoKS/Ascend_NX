@@ -54,7 +54,7 @@ class RevisionsUI(TestCase):
         d = self.d
         old = d.state(), d.depth
         p = self.open()
-        with patch("ui.revision_tasks.QFileDialog.getExistingDirectory", return_value=""):
+        with patch("ui.commands.applications.revision_tasks.QFileDialog.getExistingDirectory", return_value=""):
             self.click(p.capture)
         self.assertFalse(self.folder.exists())
         p.use_folder(self.folder)

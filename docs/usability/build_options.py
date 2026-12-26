@@ -3,6 +3,7 @@
 from html import escape
 from pathlib import Path
 import re
+import posixpath
 
 from markdown_it import MarkdownIt
 
@@ -25,13 +26,15 @@ md = MarkdownIt("commonmark", {"html": False, "linkify": False}).enable("table")
 
 
 def render_page(key):
-    path = {"STEP": "STEP-WINDOWS.md", "ROBOT": "../UR10E.md"}.get(key, key+"-OPTIONS.md")
+    path = {"STEP": "STEP-WINDOWS.md", "ROBOT": "../guides/UR10E.md"}.get(key, key+"-OPTIONS.md")
     body = md.render((HERE/path).read_text(encoding="utf-8"))
     if key == "ROBOT":
-        body = re.sub(r'href="(?!https?:|#)([^"]+)"', r'href="../\1"', body)
-        body = body.replace('href="../usability/', 'href="')
+        def rebase(match):
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(path), match[1]))
+            return f'href="{target}"'
+        body = re.sub(r'href="(?!https?:|#)([^"]+)"', rebase, body)
     for dest in PAGES:
-        source = {"STEP": "STEP-WINDOWS.md", "ROBOT": "../UR10E.md"}.get(dest, dest+"-OPTIONS.md")
+        source = {"STEP": "STEP-WINDOWS.md", "ROBOT": "../guides/UR10E.md"}.get(dest, dest+"-OPTIONS.md")
         body = body.replace('href="'+source+'"', 'href="#'+dest.lower()+'"')
     body = body.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
     return (f'<article id="{key.lower()}"><a class="source" href="{path}">Source notes</a>'

@@ -8,7 +8,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 from core.design import index
-from ui.tooling_tasks import ToolingTask
+from ui.commands.applications.tooling_tasks import ToolingTask
 from ui.view import VIEWS
 from ui.window import Window
 

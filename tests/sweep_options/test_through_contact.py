@@ -8,7 +8,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtTest import QTest
 
 from core.frames import along
-from modeling.through_contact import reference
+from modeling.loft.through_contact import reference
 from tests.accept_curves.actions import NativeCase, distance
 from tests.command_windows.test_host import WindowCase
 from . import test_through_geometry as geometry

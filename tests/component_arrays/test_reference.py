@@ -5,11 +5,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from assembly import actions, insert
+from assembly import actions
+from assembly.components import insert
 from assembly.configuration import edit_pattern, find_pattern
-from assembly.deform_parts import install
-from assembly.parts_library import preset
-from assembly.parts_placement import place
+from assembly.components.deform_parts import install
+from assembly.components.parts_library import preset
+from assembly.components.parts_placement import place
 from core.frames import ABS, Frame
 from core.model import Document
 from core.organize import modify, remove

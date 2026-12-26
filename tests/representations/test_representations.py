@@ -9,8 +9,8 @@ import FreeCAD as App
 import Part
 
 from assembly.actions import add_component
-from assembly import representation as rep
-from assembly.representation_geometry import wrapped
+from assembly.components import representation as rep
+from assembly.components.representation_geometry import wrapped
 from core import display, organize
 from core.design import packed_shape
 from core.frames import ABS, Frame

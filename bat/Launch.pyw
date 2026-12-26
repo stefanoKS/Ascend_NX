@@ -23,7 +23,7 @@ def launch(profile):
     os.environ["QT_QPA_PLATFORM_PLUGIN_PATH"] = str(plugins / "platforms")
     os.environ["QT_QPA_PLATFORM"] = "windows"
     ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("AscendNX.Desktop")
-    sys.path.insert(0, str(APP))
+    sys.path.insert(0, str(APP / "src"))
     # pythonw has no console. Native components can still write diagnostics.
     if sys.stdout is None:
         sys.stdout = open(os.devnull, "w", encoding="utf8")

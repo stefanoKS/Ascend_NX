@@ -10,8 +10,8 @@ from core.cad_values import bounds, center_of_mass, point
 from core.design import index
 from core.frames import cross, dot
 from core.model import Document
-from modeling.part_mirror_geometry import collection, pick
-from modeling.part_mirror_plan import plan_mirror
+from modeling.detail.part_mirror_geometry import collection, pick
+from modeling.detail.part_mirror_plan import plan_mirror
 from tests.accept_curves.actions import NativeCase
 from verification.actions import undo_redo
 

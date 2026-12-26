@@ -15,7 +15,7 @@ from core.frames import ABS, Frame
 from core.model import Document
 from core.organize import remove
 from structures.schedule import cuts
-from ui.fabrication_tasks import StructureTask
+from ui.commands.applications.fabrication_tasks import StructureTask
 from ui.view import VIEWS
 from ui.window import Window
 

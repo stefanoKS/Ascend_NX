@@ -440,7 +440,7 @@ class SweptOptions(TestCase):
                                4 * pi * fresh.active.shapes[spline].Length, delta=.025)
 
     def test_explicit_section_limit_with_real_sheet(self):
-        from modeling.sweep_options import build
+        from modeling.sweep.sweep_options import build
 
         names = [f"row{i}" for i in range(151)]
         shapes = {name: Part.makeLine(Vector(), Vector(2, 0, 0)) for name in names}

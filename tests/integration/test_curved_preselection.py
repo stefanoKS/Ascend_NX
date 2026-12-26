@@ -47,7 +47,7 @@ class CurvedPreselection(unittest.TestCase):
         self.assertEqual(self.d.state(), before)
 
     def test_through_tools_use_curved_contact_and_independent_sketch_plane(self):
-        from modeling.through_contact import reference
+        from modeling.loft.through_contact import reference
         c = self.d.create("cylinder", "Journal", diameter=20, height=20)
         rows = [self.d.create("curve_line", f"Rail {y}", x=10, y=y, z=0,
                               x2=10, y2=y, z2=20) for y in (0, 10)]

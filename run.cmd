@@ -20,50 +20,50 @@ if not exist "%FREECAD_USER_HOME%" mkdir "%FREECAD_USER_HOME%"
 set "APPDATA=%FREECAD_USER_HOME%"
 set "LOCALAPPDATA=%FREECAD_USER_HOME%"
 if /i "%~1"=="endurance" (
-    "%FC%\bin\python.exe" -Es -m verification.endurance %2
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.endurance %2
     goto finish
 )
 if /i "%~1"=="package" (
-    "%FC%\bin\python.exe" -Es -m verification.portable %2
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.portable %2
     goto finish
 )
 if /i "%~1"=="check-seats" (
-    "%FC%\bin\python.exe" -Es -m verification.seat_trials %2 %3 %4
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.seat_trials %2 %3 %4
     goto finish
 )
 if /i "%~1"=="check-machine" (
-    "%FC%\bin\python.exe" -Es -m verification.machine_trials %2 %3 %4
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.machine_trials %2 %3 %4
     goto finish
 )
 if /i "%~1"=="check-products" (
-    "%FC%\bin\python.exe" -Es -m verification.local_trials %2 %3
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.local_trials %2 %3
     goto finish
 )
 if /i "%~1"=="check-shapes" (
-    "%FC%\bin\python.exe" -Es -m verification.shape_trials %2 %3
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.shape_trials %2 %3
     goto finish
 )
 if /i "%~1"=="check-step-output" (
-    "%FC%\bin\python.exe" -Es -m verification.outgoing %2 %3
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.outgoing %2 %3
     goto finish
 )
 if /i "%~1"=="check-nx-exports" (
-    "%FC%\bin\python.exe" -Es -m verification.protocols %2 %3
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.protocols %2 %3
     goto finish
 )
 if /i "%~1"=="walkthrough" (
-    "%FC%\bin\python.exe" -Es -m verification.walkthrough %2
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.walkthrough %2
     goto finish
 )
 if /i "%~1"=="benchmark-assembly" (
-    "%FC%\bin\python.exe" -Es -m verification.performance %2
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.performance %2
     goto finish
 )
 if /i "%~1"=="benchmark" (
-    "%FC%\bin\python.exe" -Es -m tests.navigation
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" tests.navigation
     goto finish
 )
-"%FC%\bin\python.exe" -Es -m ui.main %*
+"%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" ui.main %*
 :finish
 exit /b %errorlevel%
 
@@ -74,16 +74,16 @@ mkdir "%FREECAD_USER_HOME%" || exit /b 1
 set "APPDATA=%FREECAD_USER_HOME%"
 set "LOCALAPPDATA=%FREECAD_USER_HOME%"
 if /i "%~1"=="benchmark-base" (
-    "%FC%\bin\python.exe" -Es -m verification.base_trials %2
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.base_trials %2
 ) else if /i "%~1"=="check-surfaces" (
-    "%FC%\bin\python.exe" -Es -m verification.surface_exchange %2 %3
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.surface_exchange %2 %3
 ) else if /i "%~1"=="benchmark-ur10e" (
-    "%FC%\bin\python.exe" -Es -m verification.ur10e %2 %3 %4
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.ur10e %2 %3 %4
 ) else if /i "%~1"=="verify" (
-    "%FC%\bin\python.exe" -Es -m verification.snapshot
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.snapshot
 ) else if "%~2"=="" (
-    "%FC%\bin\python.exe" -Es -m unittest discover -v
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" unittest discover -v
 ) else (
-    "%FC%\bin\python.exe" -Es -m verification.testing %*
+    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.testing %*
 )
 exit /b %errorlevel%

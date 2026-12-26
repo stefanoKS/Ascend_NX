@@ -17,7 +17,7 @@ from core.frames import ABS
 from core.grid import validate
 from core.model import Document
 from core.units import Quantities
-from ui.grid import GridOptions, _lines, draw_grid
+from ui.viewport.grid import GridOptions, _lines, draw_grid
 from ui.style import STYLE
 
 

@@ -23,9 +23,9 @@ The [U4 test record](usability/evidence/U4.json) identifies the source by the ha
 | [Guide W0–W6](usability/evidence/U4-walkthrough.json) | A warm-up followed by five complete passes. The median was 9.157 s. Each pass covered modeling, assembly, save, STEP and direct editing. | Offscreen commands, geometry assertions, screenshot checkpoints and automated file choices. Startup and operator time are excluded. |
 | [Part editor benchmark](usability/evidence/B0.json) | 472 catalog entries, 459 distinct ribbon commands, 190 editors opened, 84 operations created and undone, 189 native previews verified after reopen. | The cases overlap. Independent extraction has no parent feature to edit. See [specific options and limits](usability/BASE-OPTIONS.md). |
 | [NX surface comparison](usability/evidence/B0-nx.json) | NX 2406.1700 imported the five AP242 children into six native files and returned AP214 with three sheets and two solids. A new fixture run rechecked the actual returned file. | One example per operation. Surface boundaries and numerical options outside these examples need separate checks. |
-| [UR10e](UR10E.md) | Native joints, poses, rejection, undo and reopen. The integrated repeat took 337.567 s and matched the earlier trial. A separate AP242 → NX → AP214 exchange retained seven occurrences, 23 solids and the solved flange position. | The [paired measurements](usability/evidence/B1-nx.json) record changes in volume estimates, labels, face partitioning and one native storage correction. No controller or collision checks. |
+| [UR10e](guides/UR10E.md) | Native joints, poses, rejection, undo and reopen. The integrated repeat took 337.567 s and matched the earlier trial. A separate AP242 → NX → AP214 exchange retained seven occurrences, 23 solids and the solved flange position. | The [paired measurements](usability/evidence/B1-nx.json) record changes in volume estimates, labels, face partitioning and one native storage correction. No controller or collision checks. |
 
-To repeat the checks, run `.\run.cmd test` and the [base commands](usability/BASE-OPTIONS.md#reproduce-the-checks). Run `.\run.cmd walkthrough --short` for a quick check. The full walkthrough writes into `docs/evidence`, so use a disposable copy. The recorded full run used an isolated source copy, offscreen Qt and five timed trials. [UR10e reproduction](UR10E.md#repeat-privately) needs an authorized download. [Gate criteria](usability/GATES.md) distinguish engineering results from operator decisions.
+To repeat the checks, run `.\run.cmd test` and the [base commands](usability/BASE-OPTIONS.md#reproduce-the-checks). Run `.\run.cmd walkthrough --short` for a quick check. The full walkthrough writes into `docs/evidence`, so use a disposable copy. The recorded full run used an isolated source copy, offscreen Qt and five timed trials. [UR10e reproduction](guides/UR10E.md#repeat-privately) needs an authorized download. [Gate criteria](usability/GATES.md) distinguish engineering results from operator decisions.
 
 ## Prior evidence
 
@@ -38,10 +38,10 @@ This review uses saved reports, local logs, file metadata and source digests. No
 | Evidence | Observations | How to interpret the result |
 | --- | --- | --- |
 | [M0 G4](evidence/m0.json) | 35 tests, 39 planning rows, T00 | The datum prerequisite passed. |
-| [Datum settings revision 2](evidence/datum-settings.json) | 85 tests in 26.781 s, including the [62-method and 12-WCS-mode sweep](DATUM-SETTINGS.md#verification) | Later datum snapshot. Test counts across revisions overlap. |
+| [Datum settings revision 2](evidence/datum-settings.json) | 85 tests in 26.781 s, including the [62-method and 12-WCS-mode sweep](guides/DATUM-SETTINGS.md#verification) | Later datum snapshot. Test counts across revisions overlap. |
 | [Offline trial](evidence/offline.json) at 18:48:15 | 856 manifest entries, five launch checks and one selected test run, all exit codes zero | Earlier package on the development PC. |
 | [Full verification](evidence/regression.json) started 19:47:56 | 1,508 passes in 955.109 s on Windows 11 AMD64, Qt offscreen | Latest completed full run. The [action record](evidence/actions.json) carries the same source digest. |
-| Subsequent workspace | 46 checks in 17.763 s and 29 in 11.118 s. Six fully qualified test names occur in both logs, giving 69 distinct tests. | Local [Extract Geometry](EXTRACTION.md), UI and trim changes. The two runs cover different points in development. |
+| Subsequent workspace | 46 checks in 17.763 s and 29 in 11.118 s. Six fully qualified test names occur in both logs, giving 69 distinct tests. | Local [Extract Geometry](guides/EXTRACTION.md), UI and trim changes. The two runs cover different points in development. |
 | Interrupted verification | 868 lines end in successful results. The next line begins `test_multiple_support_picks_and_derived_curves` without a result. | Stopped on request. No final pass or failure can be inferred. The last published reports remain the earlier ones. |
 | Separate prototype | Six new checks in 2.508 s and nine existing checks in 4.503 s | Only for the [prototype copy](../HANDOVER.md#cross-part-extraction). No integrated result. |
 
@@ -55,7 +55,7 @@ The [local inventory](HANDOVER-FILES.md) identifies the corresponding log names 
 
 ## Command evidence
 
-The [register](FEATURES.md), [command index](COVERAGE.md) and [individual examples](ACTIONS.md) answer different questions. The first defines scope. The second classifies evidence for each row. The third records actions, observations, recovery and limits. The [workbook](../outputs/01a2a268-b884-78b0-a337-09d3d9ed0a68/GPT_NX-feature-evidence-2026-12-23.xlsx) joins them by ID and keeps the original ratings. [M077](EXTRACTION.md) has subsequent evidence and remains Limited in the published index.
+The [register](FEATURES.md), [command index](COVERAGE.md) and [individual examples](ACTIONS.md) answer different questions. The first defines scope. The second classifies evidence for each row. The third records actions, observations, recovery and limits. The [workbook](reports/GPT_NX-feature-evidence-2026-12-23.xlsx) joins them by ID and keeps the original ratings. [M077](guides/EXTRACTION.md) has subsequent evidence and remains Limited in the published index.
 
 | Stage | G4 | Exercised | Limited | Review | Deferred | Total | NX sample matches |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -89,7 +89,7 @@ The following reports record GPT_NX exports processed in NX 2406.1700 and remeas
 
 Separately, the [NX-authored input report](evidence/nx2406-schemas.json) includes nine files. Each of three schema variants supplied a metric block, an inch block and a Guide assembly. The three groups cover AP203 edition 2 and AP242 editions 1 and 2. They are input checks only.
 
-**Edited Guide.** All six first-return digests match the corresponding seating inputs. Each seated pin retained one rotational degree of freedom with a shoulder contact area of 39π mm². The 75 mm spacing survived reopen and the final spacing was 78 mm. The 30 returned solids had zero measured symmetric difference at the test tolerance. Maximum measured centroid error was below 1.08 × 10⁻¹¹ mm. See the [operator steps](SEAT-COMPONENTS.md) and [measurement procedure](EXCHANGE.md#edit-and-return-an-imported-assembly).
+**Edited Guide.** All six first-return digests match the corresponding seating inputs. Each seated pin retained one rotational degree of freedom with a shoulder contact area of 39π mm². The 75 mm spacing survived reopen and the final spacing was 78 mm. The 30 returned solids had zero measured symmetric difference at the test tolerance. Maximum measured centroid error was below 1.08 × 10⁻¹¹ mm. See the [operator steps](guides/SEAT-COMPONENTS.md) and [measurement procedure](EXCHANGE.md#edit-and-return-an-imported-assembly).
 
 **Extracted sheets.** Each return omitted a parameter curve on the planar spline cap. Each read reported one recovery, using the checked 3D trim edges. No outgoing case required recovery. Maximum area error was below 0.000001 mm² per face. The [limited repair](EXCHANGE.md#extracted-sheets) applies to an isolated affine spline sheet and excludes solid faces and general curved spline supports.
 

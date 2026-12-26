@@ -14,7 +14,7 @@ from PySide6.QtWidgets import QApplication
 from assembly.actions import add_component
 from core import display
 from core.frames import ABS, Frame
-from ui.display_tasks import capture_scene, snapshot
+from ui.commands.review.display_tasks import capture_scene, snapshot
 from ui.window import Window
 from verification.actions import record, roundtrip, undo_redo
 
@@ -29,7 +29,7 @@ class Session(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
         self.profile = self.folder / "favorites.json"
-        target = patch("ui.favorites.profile_path", return_value=self.profile)
+        target = patch("ui.shell.favorites.profile_path", return_value=self.profile)
         target.start()
         self.addCleanup(target.stop)
         self.w = self.window()

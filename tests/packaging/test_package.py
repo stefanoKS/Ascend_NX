@@ -10,11 +10,12 @@ from unittest.mock import patch
 
 from PySide6.QtWidgets import QApplication
 
-from assembly import actions, insert, package, parts_placement
+from assembly import actions
+from assembly.components import insert, package, parts_placement
 from core.frames import Frame
 from core.guide import guide
 from core.model import Document
-from ui.package_tasks import ExportTask, ImportTask
+from ui.commands.assembly.package_tasks import ExportTask, ImportTask
 from ui.window import Window
 from .test_insert import linked_product
 

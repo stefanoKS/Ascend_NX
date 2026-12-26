@@ -5,9 +5,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from assembly import actions, insert
-from assembly.parts_library import FAMILIES, preset, table
-from assembly.parts_placement import anchor, locate, place, substitute
+from assembly import actions
+from assembly.components import insert
+from assembly.components.parts_library import FAMILIES, preset, table
+from assembly.components.parts_placement import anchor, locate, place, substitute
 from core.frames import Frame
 from core.model import Document
 

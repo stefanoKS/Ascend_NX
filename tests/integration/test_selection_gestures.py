@@ -5,7 +5,7 @@ from PySide6.QtWidgets import QLineEdit
 
 from core.model import Document
 from tests.mate_options.test_values import Panel
-from ui.area_pick import outline, pick_area
+from ui.selection.area_pick import outline, pick_area
 from ui.view import VIEWS
 
 

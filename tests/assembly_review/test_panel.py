@@ -7,12 +7,14 @@ from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from assembly import actions, representation, review
+from assembly import actions
+from assembly.components import representation
+from assembly import review
 from core.frames import ABS
 from core.model import Document
 from core.organize import remove
-from ui.display_tasks import snapshot
-from ui.review_tasks import ReviewTask
+from ui.commands.review.display_tasks import snapshot
+from ui.commands.review.review_tasks import ReviewTask
 from ui.window import Window
 from .test_review import boxes
 

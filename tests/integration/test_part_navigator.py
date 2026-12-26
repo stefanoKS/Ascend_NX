@@ -11,7 +11,7 @@ from PySide6.QtWidgets import QApplication,QLineEdit
 from core.model import Document
 from core.templates import new_project
 from ui.window import Window
-from ui.new_part import NewPart
+from ui.shell.new_part import NewPart
 
 
 class PartNavigator(unittest.TestCase):

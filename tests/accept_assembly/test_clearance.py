@@ -2,7 +2,8 @@
 
 from csv import DictReader
 from math import dist
-from assembly import actions, studies as s
+from assembly import actions
+from assembly.kinematics import studies as s
 from core.frames import Frame
 from verification.actions import record, roundtrip
 

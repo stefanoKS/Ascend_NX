@@ -3,9 +3,9 @@
 import numpy as np
 from unittest import TestCase
 
-from assembly.deform_parts import SPRING, spring
+from assembly.components.deform_parts import SPRING, spring
 from core.model import Document
-from ui.deform_mesh import coil_mesh
+from ui.commands.assembly.deform_mesh import coil_mesh
 from ui.scene import _tessellate
 
 

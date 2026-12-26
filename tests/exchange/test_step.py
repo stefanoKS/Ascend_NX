@@ -61,7 +61,7 @@ class StepExchange(unittest.TestCase):
         )
         result = subprocess.run(
             [sys.executable, "-EsB", "-c", "import FreeCAD, Part, sys\n" + code, str(self.path)],
-            cwd=ROOT,
+            cwd=ROOT / "src",
             env=env,
             timeout=60,
             capture_output=True,

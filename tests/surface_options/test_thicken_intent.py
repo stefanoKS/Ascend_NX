@@ -12,9 +12,9 @@ from core.cad_values import bounds
 from core.design import packed_shape
 from core.geometry_datums import edge_token
 from core.model import Document
-from modeling.thicken import diagnose
-from modeling.thicken_gashes import scan
-from modeling.thicken_selection import selection, token_for
+from modeling.surface.thicken import diagnose
+from modeling.surface.thicken_gashes import scan
+from modeling.surface.thicken_selection import selection, token_for
 from .test_thicken_options import add, body, plane
 
 

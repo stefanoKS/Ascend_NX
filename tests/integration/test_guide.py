@@ -403,7 +403,7 @@ class GuideTrial(unittest.TestCase):
             moved = profile / path.name
             shutil.copyfile(path, moved)
             report = profile / "report.json"
-            cmd = "from tests.integration.test_guide import inspect_native; import sys; inspect_native(*sys.argv[1:])"
+            cmd = "import sys; sys.path.insert(0, 'src'); from tests.integration.test_guide import inspect_native; import sys; inspect_native(*sys.argv[1:])"
             env = dict(
                 os.environ,
                 FREECAD_USER_HOME=str(profile),

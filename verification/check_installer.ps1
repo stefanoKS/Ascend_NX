@@ -22,7 +22,7 @@ function Assert-InstallCheck($Condition, [string]$Name) {
 function Expect-Rejection([string]$Reason) {
     # Windows PowerShell treats deliberately captured native stderr as an error.
     $ErrorActionPreference = 'Continue'
-    $output = & $ps -NoProfile -STA -ExecutionPolicy Bypass -File "$repo\bat\Setup.ps1" -Quiet -Offline -Destination $target -DesktopDirectory $desktop 2>&1
+    $output = & $ps -NoProfile -STA -ExecutionPolicy Bypass -File "$repo\bat\setup\Setup.ps1" -Quiet -Offline -Destination $target -DesktopDirectory $desktop 2>&1
     $exitCode = $LASTEXITCODE
     $ErrorActionPreference = 'Stop'
     Assert-InstallCheck ($exitCode -ne 0 -and "$output" -match $Reason) $Reason
@@ -49,11 +49,11 @@ function Test-InstalledLaunch([string]$Case, [string]$Parameters) {
 if (Test-Path -LiteralPath $checks) { throw 'A fresh test directory is required.' }
 [void][IO.Directory]::CreateDirectory($checks)
 try {
-    foreach ($folder in 'bat','runtime','core','ui') {
+    foreach ($folder in 'bat\setup','runtime','src\core','src\ui') {
         [void][IO.Directory]::CreateDirectory((Join-Path $repo $folder))
     }
     [void][IO.Directory]::CreateDirectory($desktop)
-    foreach ($name in 'core\product.py','ui\main.py','runtime\setup.ps1') {
+    foreach ($name in 'src\core\product.py','src\ui\main.py','runtime\setup.ps1') {
         Copy-Item -LiteralPath (Join-Path $project $name) -Destination (Join-Path $repo $name)
     }
     foreach ($item in Get-ChildItem -LiteralPath (Join-Path $project 'bat') -File) {
@@ -61,7 +61,10 @@ try {
             Copy-Item -LiteralPath $item.FullName -Destination (Join-Path $repo 'bat')
         }
     }
-    $engine = Join-Path $repo 'bat\Install-Core.ps1'
+    foreach ($item in Get-ChildItem -LiteralPath (Join-Path $project 'bat\setup') -File) {
+        Copy-Item -LiteralPath $item.FullName -Destination (Join-Path $repo 'bat\setup')
+    }
+    $engine = Join-Path $repo 'bat\setup\Install-Core.ps1'
     $settings = @{Destination=$target; DesktopDirectory=$desktop; NoDesktop=$false; Offline=$true; LinkHere=$false}
     $state = [hashtable]::Synchronized(@{Cancel=$true})
     $cancelled = $false
@@ -92,7 +95,7 @@ try {
         [IO.Directory]::GetFiles("$target\.runtime",'*.part').Length -eq 0) 'bad archive leaves no launcher, extraction or partial file'
     [IO.File]::Delete($bad)
 
-    . (Join-Path $repo 'bat\Welcome.ps1')
+    . (Join-Path $repo 'bat\setup\Welcome.ps1')
     Assert-InstallCheck ($session.Page -eq 'Choices' -and $view.Desktop.IsChecked -and $view.Offline.IsChecked) 'onboarding opens with offline and shortcut choices'
     $view.Folder.Text = 'relative-path'
     Start-Setup

@@ -87,7 +87,7 @@ class Workflow(unittest.TestCase):
             pts = [[i, j, (i * i + j * j) * 0.02] for i in range(-3, 4) for j in range(-3, 4)]
             path.write_text("x,y,z\n" + "\n".join(",".join(map(str, p)) for p in pts))
             with patch(
-                "ui.faceted_tasks.QFileDialog.getOpenFileName", return_value=(str(path), "")
+                "ui.commands.applications.faceted_tasks.QFileDialog.getOpenFileName", return_value=(str(path), "")
             ):
                 t.load_points()
         t.set_value("slice_cloud", True)

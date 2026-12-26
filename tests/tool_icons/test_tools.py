@@ -123,8 +123,8 @@ class Render(unittest.TestCase):
                     seen[digest] = key
 
     def test_finder_and_menu_artwork(self):
-        from ui.discovery import CommandNames
-        from ui.ribbon import build_menu, command_action, paths, sections
+        from ui.shell.discovery import CommandNames
+        from ui.shell.ribbon import build_menu, command_action, paths, sections
 
         # Only check decoration, never invoke any of the model commands.
         def compare(action):

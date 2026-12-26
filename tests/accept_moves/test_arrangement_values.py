@@ -1,7 +1,8 @@
 """Save selective constraint values and restore solved assembly positions."""
 
 from math import pi, dist
-from assembly import actions as a, insert
+from assembly import actions as a
+from assembly.components import insert
 from assembly.motion import drive, placement_rule
 from assembly.configuration import arrangement
 from core.design import index

@@ -11,10 +11,10 @@ import Part
 from core.model import Document
 from core.units import Quantities
 from direct.seeds import face_seed
-from modeling.degree import bound
+from modeling.curve.degree import bound
 from modeling.kernel import build
 from modeling.refine import report
-from modeling.surface_fit import fit_report
+from modeling.surface.surface_fit import fit_report
 from modeling.surfaces import free_edges
 
 

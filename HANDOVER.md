@@ -2,6 +2,14 @@
 
 **26 December 2026 · Start here.** The owner resumed development after the holiday handover. Use the [review](docs/usability/index.html), [gate definitions](docs/usability/GATES.md) and [verification record](docs/VALIDATION.md) for current decisions. The December 23 material below preserves the older evidence and recovery steps.
 
+## Where the code moved
+
+The [source map](src/README.md) lists the new entry points. All application packages now live in `src`. Tests and verification remain at the root. Run `.\run.cmd test` from the project directory. Use the pinned interpreter and the new [runtime entry point](runtime/entry.py) for custom source-tree commands. The installed launcher and icon retain their paths under `bat`.
+
+The [examples](examples/README.md) contain all seven sample launchers. Old shortcuts or scripts pointing to `Open Guide.cmd` at the root must point to `examples\Open Guide.cmd`. The same applies to the six other sample commands. The main launcher, developer launcher and desktop shortcut still use their original paths. Imported internal modules that moved to subpackages require updated import paths.
+
+User guides moved to `docs/guides`. The two PDF reports and two spreadsheets moved to `docs/reports`. The dated inventory uses its original paths. The unmerged prototype and user data stay in their local folders. If a comparison requires the original layout, use commit `7195ca3` in a separate checkout. Avoid replacing the working folder or its local data.
+
 ## Installation and updates
 
 Use the [Windows setup guide](bat/README.md) and [I0 review](docs/usability/I0.html). A new user needs only **Install.bat** from the repository. It checks the downloaded source and opens setup. The normal installation copies public application files into an independent folder, uses its own settings and keeps existing application versions. A development shortcut follows the working folder in place, including its private models. Both use the [letter-free Windows icon](bat/AscendNX.ico).
@@ -12,17 +20,17 @@ Before publication, run `.\run.cmd test` and the [offline installer checks](veri
 
 ## Working copy
 
-1. Use [Ascend NX.cmd](Ascend%20NX.cmd) or [Open Guide.cmd](Open%20Guide.cmd) with the [pinned Windows runtime](runtime/README.md). No paid CAD software is needed. Keep the old offline ZIP separate.
+1. Use [Ascend NX.cmd](Ascend%20NX.cmd) or [Open Guide.cmd](examples/Open%20Guide.cmd) with the [pinned Windows runtime](runtime/README.md). No paid CAD software is needed. Keep the old offline ZIP separate.
 2. Start with [base features](docs/usability/B0.html). Check the five illustrated tools and their [detailed limits](docs/usability/OPTIONS.html). The [catalog](docs/usability/BASE-COMMANDS.html) distinguishes editor opening, valid creation and undo, and native edit checks. It retains the older requirements as a separate filter.
 3. Follow the [Guide review](docs/usability/U4.html) from datums to a nested sketch, solid and sheet operations, components, STEP and a direct edit. Review the physical desktop before signing off positions, timing and pointer feel.
-4. Then open [the robot](Open%20UR10e.cmd). The private `local-models` directory on the benchmark machine contains `UR10e.FCStd`, `UR10e-target.FCStd`, `UR10e-target.step` and `benchmark.json`. Keep them outside Git. A clean checkout opens an analytic arm. Use the [preparation steps](docs/UR10E.md#move-the-tool) with an authorized copy of the source to reproduce the detailed arm.
+4. Then open [the robot](examples/Open%20UR10e.cmd). The private `local-models` directory on the benchmark machine contains `UR10e.FCStd`, `UR10e-target.FCStd`, `UR10e-target.step` and `benchmark.json`. Keep them outside Git. A clean checkout opens an analytic arm. Use the [preparation steps](docs/guides/UR10E.md#move-the-tool) with an authorized copy of the source to reproduce the detailed arm.
 5. Report the first unexpected action, the expected behavior and a small reproducible part through the relevant review. The feedback buttons save or copy text locally. They do not send it.
 
 ## Team and next work
 
 The lead owns integration and publication. The front end, geometry and visual specialists completed their current packets. All three acknowledged [lead review before permission requests](docs/ORCHESTRATION.md#lead-confirmation-before-escalation). Keep ownership explicit and send the exact proposed action to the lead first. Each new gate needs a browser-readable report with current behavior, next test and requested input.
 
-Prioritize model changes that produce unexpected geometry or lose picks. Record each tool's settings, required picks and limitations in the [option sheets](docs/usability/BASE-OPTIONS.md). Review the [separate STEP measurements](docs/UR10E.md#independent-nx-import-and-return) before accepting mass-property claims. Keep the cross-part prototype isolated. Drafting, live robot control and operator sign-off remain outside this checkpoint.
+Prioritize model changes that produce unexpected geometry or lose picks. Record each tool's settings, required picks and limitations in the [option sheets](docs/usability/BASE-OPTIONS.md). Review the [separate STEP measurements](docs/guides/UR10E.md#independent-nx-import-and-return) before accepting mass-property claims. Keep the cross-part prototype isolated. Drafting, live robot control and operator sign-off remain outside this checkpoint.
 
 ## Historical holiday record
 
@@ -30,7 +38,7 @@ Prioritize model changes that produce unexpected geometry or lose picks. Record 
 
 Implementation stopped at the owner’s request. Resume only after a new request. No build, application edit, test execution, integration, release or scheduling took place during the documentation update. Drafting remains last.
 
-[Status](STATUS.md) · [Technology and libraries](docs/TECHNOLOGY.md) · [Evidence](docs/VALIDATION.md) · [All guides](docs/INDEX.md) · [Printable handover](output/pdf/GPT_NX-holiday-handover-2026-12-23.pdf) · [Feature workbook](outputs/01a2a268-b884-78b0-a337-09d3d9ed0a68/GPT_NX-feature-evidence-2026-12-23.xlsx)
+[Status](STATUS.md) · [Technology and libraries](docs/TECHNOLOGY.md) · [Evidence](docs/VALIDATION.md) · [All guides](docs/INDEX.md) · [Printable handover](docs/reports/GPT_NX-holiday-handover-2026-12-23.pdf) · [Feature workbook](docs/reports/GPT_NX-feature-evidence-2026-12-23.xlsx)
 
 ## Preserve the work first
 
@@ -57,7 +65,7 @@ Before a future cleanup, integration or package refresh, keep a separate recover
 
 ## Cross-part extraction
 
-**Unmerged prototype only.** The main workspace supports [local extraction](docs/EXTRACTION.md). The ignored copy explores selecting a body, region, face or edge from a different occurrence without leaving the destination Work Part. The affected definitions and both destination occurrences must be visible to the user before commitment. An explicit change of source during editing requires confirmation.
+**Unmerged prototype only.** The main workspace supports [local extraction](docs/guides/EXTRACTION.md). The ignored copy explores selecting a body, region, face or edge from a different occurrence without leaving the destination Work Part. The affected definitions and both destination occurrences must be visible to the user before commitment. An explicit change of source during editing requires confirmation.
 
 Review the [nine differing files](docs/HANDOVER-FILES.md#two-source-trees). Evaluate the extraction rule in the donor frame, then transform it to the destination. An associative link stores the extraction settings. A held placement also retains a captured relative transform. A snapshot stores an independent imported boundary representation. Construction geometry should remain excluded from ordinary model output unless the user changes that choice. Check this behavior before integration.
 

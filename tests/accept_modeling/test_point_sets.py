@@ -5,7 +5,7 @@ import Part
 from FreeCAD import Vector
 from PySide6.QtWidgets import QApplication
 from core.geometry_datums import edge_token, face_token
-from modeling.point_sets import CURVE, FACE, INTERSECT, SPLINE
+from modeling.curve.point_sets import CURVE, FACE, INTERSECT, SPLINE
 from ui.window import Window
 from verification.actions import match, roundtrip, undo_redo
 from .checks import Trial

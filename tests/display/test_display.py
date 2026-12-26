@@ -16,7 +16,7 @@ from core.frames import ABS, Frame
 from core.inspect_design import bodies
 from core.model import Document
 from exchange.step import read_step
-from ui.display_tasks import capture_scene, snapshot
+from ui.commands.review.display_tasks import capture_scene, snapshot
 from ui.window import Window
 
 

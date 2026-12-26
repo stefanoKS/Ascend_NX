@@ -1,6 +1,6 @@
 # B0 M023 · Mirror in a work part
 
-The three entries share one task panel. Search for **Mirror Geometry** to select objects, **Mirror Body** to copy entire source features, or **Mirror Feature** for material changes. **Extract Geometry → Type → Mirror Body** opens the same body panel and retains the selected work-part source. The existing [part mirror guide](../PART-MIRROR.md) describes the original solid, sheet and history workflows.
+The three entries share one task panel. Search for **Mirror Geometry** to select objects, **Mirror Body** to copy entire source features, or **Mirror Feature** for material changes. **Extract Geometry → Type → Mirror Body** opens the same body panel and retains the selected work-part source. The existing [part mirror guide](../guides/PART-MIRROR.md) describes the original solid, sheet and history workflows.
 
 ## Reference basis
 

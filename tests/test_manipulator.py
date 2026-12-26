@@ -8,7 +8,7 @@ from PySide6.QtCore import QPointF
 from PySide6.QtGui import QColor, QImage, QPainter, QPen
 
 from core.frames import ABS, ZERO, Frame, X, Y, Z, basis
-from ui.manipulator import Handle
+from ui.viewport.manipulator import Handle
 
 
 class PreviewHandle(unittest.TestCase):

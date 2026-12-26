@@ -3,7 +3,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from assembly import actions, fit, fit_search
+from assembly import actions
+from assembly.constraints import fit, fit_search
 from core.frames import Frame
 from core.model import Document
 

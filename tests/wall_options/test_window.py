@@ -12,7 +12,7 @@ from PySide6.QtWidgets import QApplication
 from core.design import index
 from core.model import Document
 from ui.view import VIEWS
-from ui.wall_tasks import WallTask
+from ui.commands.surfaces.wall_tasks import WallTask
 from ui.window import Window
 
 

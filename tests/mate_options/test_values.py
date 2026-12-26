@@ -257,7 +257,7 @@ class Values(Panel):
         before = d.state()
         for answer, size in ((QMessageBox.No, 2), (QMessageBox.Yes, 1)):
             p = self.panel("related_constraints", other)
-            with patch("ui.history_tasks.QMessageBox.question", return_value=answer):
+            with patch("ui.commands.history.history_tasks.QMessageBox.question", return_value=answer):
                 p.open_action("remove")
             self.assertEqual(len(d.design["root"]["mates"]), size)
         d.undo()

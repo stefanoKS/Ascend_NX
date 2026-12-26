@@ -178,7 +178,7 @@ class ExpressionTable(unittest.TestCase):
         self.assertEqual((d.state(), d.depth), before)
 
     def test_drive_linkage_by_slider(self):
-        from assembly.loops_example import four_bar
+        from assembly.kinematics.loops_example import four_bar
 
         w = self.w
         w.replace(four_bar())

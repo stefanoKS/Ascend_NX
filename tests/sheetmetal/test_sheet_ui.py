@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QApplication
 from core.model import Document
 from exchange.scope import visible_items, products
 from ui.window import Window
-from ui.sheet_tasks import SheetTask
+from ui.commands.applications.sheet_tasks import SheetTask
 
 
 class SheetUI(unittest.TestCase):

@@ -5,7 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from assembly import actions, review, studies
+from assembly import actions, review
+from assembly.kinematics import studies
 from core.frames import ABS, Frame
 from core.guide import guide
 from core.model import Document

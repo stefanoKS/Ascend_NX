@@ -8,9 +8,9 @@ During the holiday hold, [project status](../STATUS.md) identifies what is in ea
 
 | Requirement family | Starting point | What remains to check |
 | --- | --- | --- |
-| U1–U7 | [Continuous Modeling](WORKFLOWS.md) and [operator guide](INTEGRATED.md) | Interaction across the full fixture, repeatable human action counts and comparison with NX |
-| P01–P08 | [Datum evidence](M0.md), [direct dimensions](DRIVING.md) and [extraction](EXTRACTION.md) | Non-analytic supports, ambiguous references and limits listed per command |
-| A01–A06 | [Placement](MATE-OPTIONS.md), [mirrors](MIRROR-OPTIONS.md) and [seating](SEAT-COMPONENTS.md) | Full assembly cases and separate review of the cross-part extraction prototype |
+| U1–U7 | [Continuous Modeling](WORKFLOWS.md) and [operator guide](guides/INTEGRATED.md) | Interaction across the full fixture, repeatable human action counts and comparison with NX |
+| P01–P08 | [Datum evidence](M0.md), [direct dimensions](guides/DRIVING.md) and [extraction](guides/EXTRACTION.md) | Non-analytic supports, ambiguous references and limits listed per command |
+| A01–A06 | [Placement](guides/MATE-OPTIONS.md), [mirrors](guides/MIRROR-OPTIONS.md) and [seating](guides/SEAT-COMPONENTS.md) | Full assembly cases and separate review of the cross-part extraction prototype |
 | X1–X4 | [File contract](EXCHANGE.md) and [runtime](../runtime/README.md) | Repeatability on a clean offline machine, comparable timings and release review |
 
 ## First dependency

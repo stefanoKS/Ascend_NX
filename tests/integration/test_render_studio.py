@@ -11,7 +11,7 @@ from PySide6.QtWidgets import QLabel
 from core.model import Document
 from core.product import NAME
 from tests.mate_options.test_values import Panel
-from ui.render_studio import snapshot
+from ui.commands.review.render_studio import snapshot
 
 
 class StudioWindow(Panel):

@@ -10,7 +10,7 @@ from uuid import uuid4
 import numpy as np
 
 from assembly import actions, motion
-from assembly.tool_ik import inspect_chain, solve_tip
+from assembly.kinematics.tool_ik import inspect_chain, solve_tip
 from core.frames import ABS, Frame
 from core.model import Document
 from core.rigid import compose, inverse, pose

@@ -1,6 +1,6 @@
 # B0 · Shell and Draft Faces in a work part
 
-These checks cover M021 Shell and M020 Draft Faces. Draft changes model taper. Both commands use the current work part, including its unit system, preview, expressions, native history and undo. The [original wall guide](../WALL-OPTIONS.md) remains the baseline for earlier features.
+These checks cover M021 Shell and M020 Draft Faces. Draft changes model taper. Both commands use the current work part, including its unit system, preview, expressions, native history and undo. The [original wall guide](../guides/WALL-OPTIONS.md) remains the baseline for earlier features.
 
 ## References and scope
 

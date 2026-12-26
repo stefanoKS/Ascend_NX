@@ -8,7 +8,7 @@ from PySide6.QtCore import Qt,QPoint
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication,QFileDialog
 from core.frames import ABS
-from ui.picking import QuickPick
+from ui.selection.picking import QuickPick
 from ui.task import _Section
 from ui.window import Window
 

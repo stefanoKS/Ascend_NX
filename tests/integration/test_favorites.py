@@ -21,7 +21,7 @@ class Favorites(TestCase):
         tmp=TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.path=Path(tmp.name)/"quick-commands.json"
-        p=patch("ui.favorites.profile_path",return_value=self.path)
+        p=patch("ui.shell.favorites.profile_path",return_value=self.path)
         p.start()
         self.addCleanup(p.stop)
         self.w=self.window()

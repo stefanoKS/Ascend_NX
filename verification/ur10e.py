@@ -18,7 +18,7 @@ import Part
 from scipy.spatial.transform import Rotation
 from assembly.ur10e import AS_SUPPLIED, NAMES, READY, LIMITS
 from assembly.ur10e_step import COUNTS, flange_center, from_step
-from assembly.tool_ik import inspect_chain, solve_tip
+from assembly.kinematics.tool_ik import inspect_chain, solve_tip
 from core.frames import ABS, Frame
 from core.model import Document
 from .snapshot import ROOT
@@ -214,7 +214,7 @@ def implementation():
     """Include a source digest for the importer, solver, CAD core and benchmark."""
     files = [Path(__file__)]
     for folder in ("core", "exchange", "assembly"):
-        files.extend(sorted((ROOT / folder).rglob("*.py")))
+        files.extend(sorted((ROOT / "src" / folder).rglob("*.py")))
     h = sha256()
     for f in files:
         h.update(f.resolve().relative_to(ROOT).as_posix().encode()+b"\0")
@@ -307,7 +307,7 @@ def main():
             source_id = fingerprint(build)
             if source_id != fingerprint(ROOT):
                 raise RuntimeError("Source changed during snapshot. Retry verification.")
-            result = subprocess.run([sys.executable, "-B", "-Es", "-m", "verification.ur10e",
+            result = subprocess.run([sys.executable, "-IB", "runtime/entry.py", "verification.ur10e",
                                      str(source), str(ready), str(report), "--snapshot"], cwd=build)
             if result.returncode == 0 and source_id != fingerprint(ROOT):
                 print("Working tree changed. The report identifies the tested snapshot.")

@@ -6,7 +6,8 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 import Part
-from assembly import actions, insert, package
+from assembly import actions
+from assembly.components import insert, package
 from assembly.configuration import edit_pattern
 from assembly.motion import drive
 from core.design import index

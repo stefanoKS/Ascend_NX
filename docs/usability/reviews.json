@@ -135,7 +135,7 @@
         ],
         [
           "Original datum controls",
-          "../DATUM-SETTINGS.md"
+          "../guides/DATUM-SETTINGS.md"
         ],
         [
           "Siemens dialog cues",
@@ -248,15 +248,15 @@
         ],
         [
           "Region example",
-          "../EXTRACTION.md"
+          "../guides/EXTRACTION.md"
         ],
         [
           "Edge tools",
-          "../EDGE-DETAILS.md"
+          "../guides/EDGE-DETAILS.md"
         ],
         [
           "Face edits",
-          "../FACE-OPTIONS.md"
+          "../guides/FACE-OPTIONS.md"
         ],
         [
           "Siemens selection intent",
@@ -749,7 +749,7 @@
         ],
         [
           "Private setup guide",
-          "../UR10E.md"
+          "../guides/UR10E.md"
         ],
         [
           "Official STEP",
@@ -765,7 +765,7 @@
         ]
       ],
       "trial": [
-        "Start Open UR10e.cmd. Check whether the status line identifies the prepared STEP geometry or the training arm.",
+        "Start examples/Open UR10e.cmd. Check whether the status line identifies the prepared STEP geometry or the training arm.",
         "In Assembly → Motion → Inverse Kinematics, choose Wrist 3. Leave the tool offset at zero and Position only clear. Select Use current pose.",
         "Enter −650, −320 and 390 mm. Review the six angles and apply. Undo once and try an unreachable target. Check that the last committed pose is intact."
       ],

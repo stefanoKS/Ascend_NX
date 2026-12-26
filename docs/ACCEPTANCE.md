@@ -2,20 +2,20 @@
 
 **Windows setup.** See the [I0 installation checks](usability/I0.html) for the published single-file installer, the local runtime and the desktop shortcut. The [five installed workflows](usability/evidence/I0-walkthrough.json) use a private profile on the development PC. A separate clean Windows x64 system with networking off remains necessary for T14. The historical timings below describe earlier snapshots.
 
-**T00 passed.** See [measured results and the 39-row check](M0.md). The [integrated workflow](INTEGRATED.md) and [command verification index](COVERAGE.md) describe later tests. The tables below give independent analytical expectations.
+**T00 passed.** See [measured results and the 39-row check](M0.md). The [integrated workflow](guides/INTEGRATED.md) and [command verification index](COVERAGE.md) describe later tests. The tables below give independent analytical expectations.
 
 **T16 evidence.** The [individual command log](ACTIONS.md) covers all 306 M1–M4 rows with a specific example, expected and observed outcomes and recovery information. The [structured record](evidence/actions.json) identifies the test and source fingerprint. Read each row's limits, especially read-only operations and checks performed on this machine. For M0, retain the original G4 results. Full release sign-off remains open.
 
 **T11 to T15 evidence.** See the [project lifecycle](../tests/accept_exchange/test_projects.py) and [transfer tests](../tests/accept_exchange/test_transfer.py), the [external NX returns](EXCHANGE.md#external-results), the [local offline ZIP trial](evidence/offline.json), the [working-set trial](evidence/endurance-extended.json) and [measured timings](evidence/performance.json). The isolated local test leaves T14 open. This PC already has NX installed. A clean machine and a directly observed operator comparison remain outstanding.
 
-**Datum settings regression** · The [revision 2 checks](DATUM-SETTINGS.md) extend T00 with offset series, ordered motions, pivot and normal checks, 74 methods, interactive handles, grid drawing and legacy project migration.
+**Datum settings regression** · The [revision 2 checks](guides/DATUM-SETTINGS.md) extend T00 with offset series, ordered motions, pivot and normal checks, 74 methods, interactive handles, grid drawing and legacy project migration.
 
 ## Holiday checkpoint
 
 The [validation record](VALIDATION.md) connects the published 1,508-test run to its source and lists later work separately. The subsequent run was interrupted after 868 successful test lines. Coverage and action reports remain attached to the completed run.
 
-- T06 and T08 include [on-model dimensions](DRIVING.md) and [new constraints on imported geometry](SEAT-COMPONENTS.md). The [second transfer](evidence/nx2406-seat.json) checks geometry after the native edit and reopen.
-- T05, T12 and T13 have additional focused checks for [extracted sheets](EXTRACTION.md), explicit trim curves and an omitted-curve repair. The [surface returns](evidence/nx2406-extract.json) are later than the published discovery.
+- T06 and T08 include [on-model dimensions](guides/DRIVING.md) and [new constraints on imported geometry](guides/SEAT-COMPONENTS.md). The [second transfer](evidence/nx2406-seat.json) checks geometry after the native edit and reopen.
+- T05, T12 and T13 have additional focused checks for [extracted sheets](guides/EXTRACTION.md), explicit trim curves and an omitted-curve repair. The [surface returns](evidence/nx2406-extract.json) are later than the published discovery.
 - T14 needs a separate clean Windows installation. T15 has earlier timing and endurance runs. A complete timed W0–W6 report and a human comparison with NX remain outstanding.
 
 ## T00 · Datum and CSYS prerequisite
@@ -80,13 +80,13 @@ Record the entire W0 to W4 core sequence without resetting the document, reopeni
 | T15 | X4 | Measure W0 to W6 and patterned models. Repeat edit, save, reopen and undoable changes for 50 cycles. | Report actual medians, instability and resource use. No crashes, unexplained growth, lost references or geometry drift. Check the budgets below. |
 | T16 | All 3D | Build one small example and one recovery case for every M0 to M4 item in the [register](FEATURES.md) and [requirements](REQUIREMENTS.md). | Track command, input, expected geometry, actual output, undo and persisted state. An untested required command keeps R4 open. |
 
-Additional T08 and T12 evidence covers the [driven linear stage](LINEAR-STAGE.md), [three NX returns](evidence/nx2406-stage.json) and [three through-stack hole trials](evidence/nx2406-series.json). Reproduce the local checks with `.\run.cmd test tests.motion.test_screw tests.accept_exchange.test_machine`. Follow [the external procedure](EXCHANGE.md#machined-assemblies) to repeat independent STEP translation.
+Additional T08 and T12 evidence covers the [driven linear stage](guides/LINEAR-STAGE.md), [three NX returns](evidence/nx2406-stage.json) and [three through-stack hole trials](evidence/nx2406-series.json). Reproduce the local checks with `.\run.cmd test tests.motion.test_screw tests.accept_exchange.test_machine`. Follow [the external procedure](EXCHANGE.md#machined-assemblies) to repeat independent STEP translation.
 
-T12 also covers [six mixed-object scopes](evidence/nx2406-moves.json) with [reproduction instructions](EXCHANGE.md#mixed-object-copies). Use [Indexed Plates](MOVE-OBJECT.md) to check the placement and optional paths before transfer. NX may split a grouped copy into independent items in one product.
+T12 also covers [six mixed-object scopes](evidence/nx2406-moves.json) with [reproduction instructions](EXCHANGE.md#mixed-object-copies). Use [Indexed Plates](guides/MOVE-OBJECT.md) to check the placement and optional paths before transfer. NX may split a grouped copy into independent items in one product.
 
 ## T17 · Curves, sweeps and surface integration
 
-The [integrated Qt cases](../tests/sweep_options/test_t17.py) exercise the following cases. The [sweep guide](SWEEP-OPTIONS.md) records analytical targets, solver scope and reproduction steps, including the three extended examples.
+The [integrated Qt cases](../tests/sweep_options/test_t17.py) exercise the following cases. The [sweep guide](guides/SWEEP-OPTIONS.md) records analytical targets, solver scope and reproduction steps, including the three extended examples.
 
 After T00, construct a guide using explicit datum references and test these M2 cases. Repeat with a preselected section and with an active section collector. Changing a tab must not interrupt the command.
 

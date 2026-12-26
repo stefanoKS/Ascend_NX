@@ -1,7 +1,9 @@
 """Plane, axis, signed angular and positional constraints measured at solved poses."""
 
 from math import cos, pi, radians, sin
-from assembly import actions as a, relations, review
+from assembly import actions as a
+from assembly.constraints import relations
+from assembly import review
 from core.frames import ABS, Frame, dot
 from core.organize import modify, remove
 from verification.actions import record, roundtrip, undo_redo

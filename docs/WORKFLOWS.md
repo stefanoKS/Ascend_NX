@@ -2,7 +2,7 @@
 
 **Reference** is the installed NX 2406.1700 environment. These are target interactions based on the owner's requirements and [published examples](REFERENCES.md). The actual local toolbar, mouse profile, defaults and action counts remain unmeasured.
 
-The current application provides [configurable mouse and radial controls](NAVIGATION.md), [on-model dimension entry](INTEGRATED.md#edit-dimensions-and-formulas), [group editing](GROUPS.md) and [in-context assembly changes](ASSEMBLY-EDITS.md). Operator timing against a live NX session remains unmeasured.
+The current application provides [configurable mouse and radial controls](guides/NAVIGATION.md), [on-model dimension entry](guides/INTEGRATED.md#edit-dimensions-and-formulas), [group editing](guides/GROUPS.md) and [in-context assembly changes](guides/ASSEMBLY-EDITS.md). Operator timing against a live NX session remains unmeasured.
 
 ## Follow the command in progress
 
@@ -68,7 +68,7 @@ In a copy of the STEP assembly from W5, make the imported plate the Work Part. O
 
 ### Continue from a neutral assembly
 
-Open the [STEP version of Guide](../Open%20STEP%20Guide.cmd) as a separate exercise. Select **Plate-1** in the assembly and search for **Seat pins**. Review both contacts, fix the plate and create four new native constraints. Change the Work Part to Plate-1. Keep the assembly visible as you [edit hole pitch and bore diameters](DRIVING.md). Follow the [seating sequence](SEAT-COMPONENTS.md) for the 75 mm and 78 mm checks. A native reopen must preserve the constraints. STEP exchanges the resulting geometry.
+Open the [STEP version of Guide](../examples/Open%20STEP%20Guide.cmd) as a separate exercise. Select **Plate-1** in the assembly and search for **Seat pins**. Review both contacts, fix the plate and create four new native constraints. Change the Work Part to Plate-1. Keep the assembly visible as you [edit hole pitch and bore diameters](guides/DRIVING.md). Follow the [seating sequence](guides/SEAT-COMPONENTS.md) for the 75 mm and 78 mm checks. A native reopen must preserve the constraints. STEP exchanges the resulting geometry.
 
 ### Reading the automated walkthrough
 

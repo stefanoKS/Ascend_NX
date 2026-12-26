@@ -7,7 +7,9 @@ import unittest
 from PySide6.QtWidgets import QApplication
 
 from annotations3d import records as annotations
-from assembly import actions, insert, links
+from assembly import actions
+from assembly.components import insert
+from assembly import links
 from core.frames import ABS, Frame
 from core.model import Document
 from ui.window import Window

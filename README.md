@@ -16,51 +16,67 @@ Setup downloads and checks the app and FreeCAD 26.3 (361 MB) automatically. You 
 
 Already have a copy of the project? Open **[bat/Install.bat](bat/Install.bat)** to use its local files. For development, **[Create Desktop Shortcut.bat](bat/Create%20Desktop%20Shortcut.bat)** launches that working copy directly. See [offline setup, updates and removal](bat/README.md), [first steps](bat/GettingStarted.html) and the [installation review](docs/usability/I0.html).
 
+## Find your way around the project
+
+Start [Ascend NX.cmd](Ascend%20NX.cmd) for a blank design. The [example launchers](examples/README.md) live beside the public models. The developer entry point remains [run.cmd](run.cmd).
+
+| Folder | What belongs here |
+| --- | --- |
+| [bat](bat/README.md) | Online and offline setup, the shortcut and the first-use guide |
+| [src](src/README.md) | Application code, including the UI, geometry, assembly and STEP exchange |
+| [examples](examples/README.md) | Seven example launchers and three STEP models |
+| [runtime](runtime/README.md) | Runtime setup, source launcher and dependency notices |
+| [tests](tests/README.md) | Automated tests for the CAD workflows and installer |
+| [verification](verification/README.md) | Integration checks, benchmarks and offline package tools |
+| [docs](docs/INDEX.md) | User guides, architecture, review pages and reports |
+
+Keep local settings and downloaded binaries in `.runtime`, private example geometry in `local-models` and generated packages in `dist`. These locations are ignored by Git.
+
 ## Review the 26 December build
 
-Open the **[design review](docs/usability/index.html)** in a browser from a local copy. Each of the eight reviews shows the current implementation, the next check and the feedback requested. Start with [five surface commands](docs/usability/BASE-COMMANDS.html#five), [search all 472 commands](docs/usability/BASE-COMMANDS.html), or [check specific options](docs/usability/OPTIONS.html). These offline pages include screenshots and the measured limits. Full Siemens NX equivalence remains unverified.
+Open the **[design review](docs/usability/index.html)** in a browser from a local copy. Each review shows the current implementation, the next check and the feedback requested. Start with [five surface commands](docs/usability/BASE-COMMANDS.html#five), [search all 472 commands](docs/usability/BASE-COMMANDS.html), or [check specific options](docs/usability/OPTIONS.html). These offline pages include screenshots and the measured limits. Full Siemens NX equivalence remains unverified.
 
 The [U4 test browser](docs/usability/CHECKS.html) covers the 2,030 cases in the integrated usability run before setup was added. Search a case name and open its source to check the exact inputs. The [installation checks](docs/usability/evidence/I0.json) and [verification record](docs/VALIDATION.md) explain the newer results and remaining physical checks.
 
 The application keeps sketch, solid, sheet and assembly work together. Try the new [command windows](docs/usability/U1.html), [selection rules](docs/usability/U2.html), [ribbon customization and view tools](docs/usability/U3.html) and [continuous workflow](docs/usability/U4.html). The [robot review](docs/usability/B1.html) covers a separate assembly and inverse kinematics trial.
 
-[Handover](HANDOVER.md) · [Technology and libraries](docs/TECHNOLOGY.md) · [All guides](docs/INDEX.md) · [Verification record](docs/VALIDATION.md) · [Printable handover](output/pdf/GPT_NX-holiday-handover-2026-12-23.pdf)
+[Handover](HANDOVER.md) · [Technology and libraries](docs/TECHNOLOGY.md) · [All guides](docs/INDEX.md) · [Verification record](docs/VALIDATION.md) · [Printable handover](docs/reports/GPT_NX-holiday-handover-2026-12-23.pdf)
 
 ## Start from a project folder
 
-On Windows x64, open **[Ascend NX.cmd](Ascend%20NX.cmd)** for a blank design or **[Open Guide.cmd](Open%20Guide.cmd)** for an assembly. First launch needs the [pinned FreeCAD archive or a one-time download](runtime/README.md). Double-click **Plate-1**, open **Expressions**, select **HalfSpacing** and type **40 mm** to move both pins. Use **Ctrl+Z** to undo. [Read the integrated guide](docs/INTEGRATED.md) or open the [tested STEP sample](examples/Guide.step).
+On Windows x64, open **[Ascend NX.cmd](Ascend%20NX.cmd)** for a blank design or **[Open Guide.cmd](examples/Open%20Guide.cmd)** for an assembly. First launch needs the [pinned FreeCAD archive or a one-time download](runtime/README.md). Double-click **Plate-1**, open **Expressions**, select **HalfSpacing** and type **40 mm** to move both pins. Use **Ctrl+Z** to undo. [Read the integrated guide](docs/guides/INTEGRATED.md) or open the [tested STEP sample](examples/Guide.step).
 
 ![Ascend NX with the Guide assembly in the shared work area](docs/usability/evidence/u4-guide.png)
 
-**[Open UR10e.cmd](Open%20UR10e.cmd)** opens a prepared private project when available. A new checkout opens an analytic training arm. To prepare the six joints from your own official model, use **Open UR10e → Open STEP or ZIP…**. The [robot guide](docs/UR10E.md) lists the accepted input, target and test results. Vendor geometry and converted projects stay local. A CAD pose provides no collision check or robot control.
+**[Open UR10e.cmd](examples/Open%20UR10e.cmd)** opens a prepared private project when available. A new checkout opens an analytic training arm. To prepare the six joints from your own official model, use **Open UR10e → Open STEP or ZIP…**. The [robot guide](docs/guides/UR10E.md) lists the accepted input, target and test results. Vendor geometry and converted projects stay local. A CAD pose provides no collision check or robot control.
 
-**[Open the STEP Guide](Open%20STEP%20Guide.cmd)** to work from imported solids. Select **Plate-1**, press **Ctrl+K** and type **Seat pins**. [Create the four pin constraints](docs/SEAT-COMPONENTS.md) and [type a new hole spacing on the model](docs/DRIVING.md). Both pins follow the revised plate. [See six edited returns through NX](docs/evidence/nx2406-seat.json).
+**[Open the STEP Guide](examples/Open%20STEP%20Guide.cmd)** to work from imported solids. Select **Plate-1**, press **Ctrl+K** and type **Seat pins**. [Create the four pin constraints](docs/guides/SEAT-COMPONENTS.md) and [type a new hole spacing on the model](docs/guides/DRIVING.md). Both pins follow the revised plate. [See six edited returns through NX](docs/evidence/nx2406-seat.json).
 
-Try **Ctrl+Shift + middle click** in the assembly view, then choose **Move Component**. Use **F8** to look straight at a selected flat face. [Customize mouse and radial tools](docs/NAVIGATION.md).
+Try **Ctrl+Shift + middle click** in the assembly view, then choose **Move Component**. Use **F8** to look straight at a selected flat face. [Customize mouse and radial tools](docs/guides/NAVIGATION.md).
 
-[Open the linear stage](Open%20Linear%20Stage.cmd) and change **Turns** in **Expressions**. A quarter turn of the handwheel moves the saddle by 1.5 mm. Find **Play Motion** with **Ctrl+K** for a [12-second example](docs/evidence/play-stage.mp4). [Adjust the pitch or limits](docs/LINEAR-STAGE.md) or [inspect the STEP assembly](examples/LinearStage.step).
+[Open the linear stage](examples/Open%20Linear%20Stage.cmd) and change **Turns** in **Expressions**. A quarter turn of the handwheel moves the saddle by 1.5 mm. Find **Play Motion** with **Ctrl+K** for a [12-second example](docs/evidence/play-stage.mp4). [Adjust the pitch or limits](docs/guides/LINEAR-STAGE.md) or [inspect the STEP assembly](examples/LinearStage.step).
 
-Select a body, then use **Ctrl+K → Extract region** to create [an associative sheet](docs/EXTRACTION.md). Pick the top and bottom as stopping faces to keep just the sides. Choose **Extract tangent faces** to follow a fillet.
+Select a body, then use **Ctrl+K → Extract region** to create [an associative sheet](docs/guides/EXTRACTION.md). Pick the top and bottom as stopping faces to keep just the sides. Choose **Extract tangent faces** to follow a fillet.
 
-[Open Indexed Plates](Open%20Index%20Set.cmd) and double-click **Index set**. Change the copy count on the model. **Station** and **Twist** control the spacing and rotation. [Try the 12 motion methods](docs/MOVE-OBJECT.md) or open the [mixed STEP file](examples/IndexSet.step).
+[Open Indexed Plates](examples/Open%20Index%20Set.cmd) and double-click **Index set**. Change the copy count on the model. **Station** and **Twist** control the spacing and rotation. [Try the 12 motion methods](docs/guides/MOVE-OBJECT.md) or open the [mixed STEP file](examples/IndexSet.step).
 
-[Open the four-bar linkage](Open%20Four%20Bar.cmd) and choose **Expressions**. Select **InputAngle** and drag the slider. Release it to preview the closed linkage. Cancel or commit the motion, then try the shared arm length. [See the controls](docs/evidence/expressions.png).
+[Open the four-bar linkage](examples/Open%20Four%20Bar.cmd) and choose **Expressions**. Select **InputAngle** and drag the slider. Release it to preview the closed linkage. Cancel or commit the motion, then try the shared arm length. [See the controls](docs/evidence/expressions.png).
 
-Select a body and press **F2** to rename the feature. **Ctrl+G** groups selected features. In Block, set the height to `Wall = 24 mm` and width to `2 * Wall + 10 mm` directly on the model. [Edit named dimensions](docs/INTEGRATED.md#edit-dimensions-and-formulas) or [resize a group together](docs/INTEGRATED.md#edit-several-features-together). Use **Ctrl+K** to find a command. Pin favorites from the ribbon's right-click menu and assign shortcuts under **Tools → Customize Favorites**.
+Select a body and press **F2** to rename the feature. **Ctrl+G** groups selected features. In Block, set the height to `Wall = 24 mm` and width to `2 * Wall + 10 mm` directly on the model. [Edit named dimensions](docs/guides/INTEGRATED.md#edit-dimensions-and-formulas) or [resize a group together](docs/guides/INTEGRATED.md#edit-several-features-together). Use **Ctrl+K** to find a command. Pin favorites from the ribbon's right-click menu and assign shortcuts under **Tools → Customize Favorites**.
 
 **File → Export STEP** supports solids, sheets and optional paths in mm or inches. Choose **Include model curves and sketch outlines** for paths. [See the measured NX results](docs/EXCHANGE.md#external-results) for shared components, twisted forms, multi-body parts and free curves. Keep an FCStd project for the editable feature history and assembly mates.
 
-Use [F6 in Sketch](docs/SKETCH.md) to change the input method while drawing. [Related Constraints](docs/MATE-OPTIONS.md) traces the assembly relations on a selected component. [Move Face](docs/FACE-OPTIONS.md) accepts local XYZ drags and named lengths on imported solids.
+Use [F6 in Sketch](docs/guides/SKETCH.md) to change the input method while drawing. [Related Constraints](docs/guides/MATE-OPTIONS.md) traces the assembly relations on a selected component. [Move Face](docs/guides/FACE-OPTIONS.md) accepts local XYZ drags and named lengths on imported solids.
 
-Try [Cone by half angle](docs/PRIMITIVES.md), [Point Set and a row of holes](docs/POINT-SETS.md), [multi-plate hole series](docs/HOLE-OPTIONS.md), [Studio Spline and Bridge Curve](docs/CURVE-INPUTS.md) or [batch rename and group suppression](docs/GROUPS.md).
+Try [Cone by half angle](docs/guides/PRIMITIVES.md), [Point Set and a row of holes](docs/guides/POINT-SETS.md), [multi-plate hole series](docs/guides/HOLE-OPTIONS.md), [Studio Spline and Bridge Curve](docs/guides/CURVE-INPUTS.md) or [batch rename and group suppression](docs/guides/GROUPS.md).
 
-[See the individual checks for 306 commands](docs/ACTIONS.md), [the command verification index](docs/COVERAGE.md) and [the illustrated modeling and assembly guide](docs/INTEGRATED.md). This is a private development build. Particular surfaces, freeform operations and assembly relations have documented input restrictions.
+[See the individual checks for 306 commands](docs/ACTIONS.md), [the command verification index](docs/COVERAGE.md) and [the illustrated modeling and assembly guide](docs/guides/INTEGRATED.md). This is a private development build. Particular surfaces, freeform operations and assembly relations have documented input restrictions.
 
-Launch [run.cmd](run.cmd) and choose **Home → Datum CSYS**. Drag the orange center, a colored arrow or a rotation grip. Click a grip to enter exact increments. [See the seven controls](docs/DATUM-SETTINGS.md#automatic-placement) or [enter a named increment at the handle](docs/INTEGRATED.md#position-a-coordinate-system).
+Launch [run.cmd](run.cmd) and choose **Home → Datum CSYS**. Drag the orange center, a colored arrow or a rotation grip. Click a grip to enter exact increments. [See the seven controls](docs/guides/DATUM-SETTINGS.md#automatic-placement) or [enter a named increment at the handle](docs/guides/INTEGRATED.md#position-a-coordinate-system).
 
-**[Datum options and illustrated workflow](docs/DATUM-SETTINGS.md)** · Select Top in the example and open Modeling. Use Offset plane for a spaced set, At angle for a new angled support or Rotate datum to change Top itself. The orange grip changes the active distance or angle. The [datum sweep](docs/DATUM-SETTINGS.md#verification) exercised 62 methods and 12 WCS modes.
+**[Datum options and illustrated workflow](docs/guides/DATUM-SETTINGS.md)** · Select Top in the example and open Modeling. Use Offset plane for a spaced set, At angle for a new angled support or Rotate datum to change Top itself. The orange grip changes the active distance or angle. The [datum sweep](docs/guides/DATUM-SETTINGS.md#verification) exercised 62 methods and 12 WCS modes.
 
-Double-click [Open example.cmd](Open%20example.cmd) to explore the rotated CSYS, linked plane, mirrored point and axis. Use [run.cmd](run.cmd) for a blank part. Double-click Fixture A in the Part Navigator and change its first offset from 100 to 125. The dependent geometry updates in preview.
+Double-click [Open example.cmd](examples/Open%20example.cmd) to explore the rotated CSYS, linked plane, mirrored point and axis. Use [run.cmd](run.cmd) for a blank part. Double-click Fixture A in the Part Navigator and change its first offset from 100 to 125. The dependent geometry updates in preview.
 
 [Operator guide, controls and G4 results](docs/M0.md) · [Runtime setup](runtime/README.md) · [Current status](STATUS.md)
 
@@ -83,11 +99,11 @@ Save native Ascend NX projects in FCStd to preserve history and assembly constra
 
 ### Use the offline copy
 
-The existing `dist/GPT_NX-Windows-x64-offline.zip` is an earlier private build. Extract it into a new writable folder and keep that copy separate from the workspace. Use **Open Guide.cmd**, **Open Four Bar.cmd** or **Open Linear Stage.cmd** there. The **Open STEP Guide.cmd** and **Open Index Set.cmd** shortcuts belong to the newer workspace. The archive includes the pinned runtime for offline setup. See [runtime and package details](runtime/README.md).
+The existing `dist/GPT_NX-Windows-x64-offline.zip` is an earlier private build. Extract it into a new writable folder and keep that copy separate from the workspace. Use **examples/Open Guide.cmd**, **examples/Open Four Bar.cmd** or **examples/Open Linear Stage.cmd** there. The **examples/Open STEP Guide.cmd** and **examples/Open Index Set.cmd** shortcuts belong to the newer workspace. The archive includes the pinned runtime for offline setup. See [runtime and package details](runtime/README.md).
 
 ## Project plan
 
-- [Filter the 556 items by stage and evidence](outputs/01a2a268-b884-78b0-a337-09d3d9ed0a68/GPT_NX-feature-evidence-2026-12-23.xlsx) or [browse the planning register](docs/FEATURES.md).
+- [Filter the 556 items by stage and evidence](docs/reports/GPT_NX-feature-evidence-2026-12-23.xlsx) or [browse the planning register](docs/FEATURES.md).
 - [Review the ribbon tabs and sweep family](docs/RIBBON.md) and [the Siemens documentation and local command survey](docs/NX-SOURCES.md).
 - [Read the implementation sequence](PLAN.md), [architecture comparison](docs/ARCHITECTURE.md) and [stage-specific staffing](docs/ORCHESTRATION.md).
 
@@ -131,4 +147,4 @@ The user chooses commands directly. Modeling, Curve, Surface and Assembly are ri
 | [Project status](STATUS.md) | Current stage, pending work and next session |
 | [Evidence and dependencies](docs/REFERENCES.md) | Local observations, official sources and unverified assumptions |
 
-For the original planning baseline see the [project brief](output/pdf/CAD-project-plan.pdf) and [planning workbook](outputs/01a2a268-b884-78b0-a337-09d3d9ed0a68/CAD-feature-register.xlsx). Read [AGENTS.md](AGENTS.md) and the [current status](STATUS.md) before resuming implementation.
+For the original planning baseline see the [project brief](docs/reports/CAD-project-plan.pdf) and [planning workbook](docs/reports/CAD-feature-register.xlsx). Read [AGENTS.md](AGENTS.md) and the [current status](STATUS.md) before resuming implementation.

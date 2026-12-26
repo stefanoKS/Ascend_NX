@@ -8,7 +8,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
 from core.frames import ABS
-from ui.analysis_tasks import AnalysisTask, COMMANDS
+from ui.commands.review.analysis_tasks import AnalysisTask, COMMANDS
 from ui.window import Window
 
 

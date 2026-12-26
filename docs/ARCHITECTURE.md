@@ -1,15 +1,17 @@
 # Architecture and decision record
 
-**Decision state** · The [FreeCAD 26.3 M0 trial](M0.md) passed G4. [The F4 trial](INTEGRATED.md) selected the same runtime with OCCT, the application-owned Qt interface and solvers, and a structured STEP adapter. The application owns command and view state. The native document stores versioned project inputs and datum links. See the [technology map](TECHNOLOGY.md) and [pinned runtime](../runtime/README.md).
+The [source map](../src/README.md) connects the shared catalog, UI, document, modeling and assembly packages. The developer launcher loads `src` and the project root. An installed application loads its versioned `src` directory. [Package locations](../src/core/locations.py) keep private files and runtime profiles independent of panel depth.
+
+**Decision state** · The [FreeCAD 26.3 M0 trial](M0.md) passed G4. [The F4 trial](guides/INTEGRATED.md) selected the same runtime with OCCT, the application-owned Qt interface and solvers, and a structured STEP adapter. The application owns command and view state. The native document stores versioned project inputs and datum links. See the [technology map](TECHNOLOGY.md) and [pinned runtime](../runtime/README.md).
 
 ## Selected implementation
 
 Ascend NX runs as a modular Windows desktop application in one process. The private runtime provides Python, Qt, native documents and the OCCT geometry kernel. The application owns the ribbon, command stack, view, feature definitions, sketch and assembly behavior and validation. Display meshes in the software and VTK views are derived data. All tabs operate in the same workspace.
 
-1. The [window](../ui/window.py) and [workspace](../ui/workspace.py) keep selection, displayed root, work occurrence and command context. A caller can suspend its preview to edit an internal section.
-2. The [document](../core/model.py) reads the committed inputs, stages a candidate design, and evaluates the [product graph](../core/design.py) and [feature history](../core/history.py). Previews do not write native objects. Repeated occurrences resolve to shared definitions with separate poses.
+1. The [window](../src/ui/window.py) and [workspace](../src/ui/workspace.py) keep selection, displayed root, work occurrence and command context. A caller can suspend its preview to edit an internal section.
+2. The [document](../src/core/model.py) reads the committed inputs, stages a candidate design, and evaluates the [product graph](../src/core/design.py) and [feature history](../src/core/history.py). Previews do not write native objects. Repeated occurrences resolve to shared definitions with separate poses.
 3. Accepted edits enter one host transaction including parameter and reference changes. Undo and redo restore committed state. Native open reads the supported metadata subset and rebuilds the design from it. It does not execute arbitrary FreeCAD proxies.
-4. STEP uses the [exchange contract](EXCHANGE.md). Native constraints and editable history remain in the native file. Geometry is checked after STEP translation. See the [workflow guide](INTEGRATED.md) and [measured external returns](evidence/nx2406-local.json).
+4. STEP uses the [exchange contract](EXCHANGE.md). Native constraints and editable history remain in the native file. Geometry is checked after STEP translation. See the [workflow guide](guides/INTEGRATED.md) and [measured external returns](evidence/nx2406-local.json).
 
 The next portability gate is running the offline archive on an independent Windows machine. Redistribution also requires review of all bundled dependency terms. These decisions leave the architecture alternatives below available for future evaluation.
 
@@ -56,9 +58,9 @@ A placed sketch uses a support reference, a horizontal reference, an origin and 
 
 ## ADR 01 · One independent desktop application
 
-The custom workspace and launcher use a pinned, locally packaged FreeCAD runtime. They reuse its document infrastructure, solid and surface tools and Open CASCADE (OCCT) geometry. The project defines [sketch constraints](../sketching/solve.py), [assembly positioning](../assembly/solver.py) and [closed loops](../assembly/loops.py). These use SciPy for numerical solves. Use the runtime's own Python and Qt bindings. Add compiled C++ adapters only when profiling or missing APIs justify them. A release must launch into the product's own workspace on a clean Windows x64 machine, without a separate manual FreeCAD install or settings changes.
+The custom workspace and launcher use a pinned, locally packaged FreeCAD runtime. They reuse its document infrastructure, solid and surface tools and Open CASCADE (OCCT) geometry. The project defines [sketch constraints](../src/sketching/solve.py), [assembly positioning](../src/assembly/solver.py) and [closed loops](../src/assembly/kinematics/loops.py). These use SciPy for numerical solves. Use the runtime's own Python and Qt bindings. Add compiled C++ adapters only when profiling or missing APIs justify them. A release must launch into the product's own workspace on a clean Windows x64 machine, without a separate manual FreeCAD install or settings changes.
 
-The [F4 record](INTEGRATED.md) reports the integrated workflow from W0 through W4 step 2 in one session. All commands share a scene, selection model, command controller and undo history. Future changes must preserve the embedded sketch return and the displayed assembly. The original selection criteria below remain useful for diagnosing regressions.
+The [F4 record](guides/INTEGRATED.md) reports the integrated workflow from W0 through W4 step 2 in one session. All commands share a scene, selection model, command controller and undo history. Future changes must preserve the embedded sketch return and the displayed assembly. The original selection criteria below remain useful for diagnosing regressions.
 
 | Failure observed during trials | Local response | Escalation if unresolved |
 | --- | --- | --- |
@@ -71,7 +73,7 @@ F4 selected the current host and custom interface. The [technology summary](TECH
 
 ## ADR 02 · Model ownership
 
-Use one authoritative document model with typed references. The [native document adapter](../core/model.py) stores the committed design in the Project object’s `DatumProject` string under `GPT_NX/Design/1`. Datum objects also retain `DatumInputs` and `DatumParents`. The reader handles the earlier `GPT_NX/M0/1` and `GPT_NX/M0/2` records. The UI reads evaluated projections of those inputs. Do not build a second independently mutable geometry or placement database.
+Use one authoritative document model with typed references. The [native document adapter](../src/core/model.py) stores the committed design in the Project object’s `DatumProject` string under `GPT_NX/Design/1`. Datum objects also retain `DatumInputs` and `DatumParents`. The reader handles the earlier `GPT_NX/M0/1` and `GPT_NX/M0/2` records. The UI reads evaluated projections of those inputs. Do not build a second independently mutable geometry or placement database.
 
 | Object | Meaning and invariants |
 | --- | --- |

@@ -194,7 +194,7 @@ def build(case):
     if case == "series":
         return three_plates()
     if case == "stage":
-        from assembly.stage_example import stage
+        from assembly.kinematics.stage_example import stage
 
         return stage()
     raise ValueError("Unknown test case")

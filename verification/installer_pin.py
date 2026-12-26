@@ -40,7 +40,7 @@ def pin(revision):
     if not re.fullmatch("[0-9a-f]{40}", commit):
         raise ValueError("Expected an immutable Git commit")
     with ZipFile(BytesIO(git("archive", "--format=zip", commit))) as archive:
-        for required in ("bat/Setup.ps1", "bat/Launch.pyw", "runtime/setup.ps1", "ui/main.py"):
+        for required in ("bat/setup/Setup.ps1", "bat/Launch.pyw", "runtime/setup.ps1", "src/ui/main.py"):
             archive.getinfo(required)
         return commit, digest(archive)
 

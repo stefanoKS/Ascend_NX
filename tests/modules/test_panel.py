@@ -107,13 +107,13 @@ class ModulePanels(TestCase):
             task = self.panel("feature_template", self.blank)
             slot = task.slots.index((self.blank, "height"))
             task.grid.item(slot, 0).setCheckState(Qt.Checked)
-            with patch("ui.module_tasks.QFileDialog.getSaveFileName", return_value=(str(path), "")):
+            with patch("ui.commands.applications.module_tasks.QFileDialog.getSaveFileName", return_value=(str(path), "")):
                 task.save_file()
             self.assertTrue(path.exists())
             self.click(task.cancel)
             self.assertEqual(d.state(), old)
             task = self.panel("feature_template", self.bore)
-            with patch("ui.module_tasks.QFileDialog.getOpenFileName", return_value=(str(path), "")):
+            with patch("ui.commands.applications.module_tasks.QFileDialog.getOpenFileName", return_value=(str(path), "")):
                 task.load_file()
             task.set_value("ref_0", "ABS.ZX")
             task.set_value("input_0", "60 mm")

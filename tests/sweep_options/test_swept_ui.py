@@ -213,7 +213,7 @@ class SweptPanel(TestCase):
 
     def test_alignment_picks_follow_parent_and_advance(self):
         import Part
-        from ui.swept_tasks import advance
+        from ui.commands.surfaces.swept_tasks import advance
 
         a = self.d.create("curve_line", "A", x2=10, z2=0)
         b = self.d.create("curve_line", "B", x2=20, z=60, z2=60)
@@ -276,7 +276,7 @@ class SweptPanel(TestCase):
         self.assertEqual(len(p.proposed["section_keys"]), 1)
 
     def test_sweep_multi_curve_chains_and_model_order(self):
-        from ui.swept_tasks import dimension_guide
+        from ui.commands.surfaces.swept_tasks import dimension_guide
 
         a = self.d.create("curve_line", "First", x2=4, z2=0)
         b = self.d.create("curve_line", "Next", x=4, x2=8, z2=0)

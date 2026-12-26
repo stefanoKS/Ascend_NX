@@ -7,7 +7,7 @@ import unittest
 from PySide6.QtWidgets import QApplication
 
 from assembly.motion import drive
-from assembly.stage_example import stage
+from assembly.kinematics.stage_example import stage
 from core.design import index
 from core.inspect_design import interference, bodies
 from core.model import Document

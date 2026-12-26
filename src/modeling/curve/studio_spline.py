@@ -1,0 +1,269 @@
+"""Studio Spline definitions independent of the task panel or active camera."""
+
+from FreeCAD import Vector
+import Part
+
+from core.geometry_datums import edge_by_token
+from modeling.curves import _curvature, _spline, endpoint
+from modeling.sections import Inputs, TOL
+
+METHODS = ("Through points", "By poles")
+ENDS = ("Free", "Direction", "Tangent", "Curvature")
+SPACING = ("Chord", "Centripetal", "Uniform")
+MAX_POINTS = 2048
+
+
+def condition(data, last):
+    axis = "axis2" if last else "axis"
+    return data.get(
+        "end_condition" if last else "start_condition", "Direction" if data.get(axis) else "Free"
+    )
+
+
+def links(data):
+    refs = data.get("point_refs", [])
+    if not isinstance(refs, (list, tuple)):
+        raise ValueError("Enter a list of point references")
+    rows = data.get("point_rows", list(range(1, len(refs) + 1)))
+    if not isinstance(rows, (list, tuple)) or len(rows) != len(refs):
+        raise ValueError("Choose one row per point reference")
+    if any(type(i) is not int or not 1 <= i <= len(data["points"]) for i in rows) or len(
+        set(rows)
+    ) != len(rows):
+        raise ValueError("Choose distinct rows in the point table")
+    if any(not isinstance(ref, str) or not ref for ref in refs):
+        raise ValueError("Choose an existing point reference")
+    return {i - 1: ref for i, ref in zip(rows, refs)}
+
+
+def positions(data, q, frames, edge=None):
+    """Defining positions for interpolation, control points and Point Set."""
+    rows = data.get("points")
+    if not isinstance(rows, (list, tuple)):
+        raise ValueError("Enter a list of points")
+    refs = links(data)
+    base = frames.get(data.get("frame", "ABS"))
+    if not base:
+        raise ValueError("Select a coordinate system")
+    result = []
+    for i, row in enumerate(rows):
+        if not isinstance(row, (list, tuple)) or len(row) != 3:
+            raise ValueError(f"Enter three coordinates on row {i + 1}")
+        if i in refs:
+            f = frames.get(refs[i])
+            if not f:
+                raise ValueError(f"Reselect the point on row {i + 1}")
+            pos = f.o
+        else:
+            pos = base.point(tuple(q.read(value, "length") for value in row))
+        result.append(Vector(*pos))
+    if edge is not None and result:
+        for last in (False, True):
+            if condition(data, last) in ("Tangent", "Curvature"):
+                result[-1 if last else 0] = endpoint(edge, last)[0]
+    return result
+
+
+def _connection(data, frames, shapes, last):
+    kind = condition(data, last)
+    if kind not in ENDS:
+        raise ValueError("Choose a supported end condition")
+    if kind == "Free":
+        return None
+    if kind == "Direction":
+        f = frames.get(data.get("axis2" if last else "axis"))
+        if f is None:
+            raise ValueError("Choose an axis for the end direction")
+        return None, Vector(*f.z), None
+    key = "second" if last else "source"
+    body = shapes.get(data.get(key))
+    pin = data.get("contact2" if last else "contact", "Start" if last else "End")
+    if pin not in ("Start", "End") or body is None:
+        raise ValueError("Choose an adjacent curve and one endpoint")
+    try:
+        edge = edge_by_token(body, data.get(key + "_key", ""))
+    except (ValueError, KeyError, IndexError, AttributeError, TypeError) as exc:
+        raise ValueError("Reselect an unambiguous edge at the spline end") from exc
+    if edge.isClosed():
+        raise ValueError("Select an open curve for the end connection")
+    end = pin == "End"
+    point, tangent = endpoint(edge, end)
+    # At the start leave the prior curve. At the end travel into the next curve.
+    return (
+        point,
+        -tangent if end == last else tangent,
+        _curvature(edge, end) if kind == "Curvature" else None,
+    )
+
+
+def _poles(points, v, degree, closed):
+    count = len(points)
+    weights = v.raw.get("weights", [1] * count)
+    if not isinstance(weights, (tuple, list)) or len(weights) != count:
+        raise ValueError("Enter one weight per pole")
+    weights = [v.q.read(k, None) for k in weights]
+    if not all(1e-4 <= w <= 1e4 for w in weights):
+        raise ValueError("Pole weights must be between 0.0001 and 10000")
+    spans = count if closed else count - degree
+    knots = [j / spans for j in range(spans + 1)]
+    mults = [1] * len(knots)
+    if not closed:
+        mults[0] = mults[-1] = degree + 1
+    curve = Part.BSplineCurve()
+    curve.buildFromPolesMultsKnots(points, mults, knots, closed, degree, weights)
+    return curve.toShape()
+
+
+def _interpolate(points, v, degree, closed, connections, spacing):
+    import numpy as np
+    from scipy.interpolate import make_interp_spline
+
+    rows = np.array([tuple(p) for p in points + points[: int(closed)]])
+    lengths = np.linalg.norm(np.diff(rows, axis=0), axis=1)
+    intervals = lengths ** {"Uniform": 0, "Centripetal": 0.5, "Chord": 1}[spacing]
+    u = np.r_[0, intervals.cumsum()]
+    u /= u[-1]
+    if np.min(np.diff(u)) < 1e-10:
+        raise ValueError("Stations are too close for this parameterization")
+    if closed:
+        spline = make_interp_spline(u, rows, k=degree, bc_type="periodic")
+        poles = spline.c[: len(points)]
+        knots = spline.t[degree : degree + len(points) + 1]
+        mults = np.ones(len(knots), dtype=int)
+    else:
+        conditions = []
+        for last, connection in enumerate(connections):
+            jets = []
+            if connection:
+                scale = v.number("end_influence" if last else "influence", None)
+                if not 0.01 <= scale <= 20:
+                    raise ValueError("Tangent scale must be between 0.01 and 20")
+                reverse = v.flag("reverse_second" if last else "reverse")
+                _, t, k = connection
+                i = -1 if last else 0
+                speed = float(lengths[i] / np.diff(u)[i]) * scale
+                jets.append((1, tuple(t * (-speed if reverse else speed))))
+                if k is not None:
+                    jets.append((2, tuple(k * (speed**2))))
+            conditions.append(jets)
+        # Average the ordered interpolation parameters with endpoint repetitions
+        # for each specified derivative. These knots set a clamped Hermite basis.
+        params = np.r_[[0.0] * len(conditions[0]), u, [1.0] * len(conditions[1])]
+        inner = [params[i : i + degree].mean() for i in range(1, len(params) - degree)]
+        knots = np.r_[0.0, inner, 1.0]
+        if np.min(np.diff(knots)) < 1e-11:
+            raise ValueError("Increase the degree or remove competing end conditions")
+        mults = np.ones(len(knots), dtype=int)
+        mults[0] = mults[-1] = degree + 1
+        args = {"t": np.repeat(knots, mults)}
+        if any(conditions):
+            args["bc_type"] = tuple(c or None for c in conditions)
+        spline = make_interp_spline(u, rows, k=degree, **args)
+        poles = spline.c
+    if not np.isfinite(poles).all() or np.max(np.abs(poles)) > 1e15:
+        raise ValueError("Spline is ill-conditioned. Reduce the degree or adjust the points")
+    curve = Part.BSplineCurve()
+    curve.buildFromPolesMultsKnots(
+        [Vector(*row) for row in poles], mults.tolist(), knots.tolist(), closed, degree
+    )
+    if max((curve.value(float(t)) - p).Length for t, p in zip(u, points)) > 1e-6:
+        raise ValueError(
+            "Spline interpolation missed a point. Choose a lower degree or wider spacing"
+        )
+    edge = curve.toShape()
+    for last, connection in enumerate(connections):
+        if connection:
+            _, t, k = connection
+            signed = -1 if v.flag("reverse_second" if last else "reverse") else 1
+            if endpoint(edge, bool(last))[1].dot(t) * signed < 1 - 1e-8:
+                raise ValueError("Could not hold the tangent direction")
+            if k is not None and (_curvature(edge, bool(last)) - k).Length > 1e-6:
+                raise ValueError("Could not hold the end curvature")
+    return edge
+
+
+def build(v, frames, shapes):
+    data = v.raw
+    by = data.get("method", METHODS[0])
+    if by not in METHODS:
+        raise ValueError("Choose through points or by poles")
+    poles = by == METHODS[1]
+    spacing = data.get("spacing_rule", SPACING[0])
+    if spacing not in SPACING:
+        raise ValueError("Choose a supported parameterization")
+    degree = v.count("degree", 0, 12) if "degree" in data else 0
+    single = v.flag("single_segment")
+    closed = v.flag("closed")
+    if single and closed:
+        raise ValueError("Use an open curve for a single segment")
+    end_modes = [condition(data, last) for last in (False, True)]
+    if any(mode != "Free" for mode in end_modes) and (closed or poles):
+        raise ValueError("Use an open through-points spline for endpoint directions")
+    scales = {
+        key: v.number(key, None) if key in data else 1 for key in ("influence", "end_influence")
+    }
+    if not poles and data.get("weights"):
+        raise ValueError("Use weights with the By poles method")
+    # Preserve OCCT's original interpolation for legacy and default records.
+    if (
+        not poles
+        and not degree
+        and not single
+        and spacing == "Chord"
+        and not any(k in ("Tangent", "Curvature") for k in end_modes)
+        and not v.flag("reverse")
+        and not v.flag("reverse_second")
+        and all(n == 1 for n in scales.values())
+        and all(
+            mode == ("Direction" if data.get(key) else "Free")
+            for mode, key in zip(end_modes, ("axis", "axis2"))
+        )
+    ):
+
+        def frame(key):
+            ref = frames.get(data.get(key))
+            if ref is None:
+                raise ValueError("Choose a coordinate system or direction")
+            return ref
+
+        return _spline("studio_spline", v, frame, positions(data, v.q, frames))
+
+    points = positions(data, v.q, frames)
+    if not (3 if closed else 2) <= len(points) <= MAX_POINTS:
+        raise ValueError(
+            f"Use at least {3 if closed else 2} and at most {MAX_POINTS} ordered points"
+        )
+    connections = [_connection(data, frames, shapes, last) for last in (False, True)]
+    conditions = 0
+    for last, connection in enumerate(connections):
+        if connection:
+            p, t, k = connection
+            if p is not None:
+                i = len(points) - 1 if last else 0
+                if i in links(data):
+                    raise ValueError("Release the endpoint datum before matching a curve")
+                points[i] = p
+            conditions += 1 if k is None else 2
+    if closed and (points[0] - points[-1]).Length <= TOL:
+        if poles:
+            raise ValueError("A periodic pole list must omit the repeated seam pole")
+        points.pop()
+    if len(points) < (3 if closed else 2) or any(
+        (p - q).Length <= TOL for p, q in zip(points, points[1:] + points[: int(closed)])
+    ):
+        raise ValueError("Select distinct, ordered spline points")
+    max_degree = len(points) + conditions - 1
+    if single and degree and degree != max_degree:
+        raise ValueError(f"Single segment needs degree {max_degree} or Auto")
+    degree = degree or (max_degree if single else min(3, max_degree))
+    if not 1 <= degree <= min(12, max_degree):
+        raise ValueError(f"Use degree 1 to {min(12, max_degree)} for these inputs")
+    if any(c and degree <= (2 if c[2] is not None else 1) for c in connections):
+        raise ValueError("Increase the degree for the requested endpoint derivatives")
+    if poles:
+        return _poles(points, v, degree, closed)
+    enriched = Inputs({"influence": 1, "end_influence": 1, **data}, v.q)
+    try:
+        return _interpolate(points, enriched, degree, closed, connections, spacing)
+    except (RuntimeError, ArithmeticError, ValueError) as exc:
+        raise ValueError(f"Check spline degree, ends and spacing. {exc}") from exc

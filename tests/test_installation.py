@@ -13,7 +13,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 from verification.installer_pin import digest
 from verification.snapshot import ROOT, sources
 
-STAGE = runpy.run_path(str(ROOT / "bat/stage.py"))
+STAGE = runpy.run_path(str(ROOT / "bat/setup/stage.py"))
 
 
 class InstallationTests(unittest.TestCase):
@@ -22,7 +22,7 @@ class InstallationTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.source = Path(temp.name).resolve() / "source"
         self.builds = self.source.parent / "application"
-        for path in (*[f"{p}/__init__.py" for p in STAGE["PACKAGES"]], *STAGE["ASSETS"]):
+        for path in (*[f"src/{p}/__init__.py" for p in STAGE["PACKAGES"]], *STAGE["ASSETS"]):
             file = self.source / path
             file.parent.mkdir(parents=True, exist_ok=True)
             file.write_bytes(path.encode("utf8"))
@@ -39,29 +39,29 @@ class InstallationTests(unittest.TestCase):
             with ZipFile(stream) as archive:
                 return digest(archive, "source/")
 
-        files = [("ui/main.py", b"sample"), ("bat/Setup.ps1", b"setup")]
+        files = [("src/ui/main.py", b"sample"), ("bat/setup/Setup.ps1", b"setup")]
         expected = checksum(files)
         self.assertEqual(expected, checksum(files[::-1], ZIP_DEFLATED))
-        for item in [("ui/run.py", b"sample"), ("ui/main.py", b"other")]:
+        for item in [("src/ui/run.py", b"sample"), ("src/ui/main.py", b"other")]:
             self.assertNotEqual(expected, checksum([item, files[1]]))
         self.assertNotEqual(expected, checksum(files[:1]))
-        for path in ("../extra", "UI/main.py", "app:extra"):
+        for path in ("../extra", "src/UI/main.py", "app:extra"):
             with self.assertRaisesRegex(ValueError, "Unsupported Windows"):
                 checksum(files + [(path, b"other")])
 
     def test_real_build_is_complete_in_the_frozen_source(self):
-        packages = {p.name for p in ROOT.iterdir() if (p / "__init__.py").is_file()}
-        self.assertEqual(packages - {"tests", "verification"}, set(STAGE["PACKAGES"]))
+        packages = {p.name for p in (ROOT / "src").iterdir() if (p / "__init__.py").is_file()}
+        self.assertEqual(packages, set(STAGE["PACKAGES"]))
         frozen = set(sources(ROOT))
         paths = set(Path(p) for p in STAGE["manifest"](ROOT))
         self.assertLessEqual(paths, frozen)
-        self.assertTrue({"core/product.py", "ui/main.py", "bat/Launch.pyw"} <= {p.as_posix() for p in paths})
+        self.assertTrue({"src/core/product.py", "src/ui/main.py", "bat/Launch.pyw"} <= {p.as_posix() for p in paths})
         self.assertEqual({p.as_posix() for p in paths if p.suffix == ".step"},
                          {"examples/Guide.step", "examples/IndexSet.step", "examples/LinearStage.step"})
 
     def test_stage_excludes_user_data_and_reuses_only_verified_files(self):
         for relative in ["local-models/project.FCStd", ".runtime/profile/secret.py",
-                         "examples/private.step", "ui/secret.txt", "bat/user.bat"]:
+                         "examples/private.step", "src/ui/secret.txt", "bat/user.bat"]:
             hidden = self.source / relative
             hidden.parent.mkdir(exist_ok=True, parents=True)
             hidden.write_text("personal data", encoding="utf8")
@@ -69,7 +69,7 @@ class InstallationTests(unittest.TestCase):
         self.assertEqual(self.install(), target)
         self.assertEqual(list(self.builds.iterdir()), [target])
         self.assertNotIn(b"personal data", [p.read_bytes() for p in target.rglob("*") if p.is_file()])
-        local = target / "ui/__init__.py"
+        local = target / "src/ui/__init__.py"
         local.write_bytes(b"personal edits")
         with self.assertRaisesRegex(FileExistsError, "modified"):
             self.install()
@@ -80,20 +80,20 @@ class InstallationTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "differ"):
                 self.install()
         self.assertEqual(list(self.builds.iterdir()), [])
-        (self.source / "core/__init__.py").unlink()
+        (self.source / "src/core/__init__.py").unlink()
         with self.assertRaisesRegex(ValueError, "Missing core"):
             self.install()
         self.assertEqual(list(self.builds.iterdir()), [])
 
     def test_new_build_preserves_the_previous_installation(self):
         old = self.install()
-        previous = old / "ui/__init__.py"
+        previous = old / "src/ui/__init__.py"
         original = sha256(previous.read_bytes()).digest()
-        (self.source / "ui/__init__.py").write_bytes(b"new release")
+        (self.source / "src/ui/__init__.py").write_bytes(b"new release")
         new = self.install()
         self.assertNotEqual(old, new)
         self.assertEqual(sha256(previous.read_bytes()).digest(), original)
-        self.assertEqual((new / "ui/__init__.py").read_bytes(), b"new release")
+        self.assertEqual((new / "src/ui/__init__.py").read_bytes(), b"new release")
         self.assertEqual(len(list(self.builds.iterdir())), 2)
 
     @unittest.skipUnless(os.name == "nt", "requires Windows command interpreter")

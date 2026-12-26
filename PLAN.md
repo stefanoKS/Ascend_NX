@@ -12,7 +12,7 @@
 
 ## Earlier holiday recovery plan
 
-The [verification record](docs/VALIDATION.md) separates the completed 1,508-test snapshot from the later local extraction and trim changes, the paused run and the unmerged prototype. The [feature workbook](outputs/01a2a268-b884-78b0-a337-09d3d9ed0a68/GPT_NX-feature-evidence-2026-12-23.xlsx) compares the 556 planned rows with their recorded evidence. The [handover](HANDOVER.md) holds the recovery instructions.
+The [verification record](docs/VALIDATION.md) separates the completed 1,508-test snapshot from the later local extraction and trim changes, the paused run and the unmerged prototype. The [feature workbook](docs/reports/GPT_NX-feature-evidence-2026-12-23.xlsx) compares the 556 planned rows with their recorded evidence. The [handover](HANDOVER.md) holds the recovery instructions.
 
 | Priority on resumption | Work already available | Exit condition |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Review investigations can happen during earlier planning. They do not authorize 
 
 ## M0 work orders in strict order
 
-All five foundation steps were completed. The [original G4 results](docs/M0.md) and [expanded datum checks](docs/DATUM-SETTINGS.md) describe their separate builds.
+All five foundation steps were completed. The [original G4 results](docs/M0.md) and [expanded datum checks](docs/guides/DATUM-SETTINGS.md) describe their separate builds.
 
 | ID | Owner | Output and exit condition |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ The independent verifier can build numeric examples while the lead builds the fo
 
 ## M1 platform trials
 
-F1 to F4 are the historical platform decision. The [trial results](docs/INTEGRATED.md#platform-trial-and-evidence) record the selected route. The [technology summary](docs/TECHNOLOGY.md) identifies the libraries in the current workspace.
+F1 to F4 are the historical platform decision. The [trial results](docs/guides/INTEGRATED.md#platform-trial-and-evidence) record the selected route. The [technology summary](docs/TECHNOLOGY.md) identifies the libraries in the current workspace.
 
 F1, F2 and F3 used the accepted foundation. F4 evaluated the combined design session.
 

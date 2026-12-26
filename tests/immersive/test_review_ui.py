@@ -12,7 +12,7 @@ from assembly.actions import add_component
 from core import display
 from core.frames import ABS, Frame
 from core.model import Document
-from ui.display_tasks import snapshot
+from ui.commands.review.display_tasks import snapshot
 from ui.window import Window
 
 

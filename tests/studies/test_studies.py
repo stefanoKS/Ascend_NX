@@ -7,7 +7,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from assembly import actions, studies
+from assembly import actions
+from assembly.kinematics import studies
 from core.frames import Frame
 from core.guide import guide
 from core.model import Document
@@ -135,7 +136,7 @@ class StudyChecks(unittest.TestCase):
             self.assertAlmostEqual(float(gap["Minimum gap (in)"]), 0.5)
             self.assertEqual(gap["Below tolerance"], "Yes")
             saved = path.read_bytes()
-            with patch("assembly.studies.os.replace", side_effect=PermissionError("locked")):
+            with patch("assembly.kinematics.studies.os.replace", side_effect=PermissionError("locked")):
                 with self.assertRaises(PermissionError):
                     studies.export_csv(doc, result, path)
             self.assertEqual(path.read_bytes(), saved)
@@ -153,7 +154,7 @@ class StudyChecks(unittest.TestCase):
         self.assertEqual(pair["kind"], "Penetration")
         self.assertAlmostEqual(pair["volume_mm3"], 8)
         skipped = studies.draft(doc, "Except", ["", child], excluded=[("", child)])
-        with patch("assembly.studies._compare", side_effect=AssertionError("Should skip")):
+        with patch("assembly.kinematics.studies._compare", side_effect=AssertionError("Should skip")):
             self.assertEqual(studies.measure(doc, skipped)["result"]["counts"]["tested"], 0)
 
     def test_bad_inputs_stale_plan_and_canceled_measurement_are_atomic(self):

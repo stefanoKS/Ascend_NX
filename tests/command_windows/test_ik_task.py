@@ -6,12 +6,13 @@ from unittest.mock import patch
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QSignalSpy, QTest
 
-from assembly import tool_ik, ur10e
+from assembly.kinematics import tool_ik
+from assembly import ur10e
 from assembly.actions import add_component, constrain
 from assembly.motion import drive
 from core.frames import ABS, Frame
 from core.rigid import compose
-from ui.ik_task import _angles
+from ui.commands.assembly.ik_task import _angles
 from .test_host import WindowCase
 
 

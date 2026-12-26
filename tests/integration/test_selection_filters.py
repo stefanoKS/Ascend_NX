@@ -9,8 +9,8 @@ from core import display
 from core.frames import Frame
 from core.model import Document
 from tests.mate_options.test_values import Panel
-from ui.filtering import type_of_curve, type_of_surface, swatch
-from ui.picking import QuickPick
+from ui.selection.filtering import type_of_curve, type_of_surface, swatch
+from ui.selection.picking import QuickPick
 from ui.view import VIEWS
 
 def geometry(d):

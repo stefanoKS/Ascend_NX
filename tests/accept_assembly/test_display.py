@@ -6,14 +6,15 @@ from PySide6.QtCore import QPointF, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QTableWidget
 
-from assembly import actions, loading
+from assembly import actions
+from assembly.components import loading
 from core import display, library
 from core.frames import ABS
 from core.guide import guide
 from core.inspect_design import bodies
 from exchange.scope import products
 from tests.mate_options.test_values import Panel
-from ui.inspect_design import report
+from ui.commands.review.inspect_design import report
 from verification.actions import match, record, roundtrip, undo_redo
 from .trial import Trial, volume
 

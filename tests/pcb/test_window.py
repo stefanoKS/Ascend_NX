@@ -13,7 +13,7 @@ from PySide6.QtWidgets import QApplication, QFileDialog
 from core.design import index
 from core.frames import ABS
 from pcb import idf
-from ui.pcb_tasks import PCBTask
+from ui.commands.applications.pcb_tasks import PCBTask
 from ui.view import VIEWS
 from ui.window import Window
 

@@ -4,7 +4,7 @@ from unittest import TestCase
 
 from analysis_tools.selection import occurrence
 from assembly import actions
-from assembly.deform_parts import spring, install, edit_nominal, SPRING
+from assembly.components.deform_parts import spring, install, edit_nominal, SPRING
 from core.frames import Frame
 from core.inspect_design import metrics, bodies
 from core.model import Document

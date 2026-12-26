@@ -11,7 +11,7 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QFileDialog, QDialog
 from core.model import Document
 from ui.window import Window
-from ui.inspect_design import report
+from ui.commands.review.inspect_design import report
 from . import workflow_checks as checkpoints
 
 

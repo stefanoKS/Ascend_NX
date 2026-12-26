@@ -300,7 +300,7 @@ class DatumAcceptance(unittest.TestCase):
                        LOCALAPPDATA=str(profile))
             # FreeCAD initializes the interpreter's __main__ namespace on import.
             # Keep the reader in a regular module so its imports remain intact.
-            reader = ("from tests.independent.test_t00 import inspect_native; "
+            reader = ("import sys; sys.path.insert(0, 'src'); from tests.independent.test_t00 import inspect_native; "
                       "import sys; inspect_native(*sys.argv[1:])")
             result = subprocess.run(
                 [sys.executable, "-EsB", "-c", reader, str(path), a, s, p, m, snapshot, line],

@@ -22,14 +22,14 @@ class GLB(Panel):
         p = self.panel("export_glb", self.a, scope=self.a)
         self.click(p.review)
         self.assertIn("2 placements", p.feedback.text())
-        with patch("ui.lightweight_tasks.QFileDialog.getSaveFileName", return_value=("", "")):
+        with patch("ui.commands.applications.lightweight_tasks.QFileDialog.getSaveFileName", return_value=("", "")):
             self.click(p.ok)
         self.assertFalse(self.path.exists())
         p.set_value("deflection", "-1 mm")
         self.assertFalse(p.ok.isEnabled())
         p.set_value("deflection", "0.1 mm")
         with patch(
-            "ui.lightweight_tasks.QFileDialog.getSaveFileName", return_value=(str(self.path), "")
+            "ui.commands.applications.lightweight_tasks.QFileDialog.getSaveFileName", return_value=(str(self.path), "")
         ):
             self.click(p.ok)
         report = reader.read(self.path).report
@@ -43,7 +43,7 @@ class GLB(Panel):
         p = self.panel("import_glb")
         self.assertFalse(p.ok.isEnabled())
         with patch(
-            "ui.lightweight_tasks.QFileDialog.getOpenFileName", return_value=(str(self.path), "")
+            "ui.commands.applications.lightweight_tasks.QFileDialog.getOpenFileName", return_value=(str(self.path), "")
         ):
             self.click(p.browse)
         self.assertTrue(p.change, p.feedback.text())

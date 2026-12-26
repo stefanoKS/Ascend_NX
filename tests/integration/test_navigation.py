@@ -14,7 +14,7 @@ from PySide6.QtWidgets import QApplication
 
 from core.guide import guide
 from core.frames import ABS, dot
-from ui.interaction_options import DEFAULTS, read, validate
+from ui.shell.interaction_options import DEFAULTS, read, validate
 from ui.view import VIEWS
 from ui.window import Window, NAMES
 
@@ -31,7 +31,7 @@ class Navigation(unittest.TestCase):
         folder = TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "pointer-controls.json"
-        patcher = patch("ui.navigation.path", return_value=self.path)
+        patcher = patch("ui.viewport.navigation.path", return_value=self.path)
         patcher.start()
         self.addCleanup(patcher.stop)
         self.w = Window()

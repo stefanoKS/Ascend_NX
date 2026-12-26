@@ -8,7 +8,7 @@ import Part
 from PySide6.QtCore import QPointF
 from PySide6.QtWidgets import QApplication
 from assembly.actions import add_component,constrain,mirror,move
-from assembly.structure import reparent
+from assembly.components.structure import reparent
 from core.frames import ABS,Frame
 from core.guide import guide
 from core.inspect_design import bodies,interference

@@ -21,7 +21,7 @@ from PySide6.QtWidgets import QApplication
 from core.model import Document
 from ui.workspace import PART_COMMANDS
 from ui.window import Window,NAMES,TABS
-from ui.ribbon import paths
+from ui.shell.ribbon import paths
 from .snapshot import fingerprint,ROOT
 
 
@@ -339,7 +339,7 @@ def main():
         source = fingerprint(build)
         if source!=fingerprint(ROOT):
             raise RuntimeError("Source changed during copy. Retry verification.")
-        result = subprocess.run([sys.executable,"-B","-Es","-m","verification.base_trials","--snapshot"],cwd=build)
+        result = subprocess.run([sys.executable,"-IB","runtime/entry.py","verification.base_trials","--snapshot"],cwd=build)
         if result.returncode:
             return result.returncode
         body = (build/"benchmark.json").read_bytes()

@@ -15,7 +15,7 @@ from core.cad_values import bounds
 from core.design import packed_shape
 from core.frames import ABS
 from core.model import Document
-from modeling.thicken import consumed
+from modeling.surface.thicken import consumed
 from ui.window import Window
 
 

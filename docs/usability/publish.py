@@ -6,7 +6,7 @@ import re
 import runpy
 
 ROOT = Path(__file__).resolve().parent
-logo = runpy.run_path(str(ROOT.parent.parent/'ui'/'branding.py'))['SVG']
+logo = runpy.run_path(str(ROOT.parent.parent/'src'/'ui'/'branding.py'))['SVG']
 (ROOT/'ascend.svg').write_text(logo+'\n', encoding='utf-8', newline='\n')
 spec = json.loads((ROOT / 'reviews.json').read_text(encoding='utf-8'))
 gates = spec['gates']

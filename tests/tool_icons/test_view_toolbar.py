@@ -8,10 +8,10 @@ from PySide6.QtCore import QPoint, Qt, QTimer
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QLineEdit, QWidget
 
-from ui.view_toolbar import ViewToolbar, gallery_data
+from ui.shell.view_toolbar import ViewToolbar, gallery_data
 from ui.tool_icons import gallery_data as command_gallery
 from ui.style import STYLE, icon
-from ui.workspace_skin import CHROME
+from ui.shell.workspace_skin import CHROME
 
 
 class Owner:

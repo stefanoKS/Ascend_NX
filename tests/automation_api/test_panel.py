@@ -55,7 +55,7 @@ class AutomationPanels(TestCase):
             self.click(e.ok)
             task = self.panel("stop_recording")
             with patch(
-                "ui.automation_tasks.QFileDialog.getSaveFileName", return_value=(str(path), "")
+                "ui.commands.applications.automation_tasks.QFileDialog.getSaveFileName", return_value=(str(path), "")
             ):
                 self.click(task.save_button)
             self.assertIsNone(w.recording)

@@ -11,7 +11,8 @@ import argparse
 import json
 import Part
 
-from assembly import actions, seating
+from assembly import actions
+from assembly.constraints import seating
 from core.frames import Frame
 from core.model import Document
 from core.rigid import compose

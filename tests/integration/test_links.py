@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from PySide6.QtWidgets import QApplication
-from assembly import actions,links,insert
+from assembly import actions, links
+from assembly.components import insert
 from core.model import Document
 from core.frames import ABS,Frame
 from core.library_graph import model_check

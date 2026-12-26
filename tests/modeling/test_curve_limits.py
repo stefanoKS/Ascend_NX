@@ -11,7 +11,7 @@ from PySide6.QtCore import QPointF
 
 from core.model import Document
 from core.units import Quantities
-from modeling.curve_limits import nearest_on_view
+from modeling.curve.curve_limits import nearest_on_view
 from modeling.curves import _curvature, endpoint
 from modeling.kernel import build
 

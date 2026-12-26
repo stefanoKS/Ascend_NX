@@ -2,10 +2,11 @@
 
 from math import pi
 
-from assembly import actions as a, insert
-from assembly.parts_placement import place
-from assembly.removal import remove_occurrences
-from assembly.structure import reparent
+from assembly import actions as a
+from assembly.components import insert
+from assembly.components.parts_placement import place
+from assembly.components.removal import remove_occurrences
+from assembly.components.structure import reparent
 from core.frames import ABS, Frame
 from verification.actions import record, roundtrip, undo_redo
 

@@ -18,7 +18,7 @@ The categories overlap. The [audit](../../verification/base_trials.py) construct
 
 ## Start a part
 
-1. In **File → New**, choose a part template. On **Home → Construction**, try **Datum CSYS → Automatic**. Translate the origin and rotate its handles. Enter dimensions directly. Select an existing plane for an offset or a reference plus axis for an angled plane. Review the [datum controls](../DATUM-SETTINGS.md).
+1. In **File → New**, choose a part template. On **Home → Construction**, try **Datum CSYS → Automatic**. Translate the origin and rotate its handles. Enter dimensions directly. Select an existing plane for an offset or a reference plus axis for an angled plane. Review the [datum controls](../guides/DATUM-SETTINGS.md).
 2. Start **Home → Base → Extrude**. Enter an end distance, use **Sketch Section** and create the profile. **Finish Sketch** returns to Extrude with the end distance intact. A preselected sketch can start the same command. Changing tabs keeps the work in the same window.
 3. For a partitioned sketch choose **Region Boundary Curves** and click inside the first cell. Select **Add or Remove Region** on the selection bar to toggle another cell. Use the region list to replace a particular interior point. A point on an edge, a duplicate witness or a lost region is rejected. Verify the highlighted area and preview before committing.
 4. Use a dimension next to the model to enter a number, unit or named value. Example `Height = 1.2 cm` gives 12 mm. Edit an existing named parameter through Expressions. Open the feature from Part Navigator, rename or group it, and inspect the parents before changing an earlier feature.

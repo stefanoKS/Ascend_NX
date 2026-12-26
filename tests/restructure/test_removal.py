@@ -11,7 +11,7 @@ from PySide6.QtWidgets import QApplication
 from assembly import actions
 from assembly.configuration import arrangement, edit_pattern
 from assembly.motion import explode
-from assembly.structure import removal_impact, remove_occurrences
+from assembly.components.structure import removal_impact, remove_occurrences
 from core.frames import Frame
 from core.model import Document
 from core.organize import remove

@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QTableWidget
 from assembly import actions
 from core.frames import ABS
 from tests.mate_options.test_values import Panel
-from ui.inspect_design import report
+from ui.commands.review.inspect_design import report
 from verification.actions import match, record, roundtrip, undo_redo
 
 from .trial import Trial

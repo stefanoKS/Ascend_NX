@@ -10,7 +10,7 @@ from unittest.mock import patch
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-from assembly import package, insert
+from assembly.components import package, insert
 from core.frames import Frame
 from core.guide import guide
 from core.model import Document
@@ -232,7 +232,7 @@ class Projects(Trial):
 
         def launch(part):
             p = subprocess.run(
-                [sys.executable, "-Es", "-m", "ui.main", "--smoke-test", str(part)],
+                [sys.executable, "-IB", "runtime/entry.py", "ui.main", "--smoke-test", str(part)],
                 env=env,
                 cwd=ROOT,
                 timeout=75,

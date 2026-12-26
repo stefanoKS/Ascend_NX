@@ -2,7 +2,8 @@
 
 from math import pi, dist
 
-from assembly import actions, review, travel
+from assembly import actions, review
+from assembly.kinematics import travel
 from core.frames import Frame, ABS
 from core import organize
 from tests.accept_assembly.trial import Trial

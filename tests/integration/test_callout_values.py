@@ -10,7 +10,7 @@ from PySide6.QtTest import QTest
 
 from core.model import Document
 from ui.window import Window
-from ui.callout_controls import Caption
+from ui.parameters.callout_controls import Caption
 from tests.assembly_review.test_review import boxes
 
 K = Qt.Key

@@ -6,8 +6,9 @@ from tempfile import TemporaryDirectory
 
 import Part
 
-from assembly import actions, fit, fit_search
-from assembly.constraint_refs import picked, resolve
+from assembly import actions
+from assembly.constraints import fit, fit_search
+from assembly.constraints.constraint_refs import picked, resolve
 from core.frames import ABS, Frame, dot
 from core.model import Document
 from core.rigid import compose

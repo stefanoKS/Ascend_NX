@@ -5,8 +5,8 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 import unittest
 
-from assembly import studies
-from assembly.loops_example import four_bar
+from assembly.kinematics import studies
+from assembly.kinematics.loops_example import four_bar
 from assembly.motion import drive
 from core.model import Document
 

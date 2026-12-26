@@ -1,10 +1,11 @@
 """Active constraint graph, local velocity directions and linked review edits."""
 
 from math import cos, dist, pi, sin
-from assembly import actions as a, constraint_review as review
+from assembly import actions as a
+from assembly.constraints import constraint_review as review
 from assembly.configuration import arrangement, pattern
 from assembly.solver import MateConflict
-from assembly.loops_example import four_bar
+from assembly.kinematics.loops_example import four_bar
 from assembly.motion import drive
 from core.design import index
 from core.frames import cross, dot

@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QApplication
 from core.model import Document
 from ui.view import VIEWS
 from ui.window import Window
-from ui.annotation_tasks import AnnotationTask
+from ui.commands.applications.annotation_tasks import AnnotationTask
 
 
 class AnnotationUI(unittest.TestCase):

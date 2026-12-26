@@ -4,7 +4,8 @@ from math import pi
 from statistics import median
 from time import perf_counter
 
-from assembly import actions, travel
+from assembly import actions
+from assembly.kinematics import travel
 from core.frames import ABS, Frame
 from tests.accept_assembly.trial import Trial
 from . import test_travel

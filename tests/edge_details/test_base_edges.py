@@ -11,7 +11,7 @@ from PySide6.QtWidgets import QApplication
 
 from core.design import index
 from core.model import Document
-from modeling.edge_selections import midpoint
+from modeling.detail.edge_selections import midpoint
 from ui.window import Window
 
 
