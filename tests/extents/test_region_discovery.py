@@ -75,6 +75,36 @@ class RegionDiscovery(base.Panel):
         self.click(p.cancel)
         self.assertEqual((self.d.state(), self.d.depth), self.before)
 
+    def test_suggestion_is_unpicked_and_choosing_same_combo_entry_locks_it(self):
+        self.setup_part()
+        p = self.begin()
+        row = p.extent_rows["section"]
+        field = p.fields["section"]
+        label = p.form.labelForField(field)
+        self.assertEqual((row.count.text(), row.indicator.text()), ("(0)", "✱"))
+        self.assertEqual(row.details.text(), "▾")
+        self.assertEqual(label.text(), "Suggested")
+        self.pick((11, 8, 0), hover=True)
+        self.assertEqual(row.count.text(), "(0)")
+        self.assertEqual(field.currentData(), self.second)
+        field.showPopup()
+        self.app.processEvents()
+        view = field.view()
+        item = field.model().index(field.currentIndex(), 0)
+        view.scrollTo(item)
+        QTest.mouseClick(view.viewport(), Qt.LeftButton, pos=view.visualRect(item).center())
+        self.app.processEvents()
+        self.assertIsNone(p.region_picker.search)
+        self.assertEqual(label.text(), "Section")
+        self.pick((11, 8, 0))
+        self.assertFalse(p.ok.isEnabled() or p.change)
+        self.assertEqual(row.count.text(), "(0)")
+        self.pick((-10, 10, 0))
+        self.assertEqual((row.count.text(), row.indicator.text()), ("(1)", "✓"))
+        self.assertAlmostEqual(self.preview(p).Volume, 17*21*5)
+        self.click(p.cancel)
+        self.assertEqual((self.d.state(), self.d.depth), self.before)
+
     def test_two_closed_interiors_require_an_explicit_quick_pick(self):
         self.setup_part(overlap=True)
         p = self.begin()

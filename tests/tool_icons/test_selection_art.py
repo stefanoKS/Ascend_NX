@@ -51,6 +51,31 @@ class Artwork(TestCase):
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
 
+    def test_ordered_inputs_reuse_the_same_controls_in_narrow_dialogs(self):
+        from ui.selection.selections import ObjectList
+        panel = QWidget()
+        box = ObjectList([("one", "First"), ("two", "Second")])
+        box.setParent(panel)
+        first, last, remove = box.order_buttons
+        icons = [box.add_button, first, last, remove]
+        for dark in (False, True, False):
+            art.decorate_shortcuts(panel, dark)
+            for control in icons:
+                art.refresh_artwork(control, dark)
+                self.assertFalse(control.icon().isNull(), control.accessibleName())
+                self.assertTrue(control.toolTip())
+            self.assertEqual(len({c.icon().cacheKey() for c in icons}), len(icons))
+            self.assertEqual([c.text() for c in icons], ["", "", "", "Remove"])
+            self.assertEqual(first.icon().cacheKey(), icon("earlier", dark).cacheKey())
+        box.add_button.click()
+        box.menu.setCurrentIndex(1)
+        box.add_button.click()
+        first.click()
+        self.assertEqual(box.value(), ["two", "one"])
+        last.click()
+        remove.click()
+        self.assertEqual(box.value(), ["one"])
+
     def test_distinct_geometry_contrast_and_dpi(self):
         # Keep the same 16px contrast and ink-mask screen used by the catalog.
         # A shared path across menus is intentional. Within a menu, each

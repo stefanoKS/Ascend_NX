@@ -383,12 +383,29 @@ _SHORTCUT_GROUPS = {
     ("option","target"): ("Pick again","Pick center","Pick Form Centre","Pick branch to keep"),
     ("option","more"): ("Pick more","Select More"),
     ("option","input"): ("Pick datum points","Pick multiple centres","Pick points to project"),
+    ("option","clear"): ("Clear edges", "Clear chain", "Cancel chain", "Clear faces"),
+    ("option","preview"): ("Review faces", "Inspect gashes", "Show failure data"),
+    ("option","chain_between"): ("Add chain",),
 }
 _SHORTCUT_ART = {label: route for route, captions in _SHORTCUT_GROUPS.items() for label in captions}
 
 
 def decorate_shortcuts(panel, dark=False):
     """Supply missing pick artwork without replacing explicit command actions."""
+    from .selections import ObjectList
+    from .station_art import decorate_controls
+    for box in panel.findChildren(ObjectList):
+        # Use the same insertion and order symbols for sheet, reference and
+        # path lists. Leave specialized button actions and station state alone.
+        if (box.add_button.text() == "+" and box.add_button.icon().isNull()
+                and all(btn.icon().isNull() for btn in box.order_buttons)):
+            decorate_controls(box, dark)
+        remove = box.order_buttons[-1]
+        if remove.icon().isNull() and remove.text() == "Remove":
+            remove.setProperty("selectionFamily", "option")
+            remove.setProperty("artKey", "remove_last")
+            remove.setProperty("selectionArtwork", "shortcut")
+            refresh_artwork(remove, dark)
     for button in panel.findChildren(QPushButton):
         if (not button.icon().isNull() or button.property("selectionArtwork")
                 or button.property("command") or button.property("userLabel")):

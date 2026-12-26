@@ -13,7 +13,7 @@ from modeling.surfaces import _checked, _sew
 
 
 OPTIONS = dict(
-    reference="Faces", direction="ABS.Z", reverse=False, reverse_normal=False,
+    reference="Faces", direction="ABS.Z", reverse=False, reverse_normal=False, reverse_base=False,
     distance=3, end_distance=8, length_law="Linear", angle_law="Constant",
     angle=0, end_angle=0, correction=0, side="One-sided", opposite_law="Constant",
     opposite=3, opposite_end=3, spine_method="None", path="", axis="ABS.Z",
@@ -32,15 +32,22 @@ def _unit(vector, label):
 
 def _base(source, v):
     rows = v.raw["edges"]
-    if not rows:
+    if "base_collections" in v.raw:
+        from .law_base import resolve_base
+        if rows:
+            raise ValueError("Choose either base collections or explicit edge positions")
+        edges = resolve_base(source, v.raw["base_collections"]).edges
+    elif not rows:
         if source.Faces:
             raise ValueError("Pick an edge or connected edges on the source")
-        return wire(source, "Law extension").OrderedEdges
-    chosen = boundaries(source, rows, v.q)
-    if len(chosen) == 1:
-        return chosen
-    result = wire(Part.makeCompound(chosen), "Base string")
-    return result.OrderedEdges
+        edges = wire(source, "Law extension").OrderedEdges
+    else:
+        edges = boundaries(source, rows, v.q)
+        if len(edges) > 1:
+            edges = wire(Part.makeCompound(edges), "Base string").OrderedEdges
+    if v.flag("reverse_base"):
+        return [edge.reversed() for edge in reversed(edges)]
+    return edges
 
 
 def _support(point, tangent, faces, project, tolerance):
@@ -243,9 +250,12 @@ def _setup(args, q, frames, shapes):
             supports.append(face_by_token(shapes[uid],key))
         else:
             supports.extend(shapes[uid].Faces)
-    if not supports:
-        supports = source.Faces
     edges = _base(source, v)
+    if not supports:
+        # A loop or perimeter picked on one face also disambiguates the
+        # reference normal at a shared solid edge. Explicit supports win.
+        picked = {row["face"] for row in raw.get("base_collections", ()) if "face" in row}
+        supports = [face_by_token(source, key) for key in sorted(picked)] or source.Faces
     primary = law(raw, q, shapes, "length")
     opposite = (primary if raw["side"]=="Symmetric" else
                 law(raw, q, shapes, "opposite") if raw["side"]=="Asymmetric" else None)

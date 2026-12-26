@@ -451,7 +451,13 @@ class Workspace:
                         item["color"]=color
             self.scene_ids[sid]=item
             entries.append(item)
-        if selecting and self.editor.uid and "target" in self.editor.fields:
+        restore = getattr(collector, "restore_edit_inputs", None)
+        if selecting and self.editor.uid and restore is not None:
+            # A downstream feature may have consumed both the source and the
+            # result. Only the collector knows which retained parents to show.
+            restore(self.scene_ids)
+            entries = list(self.scene_ids.values())
+        elif selecting and self.editor.uid and "target" in self.editor.fields:
             # Editing a consuming feature may leave the input outside outputs.
             # Replace just that occurrence's result with its retained exact input.
             target = self.editor.value("target")

@@ -75,9 +75,15 @@ def open_picker(panel, field=""):
 
 
 def mount(p):
-    if p.kind in ("thicken", "law_extension"):
-        from ui.commands.surfaces.surface_picks import SurfacePicks
-        return SurfacePicks(p)
+    if p.kind == "thicken":
+        from ui.commands.surfaces.thicken_picks import ThickenPicks
+        return ThickenPicks(p)
+    if p.kind == "law_extension":
+        if p.legacy_extension:
+            from ui.commands.surfaces.surface_picks import SurfacePicks
+            return SurfacePicks(p)
+        from ui.commands.surfaces.law_picks import LawPicks
+        return LawPicks(p)
     if p.kind == "composite":
         from ui.commands.curves.composite_selection import CompositeCollector
         return CompositeCollector(p)
@@ -93,7 +99,8 @@ def mount(p):
     if p.kind == "extract_geometry":
         kind = "extract"
     elif p.kind in EDGE_OPERATIONS:
-        kind = "edge"
+        from ui.commands.modeling.edge_selection import EdgeCollector
+        return EdgeCollector(p)
     elif p.kind in DIRECT and isinstance(p.fields.get("face"), ObjectList):
         kind = "direct"
     else:

@@ -1,12 +1,15 @@
 """Thicken controls for the shared PartTask preview and edit transaction."""
 
+from math import radians
+
 from PySide6.QtCore import QSignalBlocker, Qt
 from PySide6.QtWidgets import QCheckBox, QLineEdit
 
-from core.frames import ABS
 from core.units import Quantities
 from modeling.surface.thicken import sources
-from modeling.surface.thicken_selection import RULES, boundary_refs, expand, support, token_for
+from modeling.surface.thicken_selection import (
+    RULES, boundary_refs, encode_chains, expand, support, token_for,
+)
 from . import thicken_feedback
 from .thicken_chains import Chains
 from .surface_picks import pick_row
@@ -17,28 +20,26 @@ from ui.selection.selections import ObjectList
 def split(p):
     p.wall_args, p.args = p.args, {}
     p.wall_pick = "source"
+    p.wall_pending_seed = False
 
 
 def _arm(p, mode):
     thicken_feedback.reset_review(p)
     p.wall_pick = mode
     if getattr(p, "collector", None):
+        if p.collector.supports_review:
+            p.collector.show_result = False
         p.collector.update()
     w = p.window
     w.set_filter({"source": "sheet", "receiver": "solid", "loop": "curve"}.get(mode, "face"))
+    if mode in ("region", "loop"):
+        p.toggle_dimensions(False)
+    thicken_feedback.mark_sources(p)
     w.display()
-    if p.uid:
-        # Re-editing may otherwise show only the finished wall over its supports.
-        items = [data for uid, data in w.scene_ids.items() if uid != p.uid]
-        inputs = {ref.partition(":")[0] for ref in p.wall_sources.value()}
-        inputs.update(p.wall_args.get("targets", []))
-        inputs.add(p.value("tool"))
-        for uid in inputs - set(w.scene_ids):
-            if uid in p.d.active.shapes:
-                items.append(dict(id=uid, shape=p.d.active.shapes[uid], frame=ABS,
-                                  color=(0.58, 0.73, 0.82), preview=False, context=False,
-                                  path=p.d.work, feature=uid))
-        w.view.scene.set_items(items)
+    if p.uid and not p.collector.supports_review:
+        # Local treatment and chain picks do not use the result toggle.
+        p.collector.restore_edit_inputs(w.scene_ids)
+        w.view.scene.set_items(list(w.scene_ids.values()))
         w.view.update()
     w.prompt.setText({
         "face": "Select a face to add to the wall",
@@ -62,8 +63,8 @@ def _selected(p):
             w.prompt.setText(str(exc))
             return []
     ids = [k for k in w.selected_ids() if k in p.wall_shapes and not p.wall_shapes[k].Solids]
-    if not ids and not uid and p.wall_args.get("target"):
-        ids = [p.wall_args["target"]]
+    if not ids and not uid and len(p.wall_shapes) == 1:
+        ids = [k for k, shape in p.wall_shapes.items() if not shape.Solids]
     return [k + ":" for k in ids]
 
 
@@ -90,15 +91,34 @@ def _current(p):
 
 def _selected_rule(p):
     ref = _current(p)
-    if ref and ref.partition(":")[2]:
+    if ref:
         with QSignalBlocker(p.fields["face_rule"]):
             p.set_value("face_rule", p.wall_rules.get(ref, "Faces"))
+        if p.wall_pending_seed and not p.wall_sources.signalsBlocked():
+            _sources_changed(p)
+
+
+def _sources_changed(p):
+    p.wall_pending_seed = False
+    p.collector.show_result = bool(p.wall_sources.value())
+    p.input_changed()
 
 
 def _change_rule(p):
     ref = _current(p)
+    if p.wall_pending_seed:
+        p.collector.show_result = True
+    p.wall_pending_seed = False
     if ref and ref.partition(":")[2]:
         p.wall_rules[ref] = p.value("face_rule")
+    if p.wall_pick in ("face", "source") and p.value("face_rule") != "Faces":
+        p.wall_pick = "face"
+        p.window.set_filter("face")
+        if ref and not ref.partition(":")[2]:
+            # A growth rule needs an actual seed. Keep the whole sheet for
+            # recovery but never commit it while waiting for this pick.
+            p.wall_pending_seed = True
+            p.collector.show_result = False
     if hasattr(p, "wall_sets"):
         p.wall_sets.update()
 
@@ -126,6 +146,45 @@ def _members(p, ref):
         return expand(shape, key, rule, angle)
     except ValueError:
         return []
+
+
+class _WallSources(ObjectList):
+    """Check a proposed group against the actual faces before changing the list."""
+
+    def __init__(self, p, options, selected):
+        super().__init__(options, selected)
+        self.panel = p
+
+    def validate_order(self, order, rule=None, angle=None):
+        # Selection Options stages a rule for the focused seed and an angle
+        # shared by all tangent seeds. Whole sheets always mean every face.
+        p = self.panel
+        revisions = {_current(p): rule} if rule else {}
+        self.check_members(order, revisions, radians(angle) if angle is not None else None)
+
+    def check_members(self, order, revisions, angle=None):
+        p = self.panel
+        seen = set()
+        for ref in order:
+            owner, _, token = ref.partition(":")
+            rule = revisions.get(ref, p.wall_rules.get(ref, "Faces")) if token else "Faces"
+            if rule == "Tangent faces" and angle is None:
+                angle = tangent_angle(p)
+            for number in expand(p.wall_shapes[owner], token, rule, angle):
+                if (owner, number) in seen:
+                    name = p.entries[owner]["name"]
+                    raise ValueError(f"{name} / Face {number} is already selected. "
+                                     "Remove the overlapping source or narrow its rule.")
+                seen.add((owner, number))
+
+    def add(self, uid):
+        if not self.signalsBlocked() and uid in self.options:
+            try:
+                self.validate_order([*self.value(), uid])
+            except ValueError as exc:
+                self.panel.window.prompt.setText(str(exc))
+                return False
+        return super().add(uid)
 
 
 class _Sets:
@@ -201,6 +260,7 @@ class _Sets:
     def update(self):
         selected = self.p.wall_sources.value()
         current = self.face.currentData()
+        marks = []
         self.assigned = {k: v for k, v in self.assigned.items()
                          if k[0] in selected or k[0] == "boundary"}
         with QSignalBlocker(self.face):
@@ -209,6 +269,11 @@ class _Sets:
                 uid, _, key = ref.partition(":")
                 name = _title(self.p, ref)
                 members = _members(self.p, ref)
+                if members and key:
+                    marks.append((uid, "seed", (members[0],), ()))
+                related = members[1:] if key else members
+                if related:
+                    marks.append((uid, "related" if key else "picked", tuple(related), ()))
                 rule = self.p.wall_rules.get(ref, "Faces")
                 if rule != "Faces":
                     name = f"{name} · {rule} ({len(members)})"
@@ -232,6 +297,8 @@ class _Sets:
                 if _index(self.face, ref) < 0:
                     self.face.addItem("Previous face · clear or restore the rule", ref)
             self.face.setCurrentIndex(max(0, _index(self.face, current)))
+        self.p.wall_marks = tuple(marks)
+        thicken_feedback.mark_sources(self.p)
         self.show()
 
     def show(self):
@@ -248,6 +315,7 @@ class _Sets:
         self.role.setEnabled(enabled)
         self.add.setEnabled(enabled)
         self.remove.setEnabled(index > 0)
+        self.chains.edit.setEnabled(not self.chains.active and index >= 0 and current[0] == "boundary")
         self.p.form.setRowVisible(self.clear, index >= 0)
         self.p.form.setRowVisible(self.values, index > 0)
         self.p.form.setRowVisible(self.reverse, index > 0)
@@ -335,14 +403,7 @@ class _Sets:
                    for i, pair in enumerate(self.limits, 1) if i in groups]
         if not any(key in self.strings for key in boundaries):
             return groups.get(0, []), regions, boundaries, []
-        owners, chains = [], []
-        for key in boundaries:
-            chain = []
-            for owner, token in self.strings.get(key, ((key, ""),)):
-                if owner not in owners:
-                    owners.append(owner)
-                chain.append([owners.index(owner), token])
-            chains.append(chain)
+        owners, chains = encode_chains(self.strings.get(key, ((key, ""),)) for key in boundaries)
         return groups.get(0, []), regions, owners, chains
 
 
@@ -351,16 +412,20 @@ def mount(p):
     shapes = p.d.active.shapes
     p.wall_shapes = {k: shapes[k] for k in p.eligible if k in shapes and shapes[k].Faces}
     selected = _selected(p)
+    if not selected:
+        p.wall_pick = "face"
     p.wall_rules = dict(zip(selected, a.get("face_rules", ["Faces"] * len(selected))))
     options = {k + ":": p.entries[k]["name"] for k, s in p.wall_shapes.items() if not s.Solids}
     options.update((ref, _title(p, ref)) for ref in selected)
-    p.wall_sources = ObjectList(options.items(), selected)
+    p.wall_sources = _WallSources(p, options.items(), selected)
     p.wall_sources.list.setFixedHeight(54)
     p.wall_sources.list.setAccessibleName("Selected sheets and faces")
     p.wall_sources.menu.setAccessibleName("Add sheet")
+    p.wall_sources.menu.setToolTip("Choose a sheet or a previously picked face, then click +.")
     p.form.addRow(p.wall_sources)
     initial = p.wall_rules.get(selected[-1], "Faces") if selected else "Faces"
-    rules = combo([(key, "Single Face" if key == "Faces" else key) for key in RULES], initial)
+    titles = {"Faces": "Single Face", "Adjacent faces": "Face and Adjacent Faces"}
+    rules = combo([(key, titles.get(key, key)) for key in RULES], initial)
     rules.currentIndexChanged.connect(lambda: _change_rule(p))
     p.field("face_rule", initial, widget=rules, text="Face rule")
     rules.setToolTip("Select a face row to change its rule. Whole sheets always use every face.")
@@ -384,7 +449,7 @@ def mount(p):
     p.wall_sets = _Sets(p, selected)
     p.fields["angle"].textChanged.connect(p.wall_sets.update)
     p.wall_sources.changed.connect(p.wall_sets.update)
-    p.wall_sources.changed.connect(p.input_changed)
+    p.wall_sources.changed.connect(lambda: _sources_changed(p))
     p.field("boolean", a.get("boolean", "New"), ("New", "Unite", "Subtract", "Intersect"),
             text="Operation")
     solids = [(k, p.entries[k]["name"]) for k, s in p.wall_shapes.items() if s.Solids]
@@ -415,6 +480,9 @@ def mount(p):
 
 
 def take(p, uid):
+    if p.epoch != (p.d.owner, p.d.revision, p.d.work):
+        p.window.prompt.setText("The model changed. Cancel and reopen Thicken.")
+        return True
     if p.wall_sets.chains.active:
         return p.wall_sets.chains.take(uid)
     owner, _, sub = uid.partition(":")
@@ -431,6 +499,7 @@ def take(p, uid):
         if p.wall_pick == "receiver":
             if not shape.Solids:
                 raise ValueError("Pick a solid Boolean target")
+            p.collector.show_result = True
             p.set_value("tool", owner)
             return True
         if sub and not sub.startswith("Face"):
@@ -456,22 +525,25 @@ def take(p, uid):
         items = p.wall_sources
         if ref in items.value():
             raise ValueError("That source is already selected")
-        p.wall_rules[ref] = p.value("face_rule") if key else "Faces"
+        whole = owner + ":"
+        rows = items.value()
+        replacing = key and whole in rows
+        if replacing:
+            if any(source == whole for source, _ in p.wall_sets.assigned):
+                raise ValueError("Remove the whole sheet's region treatments before picking a seed")
+            index = rows.index(whole)
+            rows[index] = ref
+        else:
+            rows.append(ref)
+        rule = p.value("face_rule") if key else "Faces"
+        items.check_members(rows, {ref: rule})
+        p.wall_rules[ref] = rule
         if ref not in items.options:
             items.options[ref] = _title(p, ref)
             items.menu.addItem(items.options[ref], ref)
-        whole = owner + ":"
-        if key and whole in items.value():
-            if any(source == whole for source, _ in p.wall_sets.assigned):
-                raise ValueError("Remove the whole sheet's region treatments before picking a seed")
-            rows = items.value()
-            index = rows.index(whole)
-            rows[index] = ref
-            items.set_value(rows)
+        items.set_value(rows)
+        if replacing:
             items.list.setCurrentRow(index)
-            return True
-        if not items.add(ref):
-            raise ValueError("That source is already selected")
     except (ValueError, RuntimeError, IndexError) as exc:
         p.window.prompt.setText(str(exc))
     return True
@@ -480,6 +552,7 @@ def take(p, uid):
 def arguments(p, args):
     thicken_feedback.schedule(p, args)
     if p.wall_sets.chains.active:
+        thicken_feedback.mark_sources(p)
         raise ValueError("Finish the region chain or cancel its selection")
     symmetric = p.value("symmetric")
     p.show_field("second_offset", not symmetric)
@@ -488,7 +561,9 @@ def arguments(p, args):
     p.show_field("tool", boolean != "New")
     p.form.setRowVisible(p.receiver_step, boolean != "New")
     if boolean == "New" and p.wall_pick == "receiver":
-        p.wall_pick = "source"
+        p.wall_pick = "face" if any(ref.partition(":")[2] for ref in p.wall_sources.value()) else "source"
+        p.window.set_filter("face" if p.wall_pick == "face" else "sheet")
+    thicken_feedback.mark_sources(p)
     selected = p.wall_sources.value()
     rules = [p.wall_rules.get(ref, "Faces") for ref in selected]
     p.form.setRowVisible(p.review_faces, len(selected) > 1 or any(r != "Faces" for r in rules))
@@ -498,6 +573,8 @@ def arguments(p, args):
     p.form.setRowVisible(p.repair_hint, heal and p.value("extend_repair"))
     if not selected:
         raise ValueError("Select at least one face or sheet")
+    if p.wall_pending_seed:
+        raise ValueError("Pick a seed face for this rule, or choose Single Face to keep the sheet")
     owners, keys = zip(*(ref.split(":", 1) for ref in selected))
     args.update(target=owners[0], distance=p.value("distance"), symmetric=symmetric)
     pierce, regions, boundaries, chains = p.wall_sets.arguments(selected)

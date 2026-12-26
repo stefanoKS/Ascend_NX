@@ -28,6 +28,9 @@ def split(p):
 def _arms(p, key):
     p.active = key
     if getattr(p,"collector",None):
+        if not p.legacy_extension:
+            p.collector.arm(key)
+            return
         p.collector.update()
     kind = {"supports":"face","target":"all"}.get(key,"curve")
     p.window.set_filter(kind)
@@ -166,6 +169,11 @@ def mount(p):
     p.law_curve_step = pick_row(p,"target","Select Curve",p.law_curve_button,
                                 lambda:_arms(p,"target"),values=p.fields["target"])
     form.insertRow(form.getWidgetPosition(p.fields["edges"])[0],p.law_curve_step)
+    if not p.legacy_extension:
+        field("reverse_base", "Reverse Curve").setToolTip(
+            "Swap the start and end of the base curve for all laws. Reverse Direction changes the extension side.")
+        p.fields["edges"].setToolTip(
+            "Base edges in path order. Typing side names or positions replaces the collection rules.")
     keys = v["support_keys"] or [""]*len(v["tools"])
     selected = [uid+"|"+k for uid,k in zip(v["tools"],keys)]
     items = _support_items(p)
@@ -215,6 +223,11 @@ def mount(p):
 
 def take(p,uid):
     body,_,detail = uid.partition(":")
+    if not p.legacy_extension and not getattr(p, "collector", None) and detail.startswith("Edge"):
+        # The part panel forwards an existing edge before mounting its collector.
+        if not p.uid:
+            p.law_preselection = uid
+        return True
     if p.active=="supports" or (detail.startswith("Face") and p.value("reference")=="Faces"
                               and p.active not in ("target","edges")):
         if body not in p.eligible or body not in p.d.active.shapes:
@@ -296,4 +309,8 @@ def arguments(p,args):
     _law(p,args,"length",True,legacy)
     _law(p,args,"angle",not legacy,False)
     _law(p,args,"opposite",not legacy and p.value("side")=="Asymmetric",False)
+    if not p.legacy_extension:
+        p.collector.base_arguments(args)
+        if p.value("reverse_base"):
+            args["reverse_base"] = True
     return args

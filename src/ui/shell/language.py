@@ -8,6 +8,12 @@ from .sketch_ja import SKETCH, sketch_phrase
 from ..commands.assembly.assembly_ja import ASSEMBLY_JA
 
 LABELS = {
+    "Suggested":"候補",
+    "Chamfer type":"面取りタイプ", "Two distances":"2つの距離",
+    "Distance and angle":"距離と角度", "Second distance":"第2距離",
+    "Review faces":"面を確認", "Return to wall":"肉厚の設定に戻る",
+    "Show failure data":"エラーの詳細を表示", "Inspect gashes":"切り込みを確認",
+    "Add chain":"チェーンを追加", "Cancel chain":"チェーンをキャンセル",
     "Add or remove cell":"領域を追加・削除", "Remove cell":"領域を削除",
     "Cancel region pick":"領域選択をキャンセル", "Pick inside region":"領域の内部を選択",
     **ASSEMBLY_JA,

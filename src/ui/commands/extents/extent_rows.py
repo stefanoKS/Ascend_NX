@@ -70,13 +70,27 @@ class _SectionCaption(QObject):
 
 
 def update_steps(p):
-    picking = p.region_picker.running
+    picker = p.region_picker
+    picking = picker.running
     active = "section" if picking or p.active == "section_face" else p.active
     for key, row in p.extent_rows.items():
         value = p.value(key)
+        count = len(value) if isinstance(value, list) else int(bool(value))
+        if key == "section":
+            # The latest sketch is only a suggestion during interior search.
+            # A source name cannot stand in for a confirmed region or face.
+            label = p.form.labelForField(p.fields[key])
+            title = "Suggested" if picker.search is not None and value else "Section"
+            if label:
+                label.setText(p.window.tabs.caption(title))
+            if picking:
+                count = len(picker.chosen)
+            elif p.active == "section_face":
+                count = 0
+        row.details.setText("▾" if row.details.isChecked() else "▸")
         if hasattr(row, "section_caption"):
             row.section_caption.sync()
-        row.update_step(active == key, len(value) if isinstance(value, list) else int(bool(value)),
+        row.update_step(active == key, count,
                         key not in ("origin", "direction", "targets", "section_keys", "sections", "tools"))
 
 

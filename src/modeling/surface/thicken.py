@@ -291,7 +291,13 @@ def build(args, q, frames, shapes):
         sheet = shapes.get(args.get("target"))
         if sheet is None or sheet.Solids or not sheet.Faces:
             raise ValueError("Choose a sheet as the target")
-        return _offset(sheet, v, True)
+        try:
+            return _offset(sheet, v, True)
+        except (Part.OCCError, RuntimeError):
+            # The legacy single-sheet offset can fail at a sharp seam after
+            # a tangent join. Reuse the exact signed, mitered face solver.
+            if len(sheet.Faces) == 1:
+                raise
 
     tolerance = v.positive("tolerance") if "tolerance" in args else 1e-6
     heal = v.flag("heal_gaps")

@@ -1,28 +1,32 @@
 """Panel controls for edge selection, variable blend sections and chamfer definitions."""
 
 from core.cad_values import bounds, center
+from core.selection_rules import resolve
 from core.units import UNITS
 from modeling.detail.edge_details import OPERATIONS as OPERATIONS, BLEND, CHAMFER, CHOICES
-from modeling.detail.edge_selections import midpoint
-import Part
+from modeling.detail.edge_selections import midpoint, seed_rules
 from ui.editor import label, button
+from ui.selection.selection_art import decorate_rule_button
+from .edge_art import EdgeMethod
 
 
 def split(p):
     options = CHAMFER if p.kind == "chamfer" else BLEND
     p.edge_options = {k: p.args.pop(k, value) for k, value in options.items()}
     p.edge_refs = p.args.pop("edge_refs", [])
+    p.edge_intents = seed_rules(p.args)
+    p.args.pop("edge_intents", None)
     # Existing explicit edge lists omit the Single rule in native history.
     default_rule = "Tangent" if p.kind == "fillet" and not p.uid else "Single"
-    p.initial_rule = p.args.pop("edge_rule", default_rule)
+    p.initial_rule = p.args.pop("edge_rule", p.edge_intents[-1] if p.edge_intents else default_rule)
 
 
 def mount(p):
     old = p.edge_options
     if p.kind != "face_blend":
         p.edge_rule.setCurrentIndex(p.edge_rule.findData(p.initial_rule))
-        p.edge_rule.currentIndexChanged.connect(p.input_changed)
-        p.pick_loop = button("Pick outer loop of a face", lambda: arm(p))
+        p.pick_loop = button("Pick outer loop of a face", lambda: p.collector.choose_rule("Perimeter"))
+        decorate_rule_button(p.pick_loop, "Perimeter", p.window.tabs.dark, family="edge")
         p.form.addRow(p.pick_loop)
     for k in (
         ("chamfer_type", "distance2", "angle")
@@ -32,7 +36,9 @@ def mount(p):
         box = p.field(
             k,
             old[k],
-            CHOICES.get(k),
+            widget=EdgeMethod(CHOICES[k], old[k], p.window.tabs.dark)
+            if k in CHOICES and p.kind != "face_blend" else None,
+            options=CHOICES.get(k),
             text={"distance2": "Second distance", "radius_points": "Interior radii"}.get(k),
         )
         if k == "radius_points":
@@ -56,50 +62,26 @@ def mount(p):
     p.form.addRow(p.edge_note)
 
 
-def arm(p):
-    p.arm_face()
-    p.active = "edge_loop"
-    p.window.prompt.setText("Pick a face on the original body to use its perimeter")
-
-
 def take(p, uid):
-    if p.kind == "face_blend":
+    """Initial preselection precedes mounting the command's edge collector."""
+    if p.kind == "face_blend" or getattr(p, "collector", None):
         return False
+    # A group is validated together by Window.install once the real collector
+    # is ready. Never accept just the last edge of an incompatible group.
+    if p.uid or len(p.window.gestures.picks.current()) > 1:
+        return True
     body, _, detail = uid.partition(":")
-    loop = p.active == "edge_loop" and detail.startswith("Face")
-    if not loop and not detail.startswith("Edge"):
+    if not detail.startswith("Edge"):
         return False
     shape = p.d.active.shapes.get(body)
     if shape is None:
         return False
     try:
-        hit = shape.getElement(detail)
-        edges = hit.OuterWire.Edges if loop else [hit]
-        building = p.building
-        p.building = True
-        try:
-            previous = p.value("target")
-            if not p.set_value("target", body):
-                raise ValueError("Choose an earlier target body")
-            if loop:
-                p.edge_rule.setCurrentIndex(p.edge_rule.findData("Single"))
-            existing = list(p.value("edges")) if previous == body else []
-            if previous != body:
-                p.edge_refs = []
-            for edge in edges:
-                if edge.Degenerated or any(
-                    edge.isSeam(f) for f in shape.ancestorsOfType(edge, Part.Face)
-                ):
-                    continue
-                point = [f"{n / UNITS[p.d.units][0]:.15g}" for n in midpoint(edge)]
-                if point not in existing:
-                    existing.append(point)
-            if not existing:
-                raise ValueError("No usable outer edges on this face")
-            p.set_value("edges", existing)
-        finally:
-            p.building = building
-        p.input_changed()
+        resolve(shape, "Single", (detail,))
+        if not p.set_value("target", body):
+            raise ValueError("Choose an earlier target body")
+        point = midpoint(shape.getElement(detail))
+        p.set_value("edges", [[f"{n / UNITS[p.d.units][0]:.15g}" for n in point]])
     except (ValueError, RuntimeError, IndexError) as exc:
         p.window.prompt.setText(str(exc))
     return True
@@ -109,20 +91,13 @@ def arguments(p, args):
     face = p.kind == "face_blend"
     chamfer = p.kind == "chamfer"
     if not face:
-        if not args["edges"] and (not p.uid or p.original.get("args",{}).get("edges")):
-            raise ValueError("Pick an edge. To include the whole body, choose Body Edges and pick a seed.")
         if (
             args["edges"]
             and p.edge_refs
             and args["target"] == p.original.get("args", {}).get("target")
         ):
             args["edge_refs"] = p.edge_refs
-        collector = getattr(p, "collector", None)
-        custom = collector.custom_edge_rows(args) if collector else None
-        if custom is not None:
-            args["edges"] = custom
-        elif p.edge_rule.currentData() != "Single":
-            args["edge_rule"] = p.edge_rule.currentData()
+        p.collector.write_arguments(args)
     partial = p.value("stop_short")
     notes = []
     if chamfer:
@@ -160,9 +135,9 @@ def arguments(p, args):
             "Start is the endpoint with lower X, then Y, then Z. Stops leave flat ends on straight convex edges."
         )
     if not face:
-        if not args["edges"]:
+        if not args["edges"] and p.uid and not p.collector.requested:
             notes.append("No picks yet. A whole-edge constant detail applies to all edges.")
-        else:
+        elif args["edges"]:
             notes.append(
                 "Picks follow unique neighbouring supports. Clear and reselect if an edge splits."
             )
@@ -171,11 +146,14 @@ def arguments(p, args):
         if on:
             args[k] = p.value(k)
     p.edge_note.setText("\n".join(notes))
+    if not face and not args["edges"] and (not p.uid or p.collector.requested):
+        raise ValueError("Pick an edge. To include the whole body, choose Body Edges and pick a seed.")
     return args
 
 
 def dimensions(p, args, dims, v, model, uid):
-    at = tuple(center(bounds(model.shapes[uid])))
+    box = bounds(model.shapes[uid])
+    at = tuple(center(box))
     for k, x, y in (
         ("distance2", -98, -52),
         ("end_radius", -98, 54),
@@ -184,3 +162,13 @@ def dimensions(p, args, dims, v, model, uid):
     ):
         if k in args:
             dims.setdefault(k, (at, at, x, y))
+    if p.kind != "face_blend" and not p.collector.show_result:
+        # A body-centered driving label can cover the very rim being picked.
+        # Show Result restores its normal location and direct numeric editor.
+        dims.pop("distance" if p.kind == "chamfer" else "radius", None)
+        if dims:
+            corners = ((x, y, z) for x in (box.XMin, box.XMax)
+                       for y in (box.YMin, box.YMax) for z in (box.ZMin, box.ZMax))
+            side = max(corners, key=lambda point: v.project(point).x())
+            for i, key in enumerate(dims):
+                dims[key] = (side, side, 110, 36 * i - 48)

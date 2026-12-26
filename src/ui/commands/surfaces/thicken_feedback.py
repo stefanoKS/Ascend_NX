@@ -10,6 +10,18 @@ from modeling.surface.thicken import _regions, diagnose, BoundaryFailure
 from modeling.surface.thicken_gashes import scan
 from modeling.surface.thicken_selection import boundary_refs, selection
 from ui.editor import button, label
+from ui.selection.input_geometry import restore_inputs
+
+
+def mark_sources(p):
+    """Tint exact support faces during picking without changing their hit targets."""
+    if p.window.editor is not p or not hasattr(p, "wall_sets"):
+        return
+    picking = p.wall_pick in ("source", "face") and not p.applied and not p.wall_sets.chains.active
+    p.window.view.selection_marks = p.wall_marks if picking else ()
+    if picking and getattr(p, "collector", None):
+        p.collector.refresh_count()
+    p.window.view.update()
 
 
 def overlay(p, key, pieces, color, *, originals=False, omit=()):
@@ -18,11 +30,11 @@ def overlay(p, key, pieces, color, *, originals=False, omit=()):
     if originals or p.wall_sets.chains.active:
         owners = {ref.partition(":")[0] for ref in p.wall_sources.value()}
         owners.update(p.wall_args.get("targets", []))
-        entries = [item for item in entries if item["id"] != p.uid]
-        for uid in owners - set(w.scene_ids):
-            if uid in p.d.active.shapes:
-                entries.append(dict(id=uid, shape=p.d.active.shapes[uid], color=(.6, .72, .79),
-                                    opacity=.55, pickable=p.wall_sets.chains.active))
+        inputs = {uid: item for uid, item in w.scene_ids.items() if uid != p.uid}
+        restore_inputs(p, inputs, owners)
+        entries = [item if uid in w.scene_ids else
+                   dict(item, opacity=.55, pickable=p.wall_sets.chains.active)
+                   for uid, item in inputs.items()]
     # Avoid drawing a duplicate opaque surface over the highlighted patch.
     if omit:
         entries = [item for item in entries if item["id"] not in omit]
@@ -51,6 +63,7 @@ def inspect(p):
     if p.wall_review.isChecked():
         p.review_faces.setChecked(False)
         p.review_faces.setText("Review faces")
+        p.toggle_dimensions(False)
         p.window.display()
         edges = [e for issue in p.wall_gashes for e in (issue.first, issue.second)]
         overlay(p, "_thicken_gashes", edges, (1, .22, .03), originals=True)
@@ -78,6 +91,7 @@ def review_faces(p):
         p.review_faces.setChecked(False)
         p.window.prompt.setText("Select valid source faces first")
         return
+    p.toggle_dimensions(False)
     p.window.display()
     owners = {ref.partition(":")[0] for ref in p.wall_sources.value()}
     items = [entry for uid, entry in p.window.scene_ids.items() if uid not in owners and uid != p.uid]
@@ -113,7 +127,7 @@ def schedule(p, args):
         if (p.window.editor is not p or p.applied or revision != p.wall_generation
                 or p.epoch != (p.d.owner, p.d.revision, p.d.work) or p.wall_sets.chains.active):
             return
-        p.show_failure.setVisible(not p.change and bool(p.wall_sources.value()))
+        p.show_failure.setVisible(not p.change and bool(args.get("target")))
         if not args.get("target") or p.review_faces.isChecked() or p.wall_review.isChecked():
             return
         try:

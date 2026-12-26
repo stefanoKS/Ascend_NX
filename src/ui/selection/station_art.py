@@ -58,7 +58,7 @@ def add_reference(panel, box, handle, owner, key):
 
 
 def decorate_controls(box, dark, *, continuation=False):
-    """Scope these controls to the station and continuation lists only."""
+    """Style ordered references. Only continuation lists delegate availability."""
     add = box.add_button
     earlier, later, remove = box.order_buttons
     decorate_station(add, "station_add", dark)

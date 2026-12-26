@@ -12,10 +12,36 @@ from modeling.picks import picked_edges
 from modeling.sections import TOL
 
 _LITERAL = re.compile(r"^\s*[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?\s*(?:mm|cm|m|in)?\s*$", re.I)
+RULES = ("Single", "Connected", "Tangent", "Body edges", "Feature")
+
+
+def seed_rules(args):
+    """A mixed selection has one growth rule per seed, in coordinate-row order."""
+    count = len(args.get("edges", ()))
+    if "edge_intents" not in args:
+        return [args.get("edge_rule", "Single")] * count
+    rules = args["edge_intents"]
+    if ("edge_rule" in args or not isinstance(rules, list) or not count or len(rules) != count
+            or any(rule not in RULES for rule in rules)):
+        raise ValueError("Choose one supported selection rule for each edge seed")
+    return rules
 
 
 def midpoint(edge):
     return edge.valueAt(edge.getParameterByLength(edge.Length / 2))
+
+
+def check_excluded(body, result, removed):
+    """OCCT can propagate a whole-edge cut beyond an explicit deselection."""
+    edges = Part.makeCompound(result.Edges)
+    for name in sorted(removed):
+        edge = body.getElement(name)
+        # An adjoining detail may trim an endpoint. Require a surviving
+        # interval on the original edge, not a crossing or isolated point.
+        if not any(piece.Length > TOL for piece in edge.common(edges).Edges):
+            raise ValueError(
+                f"The cut also removes {name}. Select the full tangent run or change the limits."
+            )
 
 
 def describe(body, edge, planes):
@@ -55,7 +81,9 @@ def _resolve(body, rows, prior, q):
             or not all(isinstance(k, str) for k in pair)
         ):
             raise ValueError("Invalid support names")
-        existing[tuple(record["seed"])] = pair
+        # A manual change to a different row serializes numeric cells as text.
+        # Keep the support pair attached to the unchanged coordinate values.
+        existing[tuple(map(str, record["seed"]))] = pair
     all_edges = body.Edges
     by_support = {}
     for e in all_edges:
@@ -67,7 +95,7 @@ def _resolve(body, rows, prior, q):
     for row in rows:
         if not isinstance(row, (list, tuple)) or len(row) != 3:
             raise ValueError("Enter the X, Y and Z coordinates of an interior point on each edge")
-        known = existing.get(tuple(row))
+        known = existing.get(tuple(map(str, row)))
         if known:
             matches = by_support.get(tuple(known), [])
             if len(matches) != 1:
@@ -109,6 +137,7 @@ def bind(op, args, shapes, q, record):
     rows = args.get("edges", [])
     if not isinstance(rows, (list, tuple)):
         raise ValueError("Use one coordinate row per edge")
+    rules = seed_rules(args)
     prior = args.pop("edge_refs", [])
     if not rows:
         record.pop("edge_refs", None)
@@ -121,9 +150,8 @@ def bind(op, args, shapes, q, record):
         record["edge_refs"] = bound
     else:
         record.pop("edge_refs", None)
-    rule = args.get("edge_rule", "Single")
     selected = []
-    for seed in seeds:
+    for seed, rule in zip(seeds, rules, strict=True):
         index = next(i for i, e in enumerate(body.Edges, 1) if e.isSame(seed))
         for edge in related(body, f"Edge{index}", rule):
             if edge.Length <= TOL or edge.Degenerated:

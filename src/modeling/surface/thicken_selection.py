@@ -122,6 +122,19 @@ def chain_shape(items, shapes):
     return loop
 
 
+def encode_chains(strings):
+    """Use the same owner slots for a staged boundary edit and its saved result."""
+    owners, chains = [], []
+    for members in strings:
+        chain = []
+        for owner, token in members:
+            if owner not in owners:
+                owners.append(owner)
+            chain.append([owners.index(owner), token])
+        chains.append(chain)
+    return owners, chains
+
+
 def boundary_refs(args):
     """Expand owner slots, preserving the historical one-feature-per-loop encoding."""
     owners = args.get("targets", [])

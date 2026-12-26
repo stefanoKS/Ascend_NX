@@ -204,7 +204,15 @@ class RegionPicker(QObject):
         self.suggested = (panel.value("section")
                           if not panel.uid and not panel.window.view.selected else "")
         panel.fields["section"].currentIndexChanged.connect(self.reselect)
-        panel.fields["section"].activated.connect(self.lock_source)
+        panel.fields["section"].activated.connect(self.confirm_source)
+
+    def confirm_source(self):
+        # Choosing the provisional entry again emits activated, but leaves
+        # the current index unchanged. It is now an explicit source.
+        self.lock_source()
+        source = self.p.value("section")
+        if source and self.search is not None and self.running:
+            self.begin(source)
 
     def lock_source(self):
         self.suggested = ""
@@ -246,8 +254,8 @@ class RegionPicker(QObject):
             curves = tuple(curve_sources(p))
             if not source or curves != (source,) or not p.window.selection.accepts(source):
                 self.hint = "Pick inside a visible profile, or select a curve or planar face"
-                self.wait(self.hint)
                 self.search = InteriorSearch(self, curves)
+                self.wait(self.hint)
                 p.window.view.installEventFilter(self)
                 return
         if source:

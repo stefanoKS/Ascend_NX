@@ -165,6 +165,24 @@ class EditRows(TestCase):
         self.assertIn(uid, self.w.scene_ids)
         self.assertNotIn(self.lines[0], self.w.scene_ids)
 
+    def test_input_review_respects_hidden_layers_after_consumption(self):
+        from core.display import layer
+        uid = self.commit(self.part())
+        self.d.commit(layer(self.d, 8, target=self.lines[0]))
+        self.w.sync()
+        self.w.view.hidden_layers.add(8)
+        before = self.d.state(), self.d.depth
+        p = self.edit(uid)
+        self.action(p, "replace")
+        self.assertIn(self.lines[1], self.w.scene_ids)
+        self.assertNotIn(self.lines[0], self.w.scene_ids)
+        self.w.view.hidden_layers.remove(8)
+        self.w.refresh_scene()
+        self.assertIn(self.lines[0], self.w.scene_ids)
+        self.assertEqual(self.w.scene_ids[self.lines[0]]["layers"], [8])
+        self.click(p.cancel)
+        self.assertEqual((self.d.state(), self.d.depth), before)
+
     def test_mesh_new_primary_and_cross_buttons_are_separate(self):
         p = self.part()
         self.click(p.cancel)
