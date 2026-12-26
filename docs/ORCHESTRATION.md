@@ -2,6 +2,18 @@
 
 **26 December 2026 UTC · Resumed after U8.** The lead coordinated three specialist assignments for [U9–U12](usability/GATES.md). [Handover](../HANDOVER.md#next-checkpoint) and the [next comparison](usability/PARITY-PLAN.md) set the review order. The [input inventory](usability/SELECTION-REVIEW.html), [command comparison](usability/U12-COMMANDS.html) and [verification record](VALIDATION.md) distinguish behavior from menu presence.
 
+## Running a shared review
+
+The owner has authorized the lead to involve all three [project specialists](../AGENTS.md#standing-delegation) in parallel. The lead starts and follows through on the assignments. The owner can work through the lead alone.
+
+1. Check the live roster, current branch, pending changes, accepted evidence and the requested workflow. Give each specialist the same part, build identifier and pass criteria. Include the permitted files, the shared interfaces reserved for the lead and the escalation rule.
+2. Reproduce the issue before editing. Have the geometry specialist calculate the expected result, the front end reproduce the user action, and the visual specialist compare the visible controls. Keep measurements, transient display evidence and saved geometry distinct.
+3. Assign one writer to each correction. Record changes to shared fields and saved references with the lead before implementation. If an issue crosses ownership boundaries, serialize the dependent edits and keep independent tests running.
+4. Freeze the candidate. Recheck each failure on the combined build, including wrong input, undo or Cancel, save and reopen. Cross-check the visible selection against the shape and the feature list. A specialist can verify another role’s result.
+5. The lead checks the complete workflow, records limitations and produces the HTML review. Publish only the verified revision when authorized. Check that the installed copy behaves like the working copy. Preserve earlier evidence under its original identifier.
+
+Each handoff gives the revision, fixture, first different action, expected and measured result, modified paths, commands, pass or failure, outstanding questions and any pending approval. An idle chat or a completed run from an earlier cycle does not count as a current assignment.
+
 ## U12 assignments and follow-up
 
 | Owner | Work returned | First check on a follow-up |

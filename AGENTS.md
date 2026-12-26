@@ -2,6 +2,20 @@
 
 Read [STATUS.md](STATUS.md) and [PLAN.md](PLAN.md) first. Use the task ID to find your requirements in [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) and tests in [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md). Read the relevant workflow and architecture sections before editing. The lead also reads [docs/ORCHESTRATION.md](docs/ORCHESTRATION.md).
 
+## Standing delegation
+
+The owner authorizes the lead to use all three project specialists together for requested Ascend NX work. Verify the live roster at the start of a cycle. Use the existing assignments when available. No fresh owner confirmation is needed for routine delegation within the requested scope.
+
+| Specialist | First responsibility | Evidence to return |
+| --- | --- | --- |
+| Agent Backend and geometry selection | Resolve the selected edges, regions, faces and occurrence references. | A failing part, independently calculated measurements, a valid parent edit and an invalid edit with unchanged state. |
+| Agent Frontend and command dialogs | Trace actual pointer and keyboard input from command entry to the preview and dialog result. | The first unexpected gesture, active field, highlight, undo depth, cancellation and native reopen. |
+| Agent Icons and visual consistency | Check artwork, labels and feedback in the real command and viewport. | Captures at command size, language, theme, scale, click targets and a concrete comparison. |
+
+The lead defines one shared fixture, a baseline and a distinct set of paths per writer. Keep independent verification read-only against a frozen candidate. Reuse a specialist for verification only after their writing assignment ends. If a role is unavailable, the lead covers that work or assigns an equivalent available verifier. Never duplicate a running assignment. Follow [the team procedure](docs/ORCHESTRATION.md#running-a-shared-review) for handoffs and publication.
+
+Current owner instructions govern work limits and pauses. Keep changing account balances, temporary permissions, private thread identifiers and local project data out of version control. The lead retains responsibility for scope, integration and verification.
+
 ## Escalation review
 
 Every specialist must obtain the lead’s confirmation **before** requesting expanded permissions or presenting any approval prompt to the owner. Send the exact proposed command, working directory, reason, affected files, side effects, failure and alternatives to Agent Lead and integration. Wait for a reply specific to that action. If the lead is unavailable, leave that action pending and continue independent work. Do not retry a blocked command through another route to evade approval.
@@ -18,7 +32,7 @@ The lead runs ordinary verification in the approved environment where possible a
 4. Claim one bounded set of files. The lead owns shared contracts and the final integration. For parallel work, agree on paths, fixture, baseline, acceptance case and escalation procedure before editing. No extra agent or scheduled restart is required.
 5. For documentation-only requests, verify the edited pages, links, examples and attributions. Leave program, runtime, tests, packages and recorded measurements unchanged. Keep [FEATURES.md](docs/FEATURES.md) stable because it is a verification input. [ACTIONS.md](docs/ACTIONS.md) and [COVERAGE.md](docs/COVERAGE.md) are dated discovery records. Regenerate current review pages from [their sources](docs/usability/GATES.md#review-package).
 
-The three project roles are **Agent Backend and geometry selection**, **Agent Frontend and command dialogs** and **Agent Icons and visual consistency**. Use the [assignment table](docs/ORCHESTRATION.md#u12-assignments-and-follow-up) for ownership. Keep the lead responsible for final integration, disclosure of failed checks and publication.
+Use the [U12 results by role](docs/ORCHESTRATION.md#u12-assignments-and-follow-up) to find the last working case for each specialist. Carry forward the first unresolved difference and explain any failed checks in the handover.
 
 For selection changes, check **real input** at both ends. Press and release across the active row, actual view or navigator. Confirm highlighted topology, geometry, saved references, correct undo depth, the effect of an invalid next pick, **Cancel**, a stale menu, the next command and native reopen. Preserve Ctrl multi-select on names and keep the history and visibility controls separate. Use `.\run.cmd check-picks` with a fresh output path, then verify the affected behavior with a real feature. Never accept a field solely because its options window opens. For Stop at Intersection, preserve the selected side, the cutting edge and the crossing on that edge. Include the [three-cutter case](docs/usability/evidence/U10-span.json) and the equal-length spline regression in [section tests](tests/extents/test_section_intent.py).
 
