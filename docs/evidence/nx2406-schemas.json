@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-23",
+  "reference": "NX 2406.1700",
+  "runtime": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "input_scope": "STEP 203 edition 2 and STEP 242 editions 1 and 2. Precise geometry only.",
+  "output_scope": "AP214 mm",
+  "excluded": [
+    "PMI and validation metadata",
+    "constraints",
+    "feature history",
+    "color and label fidelity"
+  ],
+  "results": [
+    {
+      "schema": "AP203",
+      "metric": {
+        "file": "MmBlock-203.step",
+        "units": "mm",
+        "dimensions_mm": [
+          120.0,
+          60.0,
+          10.0
+        ],
+        "volume_mm3": 72000.0
+      },
+      "inch": {
+        "file": "InchBlock-203.step",
+        "units": "in",
+        "dimensions_mm": [
+          25.4,
+          50.8,
+          76.2
+        ],
+        "volume_mm3": 98322.38399999998
+      },
+      "assembly": {
+        "file": "Guide-NX-Precise-Ap203.step",
+        "definitions": 6,
+        "occurrences": 6,
+        "solids": 5,
+        "repeated_product_uses": 2,
+        "volume_mm3": 79677.09721495182,
+        "geometry": [
+          {
+            "source": "Plate-1 / Right bore",
+            "center_error_mm": 3.167798438912987e-16,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-L / Pin head and shaft",
+            "center_error_mm": 5.2219976257072624e-17,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-R / Pin head and shaft",
+            "center_error_mm": 1.777124235050644e-15,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Left / Blind bore",
+            "center_error_mm": 1.0658141036401503e-14,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Right / Blind bore",
+            "center_error_mm": 7.105427357601002e-15,
+            "symmetric_difference_mm3": 0.0
+          }
+        ],
+        "transfer_notes": [
+          "Trial input schema. Check the structure and metadata before use.",
+          "Synthesized a missing STEP occurrence name",
+          "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+        ]
+      }
+    },
+    {
+      "schema": "AP242",
+      "metric": {
+        "file": "MmBlock-Precise-Ap242.step",
+        "units": "mm",
+        "dimensions_mm": [
+          120.0,
+          60.0,
+          10.0
+        ],
+        "volume_mm3": 72000.0
+      },
+      "inch": {
+        "file": "InchBlock-Precise-Ap242.step",
+        "units": "in",
+        "dimensions_mm": [
+          25.4,
+          50.8,
+          76.2
+        ],
+        "volume_mm3": 98322.38399999998
+      },
+      "assembly": {
+        "file": "Guide-NX-Precise-Ap242.step",
+        "definitions": 6,
+        "occurrences": 6,
+        "solids": 5,
+        "repeated_product_uses": 2,
+        "volume_mm3": 79677.09721495182,
+        "geometry": [
+          {
+            "source": "Plate-1 / Right bore",
+            "center_error_mm": 3.167798438912987e-16,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-L / Pin head and shaft",
+            "center_error_mm": 5.2219976257072624e-17,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-R / Pin head and shaft",
+            "center_error_mm": 1.777124235050644e-15,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Left / Blind bore",
+            "center_error_mm": 7.105427357601002e-15,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Right / Blind bore",
+            "center_error_mm": 7.105427357601002e-15,
+            "symmetric_difference_mm3": 0.0
+          }
+        ],
+        "transfer_notes": [
+          "Trial input schema. Check the structure and metadata before use.",
+          "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+        ]
+      }
+    },
+    {
+      "schema": "AP242",
+      "metric": {
+        "file": "MmBlock-Precise-Ap242ED2.step",
+        "units": "mm",
+        "dimensions_mm": [
+          120.0,
+          60.0,
+          10.0
+        ],
+        "volume_mm3": 72000.0
+      },
+      "inch": {
+        "file": "InchBlock-Precise-Ap242ED2.step",
+        "units": "in",
+        "dimensions_mm": [
+          25.4,
+          50.8,
+          76.2
+        ],
+        "volume_mm3": 98322.38399999998
+      },
+      "assembly": {
+        "file": "Guide-NX-Precise-Ap242ED2.step",
+        "definitions": 6,
+        "occurrences": 6,
+        "solids": 5,
+        "repeated_product_uses": 2,
+        "volume_mm3": 79677.09721495182,
+        "geometry": [
+          {
+            "source": "Plate-1 / Right bore",
+            "center_error_mm": 3.167798438912987e-16,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-L / Pin head and shaft",
+            "center_error_mm": 5.2219976257072624e-17,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-R / Pin head and shaft",
+            "center_error_mm": 1.777124235050644e-15,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Left / Blind bore",
+            "center_error_mm": 7.105427357601002e-15,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Right / Blind bore",
+            "center_error_mm": 7.105427357601002e-15,
+            "symmetric_difference_mm3": 0.0
+          }
+        ],
+        "transfer_notes": [
+          "Trial input schema. Check the structure and metadata before use.",
+          "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+        ]
+      }
+    }
+  ]
+}

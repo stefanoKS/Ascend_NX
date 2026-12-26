@@ -1,0 +1,41 @@
+{
+  "host": "Windows 11 AMD64",
+  "date_utc": "2026-12-23T18:48:15+00:00",
+  "scope": "Fresh extraction and isolated standard Windows process environment on the development host. No network fallback in setup. No clean virtual machine or packet capture.",
+  "archive": "GPT_NX-Windows-x64-offline.zip",
+  "runtime_sha256": "097f7bb05e43770583599ed9f079ae3a70649be23a776fa7c426cb33c3413a5a",
+  "commands": [
+    {
+      "command": "run.cmd --smoke-test",
+      "elapsed_seconds": 36.47,
+      "exit_code": 0
+    },
+    {
+      "command": "run.cmd --smoke-test --guide",
+      "elapsed_seconds": 5.445,
+      "exit_code": 0
+    },
+    {
+      "command": "run.cmd --smoke-test --four-bar",
+      "elapsed_seconds": 3.499,
+      "exit_code": 0
+    },
+    {
+      "command": "run.cmd --smoke-test --stage",
+      "elapsed_seconds": 3.676,
+      "exit_code": 0
+    },
+    {
+      "command": "run.cmd --smoke-test examples/Guide.step",
+      "elapsed_seconds": 4.401,
+      "exit_code": 0
+    },
+    {
+      "command": "run.cmd test tests.independent.test_t00 tests.integration.test_continuous tests.integration.test_expressions tests.exchange.test_step tests.exchange.test_step_output tests.exchange.test_multi_item tests.exchange.test_curve_items tests.integration.test_grip_values tests.accept_modeling.test_primitives tests.history_edits.test_group_panel tests.history_edits.test_dimensions tests.integration.test_navigation tests.motion.test_screw tests.motion.test_articulation tests.accept_exchange.test_machine tests.exchange.test_local_products",
+      "elapsed_seconds": 74.715,
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": "62cb9edea55517c69b37a5d674c97316cec3970d71fd0adc0f9d9673632f8d21",
+  "manifest_files": 856
+}

@@ -1,0 +1,156 @@
+{
+  "run": "2026-12-23",
+  "reference": "NX 2406.1700 STEP214UG / UGSTEP214, batch, installation defaults",
+  "application": "FreeCAD 26.3 / OCCT 8.0.2",
+  "fixture": "guide-fixture revision 1",
+  "raw_products": 6,
+  "raw_occurrence_relations": 6,
+  "nx_products": [
+    "Guide-NX",
+    "Pin",
+    "Plate",
+    "StopL",
+    "StopR",
+    "Stops"
+  ],
+  "nx_in_valid_distinct_solids": 4,
+  "nx_out_distinct_solids": 4,
+  "nx_in_validation_faults": 0,
+  "returned": {
+    "schema": "AP214",
+    "units": "mm",
+    "source_units": "mm",
+    "source_to_mm": 1.0,
+    "definitions": 6,
+    "occurrences": 6,
+    "translator": "FreeCAD 26.3.0 / OCCT 8.0.2",
+    "warnings": [
+      "Synthesized a missing STEP occurrence name",
+      "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+    ],
+    "failed_entities": [],
+    "repairs": [],
+    "losses": [
+      "STEP exchanges base geometry and placements. Feature history, datums and mates stay native."
+    ],
+    "solids": 5,
+    "sheets": 0,
+    "open_sheets": 0,
+    "volume_mm3": 79677.09721495182,
+    "solid_centroid_mm": [
+      0.0,
+      1.52708410163051,
+      5.824432500607568
+    ],
+    "area_mm2": 23040.24759874157,
+    "bounds_mm": [
+      -60.0,
+      -30.0,
+      0.0,
+      60.0,
+      30.0,
+      18.0
+    ]
+  },
+  "occurrence_origins": [
+    {
+      "definition": "Guide-NX",
+      "world_origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "definition": "Plate",
+      "world_origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "definition": "Pin",
+      "world_origin_mm": [
+        -35.0,
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "definition": "Pin",
+      "world_origin_mm": [
+        35.0,
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "definition": "Stops",
+      "world_origin_mm": [
+        0.0,
+        12.0,
+        10.0
+      ]
+    },
+    {
+      "definition": "StopL",
+      "world_origin_mm": [
+        -52.0,
+        12.0,
+        10.0
+      ]
+    },
+    {
+      "definition": "StopR",
+      "world_origin_mm": [
+        52.0,
+        12.0,
+        10.0
+      ]
+    }
+  ],
+  "blind_openings_mm": [
+    [
+      -47.0,
+      16.0,
+      18.0
+    ],
+    [
+      47.0,
+      16.0,
+      18.0
+    ]
+  ],
+  "contact_pairs": 4,
+  "overlaps": 0,
+  "metadata": [
+    "NX assigned numeric occurrence identifiers on export. The importer reports synthesized names.",
+    "Color palette entries changed on return. Per-face and occurrence overrides are not retained.",
+    "WCS, constraints and feature history are native only."
+  ],
+  "independent_inbound": [
+    {
+      "author": "NXOpen block builder, NX 2406",
+      "label": "InchBlock",
+      "source_units": "in",
+      "dimensions_mm": [
+        25.4,
+        50.8,
+        76.19999999999999
+      ],
+      "volume_mm3": 98322.38399999998
+    },
+    {
+      "author": "NXOpen block builder, NX 2406",
+      "label": "MmBlock",
+      "source_units": "mm",
+      "dimensions_mm": [
+        120.0,
+        60.0,
+        10.0
+      ],
+      "volume_mm3": 72000.0
+    }
+  ]
+}

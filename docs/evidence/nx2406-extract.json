@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-23",
+  "reference": "NX 2406.1700",
+  "runtime": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "boolean_fuzzy_mm": 1e-05,
+  "method": "STEP in, NX native part, full load, AP214 out and independent face measurements.",
+  "limits": "Surface area, trim loops, center of mass, hole circumference and fillet radius. Labels and surface parameterization may change.",
+  "results": [
+    {
+      "case": "extract",
+      "native_files": 1,
+      "input_sha256": "3a18d1465218411c27727c5c45b15ae5260b85ab5e67b88a0458add47081199d",
+      "return_sha256": "18d75f0245a7226eb942599892ecdb8a94366e3f97f2c0dc08fe92801defcc5e",
+      "sent": {
+        "schema": "AP242",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 0,
+        "items": 3,
+        "volume_mm3": 0,
+        "trim_recovery": [],
+        "comparisons": [
+          {
+            "face": "Front",
+            "center_error_mm": 3.552713678800501e-15,
+            "area_mm2": 299.99999999999994,
+            "area_error_mm2": 5.684341886080802e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Back",
+            "center_error_mm": 3.552713678800501e-15,
+            "area_mm2": 299.99999999999994,
+            "area_error_mm2": 5.684341886080802e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Left",
+            "center_error_mm": 0.0,
+            "area_mm2": 199.99999999999997,
+            "area_error_mm2": 2.842170943040401e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Right",
+            "center_error_mm": 0.0,
+            "area_mm2": 199.99999999999997,
+            "area_error_mm2": 2.842170943040401e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Drilled cap",
+            "center_error_mm": 4.593805879663325e-09,
+            "area_mm2": 571.7256659292524,
+            "area_error_mm2": 1.8843945781554794e-07,
+            "loops": 2,
+            "surface": "BSplineSurface",
+            "hole_length_mm": 18.849555921538766
+          },
+          {
+            "face": "Upper",
+            "center_error_mm": 0.0,
+            "area_mm2": 559.9999999999999,
+            "area_error_mm2": 1.1368683772161603e-13,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Lower",
+            "center_error_mm": 0.0,
+            "area_mm2": 160.0,
+            "area_error_mm2": 0.0,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Fillet",
+            "center_error_mm": 9.782873045348853e-14,
+            "area_mm2": 62.83185307180001,
+            "area_error_mm2": 4.149569576838985e-12,
+            "loops": 1,
+            "surface": "Cylinder",
+            "radius_mm": 2.0
+          }
+        ]
+      },
+      "received": {
+        "schema": "AP214",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 0,
+        "items": 3,
+        "volume_mm3": 0,
+        "trim_recovery": [
+          "Rebuilt missing parameter curves on 1 planar spline sheet(s) from the checked 3D trim edges."
+        ],
+        "comparisons": [
+          {
+            "face": "Front",
+            "center_error_mm": 3.552713678800501e-15,
+            "area_mm2": 299.99999999999994,
+            "area_error_mm2": 5.684341886080802e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Back",
+            "center_error_mm": 3.552713678800501e-15,
+            "area_mm2": 299.99999999999994,
+            "area_error_mm2": 5.684341886080802e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Left",
+            "center_error_mm": 0.0,
+            "area_mm2": 199.99999999999997,
+            "area_error_mm2": 2.842170943040401e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Right",
+            "center_error_mm": 0.0,
+            "area_mm2": 199.99999999999997,
+            "area_error_mm2": 2.842170943040401e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Drilled cap",
+            "center_error_mm": 3.842309424666565e-09,
+            "area_mm2": 571.7256659298869,
+            "area_error_mm2": 1.878049715742236e-07,
+            "loops": 2,
+            "surface": "BSplineSurface",
+            "hole_length_mm": 18.849555921538766
+          },
+          {
+            "face": "Upper",
+            "center_error_mm": 0.0,
+            "area_mm2": 559.9999999999999,
+            "area_error_mm2": 1.1368683772161603e-13,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Lower",
+            "center_error_mm": 0.0,
+            "area_mm2": 160.0,
+            "area_error_mm2": 0.0,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Fillet",
+            "center_error_mm": 0.0,
+            "area_mm2": 62.83185307179587,
+            "area_error_mm2": 7.105427357601002e-15,
+            "loops": 1,
+            "surface": "Cylinder",
+            "radius_mm": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "extract",
+      "native_files": 1,
+      "input_sha256": "426fa34a310ee5a25da29b81ceb018aa0f76cfd2ea7ca211d72afcab95f99111",
+      "return_sha256": "5a40ec839568a0fd7da201ea2b81d470c4b581ad7dfed5806ef9d0248e6fe5ed",
+      "sent": {
+        "schema": "AP214",
+        "units": "in",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 0,
+        "items": 3,
+        "volume_mm3": 0,
+        "trim_recovery": [],
+        "comparisons": [
+          {
+            "face": "Front",
+            "center_error_mm": 6.434105777441363e-12,
+            "area_mm2": 300.00000000039387,
+            "area_error_mm2": 3.9386804928653874e-10,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Back",
+            "center_error_mm": 7.473177822152026e-12,
+            "area_mm2": 300.00000000039387,
+            "area_error_mm2": 3.9386804928653874e-10,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Left",
+            "center_error_mm": 5.724021611469123e-12,
+            "area_mm2": 200.00000000017792,
+            "area_error_mm2": 1.7791990103432909e-10,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Right",
+            "center_error_mm": 9.04147487978157e-12,
+            "area_mm2": 200.00000000017792,
+            "area_error_mm2": 1.7791990103432909e-10,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Drilled cap",
+            "center_error_mm": 4.598010433212049e-09,
+            "area_mm2": 571.7256659293032,
+            "area_error_mm2": 1.8838863979908638e-07,
+            "loops": 2,
+            "surface": "BSplineSurface",
+            "hole_length_mm": 18.84955592146337
+          },
+          {
+            "face": "Upper",
+            "center_error_mm": 1.2905616311437602e-11,
+            "area_mm2": 559.9999999996852,
+            "area_error_mm2": 3.147988536511548e-10,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Lower",
+            "center_error_mm": 7.44313949891126e-12,
+            "area_mm2": 159.99999999983754,
+            "area_error_mm2": 1.624584911041893e-10,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Fillet",
+            "center_error_mm": 7.0475757124984306e-12,
+            "area_mm2": 62.83185307178412,
+            "area_error_mm2": 1.1745271422114456e-11,
+            "loops": 1,
+            "surface": "Cylinder",
+            "radius_mm": 1.999999999999874
+          }
+        ]
+      },
+      "received": {
+        "schema": "AP214",
+        "units": "in",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 0,
+        "items": 3,
+        "volume_mm3": 0,
+        "trim_recovery": [
+          "Rebuilt missing parameter curves on 1 planar spline sheet(s) from the checked 3D trim edges."
+        ],
+        "comparisons": [
+          {
+            "face": "Front",
+            "center_error_mm": 6.434105777441363e-12,
+            "area_mm2": 300.00000000039387,
+            "area_error_mm2": 3.9386804928653874e-10,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Back",
+            "center_error_mm": 7.473177822152026e-12,
+            "area_mm2": 300.00000000039387,
+            "area_error_mm2": 3.9386804928653874e-10,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Left",
+            "center_error_mm": 5.724021611469123e-12,
+            "area_mm2": 200.00000000017792,
+            "area_error_mm2": 1.7791990103432909e-10,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Right",
+            "center_error_mm": 9.04147487978157e-12,
+            "area_mm2": 200.00000000017792,
+            "area_error_mm2": 1.7791990103432909e-10,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Drilled cap",
+            "center_error_mm": 3.8475045417053596e-09,
+            "area_mm2": 571.7256659300124,
+            "area_error_mm2": 1.8767946130537894e-07,
+            "loops": 2,
+            "surface": "BSplineSurface",
+            "hole_length_mm": 18.84955592146337
+          },
+          {
+            "face": "Upper",
+            "center_error_mm": 1.2905616311437602e-11,
+            "area_mm2": 559.9999999996852,
+            "area_error_mm2": 3.147988536511548e-10,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Lower",
+            "center_error_mm": 7.44313949891126e-12,
+            "area_mm2": 159.99999999983754,
+            "area_error_mm2": 1.624584911041893e-10,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Fillet",
+            "center_error_mm": 7.1135311392337755e-12,
+            "area_mm2": 62.83185307177997,
+            "area_error_mm2": 1.589484099895344e-11,
+            "loops": 1,
+            "surface": "Cylinder",
+            "radius_mm": 1.999999999999874
+          }
+        ]
+      }
+    },
+    {
+      "case": "extract",
+      "native_files": 1,
+      "input_sha256": "d936b299b488fb3656400fd15c672de57d9a4cbd880de41386f20a3ae0918c58",
+      "return_sha256": "03ce14fb616ebd3a0733e78f72d5754cb34fc4c884b79e7d3025f08b83caf087",
+      "sent": {
+        "schema": "AP203",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 0,
+        "items": 3,
+        "volume_mm3": 0,
+        "trim_recovery": [],
+        "comparisons": [
+          {
+            "face": "Front",
+            "center_error_mm": 3.552713678800501e-15,
+            "area_mm2": 299.99999999999994,
+            "area_error_mm2": 5.684341886080802e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Back",
+            "center_error_mm": 3.552713678800501e-15,
+            "area_mm2": 299.99999999999994,
+            "area_error_mm2": 5.684341886080802e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Left",
+            "center_error_mm": 0.0,
+            "area_mm2": 199.99999999999997,
+            "area_error_mm2": 2.842170943040401e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Right",
+            "center_error_mm": 0.0,
+            "area_mm2": 199.99999999999997,
+            "area_error_mm2": 2.842170943040401e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Drilled cap",
+            "center_error_mm": 4.593805879663325e-09,
+            "area_mm2": 571.7256659292524,
+            "area_error_mm2": 1.8843945781554794e-07,
+            "loops": 2,
+            "surface": "BSplineSurface",
+            "hole_length_mm": 18.849555921538766
+          },
+          {
+            "face": "Upper",
+            "center_error_mm": 0.0,
+            "area_mm2": 559.9999999999999,
+            "area_error_mm2": 1.1368683772161603e-13,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Lower",
+            "center_error_mm": 0.0,
+            "area_mm2": 160.0,
+            "area_error_mm2": 0.0,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Fillet",
+            "center_error_mm": 9.782873045348853e-14,
+            "area_mm2": 62.83185307180001,
+            "area_error_mm2": 4.149569576838985e-12,
+            "loops": 1,
+            "surface": "Cylinder",
+            "radius_mm": 2.0
+          }
+        ]
+      },
+      "received": {
+        "schema": "AP214",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 0,
+        "items": 3,
+        "volume_mm3": 0,
+        "trim_recovery": [
+          "Rebuilt missing parameter curves on 1 planar spline sheet(s) from the checked 3D trim edges."
+        ],
+        "comparisons": [
+          {
+            "face": "Front",
+            "center_error_mm": 3.552713678800501e-15,
+            "area_mm2": 299.99999999999994,
+            "area_error_mm2": 5.684341886080802e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Back",
+            "center_error_mm": 3.552713678800501e-15,
+            "area_mm2": 299.99999999999994,
+            "area_error_mm2": 5.684341886080802e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Left",
+            "center_error_mm": 0.0,
+            "area_mm2": 199.99999999999997,
+            "area_error_mm2": 2.842170943040401e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Right",
+            "center_error_mm": 0.0,
+            "area_mm2": 199.99999999999997,
+            "area_error_mm2": 2.842170943040401e-14,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Drilled cap",
+            "center_error_mm": 3.842309424666565e-09,
+            "area_mm2": 571.7256659298869,
+            "area_error_mm2": 1.878049715742236e-07,
+            "loops": 2,
+            "surface": "BSplineSurface",
+            "hole_length_mm": 18.849555921538766
+          },
+          {
+            "face": "Upper",
+            "center_error_mm": 0.0,
+            "area_mm2": 559.9999999999999,
+            "area_error_mm2": 1.1368683772161603e-13,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Lower",
+            "center_error_mm": 0.0,
+            "area_mm2": 160.0,
+            "area_error_mm2": 0.0,
+            "loops": 1,
+            "surface": "Plane"
+          },
+          {
+            "face": "Fillet",
+            "center_error_mm": 0.0,
+            "area_mm2": 62.83185307179587,
+            "area_error_mm2": 7.105427357601002e-15,
+            "loops": 1,
+            "surface": "Cylinder",
+            "radius_mm": 2.0
+          }
+        ]
+      }
+    }
+  ]
+}

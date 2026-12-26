@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>Ascend NX</title>
+  <path fill="#06486b" d="M16 1 30 8V24L16 31 2 24V8Z"/>
+  <path fill="#009b9c" d="M2 8 16 1 30 8 16 15Z"/>
+  <path fill="#006d96" d="M2 8 16 15V31L2 24Z"/>
+  <path fill="#ffab22" d="M9 25 11 20.5 19.5 16.25 21 19Z"/>
+  <path fill="#ffffff" d="M5 23 14 7H18L27 23 23 25 16 11 9 25Z"/>
+</svg>

@@ -1,0 +1,90 @@
+{
+  "stages": [
+    [
+      0.058,
+      "Open native"
+    ],
+    [
+      51.778,
+      "Native ready"
+    ],
+    [
+      52.846,
+      "Preparing a copy of the current project"
+    ],
+    [
+      54.885,
+      "Starting the STEP writer"
+    ],
+    [
+      55.274,
+      "Checking the native snapshot"
+    ],
+    [
+      70.773,
+      "Writing STEP and checking the result by reading it back"
+    ],
+    [
+      470.782,
+      "Preparing the transfer report"
+    ],
+    [
+      471.07,
+      "Exported and verified"
+    ]
+  ],
+  "ticks": 1666,
+  "largest_gap_s": 2.0389957999977923,
+  "report": {
+    "schema": "AP242",
+    "units": "mm",
+    "source_units": "mm",
+    "source_to_mm": 1.0,
+    "definitions": 8,
+    "occurrences": 7,
+    "translator": "FreeCAD 26.3.0 / OCCT 8.0.2",
+    "warnings": [],
+    "failed_entities": [],
+    "repairs": [],
+    "losses": [
+      "STEP exchanges base geometry and placements. Feature history, datums and mates stay native.",
+      "AP242 exports geometry and structure. Model annotations and semantic PMI stay in the native project."
+    ],
+    "solids": 23,
+    "sheets": 0,
+    "open_sheets": 0,
+    "curve_edges": 0,
+    "curve_length_mm": 0,
+    "volume_mm3": 20996451.198614318,
+    "area_mm2": 1058449.6580977926,
+    "solid_centroid_mm": [
+      -125.8207452804497,
+      -136.0365569575563,
+      421.4305526237803
+    ],
+    "curve_centroid_mm": [],
+    "bounds_mm": [
+      -698.3975950791382,
+      -364.48026617002387,
+      -4.950000143592532,
+      122.87343257593045,
+      360.09546015644963,
+      847.6762266529433
+    ],
+    "output_units": "mm",
+    "retained_step_solids": 22,
+    "excluded": {
+      "scope": "displayed",
+      "visible_only": false,
+      "include_curves": false,
+      "occurrence_counts": {},
+      "examples": [],
+      "truncated": false
+    }
+  },
+  "source": "823a1673c45ac88e2b384d8d83ba79c122f9d3548304d8b4081d3f8cd251a182",
+  "sha256": "2396388b7da391d61d2c548ff77fbe38dfe1b5f731af594a666e79fa55d7ea29",
+  "bytes": 43972445,
+  "seconds": 471.07,
+  "file_command_seconds": 418.224
+}

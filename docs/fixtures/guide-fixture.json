@@ -1,0 +1,168 @@
+{
+  "fixture": "guide-fixture",
+  "revision": 1,
+  "kind": "expected measurements for a synthetic model, not a CAD file",
+  "units": {
+    "length": "mm",
+    "angle": "deg",
+    "volume": "mm^3"
+  },
+  "frame": "Right handed. Each pose is a local rotation about +Z followed by a translation expressed in the parent frame.",
+  "root": "Guide",
+  "definitions": {
+    "Guide": {
+      "type": "assembly"
+    },
+    "Stops": {
+      "type": "assembly"
+    },
+    "Plate": {
+      "type": "part",
+      "box_min": [-60, -30, 0],
+      "box_max": [60, 30, 10],
+      "through_holes_z": {
+        "diameter": 10,
+        "centers_xy": [
+          [-35, 0],
+          [35, 0]
+        ]
+      },
+      "expected_volume": 70429.2036732051
+    },
+    "Pin": {
+      "type": "part",
+      "coaxial_cylinders_z": [
+        {
+          "diameter": 10,
+          "z_min": -10,
+          "z_max": 0
+        },
+        {
+          "diameter": 16,
+          "z_min": 0,
+          "z_max": 4
+        }
+      ],
+      "expected_volume": 1589.6458827164354
+    },
+    "StopL": {
+      "type": "part",
+      "box_min": [0, 0, 0],
+      "box_max": [24, 16, 8],
+      "blind_hole_z": {
+        "center_xy": [5, 4],
+        "diameter": 4,
+        "z_min": 5,
+        "z_max": 8
+      },
+      "expected_volume": 3034.3008881569226
+    },
+    "StopR": {
+      "type": "part",
+      "derived_from": "StopL",
+      "local_reflection": "x -> -x",
+      "box_min": [-24, 0, 0],
+      "box_max": [0, 16, 8],
+      "blind_hole_z": {
+        "center_xy": [-5, 4],
+        "diameter": 4,
+        "z_min": 5,
+        "z_max": 8
+      },
+      "expected_volume": 3034.3008881569226
+    }
+  },
+  "occurrences": [
+    {
+      "id": "Plate-1",
+      "parent": "Guide",
+      "definition": "Plate",
+      "translation": [0, 0, 0],
+      "rz": 0,
+      "expected_world_origin": [0, 0, 0],
+      "expected_world_rz": 0
+    },
+    {
+      "id": "Pin-L",
+      "parent": "Guide",
+      "definition": "Pin",
+      "translation": [-35, 0, 10],
+      "rz": 0,
+      "expected_world_origin": [-35, 0, 10],
+      "expected_world_rz": 0
+    },
+    {
+      "id": "Pin-R",
+      "parent": "Guide",
+      "definition": "Pin",
+      "translation": [35, 0, 10],
+      "rz": 0,
+      "expected_world_origin": [35, 0, 10],
+      "expected_world_rz": 0
+    },
+    {
+      "id": "Stops-1",
+      "parent": "Guide",
+      "definition": "Stops",
+      "translation": [0, 12, 10],
+      "rz": 90,
+      "expected_world_origin": [0, 12, 10],
+      "expected_world_rz": 90
+    },
+    {
+      "id": "Left",
+      "parent": "Stops",
+      "definition": "StopL",
+      "translation": [0, 52, 0],
+      "rz": -90,
+      "expected_world_origin": [-52, 12, 10],
+      "expected_world_rz": 0
+    },
+    {
+      "id": "Right",
+      "parent": "Stops",
+      "definition": "StopR",
+      "translation": [0, -52, 0],
+      "rz": -90,
+      "expected_world_origin": [52, 12, 10],
+      "expected_world_rz": 0
+    }
+  ],
+  "native_relations": {
+    "fixed": [
+      "Plate-1",
+      "Stops-1",
+      "Stops-1/Left",
+      "Stops-1/Right"
+    ],
+    "pin_relations": [
+      "coaxial with corresponding plate hole",
+      "head underside touches plate top"
+    ],
+    "remaining_dof_per_pin": 1,
+    "spin_deg_for_comparison": 0,
+    "remarks": "Stops-1 fixed in Guide. Its children are fixed relative to Stops. StopR geometry is linked to StopL. Pose snapshot only in STEP."
+  },
+  "expected": {
+    "definitions_including_root": 6,
+    "part_definitions": 4,
+    "nonroot_occurrences": 6,
+    "leaf_occurrences": 5,
+    "solid_instances": 5,
+    "exported_sheets": 0,
+    "world_min": [-60, -30, 0],
+    "world_max": [60, 30, 18],
+    "blind_hole_world_openings": [
+      [-47, 16, 18],
+      [47, 16, 18]
+    ],
+    "total_volume": 79677.09721495182,
+    "positive_volume_overlaps": 0
+  },
+  "comparison": {
+    "linear_mm": 0.001,
+    "angular_deg": 0.001,
+    "volume_relative": 0.000001,
+    "volume_absolute_mm3": 0.001
+  }
+}

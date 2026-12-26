@@ -1,0 +1,3307 @@
+{
+  "source_sha256": "1d4340e7c6cdc9b822f43606cb406b0ad15b05515983f96b030184a927b34782",
+  "build": "FreeCAD 26.3 bdfd04f95 / Python 3.13.18 / Qt 6.11.3 / Windows 11 22621 x64",
+  "tests": [
+    "test_finder_alias_preserves_a_running_point_command (tests.independent.test_datum_interaction.DatumInteraction.test_finder_alias_preserves_a_running_point_command) ... ok",
+    "test_fit_ignores_datums_disabled_by_display_controls (tests.independent.test_datum_interaction.DatumInteraction.test_fit_ignores_datums_disabled_by_display_controls) ... ok",
+    "test_keyboard_and_context_menu_target_the_indicated_datum (tests.independent.test_datum_interaction.DatumInteraction.test_keyboard_and_context_menu_target_the_indicated_datum) ... ok",
+    "test_mirror_uses_picked_plane_after_point_preselection (tests.independent.test_datum_interaction.DatumInteraction.test_mirror_uses_picked_plane_after_point_preselection) ... ok",
+    "test_01_absolute_and_named_subreferences (tests.independent.test_t00.DatumAcceptance.test_01_absolute_and_named_subreferences) ... ok",
+    "test_02_parent_relative_fixed_xyz_order (tests.independent.test_t00.DatumAcceptance.test_02_parent_relative_fixed_xyz_order) ... ok",
+    "test_02_points_and_vectors_both_ways (tests.independent.test_t00.DatumAcceptance.test_02_points_and_vectors_both_ways) ... ok",
+    "test_03_plane_and_reflection (tests.independent.test_t00.DatumAcceptance.test_03_plane_and_reflection) ... ok",
+    "test_04_wcs_and_snapshot (tests.independent.test_t00.DatumAcceptance.test_04_wcs_and_snapshot) ... ok",
+    "test_05_associative_edit_undo_redo (tests.independent.test_t00.DatumAcceptance.test_05_associative_edit_undo_redo) ... ok",
+    "test_06_absolute_and_relative_point_tolerances (tests.independent.test_t00.DatumAcceptance.test_06_absolute_and_relative_point_tolerances) ... ok",
+    "test_06_oblique_constructions (tests.independent.test_t00.DatumAcceptance.test_06_oblique_constructions) ... ok",
+    "test_06_principal_mid_angled_reversed_planes (tests.independent.test_t00.DatumAcceptance.test_06_principal_mid_angled_reversed_planes) ... ok",
+    "test_06_rejected_geometry_and_references (tests.independent.test_t00.DatumAcceptance.test_06_rejected_geometry_and_references) ... ok",
+    "test_06_scale_aware_direction_validation (tests.independent.test_t00.DatumAcceptance.test_06_scale_aware_direction_validation) ... ok",
+    "test_07_disposable_preview_and_process_restart (tests.independent.test_t00.DatumAcceptance.test_07_disposable_preview_and_process_restart) ... ok",
+    "test_07_wrong_owner_and_stale_preview (tests.independent.test_t00.DatumAcceptance.test_07_wrong_owner_and_stale_preview) ... ok",
+    "test_08_equivalent_offsets_and_resize (tests.independent.test_t00.DatumAcceptance.test_08_equivalent_offsets_and_resize) ... ok",
+    "test_08_named_quantities_and_cycles (tests.independent.test_t00.DatumAcceptance.test_08_named_quantities_and_cycles) ... ok",
+    "test_locked_destination_preserves_complete_document (tests.independent.test_t00.DatumAcceptance.test_locked_destination_preserves_complete_document) ... ok",
+    "test_save_as_preserves_first_file (tests.independent.test_t00.DatumAcceptance.test_save_as_preserves_first_file) ... ok",
+    "test_bad_basis (tests.test_frames.BasisChecks.test_bad_basis) ... ok",
+    "test_composition (tests.test_frames.BasisChecks.test_composition) ... ok",
+    "test_quantities (tests.test_frames.BasisChecks.test_quantities) ... ok",
+    "test_abort_after_native_write_and_retry (tests.test_native.NativeContract.test_abort_after_native_write_and_retry) ... ok",
+    "test_corrupt_or_foreign_input_rejected (tests.test_native.NativeContract.test_corrupt_or_foreign_input_rejected) ... ok",
+    "test_open_with_freecad (tests.test_native.NativeContract.test_open_with_freecad) ... ok",
+    "test_unchanged_save_and_dependent_rollback (tests.test_native.NativeContract.test_unchanged_save_and_dependent_rollback) ... ok",
+    "test_fit_orbit_pan_zoom_and_orient (tests.test_workspace.Workspace.test_fit_orbit_pan_zoom_and_orient) ... ok",
+    "test_invalid_construction_then_three_points_and_axis (tests.test_workspace.Workspace.test_invalid_construction_then_three_points_and_axis) ... ok",
+    "test_parameter_edit_cancel_recovery_and_failed_open (tests.test_workspace.Workspace.test_parameter_edit_cancel_recovery_and_failed_open) ... ok",
+    "test_plane_controls_resize_reverse_measure_and_units (tests.test_workspace.Workspace.test_plane_controls_resize_reverse_measure_and_units) ... ok",
+    "test_selection_filter_quick_pick_and_visibility (tests.test_workspace.Workspace.test_selection_filter_quick_pick_and_visibility) ... ok",
+    "test_t00_7_tab_continuity_apply_cancel_undo_and_reopen (tests.test_workspace.Workspace.test_t00_7_tab_continuity_apply_cancel_undo_and_reopen) ... ok",
+    "test_wcs_local_point_snapshot_conversion_and_readout (tests.test_workspace.Workspace.test_wcs_local_point_snapshot_conversion_and_readout) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 35 tests in 3.126s",
+    "",
+    "OK"
+  ],
+  "independent_measurements": [
+    {
+      "test": "test_01_absolute_and_named_subreferences",
+      "depth": 1,
+      "elapsed_ms": 1.914,
+      "measurements": {
+        "ABS.O": {
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ABS.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ABS.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "ABS.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "ABS.det": 1.0,
+        "A": "D8910224acfee4bd9ba79b7a0140cf5dc",
+        "D8910224acfee4bd9ba79b7a0140cf5dc.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.det": 1.0,
+        "origin": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.X": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.Y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.Z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.XY.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.XY.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.XY.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.XY.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.XY.det": 1.0,
+        "D8910224acfee4bd9ba79b7a0140cf5dc.YZ.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.YZ.x": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.YZ.y": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.YZ.z": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.YZ.det": 1.0,
+        "D8910224acfee4bd9ba79b7a0140cf5dc.ZX.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.ZX.x": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.ZX.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.ZX.z": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "D8910224acfee4bd9ba79b7a0140cf5dc.ZX.det": 1.0
+      }
+    },
+    {
+      "test": "test_02_parent_relative_fixed_xyz_order",
+      "depth": 2,
+      "elapsed_ms": 2.523,
+      "measurements": {
+        "A": "D8f7f5910b3c3464a9bd326981afedef5",
+        "D2fb5108ac5bb4fd9a4eda20a873e0dc7.O": {
+          "expected": [
+            98,
+            21,
+            8
+          ],
+          "actual": [
+            98.0,
+            21.0,
+            8.0
+          ]
+        },
+        "D2fb5108ac5bb4fd9a4eda20a873e0dc7.x": {
+          "expected": [
+            0,
+            0,
+            -1
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.232595164407831e-32,
+            -1.0
+          ]
+        },
+        "D2fb5108ac5bb4fd9a4eda20a873e0dc7.y": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            6.123233995736765e-17,
+            6.123233995736766e-17
+          ]
+        },
+        "D2fb5108ac5bb4fd9a4eda20a873e0dc7.z": {
+          "expected": [
+            0,
+            -1,
+            0
+          ],
+          "actual": [
+            6.123233995736765e-17,
+            -1.0,
+            -8.576552187423665e-33
+          ]
+        },
+        "D2fb5108ac5bb4fd9a4eda20a873e0dc7.det": 1.0,
+        "nested": {
+          "expected": [
+            102,
+            16,
+            5
+          ],
+          "actual": [
+            102.0,
+            16.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "test": "test_02_points_and_vectors_both_ways",
+      "depth": 1,
+      "elapsed_ms": 1.569,
+      "measurements": {
+        "A": "Dd80512d007ee4ebca1923fb66ef9ec93",
+        "absolute": {
+          "expected": [
+            96,
+            30,
+            7
+          ],
+          "actual": [
+            96.0,
+            30.0,
+            7.0
+          ]
+        },
+        "local": {
+          "expected": [
+            10,
+            4,
+            2
+          ],
+          "actual": [
+            10.0,
+            4.000000000000001,
+            2.0
+          ]
+        },
+        "absolute vector": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "local vector": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "scaled vector": {
+          "expected": [
+            -4,
+            10,
+            2
+          ],
+          "actual": [
+            -3.9999999999999996,
+            10.0,
+            2.0
+          ]
+        },
+        "inverse vector": {
+          "expected": [
+            10,
+            4,
+            2
+          ],
+          "actual": [
+            10.0,
+            4.000000000000001,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "test": "test_03_plane_and_reflection",
+      "depth": 4,
+      "elapsed_ms": 4.504,
+      "measurements": {
+        "A": "D8e3e8933cf994e579738ffb32b3ea104",
+        "support": "D2b31231e1fee4384aa8bc3fea10df5b4",
+        "point": "Ddf46345bebba421486243a7272bc9469",
+        "mirror": "D5498e129400742a6b93f52115e0b7e46",
+        "D2b31231e1fee4384aa8bc3fea10df5b4.O": {
+          "expected": [
+            100,
+            20,
+            17
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            17.0
+          ]
+        },
+        "D2b31231e1fee4384aa8bc3fea10df5b4.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "D2b31231e1fee4384aa8bc3fea10df5b4.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "D2b31231e1fee4384aa8bc3fea10df5b4.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "D2b31231e1fee4384aa8bc3fea10df5b4.det": 1.0,
+        "Ddf46345bebba421486243a7272bc9469": {
+          "expected": [
+            96,
+            30,
+            17
+          ],
+          "actual": [
+            96.0,
+            30.0,
+            17.0
+          ]
+        },
+        "D5498e129400742a6b93f52115e0b7e46": {
+          "expected": [
+            96,
+            10,
+            17
+          ],
+          "actual": [
+            96.0,
+            10.0,
+            17.0
+          ]
+        },
+        "mirror normal": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "test": "test_04_wcs_and_snapshot",
+      "depth": 5,
+      "elapsed_ms": 6.447,
+      "measurements": {
+        "A": "D8f51463a8b5f4f1f913d2932f5263b25",
+        "support": "D9c173000b2bf4d8ebacd4df072f047af",
+        "point": "D9fa118d73f3f46a09a76e58f7294c0b5",
+        "mirror": "D2fde491dca1a44a582abe89b9a096f77",
+        "aligned.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "aligned.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "aligned.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "aligned.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "aligned.det": 1.0,
+        "aligned readout": {
+          "expected": [
+            10,
+            4,
+            12
+          ],
+          "actual": [
+            10.0,
+            4.000000000000001,
+            12.0
+          ]
+        },
+        "moved.O": {
+          "expected": [
+            96,
+            23,
+            10
+          ],
+          "actual": [
+            96.0,
+            23.0,
+            10.0
+          ]
+        },
+        "moved.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736765e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "moved.y": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            -6.123233995736766e-17,
+            3.749399456654643e-33,
+            1.0
+          ]
+        },
+        "moved.z": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            -6.123233995736765e-17,
+            6.123233995736766e-17
+          ]
+        },
+        "moved.det": 1.0,
+        "moved readout": {
+          "expected": [
+            7,
+            7,
+            0
+          ],
+          "actual": [
+            7.0,
+            7.0,
+            9.860761315262648e-32
+          ]
+        },
+        "datum readout": {
+          "expected": [
+            10,
+            4,
+            12
+          ],
+          "actual": [
+            10.0,
+            4.000000000000001,
+            12.0
+          ]
+        },
+        "absolute readout": {
+          "expected": [
+            96,
+            30,
+            17
+          ],
+          "actual": [
+            96.0,
+            30.0,
+            17.0
+          ]
+        },
+        "moved ABS.O": {
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "moved ABS.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "moved ABS.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "moved ABS.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "moved ABS.det": 1.0,
+        "movedD8f51463a8b5f4f1f913d2932f5263b25.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "movedD8f51463a8b5f4f1f913d2932f5263b25.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "movedD8f51463a8b5f4f1f913d2932f5263b25.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "movedD8f51463a8b5f4f1f913d2932f5263b25.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "movedD8f51463a8b5f4f1f913d2932f5263b25.det": 1.0,
+        "movedDf35b37e6a3fc4fd5afcdc5523fade1b6.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "movedDf35b37e6a3fc4fd5afcdc5523fade1b6.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "movedDf35b37e6a3fc4fd5afcdc5523fade1b6.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "movedDf35b37e6a3fc4fd5afcdc5523fade1b6.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "movedDf35b37e6a3fc4fd5afcdc5523fade1b6.det": 1.0,
+        "movedD9c173000b2bf4d8ebacd4df072f047af.O": {
+          "expected": [
+            100,
+            20,
+            17
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            17.0
+          ]
+        },
+        "movedD9c173000b2bf4d8ebacd4df072f047af.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "movedD9c173000b2bf4d8ebacd4df072f047af.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "movedD9c173000b2bf4d8ebacd4df072f047af.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "movedD9c173000b2bf4d8ebacd4df072f047af.det": 1.0,
+        "movedD9fa118d73f3f46a09a76e58f7294c0b5": {
+          "expected": [
+            96,
+            30,
+            17
+          ],
+          "actual": [
+            96.0,
+            30.0,
+            17.0
+          ]
+        },
+        "movedD2fde491dca1a44a582abe89b9a096f77": {
+          "expected": [
+            96,
+            10,
+            17
+          ],
+          "actual": [
+            96.0,
+            10.0,
+            17.0
+          ]
+        },
+        "reset.O": {
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "reset.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "reset.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "reset.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "reset.det": 1.0,
+        "reset readout": {
+          "expected": [
+            96,
+            30,
+            17
+          ],
+          "actual": [
+            96.0,
+            30.0,
+            17.0
+          ]
+        },
+        "reset ABS.O": {
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "reset ABS.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "reset ABS.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "reset ABS.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "reset ABS.det": 1.0,
+        "resetD8f51463a8b5f4f1f913d2932f5263b25.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "resetD8f51463a8b5f4f1f913d2932f5263b25.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "resetD8f51463a8b5f4f1f913d2932f5263b25.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "resetD8f51463a8b5f4f1f913d2932f5263b25.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "resetD8f51463a8b5f4f1f913d2932f5263b25.det": 1.0,
+        "resetDf35b37e6a3fc4fd5afcdc5523fade1b6.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "resetDf35b37e6a3fc4fd5afcdc5523fade1b6.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "resetDf35b37e6a3fc4fd5afcdc5523fade1b6.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "resetDf35b37e6a3fc4fd5afcdc5523fade1b6.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "resetDf35b37e6a3fc4fd5afcdc5523fade1b6.det": 1.0,
+        "resetD9c173000b2bf4d8ebacd4df072f047af.O": {
+          "expected": [
+            100,
+            20,
+            17
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            17.0
+          ]
+        },
+        "resetD9c173000b2bf4d8ebacd4df072f047af.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "resetD9c173000b2bf4d8ebacd4df072f047af.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "resetD9c173000b2bf4d8ebacd4df072f047af.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "resetD9c173000b2bf4d8ebacd4df072f047af.det": 1.0,
+        "resetD9fa118d73f3f46a09a76e58f7294c0b5": {
+          "expected": [
+            96,
+            30,
+            17
+          ],
+          "actual": [
+            96.0,
+            30.0,
+            17.0
+          ]
+        },
+        "resetD2fde491dca1a44a582abe89b9a096f77": {
+          "expected": [
+            96,
+            10,
+            17
+          ],
+          "actual": [
+            96.0,
+            10.0,
+            17.0
+          ]
+        }
+      }
+    },
+    {
+      "test": "test_05_associative_edit_undo_redo",
+      "depth": 6,
+      "elapsed_ms": 8.705,
+      "measurements": {
+        "A": "D1ce04310525a4b978ddb12d8abb468e7",
+        "support": "Dc9f67c9b282e42408a2119b591a9b18a",
+        "point": "D85ecb05806f84dc1a29b6ff9ce447cbf",
+        "mirror": "Ddf863688af02401b86594725c060aa89",
+        "depths": [
+          5,
+          6,
+          5,
+          6
+        ],
+        "editD85ecb05806f84dc1a29b6ff9ce447cbf": {
+          "expected": [
+            121,
+            30,
+            17
+          ],
+          "actual": [
+            121.0,
+            30.0,
+            17.0
+          ]
+        },
+        "editDdf863688af02401b86594725c060aa89": {
+          "expected": [
+            121,
+            10,
+            17
+          ],
+          "actual": [
+            121.0,
+            10.0,
+            17.0
+          ]
+        },
+        "editDc9f67c9b282e42408a2119b591a9b18a": {
+          "expected": [
+            125,
+            20,
+            17
+          ],
+          "actual": [
+            125.0,
+            20.0,
+            17.0
+          ]
+        },
+        "edit.O": {
+          "expected": [
+            125,
+            20,
+            5
+          ],
+          "actual": [
+            125.0,
+            20.0,
+            5.0
+          ]
+        },
+        "edit.X": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "editDe8792e9e68e344eaa6ad594877ca28e5.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "editDe8792e9e68e344eaa6ad594877ca28e5.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "editDe8792e9e68e344eaa6ad594877ca28e5.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "editDe8792e9e68e344eaa6ad594877ca28e5.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "editDe8792e9e68e344eaa6ad594877ca28e5.det": 1.0,
+        "undoD85ecb05806f84dc1a29b6ff9ce447cbf": {
+          "expected": [
+            96,
+            30,
+            17
+          ],
+          "actual": [
+            96.0,
+            30.0,
+            17.0
+          ]
+        },
+        "undoDdf863688af02401b86594725c060aa89": {
+          "expected": [
+            96,
+            10,
+            17
+          ],
+          "actual": [
+            96.0,
+            10.0,
+            17.0
+          ]
+        },
+        "undoDc9f67c9b282e42408a2119b591a9b18a": {
+          "expected": [
+            100,
+            20,
+            17
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            17.0
+          ]
+        },
+        "undo.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "undo.X": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "undoDe8792e9e68e344eaa6ad594877ca28e5.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "undoDe8792e9e68e344eaa6ad594877ca28e5.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "undoDe8792e9e68e344eaa6ad594877ca28e5.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "undoDe8792e9e68e344eaa6ad594877ca28e5.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "undoDe8792e9e68e344eaa6ad594877ca28e5.det": 1.0,
+        "redoD85ecb05806f84dc1a29b6ff9ce447cbf": {
+          "expected": [
+            121,
+            30,
+            17
+          ],
+          "actual": [
+            121.0,
+            30.0,
+            17.0
+          ]
+        },
+        "redoDdf863688af02401b86594725c060aa89": {
+          "expected": [
+            121,
+            10,
+            17
+          ],
+          "actual": [
+            121.0,
+            10.0,
+            17.0
+          ]
+        },
+        "redoDc9f67c9b282e42408a2119b591a9b18a": {
+          "expected": [
+            125,
+            20,
+            17
+          ],
+          "actual": [
+            125.0,
+            20.0,
+            17.0
+          ]
+        },
+        "redo.O": {
+          "expected": [
+            125,
+            20,
+            5
+          ],
+          "actual": [
+            125.0,
+            20.0,
+            5.0
+          ]
+        },
+        "redo.X": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "redoDe8792e9e68e344eaa6ad594877ca28e5.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "redoDe8792e9e68e344eaa6ad594877ca28e5.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "redoDe8792e9e68e344eaa6ad594877ca28e5.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "redoDe8792e9e68e344eaa6ad594877ca28e5.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "redoDe8792e9e68e344eaa6ad594877ca28e5.det": 1.0
+      }
+    },
+    {
+      "test": "test_06_absolute_and_relative_point_tolerances",
+      "depth": 6,
+      "elapsed_ms": 6.258,
+      "measurements": {
+        "close points at 0": "Line0 \u00b7 Second point is zero, coincident or too close to parallel",
+        "D7cf9d850138d4a4d93006c03820964ea": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "close points at 100000000.0": "Line1 \u00b7 Second point is zero, coincident or too close to parallel",
+        "Dc974410bcb284d95958f64c79c0e1ddd": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "test": "test_06_oblique_constructions",
+      "depth": 8,
+      "elapsed_ms": 9.472,
+      "measurements": {
+        "D01a128fb29e3445bb9ca1e4ca57e4270.o": {
+          "expected": [
+            1,
+            2,
+            3
+          ],
+          "actual": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "D01a128fb29e3445bb9ca1e4ca57e4270.z": {
+          "expected": [
+            0.6,
+            0.8,
+            0
+          ],
+          "actual": [
+            0.6000000000000001,
+            0.8,
+            0.0
+          ]
+        },
+        "D1795ea9ad96b4767bf915ab630f7a384.o": {
+          "expected": [
+            1,
+            2,
+            3
+          ],
+          "actual": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "D1795ea9ad96b4767bf915ab630f7a384.z": {
+          "expected": [
+            0.6,
+            0.8,
+            0
+          ],
+          "actual": [
+            0.6000000000000001,
+            0.8,
+            0.0
+          ]
+        },
+        "Dfdb969a4d37043f3bc0ead03ebac70fc.O": {
+          "expected": [
+            1,
+            2,
+            3
+          ],
+          "actual": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "Dfdb969a4d37043f3bc0ead03ebac70fc.x": {
+          "expected": [
+            0.6,
+            0.8,
+            0
+          ],
+          "actual": [
+            0.6000000000000001,
+            0.8,
+            0.0
+          ]
+        },
+        "Dfdb969a4d37043f3bc0ead03ebac70fc.y": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            -6.2803698347351e-17,
+            4.710277376051326e-17,
+            1.0
+          ]
+        },
+        "Dfdb969a4d37043f3bc0ead03ebac70fc.z": {
+          "expected": [
+            0.8,
+            -0.6,
+            0
+          ],
+          "actual": [
+            0.7999999999999999,
+            -0.6,
+            7.850462293418875e-17
+          ]
+        },
+        "Dfdb969a4d37043f3bc0ead03ebac70fc.det": 1.0,
+        "D26d589b601634370b9f59683a9a3ddba.O": {
+          "expected": [
+            1,
+            2,
+            3
+          ],
+          "actual": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "D26d589b601634370b9f59683a9a3ddba.x": {
+          "expected": [
+            0.6,
+            0.8,
+            0
+          ],
+          "actual": [
+            0.6000000000000001,
+            0.8,
+            0.0
+          ]
+        },
+        "D26d589b601634370b9f59683a9a3ddba.y": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            -6.2803698347351e-17,
+            4.710277376051326e-17,
+            1.0
+          ]
+        },
+        "D26d589b601634370b9f59683a9a3ddba.z": {
+          "expected": [
+            0.8,
+            -0.6,
+            0
+          ],
+          "actual": [
+            0.7999999999999999,
+            -0.6,
+            7.850462293418875e-17
+          ]
+        },
+        "D26d589b601634370b9f59683a9a3ddba.det": 1.0,
+        "Dea21de131b1740b9bc8025e2829d63c7.O": {
+          "expected": [
+            1,
+            2,
+            3
+          ],
+          "actual": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "Dea21de131b1740b9bc8025e2829d63c7.x": {
+          "expected": [
+            0.6,
+            0.8,
+            0
+          ],
+          "actual": [
+            0.6000000000000001,
+            0.8,
+            0.0
+          ]
+        },
+        "Dea21de131b1740b9bc8025e2829d63c7.y": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            -6.2803698347351e-17,
+            4.710277376051326e-17,
+            1.0
+          ]
+        },
+        "Dea21de131b1740b9bc8025e2829d63c7.z": {
+          "expected": [
+            0.8,
+            -0.6,
+            0
+          ],
+          "actual": [
+            0.7999999999999999,
+            -0.6,
+            7.850462293418875e-17
+          ]
+        },
+        "Dea21de131b1740b9bc8025e2829d63c7.det": 1.0,
+        "dependent collapse": "Line \u00b7 Second point is zero, coincident or too close to parallel",
+        "last good.O": {
+          "expected": [
+            1,
+            2,
+            3
+          ],
+          "actual": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "last good.x": {
+          "expected": [
+            0.6,
+            0.8,
+            0
+          ],
+          "actual": [
+            0.6000000000000001,
+            0.8,
+            0.0
+          ]
+        },
+        "last good.y": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            -6.2803698347351e-17,
+            4.710277376051326e-17,
+            1.0
+          ]
+        },
+        "last good.z": {
+          "expected": [
+            0.8,
+            -0.6,
+            0
+          ],
+          "actual": [
+            0.7999999999999999,
+            -0.6,
+            7.850462293418875e-17
+          ]
+        },
+        "last good.det": 1.0
+      }
+    },
+    {
+      "test": "test_06_principal_mid_angled_reversed_planes",
+      "depth": 6,
+      "elapsed_ms": 10.772,
+      "measurements": {
+        "A": "D6483feef38fb407baa6188b85970d589",
+        "base.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "base.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "base.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "base.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "base.det": 1.0,
+        "mid": {
+          "expected": [
+            100,
+            20,
+            11
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            11.0
+          ]
+        },
+        "angle": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            -6.123233995736765e-17,
+            6.123233995736766e-17
+          ]
+        },
+        "nonparallel midplane": "Middle \u00b7 Other plane must be parallel for a midplane",
+        "zero width": "Top \u00b7 Width and height must be positive. Spacing must be \u2265 0",
+        "negative spacing": "Top \u00b7 Width and height must be positive. Spacing must be \u2265 0",
+        "flipped": {
+          "expected": [
+            0,
+            0,
+            -1
+          ],
+          "actual": [
+            -0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        "reversed.det": 1.0,
+        "D1e310132f542459f850fea81d78cbcaf": {
+          "actual": [
+            12.0,
+            0.0
+          ],
+          "expected": [
+            12,
+            0
+          ]
+        },
+        "D901681cb9ed84ebd96f75e6411389ea3": {
+          "actual": [
+            6.0,
+            180.0
+          ],
+          "expected": [
+            6,
+            180
+          ]
+        },
+        "D7ad92ff78c1e4cb09be6603d7e6a5efa": {
+          "actual": [
+            0.0,
+            90.0
+          ],
+          "expected": [
+            0,
+            90
+          ]
+        }
+      }
+    },
+    {
+      "test": "test_06_rejected_geometry_and_references",
+      "depth": 6,
+      "elapsed_ms": 14.175,
+      "measurements": {
+        "A": "Db2748c08ac4c4fdf9204f38466ad858e",
+        "equal points": "Bad axis \u00b7 Second point is zero, coincident or too close to parallel",
+        "collinear plane": "Bad plane \u00b7 XY direction relative to X is zero, coincident or too close to parallel",
+        "collinear csys": "Bad CSYS \u00b7 XY direction relative to X is zero, coincident or too close to parallel",
+        "cycle": "A \u00b7 Relative to \u00b7 Relative to \u00b7 Circular reference to A",
+        "dangling": "A \u00b7 Relative to \u00b7 Missing or incompatible csys reference absent",
+        "wrong type": "Bad support \u00b7 Plane \u00b7 Missing or incompatible plane reference Db2748c08ac4c4fdf9204f38466ad858e.X",
+        "invalid unit": "Q \u00b7 Position \u00b7 Invalid expression or unit \u00b7 1 furlong",
+        "preserved.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "preserved.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "preserved.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "preserved.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "preserved.det": 1.0,
+        "child": {
+          "expected": [
+            100,
+            21,
+            5
+          ],
+          "actual": [
+            100.0,
+            21.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "test": "test_06_scale_aware_direction_validation",
+      "depth": 1,
+      "elapsed_ms": 3.573,
+      "measurements": {
+        "zero": "A \u00b7 X direction is zero, coincident or too close to parallel",
+        "nonfinite": "A \u00b7 XY direction \u00b7 Enter a finite number within \u00b11e15",
+        "anti-parallel": "A \u00b7 XY direction relative to X is zero, coincident or too close to parallel",
+        "near parallel 0.001": "A \u00b7 XY direction relative to X is zero, coincident or too close to parallel",
+        "last good 0.001.O": {
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "last good 0.001.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "last good 0.001.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "last good 0.001.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "last good 0.001.det": 1.0,
+        "valid 0.001.O": {
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "valid 0.001.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "valid 0.001.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "valid 0.001.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "valid 0.001.det": 1.0,
+        "near parallel 1": "A \u00b7 XY direction relative to X is zero, coincident or too close to parallel",
+        "last good 1.O": {
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "last good 1.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "last good 1.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "last good 1.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "last good 1.det": 1.0,
+        "valid 1.O": {
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "valid 1.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "valid 1.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "valid 1.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "valid 1.det": 1.0,
+        "near parallel 1000000.0": "A \u00b7 XY direction relative to X is zero, coincident or too close to parallel",
+        "last good 1000000.0.O": {
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "last good 1000000.0.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "last good 1000000.0.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "last good 1000000.0.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "last good 1000000.0.det": 1.0,
+        "valid 1000000.0.O": {
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "valid 1000000.0.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "valid 1000000.0.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "valid 1000000.0.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "valid 1000000.0.det": 1.0
+      }
+    },
+    {
+      "test": "test_07_disposable_preview_and_process_restart",
+      "depth": 7,
+      "elapsed_ms": 396.821,
+      "measurements": {
+        "A": "D8564f790e3424720af1672f9ccf17f50",
+        "support": "Ddb7de46313a14cd1adf5c0d705b09b0d",
+        "point": "D67707d43fb6345cfa0081a230caafee8",
+        "mirror": "D0a1bdc4c98924a8eb4af44032ff37c44",
+        "preview": {
+          "expected": [
+            121,
+            30,
+            17
+          ],
+          "actual": [
+            121.0,
+            30.0,
+            17.0
+          ]
+        },
+        "cancel": {
+          "expected": [
+            96,
+            30,
+            17
+          ],
+          "actual": [
+            96.0,
+            30.0,
+            17.0
+          ]
+        },
+        "second preview": {
+          "expected": [
+            126,
+            30,
+            17
+          ],
+          "actual": [
+            126.0,
+            30.0,
+            17.0
+          ]
+        },
+        "second cancel": {
+          "expected": [
+            121,
+            30,
+            17
+          ],
+          "actual": [
+            121.0,
+            30.0,
+            17.0
+          ]
+        },
+        "invalid preview": "A \u00b7 Relative to \u00b7 Missing or incompatible csys reference missing",
+        "redo": {
+          "expected": [
+            121,
+            30,
+            17
+          ],
+          "actual": [
+            121.0,
+            30.0,
+            17.0
+          ]
+        },
+        "reopened IDs": [
+          "D8564f790e3424720af1672f9ccf17f50",
+          "Ddb7de46313a14cd1adf5c0d705b09b0d",
+          "D67707d43fb6345cfa0081a230caafee8",
+          "D0a1bdc4c98924a8eb4af44032ff37c44",
+          "D8d6317cee5434db4a5563913be8dd268",
+          "D944ce505f6174fa2991ad14a282ed88b"
+        ],
+        "reopenD67707d43fb6345cfa0081a230caafee8": {
+          "expected": [
+            121,
+            30,
+            17
+          ],
+          "actual": [
+            121.0,
+            30.0,
+            17.0
+          ]
+        },
+        "reopenD0a1bdc4c98924a8eb4af44032ff37c44": {
+          "expected": [
+            121,
+            10,
+            17
+          ],
+          "actual": [
+            121.0,
+            10.0,
+            17.0
+          ]
+        },
+        "reopenDdb7de46313a14cd1adf5c0d705b09b0d": {
+          "expected": [
+            125,
+            20,
+            17
+          ],
+          "actual": [
+            125.0,
+            20.0,
+            17.0
+          ]
+        },
+        "reopenD944ce505f6174fa2991ad14a282ed88b": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "reopen.YZ": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "reopenD8d6317cee5434db4a5563913be8dd268.O": {
+          "expected": [
+            121,
+            30,
+            17
+          ],
+          "actual": [
+            121.0,
+            30.0,
+            17.0
+          ]
+        },
+        "reopenD8d6317cee5434db4a5563913be8dd268.Z": {
+          "expected": [
+            0,
+            -1,
+            0
+          ],
+          "actual": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "editD67707d43fb6345cfa0081a230caafee8": {
+          "expected": [
+            86,
+            30,
+            17
+          ],
+          "actual": [
+            86.0,
+            30.0,
+            17.0
+          ]
+        },
+        "editD0a1bdc4c98924a8eb4af44032ff37c44": {
+          "expected": [
+            86,
+            10,
+            17
+          ],
+          "actual": [
+            86.0,
+            10.0,
+            17.0
+          ]
+        },
+        "editDdb7de46313a14cd1adf5c0d705b09b0d": {
+          "expected": [
+            90,
+            20,
+            17
+          ],
+          "actual": [
+            90.0,
+            20.0,
+            17.0
+          ]
+        },
+        "editD944ce505f6174fa2991ad14a282ed88b": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "edit.YZ": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "editD8d6317cee5434db4a5563913be8dd268.O": {
+          "expected": [
+            86,
+            30,
+            17
+          ],
+          "actual": [
+            86.0,
+            30.0,
+            17.0
+          ]
+        },
+        "editD8d6317cee5434db4a5563913be8dd268.Z": {
+          "expected": [
+            0,
+            -1,
+            0
+          ],
+          "actual": [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "test": "test_07_wrong_owner_and_stale_preview",
+      "depth": 1,
+      "elapsed_ms": 3.47,
+      "measurements": {
+        "wrong owner": "Stale preview. Reopen the command",
+        "A": "D1c20bec568fb488ba6adb2d52dd35c43",
+        "stale": "Stale preview. Reopen the command",
+        "stale after undo": "Stale preview. Reopen the command",
+        "restored.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "restored.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "restored.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "restored.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "restored.det": 1.0
+      }
+    },
+    {
+      "test": "test_08_equivalent_offsets_and_resize",
+      "depth": 0,
+      "elapsed_ms": 7.297,
+      "measurements": {
+        "mm ABS.O": {
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "mm ABS.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "mm ABS.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "mm ABS.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "mm ABS.det": 1.0,
+        "D1fef8c415edd4a1bb1a3f40096638fd4.O": {
+          "expected": [
+            0,
+            0,
+            25.4
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            25.4
+          ]
+        },
+        "D1fef8c415edd4a1bb1a3f40096638fd4.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "D1fef8c415edd4a1bb1a3f40096638fd4.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "D1fef8c415edd4a1bb1a3f40096638fd4.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "D1fef8c415edd4a1bb1a3f40096638fd4.det": 1.0,
+        "D1fef8c415edd4a1bb1a3f40096638fd4 resized.O": {
+          "expected": [
+            0,
+            0,
+            25.4
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            25.4
+          ]
+        },
+        "D1fef8c415edd4a1bb1a3f40096638fd4 resized.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "D1fef8c415edd4a1bb1a3f40096638fd4 resized.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "D1fef8c415edd4a1bb1a3f40096638fd4 resized.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "D1fef8c415edd4a1bb1a3f40096638fd4 resized.det": 1.0,
+        "in ABS.O": {
+          "expected": [
+            0,
+            0,
+            0
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "in ABS.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "in ABS.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "in ABS.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "in ABS.det": 1.0,
+        "D3c30631cd5ac4f4a882820c7c964ccbb.O": {
+          "expected": [
+            0,
+            0,
+            25.4
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            25.4
+          ]
+        },
+        "D3c30631cd5ac4f4a882820c7c964ccbb.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "D3c30631cd5ac4f4a882820c7c964ccbb.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "D3c30631cd5ac4f4a882820c7c964ccbb.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "D3c30631cd5ac4f4a882820c7c964ccbb.det": 1.0,
+        "D3c30631cd5ac4f4a882820c7c964ccbb resized.O": {
+          "expected": [
+            0,
+            0,
+            25.4
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            25.4
+          ]
+        },
+        "D3c30631cd5ac4f4a882820c7c964ccbb resized.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "D3c30631cd5ac4f4a882820c7c964ccbb resized.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "D3c30631cd5ac4f4a882820c7c964ccbb resized.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "D3c30631cd5ac4f4a882820c7c964ccbb resized.det": 1.0,
+        "D1252c38cdef24109b1eb49518ea1914c.O": {
+          "expected": [
+            0,
+            0,
+            25.4
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            25.4
+          ]
+        },
+        "D1252c38cdef24109b1eb49518ea1914c.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "D1252c38cdef24109b1eb49518ea1914c.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "D1252c38cdef24109b1eb49518ea1914c.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "D1252c38cdef24109b1eb49518ea1914c.det": 1.0,
+        "D1252c38cdef24109b1eb49518ea1914c resized.O": {
+          "expected": [
+            0,
+            0,
+            25.4
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            25.4
+          ]
+        },
+        "D1252c38cdef24109b1eb49518ea1914c resized.x": {
+          "expected": [
+            1,
+            0,
+            0
+          ],
+          "actual": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "D1252c38cdef24109b1eb49518ea1914c resized.y": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "D1252c38cdef24109b1eb49518ea1914c resized.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "D1252c38cdef24109b1eb49518ea1914c resized.det": 1.0
+      }
+    },
+    {
+      "test": "test_08_named_quantities_and_cycles",
+      "depth": 6,
+      "elapsed_ms": 6.486,
+      "measurements": {
+        "half inch": {
+          "expected": [
+            12.7,
+            1,
+            0
+          ],
+          "actual": [
+            12.7,
+            1.0,
+            0.0
+          ]
+        },
+        "changed length": {
+          "expected": [
+            20,
+            1,
+            0
+          ],
+          "actual": [
+            20.0,
+            1.0,
+            0.0
+          ]
+        },
+        "changed angle": {
+          "expected": [
+            19,
+            0,
+            0
+          ],
+          "actual": [
+            19.0,
+            1.2246467991473532e-16,
+            0.0
+          ]
+        },
+        "expression cycle": "Pitch \u00b7 Half \u00b7 Circular expression involving Pitch",
+        "angle as length": "Pitch \u00b7 Expected length, got angle",
+        "mixed sum": "Pitch \u00b7 Use matching units with + and \u2212, and a scalar for scaling",
+        "intact": {
+          "expected": [
+            19,
+            0,
+            0
+          ],
+          "actual": [
+            19.0,
+            1.2246467991473532e-16,
+            0.0
+          ]
+        },
+        "undo angle": {
+          "expected": [
+            20,
+            1,
+            0
+          ],
+          "actual": [
+            20.0,
+            1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "test": "test_locked_destination_preserves_complete_document",
+      "depth": 2,
+      "elapsed_ms": 37.888,
+      "measurements": {
+        "A": "D1b4dba6830c242678815469ddcc9ed7d",
+        "locked save": "[WinError 5] Access is denied (temporary file paths omitted)",
+        "pending": {
+          "expected": [
+            125,
+            20,
+            5
+          ],
+          "actual": [
+            125.0,
+            20.0,
+            5.0
+          ]
+        },
+        "on disk": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        }
+      }
+    },
+    {
+      "test": "test_save_as_preserves_first_file",
+      "depth": 2,
+      "elapsed_ms": 91.968,
+      "measurements": {
+        "A": "D6498a3d5e8464f198026a44b9cb747a1",
+        "original.FCStd.O": {
+          "expected": [
+            100,
+            20,
+            5
+          ],
+          "actual": [
+            100.0,
+            20.0,
+            5.0
+          ]
+        },
+        "original.FCStd.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "original.FCStd.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "original.FCStd.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "original.FCStd.det": 1.0,
+        "copy.FCStd.O": {
+          "expected": [
+            125,
+            20,
+            5
+          ],
+          "actual": [
+            125.0,
+            20.0,
+            5.0
+          ]
+        },
+        "copy.FCStd.x": {
+          "expected": [
+            0,
+            1,
+            0
+          ],
+          "actual": [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ]
+        },
+        "copy.FCStd.y": {
+          "expected": [
+            -1,
+            0,
+            0
+          ],
+          "actual": [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ]
+        },
+        "copy.FCStd.z": {
+          "expected": [
+            0,
+            0,
+            1
+          ],
+          "actual": [
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        "copy.FCStd.det": 1.0
+      }
+    }
+  ]
+}

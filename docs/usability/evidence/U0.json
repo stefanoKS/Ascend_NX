@@ -1,0 +1,13 @@
+{
+  "command": ".\\run.cmd test",
+  "exit": 0,
+  "start": "2026-12-25T23:16:22.2770619Z",
+  "end": "2026-12-25T23:34:35.7884810Z",
+  "tests": 1521,
+  "seconds": 1081.115,
+  "result": "OK",
+  "source": "4162c71a93c2b3e26b0d21a96ece31f3138c29f1c6dbf7065e06faf86638d0bc",
+  "m0": "7f2bfdbd85db77e91bc33b339c7811eb358c3c1ccc37f03a4ce0e67aba3d8d31",
+  "logSha256": "d3763a34ce8cf09a56ab8c4f178b8df7727beddee1d0bc25103bccca51fd48bd",
+  "inputs": 804
+}

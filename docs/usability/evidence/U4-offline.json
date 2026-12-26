@@ -1,0 +1,94 @@
+{
+  "archive_sha256": "097f7bb05e43770583599ed9f079ae3a70649be23a776fa7c426cb33c3413a5a",
+  "start": "2026-12-26T04:22:30.9635503Z",
+  "actions": [
+    {
+      "case": "blank",
+      "seconds": 2.341,
+      "exit": 0,
+      "reply": "Workspace ready Datum windows 1"
+    },
+    {
+      "case": "guide",
+      "seconds": 3.843,
+      "exit": 0,
+      "reply": "Workspace ready Datum windows 2"
+    },
+    {
+      "case": "ur10e",
+      "seconds": 3.586,
+      "exit": 0,
+      "reply": "Workspace ready Datum windows 6"
+    },
+    {
+      "case": "example",
+      "seconds": 2.434,
+      "exit": 0,
+      "reply": "Workspace ready Datum windows 5"
+    },
+    {
+      "case": "four-bar",
+      "seconds": 4.279,
+      "exit": 0,
+      "reply": "Workspace ready Datum windows 3"
+    },
+    {
+      "case": "stage",
+      "seconds": 4.28,
+      "exit": 0,
+      "reply": "Workspace ready Datum windows 1"
+    },
+    {
+      "case": "index-set",
+      "seconds": 3.521,
+      "exit": 0,
+      "reply": "Workspace ready Datum windows 0"
+    },
+    {
+      "case": "guide-step",
+      "seconds": 5.455,
+      "exit": 0,
+      "reply": "Workspace ready Datum windows 0"
+    }
+  ],
+  "end": "2026-12-26T04:23:30.8796715Z",
+  "source_sha256": "6d79615871d0c0ce42f90539e42ead5f61400efbeedcc4c597bc0d4f8af07fc5",
+  "inputs": 964,
+  "platform": "Windows 11 x64, same development PC. Qt windows plugin, hidden main windows.",
+  "setup": "Clean working folder from the Git index. No existing .runtime or local-models. Copy only the pinned FreeCAD archive, set the offline-only marker, run runtime/setup.ps1 -Offline, then launch with Ascend NX.cmd --smoke-test and each example.",
+  "scope": "First attempt to test Guide reported Workspace ready but failed the combined exit and output check. The original code was not captured separately. The full launch sequence shown here passed on repeat, as did an exact blank and Guide retry and four more Guide checks with different isolated profiles. Root cause unconfirmed.",
+  "limits": "Fresh directory on the developer PC. No independent machine, installer, driver or operator approval. UR10e here uses the analytic training arm. Existing machine networking was unchanged.",
+  "fresh_profile_guide_repeats": [
+    {
+      "round": 1,
+      "seconds": 4.026,
+      "exit": 0,
+      "reply": "Workspace ready Datum windows 2"
+    },
+    {
+      "round": 2,
+      "seconds": 3.86,
+      "exit": 0,
+      "reply": "Workspace ready Datum windows 2"
+    },
+    {
+      "round": 3,
+      "seconds": 3.829,
+      "exit": 0,
+      "reply": "Workspace ready Datum windows 2"
+    },
+    {
+      "round": 4,
+      "seconds": 3.648,
+      "exit": 0,
+      "reply": "Workspace ready Datum windows 2"
+    }
+  ],
+  "tests": {
+    "command": ".\\run.cmd test tests.integration.test_continuous tests.tool_icons.test_branding tests.test_tool_ik tests.test_ur10e",
+    "exit": 0,
+    "count": 28,
+    "seconds": 24.14,
+    "log_sha256": "b3a04a2c22517bd064b153e203c907c0921486323b85c6fc82615283901d62e0"
+  }
+}

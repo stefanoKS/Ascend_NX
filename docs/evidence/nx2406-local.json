@@ -1,0 +1,457 @@
+{
+  "date": "2026-12-23",
+  "reference": "NX 2406.1700",
+  "runtime": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "method": "Import nested mixed assembly into NX. Fully load and return as AP214 inches.",
+  "acceptance": "Three distinct products, two repeated subassembly uses and four uses of one pin. Six poses within 1e-5 mm and unit axes within 1e-8. Nine solids within 1e-4 mm³ symmetric difference at 1e-5 mm Boolean tolerance. Two rectangular sheets retain area within 1e-4 mm², vertices within 1e-5 mm and normal direction. Body names compared without case.",
+  "notes": "Occurrence labels, top-level names and exact colors can change in NX. No semantic PMI, native history or mates.",
+  "results": [
+    {
+      "schema": "AP203",
+      "units": "in",
+      "input_sha256": "9f9a8030c9f936bb85c21f2394b3bb0a340f5db563374ea3b1b611969455ccaa",
+      "native_files": 3,
+      "return_sha256": "29b717b54a27843cc94bea1d16bd117110d87da258d75aac38acf5417ff3782f",
+      "returned": {
+        "schema": "AP214",
+        "units": "in",
+        "definitions": 3,
+        "occurrences": 6,
+        "solids": 9,
+        "sheets": 2,
+        "volume_mm3": 12605.398223700426,
+        "transforms": [
+          {
+            "path": "Bench / L",
+            "returned_label": "1003",
+            "translation_error_mm": 1.362875472954579e-11,
+            "max_unit_axis_error": 4.023292850289768e-13
+          },
+          {
+            "path": "Bench / L / Left",
+            "returned_label": "1001",
+            "translation_error_mm": 1.2355134459549625e-11,
+            "max_unit_axis_error": 4.023292850289768e-13
+          },
+          {
+            "path": "Bench / L / Right",
+            "returned_label": "1002",
+            "translation_error_mm": 1.5224380494162278e-11,
+            "max_unit_axis_error": 7.770723226024498e-13
+          },
+          {
+            "path": "Bench / R",
+            "returned_label": "1004",
+            "translation_error_mm": 1.0560527351791592e-11,
+            "max_unit_axis_error": 5.180558671238643e-13
+          },
+          {
+            "path": "Bench / R / Left",
+            "returned_label": "1001",
+            "translation_error_mm": 8.689817148837888e-12,
+            "max_unit_axis_error": 5.180558671238643e-13
+          },
+          {
+            "path": "Bench / R / Right",
+            "returned_label": "1002",
+            "translation_error_mm": 1.2962400019307075e-11,
+            "max_unit_axis_error": 8.928185842544154e-13
+          }
+        ],
+        "comparisons": [
+          {
+            "path": "Bench / Bench",
+            "returned_name": "BENCH",
+            "center_error_mm": 3.5794520354668725e-12,
+            "area_error_mm2": 1.280568540096283e-09,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "path": "Bench / L / Floor",
+            "returned_name": "FLOOR",
+            "center_error_mm": 1.360389551536827e-11,
+            "area_error_mm2": 2.9319835448404774e-10,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.36176466941833496
+          },
+          {
+            "path": "Bench / L / Guide",
+            "returned_name": "GUIDE",
+            "center_error_mm": 1.8633469212366767e-11,
+            "area_error_mm2": 6.55376197755686e-10,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.258823549747467
+          },
+          {
+            "path": "Bench / L / Rib sheet",
+            "returned_name": "RIB SHEET",
+            "center_error_mm": 1.749534428274352e-11,
+            "area_error_mm2": 5.399058977673121e-11,
+            "max_vertex_gap_mm": 2.1097214282309148e-11,
+            "rgb_max_channel_delta": 0.22843140363693237
+          },
+          {
+            "path": "Bench / L / Left / Dowel",
+            "returned_name": "DOWEL",
+            "center_error_mm": 1.2669243105544235e-11,
+            "area_error_mm2": 1.2015277661703294e-11,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.2505882549285889
+          },
+          {
+            "path": "Bench / L / Right / Dowel",
+            "returned_name": "DOWEL",
+            "center_error_mm": 1.548037902587848e-11,
+            "area_error_mm2": 1.2008172234345693e-11,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.2505882549285889
+          },
+          {
+            "path": "Bench / R / Floor",
+            "returned_name": "FLOOR",
+            "center_error_mm": 1.0528426077191142e-11,
+            "area_error_mm2": 2.9319835448404774e-10,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.36176466941833496
+          },
+          {
+            "path": "Bench / R / Guide",
+            "returned_name": "GUIDE",
+            "center_error_mm": 1.9434224837091183e-11,
+            "area_error_mm2": 6.55376197755686e-10,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.258823549747467
+          },
+          {
+            "path": "Bench / R / Rib sheet",
+            "returned_name": "RIB SHEET",
+            "center_error_mm": 9.891811610895904e-12,
+            "area_error_mm2": 5.399058977673121e-11,
+            "max_vertex_gap_mm": 1.3318545151655073e-11,
+            "rgb_max_channel_delta": 0.22843140363693237
+          },
+          {
+            "path": "Bench / R / Left / Dowel",
+            "returned_name": "DOWEL",
+            "center_error_mm": 9.126216125934345e-12,
+            "area_error_mm2": 1.2008172234345693e-11,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.2505882549285889
+          },
+          {
+            "path": "Bench / R / Right / Dowel",
+            "returned_name": "DOWEL",
+            "center_error_mm": 1.3262133599627234e-11,
+            "area_error_mm2": 1.2015277661703294e-11,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.2505882549285889
+          }
+        ],
+        "warnings": [
+          "Synthesized a missing STEP occurrence name",
+          "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+        ]
+      }
+    },
+    {
+      "schema": "AP214",
+      "units": "in",
+      "input_sha256": "a6a5ea252834f7368d1184a6cae5b45c0305fddda4c7b5e826039de86aa5d2ae",
+      "native_files": 3,
+      "return_sha256": "e99a9a47588f654fa3439e2715a69af0a1bb1cec4d0df5876873fb262bed88f2",
+      "returned": {
+        "schema": "AP214",
+        "units": "in",
+        "definitions": 3,
+        "occurrences": 6,
+        "solids": 9,
+        "sheets": 2,
+        "volume_mm3": 12605.398223700426,
+        "transforms": [
+          {
+            "path": "Bench / L",
+            "returned_label": "1003",
+            "translation_error_mm": 1.362875472954579e-11,
+            "max_unit_axis_error": 4.023292850289768e-13
+          },
+          {
+            "path": "Bench / L / Left",
+            "returned_label": "1001",
+            "translation_error_mm": 1.2355134459549625e-11,
+            "max_unit_axis_error": 4.023292850289768e-13
+          },
+          {
+            "path": "Bench / L / Right",
+            "returned_label": "1002",
+            "translation_error_mm": 1.5224380494162278e-11,
+            "max_unit_axis_error": 7.770723226024498e-13
+          },
+          {
+            "path": "Bench / R",
+            "returned_label": "1004",
+            "translation_error_mm": 1.0560527351791592e-11,
+            "max_unit_axis_error": 5.180558671238643e-13
+          },
+          {
+            "path": "Bench / R / Left",
+            "returned_label": "1001",
+            "translation_error_mm": 8.689817148837888e-12,
+            "max_unit_axis_error": 5.180558671238643e-13
+          },
+          {
+            "path": "Bench / R / Right",
+            "returned_label": "1002",
+            "translation_error_mm": 1.2962400019307075e-11,
+            "max_unit_axis_error": 8.928185842544154e-13
+          }
+        ],
+        "comparisons": [
+          {
+            "path": "Bench / Bench",
+            "returned_name": "BENCH",
+            "center_error_mm": 3.5794520354668725e-12,
+            "area_error_mm2": 1.280568540096283e-09,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "path": "Bench / L / Floor",
+            "returned_name": "FLOOR",
+            "center_error_mm": 1.360389551536827e-11,
+            "area_error_mm2": 2.9319835448404774e-10,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.05196080207824705
+          },
+          {
+            "path": "Bench / L / Guide",
+            "returned_name": "GUIDE",
+            "center_error_mm": 1.8633469212366767e-11,
+            "area_error_mm2": 6.55376197755686e-10,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.06176468133926394
+          },
+          {
+            "path": "Bench / L / Rib sheet",
+            "returned_name": "RIB SHEET",
+            "center_error_mm": 1.749534428274352e-11,
+            "area_error_mm2": 5.399058977673121e-11,
+            "max_vertex_gap_mm": 2.1097214282309148e-11,
+            "rgb_max_channel_delta": 0.06666666865348814
+          },
+          {
+            "path": "Bench / L / Left / Dowel",
+            "returned_name": "DOWEL",
+            "center_error_mm": 1.2669243105544235e-11,
+            "area_error_mm2": 1.2015277661703294e-11,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.05784311294555666
+          },
+          {
+            "path": "Bench / L / Right / Dowel",
+            "returned_name": "DOWEL",
+            "center_error_mm": 1.548037902587848e-11,
+            "area_error_mm2": 1.2008172234345693e-11,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.05784311294555666
+          },
+          {
+            "path": "Bench / R / Floor",
+            "returned_name": "FLOOR",
+            "center_error_mm": 1.0528426077191142e-11,
+            "area_error_mm2": 2.9319835448404774e-10,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.05196080207824705
+          },
+          {
+            "path": "Bench / R / Guide",
+            "returned_name": "GUIDE",
+            "center_error_mm": 1.9434224837091183e-11,
+            "area_error_mm2": 6.55376197755686e-10,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.06176468133926394
+          },
+          {
+            "path": "Bench / R / Rib sheet",
+            "returned_name": "RIB SHEET",
+            "center_error_mm": 9.891811610895904e-12,
+            "area_error_mm2": 5.399058977673121e-11,
+            "max_vertex_gap_mm": 1.3318545151655073e-11,
+            "rgb_max_channel_delta": 0.06666666865348814
+          },
+          {
+            "path": "Bench / R / Left / Dowel",
+            "returned_name": "DOWEL",
+            "center_error_mm": 9.126216125934345e-12,
+            "area_error_mm2": 1.2008172234345693e-11,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.05784311294555666
+          },
+          {
+            "path": "Bench / R / Right / Dowel",
+            "returned_name": "DOWEL",
+            "center_error_mm": 1.3262133599627234e-11,
+            "area_error_mm2": 1.2015277661703294e-11,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.05784311294555666
+          }
+        ],
+        "warnings": [
+          "Synthesized a missing STEP occurrence name",
+          "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+        ]
+      }
+    },
+    {
+      "schema": "AP242",
+      "units": "in",
+      "input_sha256": "b3920ff69434e3a162a9bc18943be28bc23eba938b879f35f176fd2662b7900b",
+      "native_files": 3,
+      "return_sha256": "fe91f80f5bcf11af151cb34298ae84bb9be4479b5c0f444bab9694f37df2884f",
+      "returned": {
+        "schema": "AP214",
+        "units": "in",
+        "definitions": 3,
+        "occurrences": 6,
+        "solids": 9,
+        "sheets": 2,
+        "volume_mm3": 12605.398223700426,
+        "transforms": [
+          {
+            "path": "Bench / L",
+            "returned_label": "1003",
+            "translation_error_mm": 1.362875472954579e-11,
+            "max_unit_axis_error": 4.023292850289768e-13
+          },
+          {
+            "path": "Bench / L / Left",
+            "returned_label": "1001",
+            "translation_error_mm": 1.2355134459549625e-11,
+            "max_unit_axis_error": 4.023292850289768e-13
+          },
+          {
+            "path": "Bench / L / Right",
+            "returned_label": "1002",
+            "translation_error_mm": 1.5224380494162278e-11,
+            "max_unit_axis_error": 7.770723226024498e-13
+          },
+          {
+            "path": "Bench / R",
+            "returned_label": "1004",
+            "translation_error_mm": 1.0560527351791592e-11,
+            "max_unit_axis_error": 5.180558671238643e-13
+          },
+          {
+            "path": "Bench / R / Left",
+            "returned_label": "1001",
+            "translation_error_mm": 8.689817148837888e-12,
+            "max_unit_axis_error": 5.180558671238643e-13
+          },
+          {
+            "path": "Bench / R / Right",
+            "returned_label": "1002",
+            "translation_error_mm": 1.2962400019307075e-11,
+            "max_unit_axis_error": 8.928185842544154e-13
+          }
+        ],
+        "comparisons": [
+          {
+            "path": "Bench / Bench",
+            "returned_name": "Bench",
+            "center_error_mm": 3.5794520354668725e-12,
+            "area_error_mm2": 1.280568540096283e-09,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "path": "Bench / L / Floor",
+            "returned_name": "Floor",
+            "center_error_mm": 1.360389551536827e-11,
+            "area_error_mm2": 2.9319835448404774e-10,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.05196080207824705
+          },
+          {
+            "path": "Bench / L / Guide",
+            "returned_name": "Guide",
+            "center_error_mm": 1.8633469212366767e-11,
+            "area_error_mm2": 6.55376197755686e-10,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.06176468133926394
+          },
+          {
+            "path": "Bench / L / Rib sheet",
+            "returned_name": "Rib sheet",
+            "center_error_mm": 1.749534428274352e-11,
+            "area_error_mm2": 5.399058977673121e-11,
+            "max_vertex_gap_mm": 2.1097214282309148e-11,
+            "rgb_max_channel_delta": 0.06666666865348814
+          },
+          {
+            "path": "Bench / L / Left / Dowel",
+            "returned_name": "Dowel",
+            "center_error_mm": 1.2669243105544235e-11,
+            "area_error_mm2": 1.2015277661703294e-11,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.05784311294555666
+          },
+          {
+            "path": "Bench / L / Right / Dowel",
+            "returned_name": "Dowel",
+            "center_error_mm": 1.548037902587848e-11,
+            "area_error_mm2": 1.2008172234345693e-11,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.05784311294555666
+          },
+          {
+            "path": "Bench / R / Floor",
+            "returned_name": "Floor",
+            "center_error_mm": 1.0528426077191142e-11,
+            "area_error_mm2": 2.9319835448404774e-10,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.05196080207824705
+          },
+          {
+            "path": "Bench / R / Guide",
+            "returned_name": "Guide",
+            "center_error_mm": 1.9434224837091183e-11,
+            "area_error_mm2": 6.55376197755686e-10,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.06176468133926394
+          },
+          {
+            "path": "Bench / R / Rib sheet",
+            "returned_name": "Rib sheet",
+            "center_error_mm": 9.891811610895904e-12,
+            "area_error_mm2": 5.399058977673121e-11,
+            "max_vertex_gap_mm": 1.3318545151655073e-11,
+            "rgb_max_channel_delta": 0.06666666865348814
+          },
+          {
+            "path": "Bench / R / Left / Dowel",
+            "returned_name": "Dowel",
+            "center_error_mm": 9.126216125934345e-12,
+            "area_error_mm2": 1.2008172234345693e-11,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.05784311294555666
+          },
+          {
+            "path": "Bench / R / Right / Dowel",
+            "returned_name": "Dowel",
+            "center_error_mm": 1.3262133599627234e-11,
+            "area_error_mm2": 1.2015277661703294e-11,
+            "symmetric_difference_mm3": 0.0,
+            "rgb_max_channel_delta": 0.05784311294555666
+          }
+        ],
+        "warnings": [
+          "Synthesized a missing STEP occurrence name",
+          "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-23",
+  "reference": "NX 2406.1700",
+  "runtime": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "boolean_fuzzy_mm": 1e-05,
+  "method": "STEP in, NX native parts, full load, AP214 out and independent solid comparison.",
+  "limits": "The pilots are geometric. The symbolic thread is not transferred. NX split the one three-solid history output into three items in one part. No edit history, constraint or label fidelity claim.",
+  "results": [
+    {
+      "case": "series",
+      "native_files": 1,
+      "input_sha256": "272fb4990d3e5a14577d45462f300a380ff7e07d270acb78f1f5cd5c61618af0",
+      "return_sha256": "c7b96194793b4a5df16c8551949f0134e34f6ad364c76a6677202e07133050c9",
+      "sent": {
+        "schema": "AP242",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 1,
+        "volume_mm3": 60529.181574787275,
+        "comparisons": [
+          {
+            "body": "Base",
+            "expected_mm3": 28446.570826471147,
+            "observed_mm3": 28446.570826471147,
+            "center_error_mm": 0.0,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "body": "Spacer",
+            "expected_mm3": 13938.185879922301,
+            "observed_mm3": 13938.185879922301,
+            "center_error_mm": 0.0,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "body": "Top",
+            "expected_mm3": 18144.42486839383,
+            "observed_mm3": 18144.424868393828,
+            "center_error_mm": 7.105427357601002e-15,
+            "symmetric_difference_mm3": 0.0
+          }
+        ]
+      },
+      "received": {
+        "schema": "AP214",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 3,
+        "volume_mm3": 60529.181574787275,
+        "comparisons": [
+          {
+            "body": "Base",
+            "expected_mm3": 28446.570826471147,
+            "observed_mm3": 28446.570826471147,
+            "center_error_mm": 3.972054645195637e-15,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "body": "Spacer",
+            "expected_mm3": 13938.185879922301,
+            "observed_mm3": 13938.185879922301,
+            "center_error_mm": 3.552713678800501e-15,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "body": "Top",
+            "expected_mm3": 18144.42486839383,
+            "observed_mm3": 18144.42486839383,
+            "center_error_mm": 1.1783018260144473e-14,
+            "symmetric_difference_mm3": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "series",
+      "native_files": 1,
+      "input_sha256": "f551d45be69a6982bc705e8b1cbd2a83666004266ddddd2fb6795c53edcd10c0",
+      "return_sha256": "9c0cf7b9e4caf01bbf0e968ff6e3041beff48a994e2ee6d9ac35901a714f505d",
+      "sent": {
+        "schema": "AP214",
+        "units": "in",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 1,
+        "volume_mm3": 60529.18157475274,
+        "comparisons": [
+          {
+            "body": "Base",
+            "expected_mm3": 28446.570826471147,
+            "observed_mm3": 28446.57082646636,
+            "center_error_mm": 7.076351132513743e-12,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "body": "Spacer",
+            "expected_mm3": 13938.185879922301,
+            "observed_mm3": 13938.185879917073,
+            "center_error_mm": 7.968141208538453e-12,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "body": "Top",
+            "expected_mm3": 18144.42486839383,
+            "observed_mm3": 18144.42486836931,
+            "center_error_mm": 9.87075319526024e-12,
+            "symmetric_difference_mm3": 0.0
+          }
+        ]
+      },
+      "received": {
+        "schema": "AP214",
+        "units": "in",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 3,
+        "volume_mm3": 60529.18157475274,
+        "comparisons": [
+          {
+            "body": "Base",
+            "expected_mm3": 28446.570826471147,
+            "observed_mm3": 28446.570826466363,
+            "center_error_mm": 7.076199687370972e-12,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "body": "Spacer",
+            "expected_mm3": 13938.185879922301,
+            "observed_mm3": 13938.18587991707,
+            "center_error_mm": 7.961229464121026e-12,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "body": "Top",
+            "expected_mm3": 18144.42486839383,
+            "observed_mm3": 18144.42486836931,
+            "center_error_mm": 9.871074144819853e-12,
+            "symmetric_difference_mm3": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "series",
+      "native_files": 1,
+      "input_sha256": "3e825849599b3a33410e64bbbc0a70634c05c191bc755cbc8ac187f67521f4ee",
+      "return_sha256": "4144cb2a8259fd6a7c862f0cf755aa240b95b16e762f3a864b9c5a8e29a28a46",
+      "sent": {
+        "schema": "AP203",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 1,
+        "volume_mm3": 60529.181574787275,
+        "comparisons": [
+          {
+            "body": "Base",
+            "expected_mm3": 28446.570826471147,
+            "observed_mm3": 28446.570826471147,
+            "center_error_mm": 0.0,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "body": "Spacer",
+            "expected_mm3": 13938.185879922301,
+            "observed_mm3": 13938.185879922301,
+            "center_error_mm": 0.0,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "body": "Top",
+            "expected_mm3": 18144.42486839383,
+            "observed_mm3": 18144.424868393828,
+            "center_error_mm": 7.105427357601002e-15,
+            "symmetric_difference_mm3": 0.0
+          }
+        ]
+      },
+      "received": {
+        "schema": "AP214",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 3,
+        "volume_mm3": 60529.181574787275,
+        "comparisons": [
+          {
+            "body": "Base",
+            "expected_mm3": 28446.570826471147,
+            "observed_mm3": 28446.570826471147,
+            "center_error_mm": 3.972054645195637e-15,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "body": "Spacer",
+            "expected_mm3": 13938.185879922301,
+            "observed_mm3": 13938.185879922301,
+            "center_error_mm": 3.552713678800501e-15,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "body": "Top",
+            "expected_mm3": 18144.42486839383,
+            "observed_mm3": 18144.42486839383,
+            "center_error_mm": 1.1783018260144473e-14,
+            "symmetric_difference_mm3": 0.0
+          }
+        ]
+      }
+    }
+  ]
+}

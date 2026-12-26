@@ -1,0 +1,814 @@
+{
+  "date": "2026-12-23",
+  "reference": "NX 2406.1700",
+  "runtime": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "boolean_fuzzy_mm": 1e-05,
+  "method": "STEP in, NX native parts, full load, AP214 out and independent solid comparison.",
+  "limits": "Rigid copies. Mixed output labels can change. Free paths are exported only on request. No feature history on return.",
+  "results": [
+    {
+      "case": "withpaths",
+      "native_files": 1,
+      "input_sha256": "c51c05152dc316588c297fd4085442a26158054ebae670880c5084c2d84c1b3c",
+      "return_sha256": "c9601c1a5e714853ec90aa8a5689d3ed3997cc37e7b5ea8ececd36ff2102c9e2",
+      "sent": {
+        "schema": "AP242",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 4,
+        "volume_mm3": 51526.08881567733,
+        "comparisons": [
+          {
+            "station": 0,
+            "kind": "Solid",
+            "center_error_mm": 3.300982271447763e-15,
+            "volume_mm3": 17175.36293856409,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Surface",
+            "center_error_mm": 7.771561172376096e-16,
+            "area_mm2": 1152.0,
+            "max_vertex_error_mm": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Arc",
+            "center_error_mm": 7.871085061949044e-13,
+            "length_mm": 25.13274122872,
+            "max_vertex_error_mm": 1.6981971384666394e-12
+          },
+          {
+            "station": 1,
+            "kind": "Solid",
+            "center_error_mm": 2.5793242650827693e-12,
+            "volume_mm3": 17175.362938564776,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Surface",
+            "center_error_mm": 4.869291875347249e-13,
+            "area_mm2": 1152.0000000000127,
+            "max_vertex_error_mm": 3.689694561605626e-13
+          },
+          {
+            "station": 1,
+            "kind": "Arc",
+            "center_error_mm": 8.928026730871269e-13,
+            "length_mm": 25.13274122872,
+            "max_vertex_error_mm": 2.1103672487273205e-12
+          },
+          {
+            "station": 2,
+            "kind": "Solid",
+            "center_error_mm": 7.638551832532871e-12,
+            "volume_mm3": 17175.362938548486,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 2,
+            "kind": "Surface",
+            "center_error_mm": 2.203095731565145e-12,
+            "area_mm2": 1152.0000000000384,
+            "max_vertex_error_mm": 6.075562390692084e-13
+          },
+          {
+            "station": 2,
+            "kind": "Arc",
+            "center_error_mm": 2.9558660874069896e-12,
+            "length_mm": 25.13274122872,
+            "max_vertex_error_mm": 4.901489439929679e-12
+          }
+        ]
+      },
+      "received": {
+        "schema": "AP214",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 9,
+        "volume_mm3": 51526.088815677336,
+        "comparisons": [
+          {
+            "station": 0,
+            "kind": "Solid",
+            "center_error_mm": 3.5064979857863e-15,
+            "volume_mm3": 17175.362938564085,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Surface",
+            "center_error_mm": 7.771561172376096e-16,
+            "area_mm2": 1152.0,
+            "max_vertex_error_mm": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Arc",
+            "center_error_mm": 1.3401706388201895e-08,
+            "length_mm": 25.1327412,
+            "max_vertex_error_mm": 2.871829707373763e-08
+          },
+          {
+            "station": 1,
+            "kind": "Solid",
+            "center_error_mm": 2.58165680892594e-12,
+            "volume_mm3": 17175.362938564776,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Surface",
+            "center_error_mm": 4.904803988501475e-13,
+            "area_mm2": 1152.0000000000127,
+            "max_vertex_error_mm": 3.689694561605626e-13
+          },
+          {
+            "station": 1,
+            "kind": "Arc",
+            "center_error_mm": 1.340173749545399e-08,
+            "length_mm": 25.1327412,
+            "max_vertex_error_mm": 2.871800575984229e-08
+          },
+          {
+            "station": 2,
+            "kind": "Solid",
+            "center_error_mm": 7.64154544187381e-12,
+            "volume_mm3": 17175.36293854849,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 2,
+            "kind": "Surface",
+            "center_error_mm": 2.203095731565145e-12,
+            "area_mm2": 1152.0000000000384,
+            "max_vertex_error_mm": 6.075562390692084e-13
+          },
+          {
+            "station": 2,
+            "kind": "Arc",
+            "center_error_mm": 1.3401714759893309e-08,
+            "length_mm": 25.1327412,
+            "max_vertex_error_mm": 2.871800610058581e-08
+          }
+        ]
+      }
+    },
+    {
+      "case": "parts",
+      "native_files": 1,
+      "input_sha256": "0f422a04fc4f1c40f2dbc9c6c51055f5f9aa6f418c375c6447f3520fca17c67c",
+      "return_sha256": "ac81ffcf77d095c52939d25e195e582f42e3e9ed0eaaeea00a6fec89c61a3f53",
+      "sent": {
+        "schema": "AP242",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 3,
+        "volume_mm3": 51526.08881567733,
+        "comparisons": [
+          {
+            "station": 0,
+            "kind": "Solid",
+            "center_error_mm": 3.300982271447763e-15,
+            "volume_mm3": 17175.36293856409,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Surface",
+            "center_error_mm": 7.771561172376096e-16,
+            "area_mm2": 1152.0,
+            "max_vertex_error_mm": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Solid",
+            "center_error_mm": 2.5793242650827693e-12,
+            "volume_mm3": 17175.362938564776,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Surface",
+            "center_error_mm": 4.869291875347249e-13,
+            "area_mm2": 1152.0000000000127,
+            "max_vertex_error_mm": 3.689694561605626e-13
+          },
+          {
+            "station": 2,
+            "kind": "Solid",
+            "center_error_mm": 7.638551832532871e-12,
+            "volume_mm3": 17175.362938548486,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 2,
+            "kind": "Surface",
+            "center_error_mm": 2.203095731565145e-12,
+            "area_mm2": 1152.0000000000384,
+            "max_vertex_error_mm": 6.075562390692084e-13
+          }
+        ]
+      },
+      "received": {
+        "schema": "AP214",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 6,
+        "volume_mm3": 51526.088815677336,
+        "comparisons": [
+          {
+            "station": 0,
+            "kind": "Solid",
+            "center_error_mm": 3.5064979857863e-15,
+            "volume_mm3": 17175.362938564085,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Surface",
+            "center_error_mm": 7.771561172376096e-16,
+            "area_mm2": 1152.0,
+            "max_vertex_error_mm": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Solid",
+            "center_error_mm": 2.58165680892594e-12,
+            "volume_mm3": 17175.362938564776,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Surface",
+            "center_error_mm": 4.904803988501475e-13,
+            "area_mm2": 1152.0000000000127,
+            "max_vertex_error_mm": 3.689694561605626e-13
+          },
+          {
+            "station": 2,
+            "kind": "Solid",
+            "center_error_mm": 7.64154544187381e-12,
+            "volume_mm3": 17175.36293854849,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 2,
+            "kind": "Surface",
+            "center_error_mm": 2.203095731565145e-12,
+            "area_mm2": 1152.0000000000384,
+            "max_vertex_error_mm": 6.075562390692084e-13
+          }
+        ]
+      }
+    },
+    {
+      "case": "withpaths",
+      "native_files": 1,
+      "input_sha256": "9676ae8da2e36b500de4de64eafc23353393f0d06da096910c8bed25f43fea67",
+      "return_sha256": "1162e80d575b7ed95f12b0866c9bb65d9b21677c4a87903ad4b083af5eb29eb4",
+      "sent": {
+        "schema": "AP214",
+        "units": "in",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 4,
+        "volume_mm3": 51526.08881564475,
+        "comparisons": [
+          {
+            "station": 0,
+            "kind": "Solid",
+            "center_error_mm": 3.3009158331776045e-12,
+            "volume_mm3": 17175.36293856555,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Surface",
+            "center_error_mm": 1.061213184232935e-11,
+            "area_mm2": 1152.0000000002326,
+            "max_vertex_error_mm": 1.1259027780087859e-11
+          },
+          {
+            "station": 0,
+            "kind": "Arc",
+            "center_error_mm": 2.0020876640281383e-11,
+            "length_mm": 25.13274122873916,
+            "max_vertex_error_mm": 2.34052777159377e-11
+          },
+          {
+            "station": 1,
+            "kind": "Solid",
+            "center_error_mm": 1.0515683597751766e-11,
+            "volume_mm3": 17175.36293853475,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Surface",
+            "center_error_mm": 8.95466327978814e-12,
+            "area_mm2": 1152.0000000007701,
+            "max_vertex_error_mm": 1.4629233853218244e-11
+          },
+          {
+            "station": 1,
+            "kind": "Arc",
+            "center_error_mm": 1.6115103201511326e-11,
+            "length_mm": 25.13274122873916,
+            "max_vertex_error_mm": 1.901412360894028e-11
+          },
+          {
+            "station": 2,
+            "kind": "Solid",
+            "center_error_mm": 1.031283660515801e-11,
+            "volume_mm3": 17175.362938544466,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 2,
+            "kind": "Surface",
+            "center_error_mm": 1.5045976834707946e-11,
+            "area_mm2": 1151.9999999999704,
+            "max_vertex_error_mm": 1.4321910699553822e-11
+          },
+          {
+            "station": 2,
+            "kind": "Arc",
+            "center_error_mm": 1.2828355341319503e-11,
+            "length_mm": 25.13274122873916,
+            "max_vertex_error_mm": 1.5006662579253316e-11
+          }
+        ]
+      },
+      "received": {
+        "schema": "AP214",
+        "units": "in",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 9,
+        "volume_mm3": 51526.088815644755,
+        "comparisons": [
+          {
+            "station": 0,
+            "kind": "Solid",
+            "center_error_mm": 3.3009156269983847e-12,
+            "volume_mm3": 17175.36293856555,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Surface",
+            "center_error_mm": 1.061213184232935e-11,
+            "area_mm2": 1152.0000000002326,
+            "max_vertex_error_mm": 1.1259027780087859e-11
+          },
+          {
+            "station": 0,
+            "kind": "Arc",
+            "center_error_mm": 1.3413585450128472e-08,
+            "length_mm": 25.13274120002076,
+            "max_vertex_error_mm": 2.8727899096618975e-08
+          },
+          {
+            "station": 1,
+            "kind": "Solid",
+            "center_error_mm": 1.0482604526932458e-11,
+            "volume_mm3": 17175.362938534752,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Surface",
+            "center_error_mm": 8.95466327978814e-12,
+            "area_mm2": 1152.0000000007701,
+            "max_vertex_error_mm": 1.4629233853218244e-11
+          },
+          {
+            "station": 1,
+            "kind": "Arc",
+            "center_error_mm": 1.3409808661051212e-08,
+            "length_mm": 25.13274120002076,
+            "max_vertex_error_mm": 2.872301055069621e-08
+          },
+          {
+            "station": 2,
+            "kind": "Solid",
+            "center_error_mm": 1.0291803463572e-11,
+            "volume_mm3": 17175.36293854447,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 2,
+            "kind": "Surface",
+            "center_error_mm": 1.5045976834707946e-11,
+            "area_mm2": 1151.9999999999704,
+            "max_vertex_error_mm": 1.4321910699553822e-11
+          },
+          {
+            "station": 2,
+            "kind": "Arc",
+            "center_error_mm": 1.3405906318373975e-08,
+            "length_mm": 25.13274120002076,
+            "max_vertex_error_mm": 2.871900346297218e-08
+          }
+        ]
+      }
+    },
+    {
+      "case": "parts",
+      "native_files": 1,
+      "input_sha256": "1fa2f4f9fd838e0674876128028423ec064937a31e087015d014d762c9765f98",
+      "return_sha256": "ac32a81cdb912b45c5a6f69d458ccbf620132136564bcd30bbe04648cb6eaa9c",
+      "sent": {
+        "schema": "AP214",
+        "units": "in",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 3,
+        "volume_mm3": 51526.08881564475,
+        "comparisons": [
+          {
+            "station": 0,
+            "kind": "Solid",
+            "center_error_mm": 3.3009158331776045e-12,
+            "volume_mm3": 17175.36293856555,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Surface",
+            "center_error_mm": 1.061213184232935e-11,
+            "area_mm2": 1152.0000000002326,
+            "max_vertex_error_mm": 1.1259027780087859e-11
+          },
+          {
+            "station": 1,
+            "kind": "Solid",
+            "center_error_mm": 1.0515683597751766e-11,
+            "volume_mm3": 17175.36293853475,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Surface",
+            "center_error_mm": 8.95466327978814e-12,
+            "area_mm2": 1152.0000000007701,
+            "max_vertex_error_mm": 1.4629233853218244e-11
+          },
+          {
+            "station": 2,
+            "kind": "Solid",
+            "center_error_mm": 1.031283660515801e-11,
+            "volume_mm3": 17175.362938544466,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 2,
+            "kind": "Surface",
+            "center_error_mm": 1.5045976834707946e-11,
+            "area_mm2": 1151.9999999999704,
+            "max_vertex_error_mm": 1.4321910699553822e-11
+          }
+        ]
+      },
+      "received": {
+        "schema": "AP214",
+        "units": "in",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 6,
+        "volume_mm3": 51526.088815644755,
+        "comparisons": [
+          {
+            "station": 0,
+            "kind": "Solid",
+            "center_error_mm": 3.3009156269983847e-12,
+            "volume_mm3": 17175.36293856555,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Surface",
+            "center_error_mm": 1.061213184232935e-11,
+            "area_mm2": 1152.0000000002326,
+            "max_vertex_error_mm": 1.1259027780087859e-11
+          },
+          {
+            "station": 1,
+            "kind": "Solid",
+            "center_error_mm": 1.0482604526932458e-11,
+            "volume_mm3": 17175.362938534752,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Surface",
+            "center_error_mm": 8.95466327978814e-12,
+            "area_mm2": 1152.0000000007701,
+            "max_vertex_error_mm": 1.4629233853218244e-11
+          },
+          {
+            "station": 2,
+            "kind": "Solid",
+            "center_error_mm": 1.0291803463572e-11,
+            "volume_mm3": 17175.36293854447,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 2,
+            "kind": "Surface",
+            "center_error_mm": 1.5045976834707946e-11,
+            "area_mm2": 1151.9999999999704,
+            "max_vertex_error_mm": 1.4321910699553822e-11
+          }
+        ]
+      }
+    },
+    {
+      "case": "withpaths",
+      "native_files": 1,
+      "input_sha256": "1f9dae22cc9716f460e7fddee2492770e1f641014322a14a71bf117d44eba2bd",
+      "return_sha256": "48613df03ca9d76cee40aaa40120bee3bf3b0e9d9974bd7a666264139e471eac",
+      "sent": {
+        "schema": "AP203",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 4,
+        "volume_mm3": 51526.08881567733,
+        "comparisons": [
+          {
+            "station": 0,
+            "kind": "Solid",
+            "center_error_mm": 3.300982271447763e-15,
+            "volume_mm3": 17175.36293856409,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Surface",
+            "center_error_mm": 7.771561172376096e-16,
+            "area_mm2": 1152.0,
+            "max_vertex_error_mm": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Arc",
+            "center_error_mm": 7.871085061949044e-13,
+            "length_mm": 25.13274122872,
+            "max_vertex_error_mm": 1.6981971384666394e-12
+          },
+          {
+            "station": 1,
+            "kind": "Solid",
+            "center_error_mm": 2.5793242650827693e-12,
+            "volume_mm3": 17175.362938564776,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Surface",
+            "center_error_mm": 4.869291875347249e-13,
+            "area_mm2": 1152.0000000000127,
+            "max_vertex_error_mm": 3.689694561605626e-13
+          },
+          {
+            "station": 1,
+            "kind": "Arc",
+            "center_error_mm": 8.928026730871269e-13,
+            "length_mm": 25.13274122872,
+            "max_vertex_error_mm": 2.1103672487273205e-12
+          },
+          {
+            "station": 2,
+            "kind": "Solid",
+            "center_error_mm": 7.638551832532871e-12,
+            "volume_mm3": 17175.362938548486,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 2,
+            "kind": "Surface",
+            "center_error_mm": 2.203095731565145e-12,
+            "area_mm2": 1152.0000000000384,
+            "max_vertex_error_mm": 6.075562390692084e-13
+          },
+          {
+            "station": 2,
+            "kind": "Arc",
+            "center_error_mm": 2.9558660874069896e-12,
+            "length_mm": 25.13274122872,
+            "max_vertex_error_mm": 4.901489439929679e-12
+          }
+        ]
+      },
+      "received": {
+        "schema": "AP214",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 9,
+        "volume_mm3": 51526.088815677336,
+        "comparisons": [
+          {
+            "station": 0,
+            "kind": "Solid",
+            "center_error_mm": 3.5064979857863e-15,
+            "volume_mm3": 17175.362938564085,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Surface",
+            "center_error_mm": 7.771561172376096e-16,
+            "area_mm2": 1152.0,
+            "max_vertex_error_mm": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Arc",
+            "center_error_mm": 1.3400972253709975e-08,
+            "length_mm": 25.1327412000016,
+            "max_vertex_error_mm": 2.871669835258217e-08
+          },
+          {
+            "station": 1,
+            "kind": "Solid",
+            "center_error_mm": 2.58165680892594e-12,
+            "volume_mm3": 17175.362938564776,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Surface",
+            "center_error_mm": 4.904803988501475e-13,
+            "area_mm2": 1152.0000000000127,
+            "max_vertex_error_mm": 3.689694561605626e-13
+          },
+          {
+            "station": 1,
+            "kind": "Arc",
+            "center_error_mm": 1.3400963077221147e-08,
+            "length_mm": 25.1327412000016,
+            "max_vertex_error_mm": 2.8717011000012525e-08
+          },
+          {
+            "station": 2,
+            "kind": "Solid",
+            "center_error_mm": 7.64154544187381e-12,
+            "volume_mm3": 17175.36293854849,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 2,
+            "kind": "Surface",
+            "center_error_mm": 2.203095731565145e-12,
+            "area_mm2": 1152.0000000000384,
+            "max_vertex_error_mm": 6.075562390692084e-13
+          },
+          {
+            "station": 2,
+            "kind": "Arc",
+            "center_error_mm": 1.3400937728963238e-08,
+            "length_mm": 25.1327412000016,
+            "max_vertex_error_mm": 2.8717011340767848e-08
+          }
+        ]
+      }
+    },
+    {
+      "case": "parts",
+      "native_files": 1,
+      "input_sha256": "5cf7b8c43eb2004c2a97a16e3b95f8cc0f48d2aabf1bc011db4e8b6e15ddc49f",
+      "return_sha256": "0392bb02f0033dc19ba18844c36c9f08b480e570505599e85589be38ae70ced8",
+      "sent": {
+        "schema": "AP203",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 3,
+        "volume_mm3": 51526.08881567733,
+        "comparisons": [
+          {
+            "station": 0,
+            "kind": "Solid",
+            "center_error_mm": 3.300982271447763e-15,
+            "volume_mm3": 17175.36293856409,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Surface",
+            "center_error_mm": 7.771561172376096e-16,
+            "area_mm2": 1152.0,
+            "max_vertex_error_mm": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Solid",
+            "center_error_mm": 2.5793242650827693e-12,
+            "volume_mm3": 17175.362938564776,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Surface",
+            "center_error_mm": 4.869291875347249e-13,
+            "area_mm2": 1152.0000000000127,
+            "max_vertex_error_mm": 3.689694561605626e-13
+          },
+          {
+            "station": 2,
+            "kind": "Solid",
+            "center_error_mm": 7.638551832532871e-12,
+            "volume_mm3": 17175.362938548486,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 2,
+            "kind": "Surface",
+            "center_error_mm": 2.203095731565145e-12,
+            "area_mm2": 1152.0000000000384,
+            "max_vertex_error_mm": 6.075562390692084e-13
+          }
+        ]
+      },
+      "received": {
+        "schema": "AP214",
+        "units": "mm",
+        "definitions": 1,
+        "occurrences": 0,
+        "solids": 3,
+        "items": 6,
+        "volume_mm3": 51526.088815677336,
+        "comparisons": [
+          {
+            "station": 0,
+            "kind": "Solid",
+            "center_error_mm": 3.5064979857863e-15,
+            "volume_mm3": 17175.362938564085,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 0,
+            "kind": "Surface",
+            "center_error_mm": 7.771561172376096e-16,
+            "area_mm2": 1152.0,
+            "max_vertex_error_mm": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Solid",
+            "center_error_mm": 2.58165680892594e-12,
+            "volume_mm3": 17175.362938564776,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 1,
+            "kind": "Surface",
+            "center_error_mm": 4.904803988501475e-13,
+            "area_mm2": 1152.0000000000127,
+            "max_vertex_error_mm": 3.689694561605626e-13
+          },
+          {
+            "station": 2,
+            "kind": "Solid",
+            "center_error_mm": 7.64154544187381e-12,
+            "volume_mm3": 17175.36293854849,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "station": 2,
+            "kind": "Surface",
+            "center_error_mm": 2.203095731565145e-12,
+            "area_mm2": 1152.0000000000384,
+            "max_vertex_error_mm": 6.075562390692084e-13
+          }
+        ]
+      }
+    }
+  ]
+}

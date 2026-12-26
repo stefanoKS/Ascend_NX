@@ -1,0 +1,66 @@
+{
+  "date_utc": "2026-12-23T14:43:19+00:00",
+  "fixture": "T15 revision 1. One 8 x 6 x 3 mm solid, 25 columns, row pitch 8 mm, column pitch 10 mm",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 23 Model 49 Stepping 0, AuthenticAMD",
+  "system": "Windows 11",
+  "python": "3.13.18",
+  "occt": "8.0.2",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "qt_platform": "windows",
+  "source_sha256": "6b0e5134a54aa142c9071e92b0e5373270cf2067960dd03836391ba80b477e4d",
+  "command": ".\\run.cmd benchmark-assembly",
+  "cold_blank_python_to_first_paint_ms": 1455.04,
+  "plate_preview": {
+    "n": 40,
+    "median_ms": 76.611,
+    "mean_ms": 76.699,
+    "p95_ms": 103.353,
+    "max_ms": 103.83
+  },
+  "commit_100": {
+    "n": 40,
+    "median_ms": 34.078,
+    "mean_ms": 35.141,
+    "p95_ms": 37.301,
+    "max_ms": 66.356
+  },
+  "window_px": [
+    1920,
+    1080
+  ],
+  "viewport_px": [
+    1676,
+    869
+  ],
+  "pixel_ratio": 1.0,
+  "renderer": "ui.rendering.gpu",
+  "triangles": 6000,
+  "adapter": "OpenGL renderer string:  NVIDIA GeForce RTX 3090/PCIe/SSE2",
+  "orbit_500": {
+    "n": 40,
+    "median_ms": 19.216,
+    "mean_ms": 19.627,
+    "p95_ms": 23.41,
+    "max_ms": 25.723
+  },
+  "orbit_fps": 50.95,
+  "hover_500": {
+    "n": 40,
+    "median_ms": 20.688,
+    "mean_ms": 21.109,
+    "p95_ms": 25.501,
+    "max_ms": 32.357
+  },
+  "targets_met": {
+    "orbit": true,
+    "hover": true,
+    "preview": true,
+    "update": true
+  }
+}

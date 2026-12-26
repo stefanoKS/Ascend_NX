@@ -1,0 +1,690 @@
+{
+  "started_utc": "2026-12-26T04:16:04+00:00",
+  "elapsed_s": {
+    "Inspecting source": 0.023,
+    "Reading and checking the STEP assembly": 0.409,
+    "Preserving the exact link geometry": 196.375,
+    "Solving the six joint constraints": 208.681,
+    "Saving constrained assembly": 235.074,
+    "Reopening start pose": 250.908,
+    "Measuring six degrees of motion and three tip targets": 277.383,
+    "Saving solved assembly": 294.351,
+    "Reopening solved pose": 310.25,
+    "Verified": 337.567
+  },
+  "modules_sha256": "823a1673c45ac88e2b384d8d83ba79c122f9d3548304d8b4081d3f8cd251a182",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "source": {
+    "axes": [
+      {
+        "joint": 1,
+        "radius_mm": 75,
+        "separation_mm": 8.172877074244855e-13,
+        "center_mm": [
+          -2.984438881157879e-13,
+          0.0,
+          7.517257615942485e-13
+        ],
+        "axis": "Y"
+      },
+      {
+        "joint": 2,
+        "radius_mm": 75,
+        "separation_mm": 7.434343104574028e-13,
+        "center_mm": [
+          4.1716776173682875e-13,
+          180.69999999999933,
+          0.0
+        ],
+        "axis": "Z"
+      },
+      {
+        "joint": 3,
+        "radius_mm": 58,
+        "separation_mm": 2.2925820331370956e-13,
+        "center_mm": [
+          2.173015797519749e-14,
+          793.3999980000006,
+          0.0
+        ],
+        "axis": "Z"
+      },
+      {
+        "joint": 4,
+        "radius_mm": 45,
+        "separation_mm": 3.6686027956116006e-11,
+        "center_mm": [
+          2.211245161593185e-11,
+          1364.9499979999628,
+          0.0
+        ],
+        "axis": "Z"
+      },
+      {
+        "joint": 5,
+        "radius_mm": 45,
+        "separation_mm": 5.01333266325243e-12,
+        "center_mm": [
+          3.1394589843326074e-11,
+          0.0,
+          174.14999999999918
+        ],
+        "axis": "Y"
+      },
+      {
+        "joint": 6,
+        "radius_mm": 45,
+        "separation_mm": 2.1355963158231196e-11,
+        "center_mm": [
+          3.958896869362098e-12,
+          1484.8045299499613,
+          0.0
+        ],
+        "axis": "Z"
+      }
+    ],
+    "flange_export_mm": [
+      3.959741564262723e-12,
+      1484.8045299499613,
+      290.69999999999925
+    ],
+    "nominal_delta_mm": 0.004529949961352031,
+    "wrist_offset_mm": 119.85453194999855,
+    "source_pose_deg": [
+      0,
+      -90,
+      0,
+      -90,
+      0,
+      0
+    ],
+    "solids_per_link": [
+      16,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "step": {
+      "schema": "AP214",
+      "units": "mm",
+      "source_units": "mm",
+      "source_to_mm": 1.0,
+      "definitions": 8,
+      "occurrences": 7,
+      "translator": "FreeCAD 26.3.0 / OCCT 8.0.2",
+      "warnings": [
+        "Synthesized a missing STEP occurrence name",
+        "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+      ],
+      "failed_entities": [],
+      "repairs": [],
+      "losses": [
+        "STEP exchanges base geometry and placements. Feature history, datums and mates stay native."
+      ],
+      "solids": 23,
+      "sheets": 0,
+      "open_sheets": 0,
+      "curve_edges": 0,
+      "curve_length_mm": 0,
+      "volume_mm3": 20996451.198614318,
+      "area_mm2": 1058449.6580977924,
+      "solid_centroid_mm": [
+        -0.004778188802835251,
+        607.1370632638964,
+        108.80857927461415
+      ],
+      "curve_centroid_mm": [],
+      "bounds_mm": [
+        -95.00000010000002,
+        -4.950000143592459,
+        -360.09546015644963,
+        95.00000010000005,
+        1532.681998220033,
+        290.6999999999993
+      ]
+    },
+    "sha256": "2c395d2eb995db32962ea9cc014d7fbda4b5d92c861ad0b058b5f3a8444cfff2"
+  },
+  "start_reopened": {
+    "solids": 23,
+    "volume_mm3": 20996451.198614318,
+    "relative_volume_change": 0.0,
+    "rim_mm": [
+      -715.0901237535711,
+      -336.2737404559845,
+      431.15043238770414
+    ],
+    "rim_error_mm": null
+  },
+  "tests": {
+    "ready": {
+      "angles_deg": [
+        12,
+        -78,
+        102,
+        -114,
+        -87,
+        15
+      ],
+      "flange_mm": [
+        -715.0901237535709,
+        -336.27374045598066,
+        431.150432387704
+      ],
+      "dh_error_mm": 3.731284455121741e-11,
+      "dh_error_deg": 1.4991530781385322e-14,
+      "nominal_error_mm": 0.004531534563402696,
+      "largest_gap_mm": 1.1368683772161603e-13,
+      "largest_angle_error_deg": 0.0
+    },
+    "joints": [
+      {
+        "joint": 1,
+        "link": "Shoulder",
+        "degrees": 12,
+        "limit_deg": 360,
+        "gap_mm": 0.0,
+        "axis_vector_error": 0.0,
+        "phase_error_deg": 0.0
+      },
+      {
+        "joint": 2,
+        "link": "Upper arm",
+        "degrees": -78,
+        "limit_deg": 360,
+        "gap_mm": 0.0,
+        "axis_vector_error": 5.581029465439561e-17,
+        "phase_error_deg": 0.0
+      },
+      {
+        "joint": 3,
+        "link": "Forearm",
+        "degrees": 102,
+        "limit_deg": 180,
+        "gap_mm": 5.684341886080802e-14,
+        "axis_vector_error": 3.4285398830865775e-17,
+        "phase_error_deg": 0.0
+      },
+      {
+        "joint": 4,
+        "link": "Wrist 1",
+        "degrees": -114,
+        "limit_deg": 360,
+        "gap_mm": 1.1368683772161603e-13,
+        "axis_vector_error": 3.796168628383517e-17,
+        "phase_error_deg": 0.0
+      },
+      {
+        "joint": 5,
+        "link": "Wrist 2",
+        "degrees": -87,
+        "limit_deg": 360,
+        "gap_mm": 5.684341886080802e-14,
+        "axis_vector_error": 5.661057735512004e-16,
+        "phase_error_deg": 0.0
+      },
+      {
+        "joint": 6,
+        "link": "Wrist 3",
+        "degrees": 15,
+        "limit_deg": 360,
+        "gap_mm": 5.684341886080802e-14,
+        "axis_vector_error": 6.958382176060062e-17,
+        "phase_error_deg": 0.0
+      }
+    ],
+    "individual": [
+      {
+        "angles_deg": [
+          19,
+          -78,
+          102,
+          -114,
+          -87,
+          15
+        ],
+        "flange_mm": [
+          -668.77849045456,
+          -420.91477084496967,
+          431.1504323877039
+        ],
+        "dh_error_mm": 3.727047464239516e-11,
+        "dh_error_deg": 8.716497666193332e-15,
+        "nominal_error_mm": 0.004531534563208915,
+        "largest_gap_mm": 1.6077746776921858e-13,
+        "largest_angle_error_deg": 0.0
+      },
+      {
+        "angles_deg": [
+          12,
+          -71,
+          102,
+          -114,
+          -87,
+          15
+        ],
+        "flange_mm": [
+          -739.3358555522276,
+          -341.42732984227666,
+          335.51990771528716
+        ],
+        "dh_error_mm": 3.73244467233887e-11,
+        "dh_error_deg": 1.7165839773318123e-14,
+        "nominal_error_mm": 0.00453153456325889,
+        "largest_gap_mm": 1.1368683772161603e-13,
+        "largest_angle_error_deg": 0.0
+      },
+      {
+        "angles_deg": [
+          12,
+          -78,
+          109,
+          -114,
+          -87,
+          15
+        ],
+        "flange_mm": [
+          -668.8230387878076,
+          -326.4393679571632,
+          355.5117113499306
+        ],
+        "dh_error_mm": 3.7505156812333984e-11,
+        "dh_error_deg": 1.0623994677573005e-14,
+        "nominal_error_mm": 0.004531776090649113,
+        "largest_gap_mm": 2.3437142008433856e-13,
+        "largest_angle_error_deg": 0.0
+      },
+      {
+        "angles_deg": [
+          12,
+          -78,
+          102,
+          -107,
+          -87,
+          15
+        ],
+        "flange_mm": [
+          -700.3418259328963,
+          -333.1388929807326,
+          417.4113947147943
+        ],
+        "dh_error_mm": 3.7550833058880104e-11,
+        "dh_error_deg": 2.458525844007353e-14,
+        "nominal_error_mm": 0.0045317760890739986,
+        "largest_gap_mm": 1.2710574864626038e-13,
+        "largest_angle_error_deg": 0.0
+      },
+      {
+        "angles_deg": [
+          12,
+          -78,
+          102,
+          -114,
+          -80,
+          15
+        ],
+        "flange_mm": [
+          -712.1504729550986,
+          -350.1037101138247,
+          432.7613610497767
+        ],
+        "dh_error_mm": 3.753874136737452e-11,
+        "dh_error_deg": 1.5077199418660262e-14,
+        "nominal_error_mm": 0.004531534563180267,
+        "largest_gap_mm": 1.1368683772161603e-13,
+        "largest_angle_error_deg": 0.0
+      },
+      {
+        "angles_deg": [
+          12,
+          -78,
+          102,
+          -114,
+          -87,
+          22
+        ],
+        "flange_mm": [
+          -715.0901237535709,
+          -336.27374045598066,
+          431.150432387704
+        ],
+        "dh_error_mm": 3.731284455121741e-11,
+        "dh_error_deg": 1.8691360356053053e-14,
+        "nominal_error_mm": 0.004531534563402696,
+        "largest_gap_mm": 1.1368683772161603e-13,
+        "largest_angle_error_deg": 0.0
+      }
+    ],
+    "source_pose": {
+      "angles_deg": [
+        0,
+        -90,
+        0,
+        -90,
+        0,
+        0
+      ],
+      "flange_mm": [
+        -4.398587789587061e-14,
+        -290.6999999999995,
+        1484.8045299499618
+      ],
+      "dh_error_mm": 3.797415131928798e-11,
+      "dh_error_deg": 4.435521872309483e-14,
+      "nominal_error_mm": 0.0045299499618067784,
+      "largest_gap_mm": 2.842170943040401e-14,
+      "largest_angle_error_deg": 0.0,
+      "singular": true
+    },
+    "unreachable": "Target is outside the reach of this Hinge chain",
+    "limit": "J3 · Elbow · Joint travel limit exceeded",
+    "position_only": {
+      "angles_deg": [
+        15.248347108300226,
+        -91.51463954921073,
+        106.01203662136665,
+        -111.85311805515086,
+        -87.183881158032,
+        15
+      ],
+      "flange_mm": [
+        -599.9999999999992,
+        -349.9999999999999,
+        550.0000000000001
+      ],
+      "dh_error_mm": 3.742024325661838e-11,
+      "dh_error_deg": 2.2948495222567555e-14,
+      "nominal_error_mm": 0.004531746861335472,
+      "largest_gap_mm": 5.684341886080802e-14,
+      "largest_angle_error_deg": 0.0,
+      "target_mm": [
+        -600.0,
+        -350.0,
+        550.0
+      ],
+      "tool": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "target_matrix": [
+        [
+          0.052611183039208614,
+          0.9985557879567795,
+          0.010881257153034526,
+          -600.0
+        ],
+        [
+          0.9973346944819312,
+          -0.051989004837561956,
+          -0.05119229003114505,
+          -350.0
+        ],
+        [
+          -0.05055265177859416,
+          0.013545542219325843,
+          -0.9986295347545738,
+          550.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "position_only": true,
+      "solved_tcp_mm": [
+        -599.9999999999992,
+        -349.9999999999999,
+        550.0000000000001
+      ],
+      "error_mm": 8.118864148562864e-13,
+      "error_deg": 8.03747260876489,
+      "evaluations": 5,
+      "singular": false,
+      "preview_unchanged": true,
+      "undo_redo": true
+    },
+    "offset_tcp": {
+      "angles_deg": [
+        10.405165636247942,
+        -86.56055202541707,
+        108.34828248169066,
+        -114.64449741391542,
+        -89.83564209133722,
+        9.913940850513896
+      ],
+      "flange_mm": [
+        -650.0845662775725,
+        -296.7750997460172,
+        469.72352880603296
+      ],
+      "dh_error_mm": 3.748856873000975e-11,
+      "dh_error_deg": 5.837397095573146e-15,
+      "nominal_error_mm": 0.004531731062969372,
+      "largest_gap_mm": 9.987170412891968e-14,
+      "largest_angle_error_deg": 0.0,
+      "target_mm": [
+        -660.0,
+        -290.0,
+        370.0
+      ],
+      "tool": [
+        [
+          0.9876883405951378,
+          0.1530159966511782,
+          -0.03252455412868606,
+          8.0
+        ],
+        [
+          -0.15643446504023087,
+          0.9661049806258878,
+          -0.205351952894122,
+          -5.0
+        ],
+        [
+          0.0,
+          0.2079116908177593,
+          0.9781476007338056,
+          100.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "target_matrix": [
+        [
+          -0.16505590092795708,
+          0.9534803217759812,
+          -0.252253494633537,
+          -660.0
+        ],
+        [
+          0.9862774238245224,
+          0.15861602375705836,
+          -0.04580174954697485,
+          -290.0
+        ],
+        [
+          -0.00365962059835838,
+          -0.2563517758734505,
+          -0.9665766261314228,
+          370.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "position_only": false,
+      "solved_tcp_mm": [
+        -660.0,
+        -290.0,
+        370.0000000000001
+      ],
+      "error_mm": 1.1368683772161603e-13,
+      "error_deg": 2.2225339422973422e-14,
+      "evaluations": 5,
+      "singular": false,
+      "preview_unchanged": true,
+      "undo_redo": true
+    },
+    "fixed_orientation": {
+      "angles_deg": [
+        11.805340844419652,
+        -82.09403357208421,
+        111.56179735603584,
+        -119.45756214962401,
+        -87.00001732975322,
+        14.805073706766425
+      ],
+      "flange_mm": [
+        -650.0000000000001,
+        -319.9999999999999,
+        390.0000000000002
+      ],
+      "dh_error_mm": 3.728130997747218e-11,
+      "dh_error_deg": 1.7656004821072422e-14,
+      "nominal_error_mm": 0.004531675656288136,
+      "largest_gap_mm": 1.2715538963571249e-13,
+      "largest_angle_error_deg": 0.0,
+      "target_mm": [
+        -650.0,
+        -320.0,
+        390.0
+      ],
+      "tool": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "target_matrix": [
+        [
+          0.052611183039208614,
+          0.9985557879567795,
+          0.010881257153034526,
+          -650.0
+        ],
+        [
+          0.9973346944819312,
+          -0.051989004837561956,
+          -0.05119229003114505,
+          -320.0
+        ],
+        [
+          -0.05055265177859416,
+          0.013545542219325843,
+          -0.9986295347545738,
+          390.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "position_only": false,
+      "solved_tcp_mm": [
+        -650.0000000000001,
+        -319.9999999999999,
+        390.0000000000002
+      ],
+      "error_mm": 2.7847474288855413e-13,
+      "error_deg": 2.652047919962184e-14,
+      "evaluations": 5,
+      "singular": false,
+      "preview_unchanged": true,
+      "undo_redo": true
+    }
+  },
+  "target_reopened": {
+    "solids": 23,
+    "volume_mm3": 20996451.198614318,
+    "relative_volume_change": 0.0,
+    "rim_mm": [
+      -650.0000000000003,
+      -320.00000000000375,
+      390.0000000000004
+    ],
+    "rim_error_mm": 3.788092517776508e-12,
+    "pose": {
+      "angles_deg": [
+        11.805340844419652,
+        -82.09403357208421,
+        111.56179735603584,
+        -119.45756214962401,
+        -87.00001732975322,
+        14.805073706766425
+      ],
+      "flange_mm": [
+        -650.0000000000001,
+        -319.9999999999999,
+        390.0000000000002
+      ],
+      "dh_error_mm": 3.728130997747218e-11,
+      "dh_error_deg": 1.7656004821072422e-14,
+      "nominal_error_mm": 0.004531675656288136,
+      "largest_gap_mm": 1.2715538963571249e-13,
+      "largest_angle_error_deg": 0.0
+    }
+  },
+  "source_sha256": "6d79615871d0c0ce42f90539e42ead5f61400efbeedcc4c597bc0d4f8af07fc5"
+}

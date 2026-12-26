@@ -1,0 +1,313 @@
+"""Temporary sketch feedback and planar snaps. No picking by transient mesh vertices."""
+
+from math import cos, hypot, sin
+
+from PySide6.QtCore import QPointF, Qt
+from PySide6.QtGui import QColor, QPen, QPolygonF
+from PySide6.QtWidgets import QApplication
+
+from core.units import UNITS
+from core.features import reference_type
+from sketching.geometry import resolved
+from sketching.extras import members, cut_corners
+from .geometry import from_picks, geometry, intersect
+
+
+class Overlay:
+    def __init__(self, task):
+        self.task = task
+        self.cursor = None
+        self.points = []
+        self.paths = []
+        self.issues = []
+        self.scale = UNITS[task.d.units][0]
+
+    def update_geometry(self):
+        t = self.task
+        self.paths = []
+        self.points = [((0, 0), "Origin")]
+        try:
+            frame = t.frame()
+        except ValueError:
+            return
+        local = t.d.local_nodes
+        for key, ref in t.d.active.frames.items():
+            if reference_type(local, key) == "point" and t.window.view.visible(key):
+                x, y, z = frame.local_point(ref.o)
+                if abs(z) <= 1e-7:
+                    self.points.append(((x, y), "Datum"))
+        try:
+            evaluated = cut_corners(t.solved, t.preview_q)
+        except (ValueError, KeyError, IndexError):
+            evaluated = t.solved
+        for i, el in enumerate(evaluated):
+            if el["type"] == "corner":
+                continue
+            try:
+                for item in members(evaluated, i, t.preview_q):
+                    self.add_element(i, item)
+            except (ValueError, RuntimeError, KeyError, IndexError):
+                continue
+
+    def add_element(self, i, el):
+        from modeling.sections import sketch
+        from core.frames import ABS
+
+        q = self.task.preview_q
+        values = resolved(el, q)
+        points, path, _ = geometry(el["type"], values)
+        construction = el.get("construction", False)
+        self.points.extend((p, "Point") for p in points)
+        if el["type"] in ("line", "polyline", "rectangle"):
+            for a, b in zip(path, path[1:]):
+                self.points.append((((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), "Midpoint"))
+        if el["type"] in ("spline", "sketch_conic", "pole_spline", "trace"):
+            wire = sketch([{**el, "construction": False}], ABS, q)
+            for edge in wire.Edges:
+                path = [(v.x, v.y) for v in edge.discretize(Number=100)]
+                if el["type"] == "trace":
+                    points = [path[0], path[-1]]
+                    self.points.extend((p, "Trace endpoint") for p in points)
+                self.paths.append((i, points, path, construction))
+        else:
+            self.paths.append((i, points, path, construction))
+
+    def point(self, view, pos):
+        pos = QPointF(pos)
+        t = self.task
+        frame = t.frame()
+        point = intersect(view, frame, pos)
+        mods = QApplication.keyboardModifiers()
+        if not t.snap.isChecked() or mods & Qt.KeyboardModifier.AltModifier:
+            return point, ""
+
+        def distance(p):
+            diff = view.project(frame.point((*p, 0))) - pos
+            return hypot(diff.x(), diff.y())
+
+        candidates = list(self.points)
+        if t.clicks and t.element_type in ("polyline", "spline", "pole_spline"):
+            candidates.insert(0, (t.clicks[0], "Start"))
+        best, kind = min(candidates, key=lambda pair: distance(pair[0]))
+        if distance(best) <= 7:
+            return best, kind
+        # If the support has a displayed grid its pattern uses the plane basis,
+        # independently of the direction chosen for the sketch's horizontal axis.
+        d = t.d
+        ref = t.value("plane")
+        pitch = d.result.patches.get(ref, (0, 0, 0))[2]
+        if pitch:
+            plane = d.active.frames[ref]
+            values = d.result.grids[ref.split(".")[0]]
+            ox, oy = values["origin_x"], values["origin_y"]
+            c, s = cos(values["rotation"]), sin(values["rotation"])
+            x, y, _ = plane.local_point(frame.point((*point, 0)))
+            x, y = x - ox, y - oy
+            step = pitch / values["subdivisions"]
+            if step * view.scale >= 8:
+                u = round((x * c + y * s) / step) * step
+                v = round((y * c - x * s) / step) * step
+                grid = plane.point((ox + u * c - v * s, oy + u * s + v * c, 0))
+                hit = frame.local_point(grid)[:2]
+                if distance(hit) <= 5:
+                    return hit, "Grid"
+        if t.clicks and t.element_type in ("line", "polyline", "slot", "spline"):
+            x, y = t.clicks[-1]
+            h = (point[0], y)
+            v = (x, point[1])
+            target, label = (h, "Horizontal") if distance(h) <= distance(v) else (v, "Vertical")
+            if distance(target) <= 4 or mods & Qt.KeyboardModifier.ShiftModifier:
+                return target, label
+        if t.infer.isChecked() and t.elements and t.current is None:
+            from sketching.inference import nearby
+
+            start = (
+                t.clicks[-1]
+                if t.clicks and t.element_type in ("line", "slot", "polyline")
+                else None
+            )
+            options = sorted(
+                (distance(p), p, label) for p, label in nearby(t.rules.local(), point, start)
+            )
+            if (
+                options
+                and options[0][0] <= 4
+                and (len(options) == 1 or options[1][0] - options[0][0] > 0.5)
+            ):
+                return options[0][1:]
+        return point, ""
+
+    def pick_index(self, view, pos):
+        from ui.view import distance
+
+        frame = self.task.frame()
+        point = QPointF(pos)
+        hits = []
+        for index, _, stroke, _ in self.paths:
+            screen = [view.project(frame.point((*xy, 0))) for xy in stroke]
+            gap = min(
+                (distance(point, a, b) for a, b in zip(screen, screen[1:])), default=float("inf")
+            )
+            if gap <= 6:
+                hits.append((gap, index))
+        hits.sort()
+        if any(hit[1] != hits[0][1] and abs(hit[0] - hits[0][0]) < 0.5 for hit in hits[1:]):
+            raise ValueError("Overlapping elements. Choose the element by number in the panel.")
+        return hits[0][1] if hits else None
+
+    def move(self, view, pos):
+        if self.task.quick.mode:
+            self.task.quick.hover(pos)
+            view.update()
+            return
+        if self.task.rapid.active:
+            self.task.rapid.cursor = QPointF(pos)
+            view.update()
+            return
+        try:
+            self.cursor = (
+                self.task.live.cursor(*self.point(view, pos))
+                if self.task.drawing and not self.task.pick_role
+                else None
+            )
+        except ValueError:
+            self.cursor = None
+        view.update()
+
+    def paint(self, view):
+        t = self.task
+        try:
+            frame = t.frame()
+        except ValueError:
+            return
+        painter = view.p
+
+        def project(p):
+            return view.project(frame.point((*p, 0)))
+
+        def path(points, color, style=Qt.PenStyle.SolidLine):
+            if len(points) > 1:
+                painter.setPen(QPen(QColor(color), 1.9, style))
+                painter.drawPolyline(QPolygonF([project(p) for p in points]))
+
+        painter.save()
+        try:
+            painter.setBrush(Qt.BrushStyle.NoBrush)
+            if t.show_axes:
+                center = project((0, 0))
+                for axis, name, color in (((1, 0), "X", "#b64537"), ((0, 1), "Y", "#248449")):
+                    direction = project(axis) - center
+                    length = hypot(direction.x(), direction.y())
+                    if length < 0.01:
+                        continue
+                    direction /= length
+                    painter.setPen(QPen(QColor(color), 1.2, Qt.PenStyle.DashLine))
+                    painter.drawLine(center - direction * 15, center + direction * 56)
+                    painter.drawText(center + direction * 65 + QPointF(-3, 4), name)
+            for i, points, stroke, construction in self.paths:
+                if construction:
+                    path(stroke, "#55789b", Qt.PenStyle.DashLine)
+                elif i == t.current:
+                    path(stroke, "#09787e")
+                if i in t.navigator.failed:
+                    path(stroke, "#bf4329")
+                if i in t.navigator.marked:
+                    path(stroke, "#dd7f13")
+                if t.quick.mode and i in t.quick.selected:
+                    path(stroke, "#4969bf")
+                    if len(stroke) == 1:
+                        painter.setPen(QPen(QColor("#4969bf"), 2))
+                        painter.drawEllipse(project(stroke[0]), 6, 6)
+                if i == t.current or len(stroke) == 1 or t.rules.target is not None:
+                    painter.setPen(QPen(QColor("#04666d"), 1.3))
+                    painter.setBrush(QColor("#f1fffd"))
+                    for p in points:
+                        painter.drawEllipse(project(p), 3.7, 3.7)
+                    painter.setBrush(Qt.BrushStyle.NoBrush)
+            if t.quick.mode:
+                path(t.quick.highlight, "#ca3827" if t.quick.mode == "quick_trim" else "#008b90")
+                return
+            if self.issues:
+                painter.setPen(QPen(QColor("#bd391e"), 2.4))
+                painter.setBrush(Qt.BrushStyle.NoBrush)
+                for issue in self.issues:
+                    painter.drawEllipse(project(issue), 7, 7)
+                if len(self.issues) == 2:
+                    path(self.issues, "#bd391e", Qt.PenStyle.DashLine)
+            if t.rapid.active:
+                t.rapid.paint(view)
+                return
+            candidate = t.suggestions.currentData()
+            if candidate and not t.drawing:
+                from sketching.geometry import point, refs, segment
+
+                try:
+                    local = t.rules.local()
+                    roles = refs(local)
+                    painter.setPen(QPen(QColor("#bd671a"), 2.2))
+                    for name in candidate["refs"]:
+                        if "point" in roles[name]:
+                            painter.drawEllipse(project(point(local, name)), 6, 6)
+                        elif "segment" in roles[name]:
+                            painter.drawLine(*(project(p) for p in segment(local, name)))
+                        elif "circular" in roles[name]:
+                            for index, _, stroke, _ in self.paths:
+                                if str(index + 1) == name:
+                                    path(stroke, "#bd671a")
+                except (ValueError, KeyError, IndexError):
+                    pass
+            if not t.drawing or t.pick_role:
+                return
+            origin = project((0, 0))
+            painter.setPen(QPen(QColor("#637d89"), 1.4))
+            for axis in (QPointF(7, 0), QPointF(0, 7)):
+                painter.drawLine(origin - axis, origin + axis)
+            path(t.clicks, "#008b90")
+            if self.cursor is None:
+                return
+            pt, hint = self.cursor
+            picks = t.clicks + [pt]
+            draft = picks
+            if t.method.currentData() == "tangent":
+                try:
+                    raw = t.continuation(pt)
+                    _, draft, _ = geometry("arc", resolved(raw, t.preview_q))
+                except ValueError:
+                    pass
+            if t.element_type not in ("polyline", "spline", "pole_spline") and len(picks) >= 2:
+                three = (
+                    t.element_type in ("arc", "slot", "sketch_ellipse", "sketch_conic")
+                    or t.method.currentData() == "oriented"
+                )
+                if not three or len(picks) == 3:
+                    try:
+                        raw = from_picks(
+                            t.element_type,
+                            picks,
+                            t.d.units,
+                            t.method.currentData(),
+                            sides=t.value("sides"),
+                        )
+                        _, draft, _ = geometry(raw["type"], resolved(raw, t.preview_q))
+                    except ValueError:
+                        pass
+            path(draft, "#008b90", Qt.PenStyle.DashLine)
+            center = project(pt)
+            painter.setPen(QPen(QColor("#c95b04" if hint else "#137b84"), 2.0))
+            painter.drawEllipse(center, 5, 5)
+            try:
+                text = t.live.readout(pt)
+            except (ValueError, IndexError):
+                text = f"{pt[0] / self.scale:.5g}, {pt[1] / self.scale:.5g} {t.d.units}"
+            if hint and hint != "Locked":
+                text = hint + "   " + text
+            box = painter.fontMetrics().boundingRect(text).adjusted(-6, -4, 6, 4)
+            box.moveTo(
+                max(3, min(view.width() - box.width() - 3, round(center.x()) + 11)),
+                max(3, min(view.height() - box.height() - 3, round(center.y()) + 12)),
+            )
+            painter.fillRect(box, QColor("#f5fffe"))
+            painter.setPen(QColor("#125764"))
+            painter.drawText(box, Qt.AlignmentFlag.AlignCenter, text)
+        finally:
+            painter.restore()

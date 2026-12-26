@@ -1,0 +1,230 @@
+{
+  "command": ".\\run.cmd endurance",
+  "started_utc": "2026-12-23T15:04:59+00:00",
+  "source_sha256": "130acce564d16be142a5f63400eabbcd690a657e4f082dc68a6122c235c724ed",
+  "fixture": "Guide revision 1 and a 100 x 16 x 6 mm bar with 12 blind holes",
+  "system": "Windows 11 AMD64",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "python": "3.13.18",
+  "start": {
+    "working_mib": 55.434,
+    "private_mib": 26.355,
+    "peak_working_mib": 55.434,
+    "handles": 236,
+    "documents": 0
+  },
+  "results": [
+    {
+      "model": "Guide",
+      "parameter": "HalfSpacing",
+      "values_mm": [
+        35,
+        32,
+        36,
+        37,
+        34
+      ],
+      "cycles": 50,
+      "milliseconds": {
+        "edit": {
+          "median": 102.424,
+          "p95": 109.352,
+          "worst": 113.696
+        },
+        "undo": {
+          "median": 50.648,
+          "p95": 56.781,
+          "worst": 61.735
+        },
+        "redo": {
+          "median": 50.599,
+          "p95": 54.416,
+          "worst": 56.687
+        },
+        "save": {
+          "median": 114.591,
+          "p95": 131.715,
+          "worst": 147.899
+        },
+        "reopen": {
+          "median": 302.902,
+          "p95": 315.369,
+          "worst": 333.62
+        }
+      },
+      "max_volume_error_mm3": 0,
+      "process_samples": [
+        {
+          "cycle": 1,
+          "working_mib": 91.633,
+          "private_mib": 6212.77,
+          "peak_working_mib": 91.633,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 5,
+          "working_mib": 94.438,
+          "private_mib": 6216.059,
+          "peak_working_mib": 94.438,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 10,
+          "working_mib": 93.539,
+          "private_mib": 6215.43,
+          "peak_working_mib": 95.234,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 20,
+          "working_mib": 95.949,
+          "private_mib": 6216.703,
+          "peak_working_mib": 95.949,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 30,
+          "working_mib": 96.531,
+          "private_mib": 6218.027,
+          "peak_working_mib": 96.531,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 40,
+          "working_mib": 97.176,
+          "private_mib": 6218.469,
+          "peak_working_mib": 97.176,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 50,
+          "working_mib": 97.621,
+          "private_mib": 6218.473,
+          "peak_working_mib": 97.621,
+          "handles": 333,
+          "documents": 1
+        }
+      ],
+      "bytes_saved": 3681
+    },
+    {
+      "model": "Bar",
+      "parameter": "Pitch",
+      "values_mm": [
+        6,
+        6.25,
+        5.5,
+        7,
+        6.5
+      ],
+      "cycles": 50,
+      "milliseconds": {
+        "edit": {
+          "median": 408.194,
+          "p95": 425.385,
+          "worst": 436.461
+        },
+        "undo": {
+          "median": 203.687,
+          "p95": 216.954,
+          "worst": 225.863
+        },
+        "redo": {
+          "median": 203.253,
+          "p95": 211.788,
+          "worst": 220.847
+        },
+        "save": {
+          "median": 233.409,
+          "p95": 247.756,
+          "worst": 266.895
+        },
+        "reopen": {
+          "median": 662.194,
+          "p95": 687.482,
+          "worst": 696.579
+        }
+      },
+      "max_volume_error_mm3": 7.275957614183426e-12,
+      "process_samples": [
+        {
+          "cycle": 1,
+          "working_mib": 96.977,
+          "private_mib": 6218.492,
+          "peak_working_mib": 97.621,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 5,
+          "working_mib": 97.484,
+          "private_mib": 6218.492,
+          "peak_working_mib": 97.621,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 10,
+          "working_mib": 97.691,
+          "private_mib": 6218.492,
+          "peak_working_mib": 97.691,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 20,
+          "working_mib": 98.488,
+          "private_mib": 6219.715,
+          "peak_working_mib": 98.488,
+          "handles": 330,
+          "documents": 1
+        },
+        {
+          "cycle": 30,
+          "working_mib": 98.902,
+          "private_mib": 6219.715,
+          "peak_working_mib": 98.902,
+          "handles": 330,
+          "documents": 1
+        },
+        {
+          "cycle": 40,
+          "working_mib": 99.59,
+          "private_mib": 6220.039,
+          "peak_working_mib": 99.59,
+          "handles": 330,
+          "documents": 1
+        },
+        {
+          "cycle": 50,
+          "working_mib": 99.996,
+          "private_mib": 6221.039,
+          "peak_working_mib": 99.996,
+          "handles": 330,
+          "documents": 1
+        }
+      ],
+      "bytes_saved": 1623
+    }
+  ],
+  "end": {
+    "working_mib": 99.996,
+    "private_mib": 6221.039,
+    "peak_working_mib": 99.996,
+    "handles": 330,
+    "documents": 0
+  },
+  "elapsed_seconds": 122.387
+}

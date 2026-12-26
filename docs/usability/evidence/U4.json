@@ -1,0 +1,167 @@
+{
+  "source_sha256": "6d79615871d0c0ce42f90539e42ead5f61400efbeedcc4c597bc0d4f8af07fc5",
+  "qt_platform": "offscreen",
+  "system": "Windows 11",
+  "machine": "AMD64",
+  "python": "3.13.18",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "qt": "6.11.3",
+  "scope": "Integrated offscreen verification on Windows. No physical display, operator sign-off or new offline bundle.",
+  "inputs": 964,
+  "m0_record_sha256": "7f2bfdbd85db77e91bc33b339c7811eb358c3c1ccc37f03a4ce0e67aba3d8d31",
+  "suites": {
+    "focused": {
+      "state": "passed",
+      "tests": 32,
+      "seconds": 22.552,
+      "log_sha256": "46d40b4b30e0d0106b45e9f4913083206d10e813f028afaf4581a60f5870ad42",
+      "command": ".\\run.cmd test tests.test_workspace tests.structures.test_window tests.command_windows.test_host tests.command_windows.test_ik_task",
+      "exit": 0,
+      "start": "2026-12-26T04:06:55.6511748Z",
+      "end": "2026-12-26T04:07:20.1370748Z"
+    },
+    "150%": {
+      "state": "passed",
+      "tests": 141,
+      "seconds": 127.035,
+      "log_sha256": "53eddb2950c69b840d73fb1c4a4fb1dc470f4ae11de9743e59b868fa521b5fc1",
+      "display": "Visible PySide6.QtCore.QRect(0, 0, 1707, 960) DPR 1.5",
+      "screen_px": [
+        2560,
+        1440
+      ],
+      "command": "Pinned Python · unittest.TextTestRunner on the modules below, Qt offscreen, set QT_SCALE_FACTOR and check live device pixel ratio and source hash before and after",
+      "modules": [
+        "tests.command_windows.test_host",
+        "tests.command_windows.test_references",
+        "tests.command_windows.test_resources",
+        "tests.integration.test_ribbon",
+        "tests.integration.test_ribbon_options",
+        "tests.integration.test_graphics_bar",
+        "tests.integration.test_selection_filters",
+        "tests.integration.test_selection_gestures",
+        "tests.selection_rules.test_active_selection",
+        "tests.selection_rules.test_sweep_regions",
+        "tests.tool_icons.test_branding",
+        "tests.tool_icons.test_tools",
+        "tests.tool_icons.test_view_toolbar",
+        "tests.tool_icons.test_selection_icons",
+        "tests.integration.test_continuous",
+        "tests.extents.test_nx_cells",
+        "tests.extents.test_nx_edge_intent",
+        "tests.exchange.test_transfer_ui",
+        "tests.command_windows.test_ik_task"
+      ]
+    },
+    "200%": {
+      "state": "passed",
+      "tests": 141,
+      "seconds": 131.05,
+      "log_sha256": "36fd8bd72aa9a07298b5420873dbf485c823b60f5a81473ac9884bab7e6b80d5",
+      "display": "Visible PySide6.QtCore.QRect(0, 0, 1920, 1080) DPR 2.0",
+      "screen_px": [
+        3840,
+        2160
+      ],
+      "command": "Pinned Python · unittest.TextTestRunner on the modules below, Qt offscreen, set QT_SCALE_FACTOR and check live device pixel ratio and source hash before and after",
+      "modules": [
+        "tests.command_windows.test_host",
+        "tests.command_windows.test_references",
+        "tests.command_windows.test_resources",
+        "tests.integration.test_ribbon",
+        "tests.integration.test_ribbon_options",
+        "tests.integration.test_graphics_bar",
+        "tests.integration.test_selection_filters",
+        "tests.integration.test_selection_gestures",
+        "tests.selection_rules.test_active_selection",
+        "tests.selection_rules.test_sweep_regions",
+        "tests.tool_icons.test_branding",
+        "tests.tool_icons.test_tools",
+        "tests.tool_icons.test_view_toolbar",
+        "tests.tool_icons.test_selection_icons",
+        "tests.integration.test_continuous",
+        "tests.extents.test_nx_cells",
+        "tests.extents.test_nx_edge_intent",
+        "tests.exchange.test_transfer_ui",
+        "tests.command_windows.test_ik_task"
+      ]
+    },
+    "discovery": {
+      "state": "passed",
+      "tests": 2030,
+      "seconds": 1494.151,
+      "log_sha256": "132bc0f6f40221e0b41434568965a13a5d6427750325aea758e8b118f432912a",
+      "command": ".\\run.cmd test",
+      "exit": 0,
+      "start": "2026-12-26T04:06:52.5710199Z",
+      "end": "2026-12-26T04:31:51.4828420Z",
+      "passed_ids": "U4-tests.json",
+      "test_index_sha256": "8c1f6f5fb727f4b303b5d4597ac017dd772c3a8621f734a8c61c727e51e4f8b8",
+      "unique_cases": 2030,
+      "source_modules": 308,
+      "skipped": 0,
+      "matched_discovery_order": true
+    }
+  },
+  "walkthrough": {
+    "evidence": "U4-walkthrough.json",
+    "trials": 5,
+    "median_total_ms": 9156.578
+  },
+  "part_audit": {
+    "evidence": "B0.json",
+    "seconds": 161.052,
+    "commands": 472,
+    "ribbon": 459,
+    "opened": 190,
+    "committed": 84,
+    "native": 189,
+    "independent": 1
+  },
+  "startup": {
+    "command": "Pinned interpreter -B -Es -m ui.main --smoke-test [--guide or --ur10e]",
+    "cases": [
+      {
+        "name": "blank",
+        "started": "2026-12-26T04:12:02.9073499Z",
+        "seconds": 1.468,
+        "exit": 0
+      },
+      {
+        "name": "guide",
+        "started": "2026-12-26T04:12:04.3833685Z",
+        "seconds": 2.788,
+        "exit": 0
+      },
+      {
+        "name": "ur10e",
+        "started": "2026-12-26T04:12:07.1717741Z",
+        "seconds": 50.873,
+        "exit": 0
+      }
+    ],
+    "limits": "Prepared local UR10e.FCStd on this PC. Fresh checkout uses the analytic arm instead. Time includes process exit."
+  },
+  "surface_recheck": {
+    "source": "B0-nx.json",
+    "sent_sha256": "f8bfbfa8d804c07c5e3d91ec69e8ccf6042afb7101b5d8b3182c3ef002d40fab",
+    "returned_sha256": "121be912d0c9126abac66727b6cdbb125ae367da8455b9e442bfe25f8536dc2e",
+    "result": "Rebuilt five fixtures. The new export repeated all original measurements. The previously obtained AP214 return matched all original results."
+  },
+  "offline_source": {
+    "evidence": "U4-offline.json",
+    "tests": 28,
+    "launch_count": 8
+  },
+  "notes": [
+    "Full discovery includes the focused cases. Scaled runs repeat selected tests. Do not add these numbers.",
+    "Earlier runs exposed a stale modal test for File > New, a timing-sensitive IK test and a weld repick conflict. Their replacement runs supersede the interrupted attempts.",
+    "This is a source fingerprint per verification/snapshot.py, separate from any Git commit ID. The repeated native robot benchmark uses the same source. The exchange runs identify their own earlier source and input file hashes separately."
+  ]
+}

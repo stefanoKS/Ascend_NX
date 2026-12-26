@@ -1,0 +1,550 @@
+{
+  "command": ".\\run.cmd endurance --extended",
+  "started_utc": "2026-12-23T15:22:24+00:00",
+  "source_sha256": "2184e8605b394798d6528e8862fd7132cec21538929bb85f830e49918d2ef63b",
+  "fixture": "Guide revision 1 and a 100 x 16 x 6 mm bar with 12 blind holes",
+  "system": "Windows 11 AMD64",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "python": "3.13.18",
+  "start": {
+    "working_mib": 55.746,
+    "private_mib": 27.316,
+    "peak_working_mib": 55.746,
+    "handles": 236,
+    "documents": 0
+  },
+  "results": [
+    {
+      "model": "Guide",
+      "parameter": "HalfSpacing",
+      "values_mm": [
+        35,
+        32,
+        36,
+        37,
+        34
+      ],
+      "cycles": 250,
+      "milliseconds": {
+        "edit": {
+          "median": 100.433,
+          "p95": 110.836,
+          "worst": 116.827
+        },
+        "undo": {
+          "median": 49.864,
+          "p95": 54.355,
+          "worst": 57.943
+        },
+        "redo": {
+          "median": 50.485,
+          "p95": 54.919,
+          "worst": 56.719
+        },
+        "save": {
+          "median": 112.671,
+          "p95": 146.411,
+          "worst": 255.96
+        },
+        "reopen": {
+          "median": 295.053,
+          "p95": 317.282,
+          "worst": 345.868
+        }
+      },
+      "max_volume_error_mm3": 0,
+      "process_samples": [
+        {
+          "cycle": 1,
+          "working_mib": 90.918,
+          "private_mib": 6211.855,
+          "peak_working_mib": 90.918,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 5,
+          "working_mib": 94.074,
+          "private_mib": 6214.484,
+          "peak_working_mib": 94.074,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 10,
+          "working_mib": 92.883,
+          "private_mib": 6214.113,
+          "peak_working_mib": 95.031,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 20,
+          "working_mib": 94.703,
+          "private_mib": 6216.715,
+          "peak_working_mib": 95.215,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 30,
+          "working_mib": 94.816,
+          "private_mib": 6216.703,
+          "peak_working_mib": 95.266,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 40,
+          "working_mib": 94.742,
+          "private_mib": 6216.711,
+          "peak_working_mib": 95.379,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 50,
+          "working_mib": 94.625,
+          "private_mib": 6216.512,
+          "peak_working_mib": 95.414,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 60,
+          "working_mib": 94.301,
+          "private_mib": 6215.738,
+          "peak_working_mib": 95.414,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 70,
+          "working_mib": 94.316,
+          "private_mib": 6215.863,
+          "peak_working_mib": 95.414,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 80,
+          "working_mib": 94.637,
+          "private_mib": 6216.598,
+          "peak_working_mib": 95.414,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 90,
+          "working_mib": 95.117,
+          "private_mib": 6216.688,
+          "peak_working_mib": 95.414,
+          "handles": 333,
+          "documents": 1
+        },
+        {
+          "cycle": 100,
+          "working_mib": 94.504,
+          "private_mib": 6216.605,
+          "peak_working_mib": 95.414,
+          "handles": 330,
+          "documents": 1
+        },
+        {
+          "cycle": 110,
+          "working_mib": 94.488,
+          "private_mib": 6216.352,
+          "peak_working_mib": 95.414,
+          "handles": 330,
+          "documents": 1
+        },
+        {
+          "cycle": 120,
+          "working_mib": 94.781,
+          "private_mib": 6215.602,
+          "peak_working_mib": 95.414,
+          "handles": 330,
+          "documents": 1
+        },
+        {
+          "cycle": 130,
+          "working_mib": 94.98,
+          "private_mib": 6216.25,
+          "peak_working_mib": 95.414,
+          "handles": 330,
+          "documents": 1
+        },
+        {
+          "cycle": 140,
+          "working_mib": 95.562,
+          "private_mib": 6216.852,
+          "peak_working_mib": 95.562,
+          "handles": 330,
+          "documents": 1
+        },
+        {
+          "cycle": 150,
+          "working_mib": 95.891,
+          "private_mib": 6217.137,
+          "peak_working_mib": 95.891,
+          "handles": 330,
+          "documents": 1
+        },
+        {
+          "cycle": 160,
+          "working_mib": 95.922,
+          "private_mib": 6217.137,
+          "peak_working_mib": 95.922,
+          "handles": 330,
+          "documents": 1
+        },
+        {
+          "cycle": 170,
+          "working_mib": 95.934,
+          "private_mib": 6217.137,
+          "peak_working_mib": 95.934,
+          "handles": 330,
+          "documents": 1
+        },
+        {
+          "cycle": 180,
+          "working_mib": 95.934,
+          "private_mib": 6217.137,
+          "peak_working_mib": 95.934,
+          "handles": 330,
+          "documents": 1
+        },
+        {
+          "cycle": 190,
+          "working_mib": 95.945,
+          "private_mib": 6217.137,
+          "peak_working_mib": 95.945,
+          "handles": 330,
+          "documents": 1
+        },
+        {
+          "cycle": 200,
+          "working_mib": 96.094,
+          "private_mib": 6217.105,
+          "peak_working_mib": 96.094,
+          "handles": 326,
+          "documents": 1
+        },
+        {
+          "cycle": 210,
+          "working_mib": 96.066,
+          "private_mib": 6217.043,
+          "peak_working_mib": 96.098,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 220,
+          "working_mib": 96.066,
+          "private_mib": 6217.043,
+          "peak_working_mib": 96.098,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 230,
+          "working_mib": 96.07,
+          "private_mib": 6217.043,
+          "peak_working_mib": 96.098,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 240,
+          "working_mib": 96.07,
+          "private_mib": 6217.043,
+          "peak_working_mib": 96.098,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 250,
+          "working_mib": 96.07,
+          "private_mib": 6217.043,
+          "peak_working_mib": 96.098,
+          "handles": 322,
+          "documents": 1
+        }
+      ],
+      "bytes_saved": 3685
+    },
+    {
+      "model": "Bar",
+      "parameter": "Pitch",
+      "values_mm": [
+        6,
+        6.25,
+        5.5,
+        7,
+        6.5
+      ],
+      "cycles": 250,
+      "milliseconds": {
+        "edit": {
+          "median": 415.714,
+          "p95": 436.044,
+          "worst": 447.464
+        },
+        "undo": {
+          "median": 206.972,
+          "p95": 218.649,
+          "worst": 229.601
+        },
+        "redo": {
+          "median": 206.587,
+          "p95": 220.203,
+          "worst": 233.067
+        },
+        "save": {
+          "median": 237.011,
+          "p95": 255.979,
+          "worst": 333.161
+        },
+        "reopen": {
+          "median": 668.033,
+          "p95": 704.852,
+          "worst": 725.117
+        }
+      },
+      "max_volume_error_mm3": 7.275957614183426e-12,
+      "process_samples": [
+        {
+          "cycle": 1,
+          "working_mib": 96.117,
+          "private_mib": 6217.059,
+          "peak_working_mib": 96.117,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 5,
+          "working_mib": 96.137,
+          "private_mib": 6217.059,
+          "peak_working_mib": 96.137,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 10,
+          "working_mib": 96.141,
+          "private_mib": 6217.059,
+          "peak_working_mib": 96.141,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 20,
+          "working_mib": 96.145,
+          "private_mib": 6217.059,
+          "peak_working_mib": 96.145,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 30,
+          "working_mib": 96.145,
+          "private_mib": 6217.059,
+          "peak_working_mib": 96.145,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 40,
+          "working_mib": 96.145,
+          "private_mib": 6217.059,
+          "peak_working_mib": 96.145,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 50,
+          "working_mib": 96.145,
+          "private_mib": 6217.059,
+          "peak_working_mib": 96.145,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 60,
+          "working_mib": 96.145,
+          "private_mib": 6217.059,
+          "peak_working_mib": 96.145,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 70,
+          "working_mib": 96.145,
+          "private_mib": 6217.059,
+          "peak_working_mib": 96.145,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 80,
+          "working_mib": 96.32,
+          "private_mib": 6217.129,
+          "peak_working_mib": 96.32,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 90,
+          "working_mib": 96.32,
+          "private_mib": 6217.129,
+          "peak_working_mib": 96.32,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 100,
+          "working_mib": 96.32,
+          "private_mib": 6217.129,
+          "peak_working_mib": 96.32,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 110,
+          "working_mib": 96.32,
+          "private_mib": 6217.129,
+          "peak_working_mib": 96.32,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 120,
+          "working_mib": 96.32,
+          "private_mib": 6217.129,
+          "peak_working_mib": 96.32,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 130,
+          "working_mib": 96.328,
+          "private_mib": 6217.137,
+          "peak_working_mib": 96.328,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 140,
+          "working_mib": 96.305,
+          "private_mib": 6217.07,
+          "peak_working_mib": 96.34,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 150,
+          "working_mib": 96.305,
+          "private_mib": 6217.07,
+          "peak_working_mib": 96.34,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 160,
+          "working_mib": 96.305,
+          "private_mib": 6217.07,
+          "peak_working_mib": 96.34,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 170,
+          "working_mib": 96.305,
+          "private_mib": 6217.07,
+          "peak_working_mib": 96.34,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 180,
+          "working_mib": 96.305,
+          "private_mib": 6217.07,
+          "peak_working_mib": 96.34,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 190,
+          "working_mib": 96.305,
+          "private_mib": 6217.07,
+          "peak_working_mib": 96.34,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 200,
+          "working_mib": 96.305,
+          "private_mib": 6217.07,
+          "peak_working_mib": 96.34,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 210,
+          "working_mib": 96.312,
+          "private_mib": 6217.078,
+          "peak_working_mib": 96.34,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 220,
+          "working_mib": 96.312,
+          "private_mib": 6217.078,
+          "peak_working_mib": 96.34,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 230,
+          "working_mib": 96.312,
+          "private_mib": 6217.078,
+          "peak_working_mib": 96.34,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 240,
+          "working_mib": 96.312,
+          "private_mib": 6217.078,
+          "peak_working_mib": 96.34,
+          "handles": 322,
+          "documents": 1
+        },
+        {
+          "cycle": 250,
+          "working_mib": 96.359,
+          "private_mib": 6217.145,
+          "peak_working_mib": 96.359,
+          "handles": 322,
+          "documents": 1
+        }
+      ],
+      "bytes_saved": 1623
+    }
+  ],
+  "end": {
+    "working_mib": 96.359,
+    "private_mib": 6217.145,
+    "peak_working_mib": 96.359,
+    "handles": 322,
+    "documents": 0
+  },
+  "elapsed_seconds": 609.248
+}

@@ -1,0 +1,1 @@
+"""Closed mate group verification."""

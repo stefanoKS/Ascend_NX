@@ -1,0 +1,802 @@
+{
+  "date": "26 Dec 2026",
+  "revision": "6d79615871d0",
+  "focus": 5,
+  "environment": "Windows 11 x64 · FreeCAD 26.3 · Qt 6.11.3",
+  "gates": [
+    {
+      "key": "U0",
+      "label": "Baseline",
+      "title": "The starting point",
+      "state": "Verified",
+      "owner": "Lead and integration",
+      "intro": "Make commands easier to find, show exactly what a pick will include and leave the model available while a command is open.",
+      "now": "Editors occupy a fixed strip on the right. Selection rules vary across tools. The 450 ribbon commands use 290 different combinations of linework, fill and accent.",
+      "next": "Review the three parallel changes against the same starting point. Verify the combined build separately in U4.",
+      "input": "No decision required. If your NX role has a customized ribbon, a screenshot of Home and one frequently used dialog would help match it.",
+      "question": "Which command currently takes you the most effort to use?",
+      "metrics": [
+        [
+          "450",
+          "Ribbon commands"
+        ],
+        [
+          "221",
+          "Share an icon design"
+        ],
+        [
+          "835 / 835",
+          "File checksums matched"
+        ]
+      ],
+      "shot": "../evidence/extract-region.png",
+      "caption": "Before the redesign · Extract Geometry in the fixed right panel. The stopping faces and seed use separate lists.",
+      "checks": [
+        [
+          "Verified",
+          "Source preservation",
+          "835 handover hashes matched. A private rollback archive contains 1,725 source, evidence and reference files."
+        ],
+        [
+          "Verified",
+          "Icon inventory",
+          "463 named actions, 560 ribbon placements and 450 distinct ribbon command IDs. The 221 commands sharing artwork form 61 groups."
+        ],
+        [
+          "Verified",
+          "Reference layout",
+          "Reviewed installed NX 2406 Modeling Home, Curve, Surface and Assemblies definitions. Customized roles may differ."
+        ],
+        [
+          "Verified",
+          "Full test baseline",
+          "All 1,521 tests passed in 1,081.1 seconds. The source fingerprint and datum evidence stayed unchanged throughout the run."
+        ]
+      ],
+      "trial": [
+        "Open Extract Geometry on a rectangular block.",
+        "Find the source face control, then the stopping face control.",
+        "Record the first place you had to hunt for a setting."
+      ],
+      "refs": [
+        [
+          "Baseline test record",
+          "evidence/U0.json"
+        ],
+        [
+          "Siemens NX 2406 interface",
+          "https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.nx_interface/xid664040"
+        ],
+        [
+          "Source inventory",
+          "../HANDOVER-FILES.md"
+        ],
+        [
+          "Earlier test record",
+          "../VALIDATION.md"
+        ],
+        [
+          "Command reference",
+          "../NX-SOURCES.md"
+        ]
+      ],
+      "run": ".\\run.cmd test\n1521 tests · 1081.115 s · OK\n804 source inputs · 4162c71a93c2",
+      "date": "25 Dec 2026",
+      "rev": "4162c71a93c2"
+    },
+    {
+      "key": "U1",
+      "label": "Command windows",
+      "title": "Edit beside the model",
+      "state": "Review ready",
+      "owner": "Front end and integration",
+      "intro": "One movable command window follows the current operation. Pick on the model, type a value or start a sketch without leaving the part.",
+      "now": "The window floats or docks, collapses and recovers its position. Required picks, preview, Apply, OK and Cancel stay with the active command. F1 opens local guidance.",
+      "next": "Check placement and keyboard focus during normal work on your monitor. Test a nested sketch, then edit its parent feature in the navigator.",
+      "input": "No setup decision is blocking work. For usability sign-off, report the first window that covers a pick or needs unnecessary scrolling.",
+      "question": "Where should the window open on your usual screen?",
+      "shot": "evidence/u1-csys.png",
+      "caption": "Datum CSYS in Automatic mode. X, Y and Z offsets are 15, 10 and 10 mm. A 30° rotation and the handle are visible together.",
+      "checks": [
+        [
+          "Verified",
+          "Position, resize and recovery",
+          "The same editor survives docking and collapse. A moved or hidden window can be recovered. The checklist includes conditional rows, scrolling and a wide table."
+        ],
+        [
+          "Verified",
+          "Datum and assembly references",
+          "The checks cover point and orientation references, replacement and clearing, stale shared references and navigating the view with an editor open."
+        ],
+        [
+          "Verified",
+          "Apply, undo and Cancel",
+          "Invalid previews disable acceptance. A nested cancellation returns to the caller. Tests exercise repeated Apply and a single undo per accepted change."
+        ],
+        [
+          "Review",
+          "Desktop behavior",
+          "Both high-DPI runs exercised a scripted, offscreen Windows session. Monitor transitions, native graphics drivers and your preferred placement need an operator."
+        ]
+      ],
+      "trial": [
+        "Begin Extrude and enter 12 mm for the end limit. Move its window clear of the geometry.",
+        "Open Sketch Section, draw a profile and finish the sketch. Check that Extrude still shows 12 mm.",
+        "Dock and restore the window. Change the depth in the view and cancel. Check the model and undo list."
+      ],
+      "refs": [
+        [
+          "NX 2406 comparison guide",
+          "NX-REFERENCE.md"
+        ],
+        [
+          "Command behavior",
+          "../WORKFLOWS.md"
+        ],
+        [
+          "Original datum controls",
+          "../DATUM-SETTINGS.md"
+        ],
+        [
+          "Siemens dialog cues",
+          "https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.nx_interface/ui_use_uiu_visual_cues"
+        ]
+      ],
+      "extra": [
+        [
+          "evidence/u1-nested.png",
+          "Sketch Section inside Extrude. Finish Sketch returns to the same operation with its depth and selection context."
+        ],
+        [
+          "evidence/u2-cell-result.png",
+          "Extrude after returning from Sketch. Two sections share a 12 mm limit. The edge labels are editable."
+        ]
+      ],
+      "views": [
+        "Automatic CSYS",
+        "Nested Sketch",
+        "Return to Extrude"
+      ],
+      "metrics": [
+        [
+          "141",
+          "UI checks at 150%"
+        ],
+        [
+          "141",
+          "UI checks at 200%"
+        ],
+        [
+          "12 mm",
+          "Retained depth in this example"
+        ]
+      ],
+      "links": [
+        [
+          "Sketch and curve options",
+          "OPTIONS.html#windows"
+        ],
+        [
+          "Review multi-region selection",
+          "U2.html"
+        ]
+      ]
+    },
+    {
+      "key": "U2",
+      "label": "Selection rules",
+      "title": "See the selection before accepting it",
+      "state": "Review ready",
+      "owner": "Geometry and integration",
+      "intro": "Pick the area inside a divided profile, stop a face region at a boundary, or grow a connected edge chain. The command determines which rules are available.",
+      "now": "Top-border filters cover bodies, face and curve types, features, scope and priority. QuickPick separates overlaps. The selection toolbar can add or remove a closed cell without replacing the previous pick.",
+      "next": "Exercise ambiguous seams, imported edges and nearly tangent surfaces in a working assembly. Check that a changed parent prompts for a new pick when a rule can no longer resolve.",
+      "input": "Try a region or edge chain you use frequently. If selection extends too far, name the command, starting edge or face and expected stop.",
+      "question": "Did the preview include exactly the faces or edges you expected?",
+      "metrics": [
+        [
+          "2",
+          "Separate selected cells"
+        ],
+        [
+          "1,000 mm²",
+          "Four walls before edit"
+        ],
+        [
+          "1,120 mm²",
+          "After length changes to 36 mm"
+        ]
+      ],
+      "shot": "evidence/u2-cells.png",
+      "caption": "Region Boundary Curves in Extrude. The orange region is already included. The cyan area previews a second 640 mm² cell under Add or Remove Region.",
+      "checks": [
+        [
+          "Verified",
+          "Curve intent",
+          "Inside points distinguish adjacent cells. Click to add, replace or remove. Connected and tangent edges follow their seeds. Duplicates and points on boundaries require correction."
+        ],
+        [
+          "Verified",
+          "Face and edge rules",
+          "Single, adjacent, tangent, connected, chain, loop and boundary choices are exposed where supported. Hover suggestions cover coplanar, parallel, coaxial, equal-radius and same-surface relationships."
+        ],
+        [
+          "Verified",
+          "Multiple selection and filters",
+          "Rectangle, circle, polygon, lasso and a draggable 3D box are tested with the supported selection modes. Scope, type, layer, color, transparency, inversion and removal are checked."
+        ],
+        [
+          "Verified",
+          "Overlapping supports",
+          "The edited weld no longer competes with its parent for a replacement seam. The selection test picks the underlying component and verifies the old reference is pruned."
+        ],
+        [
+          "Limited",
+          "Command-specific rules",
+          "Some operations take one reference at a time. A region of connected faces, a region trimmed by curves and a closed section use different collectors. Ambiguity must be resolved explicitly."
+        ]
+      ],
+      "trial": [
+        "Start Extrude with a rectangle split into three by two crossing lines.",
+        "Use Region Boundary Curves to pick one outer cell. Choose Add or Remove Region and pick the other outer cell. Check that the middle stays empty.",
+        "Cancel and try Extract Geometry on a block. Select a side wall as seed, then the top and bottom as stops. Inspect the four remaining walls."
+      ],
+      "refs": [
+        [
+          "NX 2406 comparison guide",
+          "NX-REFERENCE.md"
+        ],
+        [
+          "Region example",
+          "../EXTRACTION.md"
+        ],
+        [
+          "Edge tools",
+          "../EDGE-DETAILS.md"
+        ],
+        [
+          "Face edits",
+          "../FACE-OPTIONS.md"
+        ],
+        [
+          "Siemens selection intent",
+          "https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.selecting_objects/ui_use_uiu_sel_intent_op"
+        ]
+      ],
+      "extra": [
+        [
+          "evidence/u2-cell-result.png",
+          "Two separate 640 mm² cells extruded 12 mm form two solids with 15,360 mm³ combined volume. The center stays open."
+        ],
+        [
+          "evidence/u2-selection.png",
+          "Extract Geometry. A seed and two stop faces retain the four walls of a 30 × 20 × 10 mm housing."
+        ],
+        [
+          "evidence/u2-box.png",
+          "3D Box Selection. A moved X limit clips the first solid. Crossing and fully enclosed selection give different results."
+        ]
+      ],
+      "views": [
+        "Region Boundary Curves",
+        "Two-cell preview",
+        "Face region",
+        "3D box"
+      ],
+      "links": [
+        [
+          "Extrude and Revolve",
+          "OPTIONS.html#extent"
+        ],
+        [
+          "Thicken face rules",
+          "OPTIONS.html#icons"
+        ]
+      ]
+    },
+    {
+      "key": "U3",
+      "label": "Ribbon and icons",
+      "title": "Find, show and hide commands",
+      "state": "Review ready",
+      "owner": "Visual design and integration",
+      "intro": "Use the lower-right ribbon control to adapt a role. The view toolbar remains available while editing, and the icon gallery below can be filtered by command or area.",
+      "now": "Home groups common tools under Construction and Base. Modeling, Curve, Surface and Assembly share the active part. Ribbon Options controls buttons, groups, tabs, favorites and roles.",
+      "next": "Compare group order and icon recognition against the NX role you normally use. Check narrow-window overflow and review the image quality of the two display paths.",
+      "input": "No changes to your NX settings are needed. Record any command you looked for in a different group, or two symbols you could not distinguish.",
+      "question": "Which command or group still feels out of place?",
+      "metrics": [
+        [
+          "472",
+          "Command identifiers"
+        ],
+        [
+          "459",
+          "Distinct commands on ribbon tabs"
+        ],
+        [
+          "22",
+          "Main viewport controls"
+        ]
+      ],
+      "shot": "evidence/u3-options.png",
+      "caption": "Ribbon Options at the lower-right edge of Home. Open a group to show or hide its commands, or manage tabs, roles and favorites.",
+      "checks": [
+        [
+          "Verified",
+          "Original tool artwork",
+          "The gallery groups command, selection and view graphics. Distinct IDs and generated artwork are checked automatically. Whether two symbols are easy to tell apart still needs human review."
+        ],
+        [
+          "Verified",
+          "Show, hide and recover",
+          "Hide a tool or group, show a tab, save a role and use search to recover a hidden tool. These settings do not edit the CAD model or consume undo steps."
+        ],
+        [
+          "Verified",
+          "View controls",
+          "Full screen and return, standard views, rotate, pan, zoom, fit, projection, clipping, display styles and image capture have dedicated checks. Overflow retains access at narrow widths."
+        ],
+        [
+          "Verified",
+          "Lighting, appearance and material",
+          "Viewport shading and a separate progressive CPU ray tracer use the displayed scene. Tests cover lighting, shadows, camera framing, material changes, cancellation and PNG output."
+        ],
+        [
+          "Review",
+          "Visual match",
+          "Locations use the NX 2406 reference role where available. Customized installations can group commands differently. Professional rendering equivalence and a specific GPU have not been certified."
+        ]
+      ],
+      "trial": [
+        "On Home, open Ribbon Options in the lower-right corner. Open Construction and clear one check mark.",
+        "Use Ctrl+K to locate the hidden tool. Restore it, switch roles, or reset the current tab.",
+        "Start an edit. Rotate, pan and return from full screen. Check the dimensions and preview. Try Render → Studio and cancel the image calculation."
+      ],
+      "refs": [
+        [
+          "NX 2406 comparison guide",
+          "NX-REFERENCE.md"
+        ],
+        [
+          "Ribbon contract",
+          "../RIBBON.md"
+        ],
+        [
+          "NX reference scope",
+          "../NX-SOURCES.md"
+        ],
+        [
+          "Siemens NX interface guide",
+          "https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.nx_interface/xid664040"
+        ],
+        [
+          "Siemens ribbon visibility",
+          "https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.nx_interface/xid642141"
+        ],
+        [
+          "Siemens rendering guide",
+          "https://blogs.sw.siemens.com/designcenter/rendering-options-nx-tips-and-tricks/"
+        ],
+        [
+          "UI checks",
+          "evidence/U4.json"
+        ]
+      ],
+      "rows": [
+        [
+          "Extract Geometry",
+          "Home › Base › More › Copy",
+          "Home › Base › More › Copy"
+        ],
+        [
+          "Edge Blend",
+          "Home › Base",
+          "Home › Base"
+        ],
+        [
+          "Datum Plane",
+          "Home › Construction",
+          "Home › Construction"
+        ],
+        [
+          "Move Component",
+          "Assemblies › Position",
+          "Assembly › Position"
+        ]
+      ],
+      "extra": [
+        [
+          "evidence/u3-studio.png",
+          "Ray Traced Studio. The CPU renderer used four samples for this 640 × 335 image of the Guide. The rendering example took about 27 seconds."
+        ]
+      ],
+      "views": [
+        "Ribbon customization",
+        "Ray Traced Studio"
+      ],
+      "links": [
+        [
+          "Browse icon gallery",
+          "#tools"
+        ],
+        [
+          "Search command locations",
+          "BASE-COMMANDS.html"
+        ]
+      ]
+    },
+    {
+      "key": "U4",
+      "label": "Integrated workflow",
+      "title": "One project from datum to assembly",
+      "state": "Review ready",
+      "owner": "Lead and operator",
+      "intro": "A scripted Guide session takes one project through a datum, a nested sketch, solid and sheet features, assembly edits, native reopen, STEP exchange and a direct edit.",
+      "now": "The displayed assembly stays visible as the Work Part changes. Editing the shared pin can affect more than one occurrence. The Guide checks both a shared edit and an independent copy.",
+      "next": "Repeat the short trial on a working desktop. Check native graphics, pick order and window placement, then judge the workflow with your own part.",
+      "input": "For operator acceptance, describe your first unexpected step or confirm the sequence felt familiar. No sign-off has been inferred from automated tests.",
+      "question": "Would you accept this workflow for everyday use? What would you change first?",
+      "shot": "evidence/u4-guide.png",
+      "caption": "Ascend NX Guide assembly with the Assembly tab active. The plate, two stops and two pins share one scene with the Assembly and Part Navigators.",
+      "checks": [
+        [
+          "Verified",
+          "Integrated regression",
+          "2,030 distinct cases passed in 1,494.151 seconds. All names matched independent test discovery in order. No skips. The display tests repeat a subset at each scale."
+        ],
+        [
+          "Verified",
+          "Display scale and launch",
+          "141 interface tests passed at each of 150% and 200% on simulated displays. Blank, Guide and the prepared UR10e workspace opened under the same pinned runtime."
+        ],
+        [
+          "Verified",
+          "W0–W2 · Part creation",
+          "The test builds an offset plane and CSYS, moves and resets the WCS, starts a sketch inside Extrude and builds a second section before starting its feature. Sheet and solid work share one scene."
+        ],
+        [
+          "Verified",
+          "W3–W4 · Assembly",
+          "The test moves and constrains a component, blocks a locked move, checks recovery from a conflict, mirrors the pin and revises both shared and unique geometry."
+        ],
+        [
+          "Verified",
+          "W5–W6 · Exchange and editing",
+          "The same window saves and reopens the project, revises a dimension, exports STEP, imports the result, reverses a repair, rejects an invalid edit and revises a direct offset."
+        ],
+        [
+          "Review",
+          "Meaning of the timing",
+          "Measurements include geometry assertions and file I/O. Startup, human reaction time and independent NX translation are excluded. Separate screenshots use the same application and other small examples."
+        ],
+        [
+          "Review",
+          "Fresh offline folder",
+          "A first Guide launch reported ready but failed the combined output and exit check. The entire eight-case sequence, four further Guide starts in fresh profiles and 28 tests then passed on the same PC. The first failure remains unexplained."
+        ],
+        [
+          "Review",
+          "Release boundaries",
+          "This engineering review leaves production release, installer validation, drafting and customized NX role matching open."
+        ]
+      ],
+      "trial": [
+        "Open Guide and make Plate the Work Part. Verify that the surrounding assembly stays visible.",
+        "Change a named dimension, make a bounded face selection and cancel. Move a component using the assembly controls.",
+        "Undo a change, save a temporary native copy and reopen it. Report the first action that felt different from your normal NX session."
+      ],
+      "refs": [
+        [
+          "Fixture workflow",
+          "../WORKFLOWS.md"
+        ],
+        [
+          "Acceptance plan",
+          "../ACCEPTANCE.md"
+        ],
+        [
+          "Exchange limits",
+          "../EXCHANGE.md"
+        ],
+        [
+          "Surface transfer",
+          "evidence/B0-nx.json"
+        ],
+        [
+          "Robot transfer",
+          "evidence/B1-nx.json"
+        ]
+      ],
+      "links": [
+        [
+          "Search the test cases",
+          "CHECKS.html"
+        ],
+        [
+          "View workflow measurements",
+          "evidence/U4-walkthrough.json"
+        ],
+        [
+          "Read test results",
+          "evidence/U4.json"
+        ],
+        [
+          "Windows launch tests",
+          "evidence/U4-offline.json"
+        ]
+      ],
+      "metrics": [
+        [
+          "7",
+          "Workflow stages"
+        ],
+        [
+          "5",
+          "Measured runs after warm-up"
+        ],
+        [
+          "9.16 s",
+          "Scripted median"
+        ]
+      ],
+      "run": ".\\run.cmd test\n.\\run.cmd walkthrough --short\nThe short walkthrough measures one trial after warm-up. The full report uses five."
+    },
+    {
+      "key": "B0",
+      "label": "Base commands",
+      "title": "Build and revise a part",
+      "intro": "Start with the five requested surface commands. Search the rest of the catalog by tool, tab or field, then check which operations were opened, created, undone and reopened for editing.",
+      "owner": "Part modeling and integration",
+      "date": "26 Dec 2026",
+      "state": "Partial",
+      "now": "The part editors share one workspace with sketch, curves, surfaces and assemblies. Datum handles, named dimensions, feature groups, rename and rollback are available alongside the new selection and view controls.",
+      "next": "Review the documented limits for each command and compare difficult inputs with the NX 2406 role you use. Prioritize failures that change shape, lose a selection or interrupt editing.",
+      "input": "Nothing is required to open these examples. For the next comparison, identify the command, option, first unexpected action and the result you expected.",
+      "question": "Which base command, selection or edit needs more work?",
+      "shot": "evidence/b0-swept.png",
+      "caption": "Swept. One section and one guide form a 400 mm³ solid in this edit preview. The independent transfer uses a different, curved sheet.",
+      "checks": [
+        [
+          "Verified",
+          "Native command trials",
+          "149 passing source tests supplied 182 native examples. The benchmark supplied seven more. All 189 passed edit preview and Cancel after reopen. Isolate Geometry makes an independent copy. The creation and reopen counts overlap."
+        ],
+        [
+          "Verified",
+          "Surface and wall options",
+          "219 tests passed together for Swept, Sweep Along Guide, Through Curves, Through Curve Mesh, Law Extension, Thicken, Shell, Draft and related editing. The option sheets give the actual cases and exclusions."
+        ],
+        [
+          "Verified",
+          "NX 2406.1700 transfer",
+          "Five independent outputs were exported as AP242. NX imported five components, two solids and three sheets. The AP214 return retained all five placements, body types and face counts. Maximum measured volume difference was under 0.000001 mm³."
+        ],
+        [
+          "Limited",
+          "Reference comparison",
+          "472 is the number of named commands in Ascend NX. 459 have ribbon routes. The counts do not measure the number of Siemens commands, settings or equivalent algorithms. The older requirements register has its own scope."
+        ],
+        [
+          "Review",
+          "Remaining differences",
+          "Review curved supports, difficult guide and section combinations, tight corners, local wall repairs and operator preferences. Unsupported cases and unsupported combinations are listed by tool. Drafting stays deferred."
+        ]
+      ],
+      "trial": [
+        "Create a part with a Datum CSYS. Start Extrude on Home, type a depth, sketch a section and finish the sketch. Verify that your limit stays in place.",
+        "Open Surface → Base. Try a Swept section and guide, two Through Curves sections or a crossing grid for Through Curve Mesh. Inspect each preview before accepting.",
+        "Use Law Extension on a straight edge. Pick an intermediate length and change its value. Thicken a sheet, edit the dimension and undo once.",
+        "Rename or group the result, save a native copy and reopen. Export STEP for an independent shape check."
+      ],
+      "refs": [
+        [
+          "Search verified tests",
+          "CHECKS.html"
+        ],
+        [
+          "Part trial data",
+          "evidence/B0.json"
+        ],
+        [
+          "Five NX returns",
+          "evidence/B0-nx.json"
+        ],
+        [
+          "Option methods",
+          "BASE-OPTIONS.md"
+        ],
+        [
+          "New-user resources",
+          "https://www.siemens.com/en-us/products/designcenter/cad-software/new-user/"
+        ],
+        [
+          "Discover NX",
+          "https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.exnx/exnx_ovr"
+        ],
+        [
+          "Modeling",
+          "https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.modeling/id1363307"
+        ],
+        [
+          "Command register",
+          "../COVERAGE.md"
+        ]
+      ],
+      "extra": [
+        [
+          "evidence/b0-through_curves.png",
+          "Through Curves. An ordered section list previews a three-face, 700 mm² sheet. The solid transfer sample uses a different set of sections."
+        ],
+        [
+          "evidence/b0-curve_mesh.png",
+          "Through Curve Mesh. Three primary and three cross curves give nine intersections. This preview measures 137.3921 mm²."
+        ],
+        [
+          "evidence/b0-law_extension.png",
+          "Law Extension. The selected length station is at 25%. A named dimension of 1.4 cm produces a 373.5 mm² sheet."
+        ],
+        [
+          "evidence/b0-thicken.png",
+          "Thicken. A symmetric 7 mm wall from a 30 × 20 mm sheet creates 4,200 mm³ of material."
+        ]
+      ],
+      "views": [
+        "Swept",
+        "Through Curves",
+        "Through Curve Mesh",
+        "Law Extension",
+        "Thicken"
+      ],
+      "metrics": [
+        [
+          "190",
+          "Part editors opened"
+        ],
+        [
+          "84",
+          "Created and undone"
+        ],
+        [
+          "189",
+          "Reopened for native editing"
+        ]
+      ],
+      "links": [
+        [
+          "Compare five surface tools",
+          "BASE-COMMANDS.html#five"
+        ],
+        [
+          "Search 472 commands",
+          "BASE-COMMANDS.html"
+        ],
+        [
+          "Read option checks",
+          "OPTIONS.html"
+        ]
+      ],
+      "run": ".\\run.cmd benchmark-base .runtime\\base-check.json"
+    },
+    {
+      "key": "B1",
+      "label": "Robot assembly",
+      "title": "Place the flange with six driven hinges",
+      "state": "Measured",
+      "owner": "Assembly and integration",
+      "date": "26 Dec 2026",
+      "intro": "The second verification used the supplied UR10e/UR12e STEP assembly. The base is fixed and all six moving links have bounded hinge drivers. Choose a tool point or enter its target coordinates.",
+      "now": "The real assembly reached X −650, Y −320, Z 390 mm with orientation held. The editable projects retain constraints, tool placement and the seven separate components.",
+      "next": "Try another target in the ready project. Check clearance independently if you need to assess a physical installation. This CAD calculation covers poses only.",
+      "input": "No additional download is needed on the owner’s machine. To extend the trial, give an optional target in the Work Part frame and a tool offset in link coordinates.",
+      "question": "What tip position, orientation or workflow would you like to try?",
+      "shot": "evidence/b1-ik.png",
+      "caption": "Inverse Kinematics on the original lightweight training arm. The measurements below come from the vendor STEP file. Its private geometry and screenshots stay on the owner’s PC.",
+      "checks": [
+        [
+          "Verified",
+          "Mechanical reference",
+          "The official shared download supplied UR12e.step. The adapter measured the hinge cylinders and flange. A 0.00453 mm nominal wrist-spacing difference was retained. The source pose is singular."
+        ],
+        [
+          "Verified",
+          "Tool positioning",
+          "Six individual 7° changes and three inverse targets were checked. Position only, a rotated tool offset and fixed orientation passed. A 5 m target and excessive elbow travel were rejected."
+        ],
+        [
+          "Verified",
+          "Native persistence",
+          "A solver preview leaves committed history unchanged. Undo, redo and both native reopens preserve the assembly. The measured flange rim after reopen is within 0.000001 mm of the target."
+        ],
+        [
+          "Verified",
+          "Repeated benchmark",
+          "The exact-geometry trial ran twice in separate folders. The first run took 335.692 s and the integrated repeat took 337.567 s. Both recorded identical starting, tool and reopened target measurements."
+        ],
+        [
+          "Verified",
+          "Siemens NX import",
+          "NX 2406.1700 loaded all seven components without flattening, including 23 solids. The largest origin difference was below 0.000001 mm. The component-frame check includes orientation."
+        ],
+        [
+          "Limited",
+          "Mass properties and STEP return",
+          "The paired NX measurement differed by 0.74 mm³ in about 21 million mm³. The OCCT volume sum changed by 0.01790% on the AP214 return. Face counts changed. Native storage required one reported edge-tolerance correction."
+        ],
+        [
+          "Measured",
+          "File transfer",
+          "After opening the native model, export with readback took 418.224 s. The NX return imported and displayed in 172.827 s. The longest gaps in the interface timer were 2.04 and 8.24 s respectively."
+        ],
+        [
+          "Limited",
+          "Scope",
+          "No collision or trajectory check, hardware connection, controller calibration or payload validation. The local training arm is illustrative. STEP carries the placed solids. The hinges belong to the native project."
+        ]
+      ],
+      "refs": [
+        [
+          "Robot test cases",
+          "CHECKS.html?find=ur10e"
+        ],
+        [
+          "AP242 report",
+          "evidence/B1-step.json"
+        ],
+        [
+          "Native benchmark",
+          "evidence/B1.json"
+        ],
+        [
+          "Private setup guide",
+          "../UR10E.md"
+        ],
+        [
+          "Official STEP",
+          "https://www.universal-robots.com/download/mechanical-e-series/ur10eur12e/robot-step-file-ur10eur12e-e-series/"
+        ],
+        [
+          "UR10e kinematics",
+          "https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics"
+        ],
+        [
+          "Nominal frames and limits",
+          "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/d2d53bb3dd80ff343852c01464474fd2aee18453/config/ur10e"
+        ]
+      ],
+      "trial": [
+        "Start Open UR10e.cmd. Check whether the status line identifies the prepared STEP geometry or the training arm.",
+        "In Assembly → Motion → Inverse Kinematics, choose Wrist 3. Leave the tool offset at zero and Position only clear. Select Use current pose.",
+        "Enter −650, −320 and 390 mm. Review the six angles and apply. Undo once and try an unreachable target. Check that the last committed pose is intact."
+      ],
+      "metrics": [
+        [
+          "7",
+          "Placed components"
+        ],
+        [
+          "6",
+          "Hinge drivers"
+        ],
+        [
+          "23",
+          "Solid bodies"
+        ]
+      ],
+      "links": [
+        [
+          "Try the robot workflow",
+          "OPTIONS.html#robot"
+        ],
+        [
+          "Open joint measurements",
+          "evidence/B1.json"
+        ],
+        [
+          "Compare NX import",
+          "evidence/B1-nx.json"
+        ]
+      ]
+    }
+  ]
+}
