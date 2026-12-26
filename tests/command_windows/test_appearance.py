@@ -39,6 +39,47 @@ class Appearance(WindowCase):
         self.addCleanup(close)
         return other
 
+    def test_dimensions_checkbox_remains_clickable_across_widths_and_languages(self):
+        self.w.resize(1420, 890)
+        self.pump()
+        p = self.open("block")
+        for lang, theme, width in (("en", "light", 376), ("ja", "dark", 525),
+                                   ("ja", "light", 344), ("en", "dark", 525)):
+            with self.subTest(language=lang, theme=theme, width=width):
+                self.a.apply(lang, theme)
+                self.host.resize(width, 400)
+                p.scroll.ensureWidgetVisible(p.show_dims)
+                self.pump()
+                self.assertTrue(p.show_dims.isChecked())
+                self.click(p.show_dims)
+                self.assertFalse(p.show_dims.isChecked())
+                self.click(p.show_dims)
+                self.assertTrue(p.show_dims.isChecked())
+        self.click(p.cancel)
+
+    def test_through_curve_visibility_flag_can_be_clicked_after_resizing(self):
+        for key in ("through_curves", "curve_mesh"):
+            with self.subTest(tool=key):
+                p = self.open(key)
+                self.host.resize(512, 420)
+                if key == "through_curves":
+                    flag = p.fields["apply_all"]
+                    self.a.apply("ja", "dark")
+                    p.scroll.ensureWidgetVisible(flag)
+                    self.pump()
+                    self.assertGreaterEqual(flag.width(), flag.sizeHint().width())
+                    self.a.apply("en", "light")
+                flag = p.fields["keep_inputs"]
+                p.scroll.ensureWidgetVisible(flag)
+                self.pump()
+                self.assertTrue(flag.isVisibleTo(p))
+                before = flag.isChecked()
+                self.click(flag)
+                self.assertEqual(flag.isChecked(), not before)
+                self.click(flag)
+                self.assertEqual(flag.isChecked(), before)
+                self.click(p.cancel)
+
     def test_preserve_preview_camera_route_and_name_when_switching_and_browsing(self):
         w=self.w
         # Fit must be limited by height even on a small offscreen test screen.

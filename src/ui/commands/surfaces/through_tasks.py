@@ -288,7 +288,6 @@ def mount(p):
     p.through_sides = CONTROLS[:4 if network else 2]
     p.field("apply_all", False, text="Apply to all").setToolTip(
         "Use the same continuity order on all boundaries. Select each support independently.")
-    f["apply_all"].setFixedWidth(f["apply_all"].sizeHint().width())
     p.syncing_sides = False
     p.support_picks = {}
     for key, title in p.through_sides:

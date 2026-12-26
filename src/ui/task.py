@@ -163,6 +163,13 @@ class Task(QFrame):
 
     def group_inputs(self):
         """Group completed forms once, before the workspace starts the preview."""
+        # Qt's hit area covers the indicator and caption. Keep the widget
+        # within it when a picker widens the form or a translation is shorter.
+        for box in self.scroll.widget().findChildren(QCheckBox):
+            policy = box.sizePolicy()
+            if policy.horizontalPolicy() != QSizePolicy.Fixed:
+                policy.setHorizontalPolicy(QSizePolicy.Maximum)
+                box.setSizePolicy(policy)
         tail = None
         if self.kind in ("extrude", "revolve"):
             linear = self.kind == "extrude"
