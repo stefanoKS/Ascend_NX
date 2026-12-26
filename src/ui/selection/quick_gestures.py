@@ -135,11 +135,16 @@ class DelayedPick:
 class Title(QLabel):
     def __init__(self, popup, controls, count):
         super().__init__("QuickPick   ·   "+str(count))
+        self.total=count
         self.popup=popup
         self.controls=controls
         self.drag_offset=None
         self.set_pinned(controls.list_settings["pin"])
         self.setStyleSheet("background:#00647c;color:white;font-weight:600;padding:2px 5px;")
+
+    def show_count(self, visible):
+        count = str(self.total) if visible == self.total else f"{visible} / {self.total}"
+        self.setText("QuickPick   ·   "+count)
 
     def set_pinned(self, pinned):
         self.drag_offset=None
@@ -172,7 +177,9 @@ def title_bar(popup,controls,count):
     layout.addWidget(popup.title_drag,1)
     button=QToolButton()
     button.setAccessibleName("QuickPick Options")
-    button.setIcon(symbol("options"))
+    button.setToolTip("QuickPick Options")
+    button.setIcon(symbol("options", dark=controls.window.tabs.dark))
+    button.setFixedSize(23,23)
     button.setStyleSheet("QToolButton {background:white;padding:0;} QToolButton::menu-indicator {image:none;}")
     button.setPopupMode(QToolButton.InstantPopup)
     options=popup.options=QMenu(button)

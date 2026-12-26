@@ -220,7 +220,10 @@ class CommandWindowHost(QDockWidget):
 
     def _anchor(self):
         view = getattr(self._owner, "view", self._owner)
-        inset, pick_radius = 6, 96
+        inset = 6
+        # Keep the middle third clear for a fitted part. A fixed 96 px gap
+        # still hid the near edge of a sheet on a 1400 px desktop.
+        pick_radius = max(96, view.width() // 6)
         top = view.mapToGlobal(QPoint(inset, inset))
         # A narrow graphics area can be almost entirely covered by a collector.
         # Let it overlap the navigator before covering the central pick area.

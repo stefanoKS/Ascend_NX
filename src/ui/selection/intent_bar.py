@@ -1,7 +1,7 @@
 """Visible input steps and a contextual selection toolbar inside the graphics area."""
-from PySide6.QtCore import QEvent, Qt, QSignalBlocker, QSize
+from PySide6.QtCore import QEvent, QPoint, QRect, Qt, QSignalBlocker, QSize
 from PySide6.QtWidgets import (
-    QCheckBox, QFrame, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QToolButton,
+    QBoxLayout, QCheckBox, QFrame, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QToolButton,
 )
 from ui.editor import combo
 from .pick_controls import add_controls, recolor, show_options, TypeSelector
@@ -123,37 +123,42 @@ class IntentBar(QFrame):
         self.rule.currentIndexChanged.connect(self.changed)
         self.rule.activated.connect(self.reselect)
         line.addWidget(self.rule)
+        self.actions = QHBoxLayout()
+        self.actions.setSpacing(5)
+        line.addLayout(self.actions)
         self.options = QToolButton()
         self.options.setAccessibleName("Selection Options")
         self.options.setToolTip("Selection Options…")
         self.options.clicked.connect(self.settings)
-        line.addWidget(self.options)
+        self.actions.addWidget(self.options)
         self.reverse = QToolButton()
         self.reverse.setCheckable(True)
         self.reverse.setToolTip("Reverse chain direction")
         self.reverse.setAccessibleName("Reverse chain direction")
         self.reverse.clicked.connect(self.flip)
-        line.addWidget(self.reverse)
+        self.actions.addWidget(self.reverse)
         self.total = QLabel("")
         self.total.setAlignment(Qt.AlignCenter)
-        line.addWidget(self.total)
+        self.actions.addWidget(self.total)
         self.back = QToolButton()
         self.back.setIconSize(QSize(16, 16))
         self.back.setToolTip("Remove the last pick in this input")
         self.back.setAccessibleName("Remove last pick")
         self.back.clicked.connect(lambda: self.target and self.target.remove_last())
-        line.addWidget(self.back)
+        self.actions.addWidget(self.back)
         self.result = QToolButton()
         self.result.setText("Show Result")
         self.result.setCheckable(True)
         self.result.setToolTip("Switch between source selections and the proposed geometry")
         self.result.toggled.connect(self.toggle)
-        line.addWidget(self.result)
+        self.actions.addWidget(self.result)
         self.setProperty("selectionArtwork", "panel")
         self.refresh_artwork(False)
         self.setFocusPolicy(Qt.NoFocus)
         self.hide()
         window.view.installEventFilter(self)
+        window.command_host.installEventFilter(self)
+        window.installEventFilter(self)
 
     def refresh_artwork(self, dark):
         for item, key in ((self.reverse, "reverse"), (self.back, "back"),
@@ -172,32 +177,72 @@ class IntentBar(QFrame):
             show_options(source, arm=False)
 
     def eventFilter(self, obj, event):
-        if event.type() == QEvent.Resize:
-            if self.isVisible():
+        if event.type() in (QEvent.Resize, QEvent.Move, QEvent.Show, QEvent.Hide):
+            if not self.isHidden() or not self.pointer.isHidden():
                 self.place()
-            self.pointer.place()
         return super().eventFilter(obj, event)
 
-    def place(self):
+    def available_strip(self):
+        """Keep the entire pick group in one unobstructed part of the graphics area."""
         view = self.parentWidget()
-        # Prefer the full label. On a narrow viewport retain the icon, its
-        # screen-reader name and the click target, and drop redundant text.
-        width = view.width()
-        self.kind.setVisible(width >= 525)
-        self.total.setVisible(width >= 395 and bool(self.total.text()))
-        self.result.setToolButtonStyle(Qt.ToolButtonTextBesideIcon if width >= 560
-                                       else Qt.ToolButtonIconOnly)
-        self.rule.setMinimumWidth(max(96, min(195, width-195)))
-        self.adjustSize()
-        room = view.width()-self.width()-8
-        # Stay clear of a floating command window when it overlaps the scene.
-        start = max(5, room//2)
+        area = view.rect().adjusted(6, 7, -6, -6)
         host = self.window.command_host
-        if host.isFloating() and host.isVisible():
-            edge = view.mapFromGlobal(host.frameGeometry().topRight()).x()+8
-            if edge < view.width():
-                start = max(start, edge)
-        self.move(max(4, min(start, room)), 7)
+        if not host.isFloating() or not host.isVisible():
+            return area
+        frame = host.frameGeometry()
+        frame.moveTopLeft(view.mapFromGlobal(frame.topLeft()))
+        frame.adjust(-6, -5, 6, 5)
+        if not frame.intersects(area) or frame.top() >= area.y() + 38:
+            return area
+        left, right = QRect(area), QRect(area)
+        left.setRight(frame.left()-1)
+        right.setLeft(frame.right()+1)
+        side = max((left, right), key=QRect.width)
+        if side.width() < 175 and area.bottom()-frame.bottom() >= 42:
+            area.setTop(frame.bottom()+1)
+            return area
+        return side if side.width() > 0 else area
+
+    def place(self):
+        if self.isHidden():
+            self.pointer.place()
+            return
+        area = self.available_strip()
+        gap = 0 if self.pointer.isHidden() else self.pointer.width()+3
+        # When even the compact row will not fit, stack its controls beside
+        # the dialog. Keep their text alternatives and the rule itself.
+        width = area.width() - gap
+        stacked = width < 295
+        if stacked:
+            width = area.width()
+        self.layout().setDirection(QBoxLayout.TopToBottom if stacked else QBoxLayout.LeftToRight)
+        self.actions.setDirection(QBoxLayout.TopToBottom if width < 156 else QBoxLayout.LeftToRight)
+        self.kind.setVisible(not stacked and width >= 500)
+        self.total.setVisible(not stacked and width >= 385 and bool(self.total.text()))
+        self.result.setToolButtonStyle(Qt.ToolButtonTextBesideIcon if not stacked and width >= 505
+                                       else Qt.ToolButtonIconOnly)
+        self.rule.setFixedWidth(195)
+        layout = self.layout()
+        # The host can move without a viewport resize. Recompute the nested
+        # action row now, before measuring its newly icon-only buttons.
+        self.actions.invalidate()
+        layout.invalidate()
+        layout.activate()
+        for label in (self.kind, self.total):
+            if layout.sizeHint().width() > width:
+                label.hide()
+                self.actions.invalidate()
+                layout.invalidate()
+                layout.activate()
+        excess = layout.sizeHint().width()-width
+        if excess > 0:
+            self.rule.setFixedWidth(max(48, 195-excess))
+        layout.activate()
+        self.resize(layout.sizeHint())
+        lead = gap if not stacked else 0
+        group = self.width() + lead
+        x = max(area.left(), min((self.parentWidget().width()-group)//2, area.right()+1-group))
+        self.move(x+lead, area.y()+(self.pointer.height()+3 if stacked and gap else 0))
         self.raise_()
         self.pointer.place()
 

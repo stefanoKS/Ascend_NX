@@ -1,12 +1,13 @@
 """Top Border controls and a disambiguation list for the current viewport."""
 from PySide6.QtCore import QPoint, Qt
+from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import (
     QComboBox, QCompleter, QFrame, QHBoxLayout, QLabel, QLineEdit, QMenu, QToolButton,
 )
-from core.features import reference_type
 from ui.editor import combo
 from ui.style import icon
-from .selection_art import decorate_filters, filter_icon
+from .selection_art import decorate_filters
+from .quick_candidates import Detail, describe, populate_filters, relative_age
 from .quick_gestures import DelayedPick, pick_context, title_bar
 from .quick_preferences import DELAYS, QuickPickPreferences
 
@@ -208,10 +209,16 @@ class SelectionControls:
         menu.addAction(icon("selection_sets",w.tabs.dark),"Select from List",choose)
 
     def constrain_position(self, point, size):
-        """A saved offset must remain reachable on a smaller viewport."""
+        """Keep pinned and dragged positions inside the visible part of the view."""
         view = self.window.view
-        return QPoint(max(0,min(point.x(),view.width()-size.width())),
-                      max(0,min(point.y(),view.height()-size.height())))
+        screen = QGuiApplication.screenAt(view.mapToGlobal(point)) or view.screen()
+        work = screen.availableGeometry().adjusted(2, 2, -2, -2)
+        work.moveTopLeft(view.mapFromGlobal(work.topLeft()))
+        area = view.rect().intersected(work)
+        if area.isEmpty():
+            area = view.rect()
+        return QPoint(max(area.x(), min(point.x(), area.right()+1-size.width())),
+                      max(area.y(), min(point.y(), area.bottom()+1-size.height())))
 
     def quick_pick(self, hits, remove=False, *, consume=None, collections=()):
         w = self.window
@@ -248,6 +255,7 @@ class QuickPick(QMenu):
         self.no_matches.setAlignment(Qt.AlignCenter)
         self.no_matches.hide()
         self.candidates = []
+        self.details = {}
         self.collection_highlights = {}
         self.context = pick_context(w)
         self.used = False
@@ -274,26 +282,31 @@ class QuickPick(QMenu):
                 else:
                     controls.cursor_point = point
                     controls.choose(uid, remove)
-        for uid in hits:
-            category = controls.category(uid)
-            key = uid.partition(":")[0].partition(".")[0]
-            op = w.records.get(key, {}).get("op")
-            if category in ("construction","feature"):
-                datum = reference_type(w.view.nodes,uid)
-                picture = filter_icon(datum or "feature",w.tabs.dark,subtype=op)
-            else:
-                picture = filter_icon(category,w.tabs.dark)
-            action = self.addAction(picture, w.title_for(uid).replace("&", "&&"))
+        from ui.shell.language import japanese
+        labels = japanese if w.appearance.language == "ja" else str
+        rows = {uid: describe(w, uid, controls.category(uid)) for uid in hits}
+        age = relative_age(w, rows) if not collections else {}
+        for uid, detail in rows.items():
+            name = w.title_for(uid)
+            if uid in age:
+                name += "  ·  " + labels(age[uid])
+            if detail.family in ("face", "edge") and detail.title:
+                name += "  ·  " + detail.title
+            action = self.addAction(detail.icon(w.tabs.dark), name.replace("&", "&&"))
             action.setProperty("userLabel",True)
             action.setData(uid)
-            action.setToolTip(uid)
-            action.triggered.connect(lambda checked=False, k=uid: accept(k))
-            self.candidates.append((action, category))
+            action.setToolTip(name)
+            action.triggered.connect(lambda checked=False, k=uid, a=action: a.isVisible() and accept(k))
+            self.candidates.append((action, detail.family))
+            self.details[action] = detail
         for uid, caption, picture, select, highlight in collections:
             action = self.addAction(picture, caption)
             action.setData(uid)
-            action.triggered.connect(lambda checked=False, k=uid, callback=select: accept(k, callback))
-            self.candidates.append((action, controls.category(uid)))
+            action.triggered.connect(lambda checked=False, k=uid, a=action, callback=select:
+                                     a.isVisible() and accept(k, callback))
+            category = controls.category(uid)
+            self.candidates.append((action, category))
+            self.details[action] = Detail(category)
             self.collection_highlights[action] = highlight
         self.hovered.connect(self.hover_candidate)
         self.aboutToHide.connect(self.hover_candidate)
@@ -301,17 +314,13 @@ class QuickPick(QMenu):
         row = QHBoxLayout(box)
         row.setContentsMargins(4, 3, 4, 3)
         self.filter = QComboBox()
-        self.filter.setAccessibleName("QuickPick category")
-        self.filter.addItem("All Objects", "")
-        for key, name in (("construction","Construction Objects"), ("feature","Features"), ("body","Body Objects"),
-                          ("face","Faces"), ("edge","Edges"), ("component","Components"),
-                          ("annotation","Annotations")):
-            if any(kind==key for _,kind in self.candidates):
-                self.filter.addItem(name, key)
+        self.filter.setAccessibleName(labels("QuickPick category"))
+        populate_filters(self.filter, self.details.values(), w.tabs.dark)
+        self.setMinimumWidth(max(self.minimumWidth(), self.filter.sizeHint().width()+104))
         row.addWidget(self.filter)
         self.search = QLineEdit()
         self.search.setPlaceholderText("Search")
-        self.search.setAccessibleName("Search QuickPick")
+        self.search.setAccessibleName(labels("Search QuickPick"))
         self.search.setClearButtonEnabled(True)
         self.search.setCompleter(QCompleter(controls.list_searches,self.search))
         self.search.completer().setCaseSensitivity(Qt.CaseInsensitive)
@@ -418,9 +427,14 @@ class QuickPick(QMenu):
         which = self.filter.currentData()
         self.hover_candidate()
         for action, kind in self.candidates:
-            match = needle in (action.text() + " " + action.data()).casefold()
-            action.setVisible(match and (not which or kind == which))
-        available = any(a.isVisible() for a,_ in self.candidates)
+            detail = self.details[action]
+            # Qt doubles ampersands for menu accelerators. Search the name
+            # the operator actually sees and keep exact hit ids untouched.
+            name = action.text().replace("&&", "&")
+            match = needle in (name + " " + action.data()).casefold()
+            action.setVisible(match and (not which or which in (kind, kind+"/"+detail.key)))
+        available = sum(a.isVisible() for a,_ in self.candidates)
+        self.title_drag.show_count(available)
         self.no_matches.setVisible(not available)
         self.place_controls()
         self.adjustSize()

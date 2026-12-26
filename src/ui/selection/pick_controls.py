@@ -25,10 +25,12 @@ SYMBOLS = {
 
 
 @lru_cache(maxsize=6)
-def symbol(name, dropdown=False):
+def symbol(name, dropdown=False, *, dark=False):
     drawing = SYMBOLS[name]
     if dropdown:
         drawing += '<path d="M27 10h8l-4 5z" fill="#334953"/>'
+    if dark:
+        drawing = drawing.replace("#334953", "#e5f3fa").replace("#b96608", "#ffbd65")
     width = 37 if dropdown else 24
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 24">{drawing}</svg>'
     renderer = QSvgRenderer(svg.encode("utf-8"))
@@ -715,26 +717,30 @@ class TypeSelector(QWidget):
         if not current(source.panel) or source.isHidden():
             return
         self.source = source
+        appearing = self.isHidden()
         self.show()
-        self.place()
+        if appearing and not self.w.intent.isHidden():
+            self.w.intent.place()
+        else:
+            self.place()
 
     def place(self):
         if self.isHidden():
             return
         view = self.parentWidget()
         bar = self.w.intent
-        point = QPoint(max(4, (view.width()-self.width())//2), 6)
+        area = bar.available_strip()
+        x = min((view.width()-self.width())//2, area.right()+1-self.width())
+        point = QPoint(max(area.left(), x), area.top())
         if not bar.isHidden():
-            if bar.x() > self.width()+7:
+            if bar.y() >= area.top()+self.height()+3:
+                point.setX(bar.x())
+            elif bar.x()-area.left() >= self.width()+3:
                 point.setX(bar.x()-self.width()-3)
-            elif bar.geometry().right()+self.width()+5 < view.width():
+            elif bar.geometry().right()+self.width()+3 <= area.right():
                 point.setX(bar.geometry().right()+3)
             else:
                 point.setY(bar.geometry().bottom()+4)
-        elif self.w.command_host.isVisible() and self.w.command_host.isFloating():
-            host_end = view.mapFromGlobal(self.w.command_host.frameGeometry().topRight()).x()+8
-            if host_end < view.width()-self.width():
-                point.setX(max(point.x(),host_end))
         self.move(point)
         self.raise_()
 
