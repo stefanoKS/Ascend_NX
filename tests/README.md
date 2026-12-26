@@ -1,8 +1,10 @@
 # Automated checks
 
-**U12 · 26 December 2026.** The [case browser](../docs/usability/U12-CHECKS.html) and [named test list](../docs/usability/evidence/U12-tests.json) refer to `883bf0a48ae7`. Keep [U8](../docs/usability/U8-CHECKS.html) and [U4](../docs/usability/CHECKS.html) with their original case names and counts. Source packages live under `src`. Tests retain the `tests.` prefix.
+**U16 · 26 December 2026.** The [case browser](../docs/usability/U16-CHECKS.html) and [named test list](../docs/usability/evidence/U16-tests.json) refer to `a642007c9c03`. Keep [U8](../docs/usability/U8-CHECKS.html) and [U4](../docs/usability/CHECKS.html) with their original case names and counts. Source packages live under `src`. Tests retain the `tests.` prefix.
 
-For the selection and history fixes, use the [U12 verification notes](../verification/README.md), [input browser](../docs/usability/SELECTION-REVIEW.html) and these focused checks.
+The [focused pointer replay](../docs/usability/check_history.py) covers the timeline, sketch display and native reopen. The [mirror trial](../docs/usability/check_mirrored_pins.py) checks constraint mapping on two uses of the pin. For the new selection regressions, include `tests.extents.test_section_transitions`, `tests.extents.test_nx_edge_intent`, `tests.curve_inputs.test_station_transitions`, `tests.surface_options.test_thicken_interaction` and `tests.tool_icons.test_u16_dialog_art`.
+
+For the selection and history fixes, use the [U16 verification notes](../verification/README.md), [input browser](../docs/usability/SELECTION-REVIEW.html) and these focused checks.
 
 ```powershell
 .\run.cmd test tests.integration.test_history_pointer tests.extents.test_section_interaction tests.extents.test_section_intent

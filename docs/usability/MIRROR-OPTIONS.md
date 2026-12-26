@@ -1,5 +1,7 @@
 # B0 M023 · Mirror in a work part
 
+**U17 example.** The [mirrored pins](U17.html) use Reuse with remapped Coaxial and Touch references. Changing the Work Part leaves both pins visible. [Native results](evidence/U17-pins.json) show their placements and remaining freedoms after reopen.
+
 The three entries share one task panel. Search for **Mirror Geometry** to select objects, **Mirror Body** to copy entire source features, or **Mirror Feature** for material changes. **Extract Geometry → Type → Mirror Body** opens the same body panel and retains the selected work-part source. The existing [part mirror guide](../guides/PART-MIRROR.md) describes the original solid, sheet and history workflows.
 
 ## Reference basis

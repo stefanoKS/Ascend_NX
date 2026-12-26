@@ -1,5 +1,7 @@
 # NX 2406 comparison · Sheet Metal and Direct Edit
 
+**Current comparison.** See [U15](U15.html) for mixed chamfer and blend intent, member edits, extraction and free boundaries. Earlier review observations below retain their original scope.
+
 26 December 2026 · [Command evidence](evidence/U5-edit-options.json) · [Assembly and shared tools](ASSEMBLY-OPTIONS.md)
 
 The [catalog](../../src/ui/catalog.py) and [ribbon](../../src/ui/shell/ribbon.py) expose 25 Sheet Metal entries, including six shared controls. Of 45 Direct Edit entries, 32 are unique when compared with Modeling and Assembly. This review covers **57 distinct actions**. Siemens puts [Synchronous Modeling on Home](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654416/dmx_toolbar.html). Ascend uses a dedicated Direct Edit tab and repeats selected actions on Modeling and Home.

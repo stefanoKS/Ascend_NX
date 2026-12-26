@@ -1,7 +1,7 @@
 {
   "date": "26 Dec 2026",
   "revision": "6d79615871d0",
-  "focus": 16,
+  "focus": 20,
   "environment": "Windows 11 x64 · FreeCAD 26.3 · Qt 6.11.3",
   "gates": [
     {
@@ -2297,6 +2297,799 @@
         "Save your feedback from this page. Include what you selected, the first unexpected result and the rule you expected."
       ],
       "run": ".\\run.cmd check-picks .runtime\\review-picks.json\n.\\run.cmd benchmark-base .runtime\\review-base.json\n.\\run.cmd test"
+    },
+    {
+      "key": "U13",
+      "label": "Section selection",
+      "title": "Pick the region you mean",
+      "owner": "Geometry selection and command dialogs",
+      "intro": "Extrude can begin before you select a sketch. Move into a closed area to see its boundary and area, then click to set the section. An inner loop leaves an opening.",
+      "now": "Region Boundary Curves can find visible profiles in the Work Part. A name marked Suggested is provisional. An explicit source restricts the search. For an edge selection, right-click one member to change its rule without rebuilding the other picks.",
+      "next": "Compare a branched or overlapping production profile in the intended NX role. Test how the operator disambiguates a face behind a sketch and which contour remains after a parent edit.",
+      "input": "Identify the first contour or member that highlights unexpectedly. Record the rule, display filter and intended picked side.",
+      "question": "Which part of the boundary would you expect to stay selected here?",
+      "metrics": [
+        [
+          "355.726 mm²",
+          "Highlighted region"
+        ],
+        [
+          "5 mm",
+          "Extrusion distance"
+        ],
+        [
+          "1,778.628 mm³",
+          "Volume after reopening"
+        ],
+        [
+          "2",
+          "Unsafe divider edits blocked"
+        ]
+      ],
+      "links": [
+        [
+          "Extrude inputs",
+          "SELECTION-REVIEW.html#extrude/section"
+        ],
+        [
+          "Revolve inputs",
+          "SELECTION-REVIEW.html#revolve/section"
+        ],
+        [
+          "Section examples",
+          "SELECTION-GUIDE.md#regions-and-members"
+        ],
+        [
+          "Next review",
+          "U14.html"
+        ]
+      ],
+      "checks": [
+        [
+          "Tested",
+          "Profile with a hole",
+          "The 16 × 24 mm bay contains a 6 mm diameter opening. Preview, OK, redo and native reopen agree with the cutout area multiplied by 5 mm."
+        ],
+        [
+          "Tested",
+          "Changing one collection",
+          "Two connected picks gave a 48 mm² sheet. Changing the clicked rail to Tangent retained the separate line and left 20 mm²."
+        ],
+        [
+          "Tested",
+          "Wrong side protection",
+          "A divider at 19.9 mm moved onto the saved point at 20 mm and then beyond it. Both edits were rejected. Moving to 19.8 mm gave 2,424 mm³ and undo restored the first result."
+        ],
+        [
+          "Open",
+          "Untracked picks",
+          "Older documents and manually entered points may lack the saved side check. Repick the region to record it. Arbitrary topology changes still require review."
+        ]
+      ],
+      "refs": [
+        [
+          "Measured areas and volumes",
+          "evidence/U16-sections.json"
+        ],
+        [
+          "Replay",
+          "check_sections.py"
+        ],
+        [
+          "NX curve rules",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654176/xid930484.html"
+        ],
+        [
+          "NX section example",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654176/feat_sel_intent_egsection.html"
+        ],
+        [
+          "NX collection edits",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654176/feat_sel_intent_modify.html"
+        ]
+      ],
+      "trial": [
+        "In a new model draw a 40 × 24 mm rectangle, a divider at X = 16 mm and a 6 mm circle at (7, 12). Finish Sketch and leave it visible.",
+        "Create a second, separate profile. Clear the selection, open Extrude and set the end distance to 5 mm.",
+        "On the section row choose Region Boundary Curves. Hover at (11, 8), then click. Check the highlighted opening, the source and the preview volume.",
+        "Accept the result. Show the input sketch from the Part Navigator. Reopen the native part and inspect the same cell."
+      ],
+      "run": ".\\run.cmd test tests.extents.test_region_discovery tests.extents.test_region_guard_ui tests.extents.test_section_edit tests.extents.test_section_transitions tests.extents.test_nx_edge_intent",
+      "date": "26 Dec 2026",
+      "rev": "a642007c9c03",
+      "state": "Review ready",
+      "shot": "evidence/U13-region.png",
+      "caption": "The hover identifies the mounting plate and outlines the cutout. The suggestion still points at the other sketch.",
+      "views": [
+        "Hover",
+        "Active row",
+        "After click",
+        "Right-click"
+      ],
+      "extra": [
+        [
+          "evidence/U13-input.png",
+          "The yellow input waits for an inside point. No sketch has been accepted."
+        ],
+        [
+          "evidence/U13-preview.png",
+          "The actual click changes the source to the mounting plate and enables the preview."
+        ],
+        [
+          "evidence/U13-member.png",
+          "Edit the selection containing this member. Other collections keep their rules."
+        ]
+      ]
+    },
+    {
+      "key": "U14",
+      "label": "Sections and guides",
+      "title": "Keep a chain together as one section",
+      "owner": "Command dialogs and curve selection",
+      "intro": "A bent section may come from more than one curve feature. Pick its start and end, inspect the path, then add the next station. You can replace one row without deleting its neighbors.",
+      "now": "Use Chain Between for open, connected curve features on supported section and guide rows. The list shows each source in traversal order. Add, replace, reverse or reorder a row. An incomplete chain keeps OK and Apply unavailable.",
+      "next": "Compare alignment, rebuild and continuity on a production surface. Repeat across a branched path and a closed periodic seam. Exact guide behavior still varies by command.",
+      "input": "Describe one path that needs more than one owner. Label the intended first and last edges, the direction and the row that should receive the next pick.",
+      "question": "When should a click extend this station, replace it or start the next one?",
+      "metrics": [
+        [
+          "4",
+          "Curve parents retained"
+        ],
+        [
+          "2",
+          "Ordered sections"
+        ],
+        [
+          "360 mm²",
+          "Reopened bent sheet"
+        ],
+        [
+          "100 mm²",
+          "Sheet after row replacement"
+        ]
+      ],
+      "links": [
+        [
+          "Through Curves",
+          "SELECTION-REVIEW.html#through_curves/sections"
+        ],
+        [
+          "Through Curve Mesh",
+          "SELECTION-REVIEW.html#curve_mesh"
+        ],
+        [
+          "Swept",
+          "SELECTION-REVIEW.html#swept"
+        ],
+        [
+          "Sweep Along Guide",
+          "SELECTION-REVIEW.html#sweep"
+        ],
+        [
+          "Working with stations",
+          "SELECTION-GUIDE.md#sections-and-guides"
+        ]
+      ],
+      "checks": [
+        [
+          "Tested",
+          "Two turns, four parents",
+          "Both 18 mm sections keep their source features through an undo, redo and native reopen. Multiplying path length by spacing predicts the 360 mm² sheet."
+        ],
+        [
+          "Tested",
+          "Replace only one row",
+          "A duplicate of the middle line was refused. Replacing the lower line at Y = −9 with a line at Y = −5 changed the 20 mm wide sheet from 180 to 100 mm²."
+        ],
+        [
+          "Tested",
+          "Input lifetime",
+          "Incomplete endpoints block acceptance. The command tests cover explicit replacement, reversal, invalid target changes, undo and consumed input visibility."
+        ],
+        [
+          "Open",
+          "Path scope",
+          "The multi-owner path covers compatible open free curves. A general network of mixed solid edges, closed periodic paths and unconstrained forks has no blanket support."
+        ]
+      ],
+      "refs": [
+        [
+          "Measured sheets",
+          "evidence/U16-sections.json"
+        ],
+        [
+          "Replay",
+          "check_sections.py"
+        ],
+        [
+          "NX Through Curves",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid868388/id651691/id653801/fff_curve_options.html"
+        ],
+        [
+          "NX Through Curve Mesh",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid868388/id651691/id653816/fff_mesh_options.html"
+        ],
+        [
+          "NX Swept",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid868388/id651751/id653746/swept_options.html"
+        ],
+        [
+          "NX Sweep Along Guide",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid868388/id651751/id653736/sweep_along_guide_op.html"
+        ]
+      ],
+      "trial": [
+        "Create two identical open L-shaped sections at Z = 0 and 20 mm. Use separate 12 mm and 6 mm curve features for each leg and return.",
+        "Open Through Curves. Set the match method to Segments, select Chain Between and pick both ends on each level. Inspect the order in the list.",
+        "Choose a section, start Replace Selected and try an existing row. Check that the old list stays intact. Pick a valid replacement or cancel, then inspect the result."
+      ],
+      "run": ".\\run.cmd test tests.curve_inputs.test_station_edit tests.curve_inputs.test_station_transitions tests.curve_inputs.test_sweep_chain tests.tool_icons.test_u14_station_art",
+      "date": "26 Dec 2026",
+      "rev": "a642007c9c03",
+      "state": "Review ready",
+      "shot": "evidence/U14-sheet.png",
+      "caption": "Through Curves joins two open profiles spaced 20 mm apart. Each contains two independent lines.",
+      "views": [
+        "Sheet",
+        "Section list",
+        "Replace"
+      ],
+      "extra": [
+        [
+          "evidence/U14-joined.png",
+          "Two rows each retain a 12 mm leg and a 6 mm return. The row controls act on the selected section."
+        ],
+        [
+          "evidence/U14-replace.png",
+          "The active row waits for a replacement. The old preview remains visible for context and cannot be committed."
+        ]
+      ]
+    },
+    {
+      "key": "U15",
+      "label": "Faces and edges",
+      "title": "Control which faces and edges grow together",
+      "owner": "Geometry selection and visual consistency",
+      "intro": "Use the same bored block to compare an inner edge loop and the outer perimeter. On a folded sheet, select a tangent set and see exactly where it stops. The rule should be clear before you accept the feature.",
+      "now": "Without preselection, Thicken waits for a face or sheet when the model has several candidates. Law Extension can follow a chosen rim. Edge Blend and Chamfer remember different rules on different picks. Extend Sheet filters internal seams. Extract Geometry can retain just one face of a set.",
+      "next": "Exercise imported fillets, split cylinders and surface seams on a representative part. Compare angle limits, order, reversal and which references survive a rebuild.",
+      "input": "Identify the first face or edge that should join or leave the selection. Include whether the choice should follow later edits or remain an explicit list.",
+      "question": "Which rule should this tool use initially, and what should stop the selection?",
+      "metrics": [
+        [
+          "2 faces",
+          "One tangent seed"
+        ],
+        [
+          "200 mm³",
+          "Thickened wall"
+        ],
+        [
+          "37.699 mm²",
+          "Bore loop extension"
+        ],
+        [
+          "180 mm²",
+          "Outer perimeter extension"
+        ]
+      ],
+      "links": [
+        [
+          "Thicken",
+          "SELECTION-REVIEW.html#thicken"
+        ],
+        [
+          "Law Extension",
+          "SELECTION-REVIEW.html#law_extension"
+        ],
+        [
+          "Chamfer",
+          "SELECTION-REVIEW.html#chamfer"
+        ],
+        [
+          "Extend Sheet",
+          "SELECTION-REVIEW.html#extend_sheet"
+        ],
+        [
+          "Measured examples",
+          "SELECTION-GUIDE.md#faces-and-edges"
+        ]
+      ],
+      "checks": [
+        [
+          "Tested",
+          "Wall and rims",
+          "One seed produced two tangent faces. A duplicate pick was refused. Loop and Perimeter gave distinct areas on the same block, including after native reopen."
+        ],
+        [
+          "Tested",
+          "Mixed edge rules",
+          "The outer tangent set grew from three to five members when a corner changed. The bore remained a single edge. Moving the bore outside its saved reference was rejected."
+        ],
+        [
+          "Tested",
+          "Extend and extract",
+          "One free side gave 250 mm² and the full rim 500 mm². Replacing a seven-face extraction by the bottom face reduced the area from 2,331.947 to 571.726 mm²."
+        ],
+        [
+          "Open",
+          "Limits",
+          "Law Extension base collections share one owner. Mixed extraction groups can resolve to explicit members. Arbitrary freeform offsets, blends, laws and invalid imported topology still need part-specific checks."
+        ]
+      ],
+      "refs": [
+        [
+          "Measured results",
+          "evidence/U16-surfaces.json"
+        ],
+        [
+          "Replay",
+          "check_surfaces_and_edges.py"
+        ],
+        [
+          "NX Law Extension",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid868388/id651686/id652861/fff_law_extens_dialog.html"
+        ],
+        [
+          "NX Thicken",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id651701/id653776/fff_thick_sheet_op.html"
+        ],
+        [
+          "NX Edge Blend",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id651631/id652356/feat_edgeblend_dia.html"
+        ],
+        [
+          "NX Chamfer",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id651631/id651921/chamfer_op.html"
+        ],
+        [
+          "NX Extract Geometry",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id651511/id652536/feat_xtrct_op.html"
+        ],
+        [
+          "NX Extend Sheet",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id651761/xid842039/xid847275.html"
+        ]
+      ],
+      "trial": [
+        "In Thicken choose Tangent Faces. Pick one of two tangent patches on a folded sheet. Confirm that the highlight stops before the sharp return.",
+        "Use Law Extension with Vector (ABS Z) and Constant at 3 mm. With Edge Loop, select the top and the bore rim. Remove Last Pick, change to Outer Loop of Face and select the top again.",
+        "In Chamfer, use Tangent on the outer run and the bore rim. Right-click the rim and choose Edit Selection → Single Curve for that group. Reopen the part to check both rules."
+      ],
+      "run": ".\\run.cmd test tests.surface_options.test_thicken_interaction tests.surface_options.test_law_base tests.edge_details.test_edge_intent tests.selection_rules.test_extract_interaction tests.surface_options.test_extend_sheet_picks",
+      "date": "26 Dec 2026",
+      "rev": "a642007c9c03",
+      "state": "Review ready",
+      "shot": "evidence/U15-loop.png",
+      "caption": "Law Extension follows the circular rim. A loop at the bore and the outer perimeter produce different sheets.",
+      "views": [
+        "Inner loop",
+        "Perimeter",
+        "Pick options",
+        "Base direction",
+        "Wall",
+        "Face count",
+        "Chamfer",
+        "Edge rule",
+        "Result",
+        "Extend rim",
+        "Rim input",
+        "Extract"
+      ],
+      "extra": [
+        [
+          "evidence/U15-perimeter.png",
+          "Select the outer loop of the same top face. The surface area changes to 180 mm²."
+        ],
+        [
+          "evidence/U15-options.png",
+          "Open the three dots on Select Curve to set the rule, filter, scope and priority."
+        ],
+        [
+          "evidence/U15-base.png",
+          "The Law Extension base row keeps the selected edge collection and reversal."
+        ],
+        [
+          "evidence/U15-thicken.png",
+          "One pick grows over the tangent seam and stops before the sharp return."
+        ],
+        [
+          "evidence/U15-wall.png",
+          "One list entry shows Tangent faces (2). The graphics bar counts both faces."
+        ],
+        [
+          "evidence/U15-rim.png",
+          "The tangent outer edges and the single bore rim belong to separate sets."
+        ],
+        [
+          "evidence/U15-edge.png",
+          "Right-click a member to edit the corresponding selection."
+        ],
+        [
+          "evidence/U15-detail.png",
+          "The latest choice is Single Curve. The earlier tangent collection remains associated."
+        ],
+        [
+          "evidence/U15-extend.png",
+          "Only six free sides participate. The internal seam stays out."
+        ],
+        [
+          "evidence/U15-rim-row.png",
+          "Review the Extend Sheet input before confirming."
+        ],
+        [
+          "evidence/U15-extract.png",
+          "Keep just the bottom face from a larger connected selection."
+        ]
+      ]
+    },
+    {
+      "key": "U16",
+      "label": "Tools and feedback",
+      "title": "See what a pick will select",
+      "owner": "Lead, command dialogs and visual consistency",
+      "intro": "Follow a yellow input from the command window into the graphics view. Open the three dots to change the rule or object type. Use the examples to compare the highlighted set with the result after reopening.",
+      "now": "Browse 190 part commands, 97 datum and coordinate methods and 20 assembly constraints by input. Shortcuts, method icons and rule choices share the same command context. A pending section pick clears the previous dimension boxes so they cannot cover an edge.",
+      "next": "Compare the same picks in a production NX role on the operator’s displays. Check physical monitor changes, popup placement, mouse timing and the labels that still need translation. Review assembly results after the part checks.",
+      "input": "Choose one tool you use every day. Record the first unexpected icon, click or highlight with your role, language and display scale. No feedback is needed to open the examples.",
+      "question": "Where does the first extra click or unexpected selection occur in your workflow?",
+      "metrics": [
+        [
+          "887",
+          "Input windows exercised"
+        ],
+        [
+          "300",
+          "Rule choices reopened"
+        ],
+        [
+          "671",
+          "Gallery entries"
+        ],
+        [
+          "11",
+          "Section and surface examples"
+        ]
+      ],
+      "links": [
+        [
+          "Find an input",
+          "SELECTION-REVIEW.html"
+        ],
+        [
+          "Compare icons",
+          "ICON-REVIEW.html"
+        ],
+        [
+          "All commands",
+          "U16-COMMANDS.html"
+        ],
+        [
+          "Test results",
+          "U16-CHECKS.html"
+        ],
+        [
+          "Handover",
+          "HANDOVER.html"
+        ],
+        [
+          "Assembly and STEP",
+          "U17.html"
+        ]
+      ],
+      "checks": [
+        [
+          "Tested",
+          "Part Navigator",
+          "The timeline, Now and Time Stamp restored volumes of 9,000, 8,745.531 and 8,491.062 mm³. A restored sketch remained selectable after reopen. Ctrl on names kept multiple selection."
+        ],
+        [
+          "Tested",
+          "Command access",
+          "All 476 registered commands were found. Of 640 part input rows, 441 opened initially and 197 appeared in other modes. The remaining two are dormant fields in Extrude and Resize Blend."
+        ],
+        [
+          "Tested",
+          "Rules and targeting",
+          "All 300 recorded choices reopened on the active input. In 32 cases the rule switched the target row. The browser explains where to pick next."
+        ],
+        [
+          "Tested",
+          "Display and focus",
+          "Sixteen panels in English and Japanese, both themes and two widths gave 128 layouts on each of two Qt platforms. No horizontal scrolling was needed. Tab moves out of manual coordinate entry. Emboss and Sheet Form have separate marks."
+        ],
+        [
+          "Tested",
+          "Modeling and setup",
+          "The source and installed copies each completed five Guide runs. All 23 Windows setup checks and eight launchers passed. Thicken now requires a choice in the mixed fixture, so the automatic creation count is 82."
+        ],
+        [
+          "Tested",
+          "Integrated tests",
+          "All 2,469 discovery tests passed without skips. The 506 display tests passed again at 150% and 200% on simulated screens. The earlier hover failure was reproduced and corrected."
+        ],
+        [
+          "Open",
+          "Operator comparison",
+          "Placement on a real multi-monitor desktop, recognition at normal working distance and an independent Windows installation still need review. Automated checks do not establish complete NX equivalence."
+        ]
+      ],
+      "refs": [
+        [
+          "Navigator measurements",
+          "evidence/U16-history.json"
+        ],
+        [
+          "Replay the plate",
+          "check_history.py"
+        ],
+        [
+          "Integrated record",
+          "evidence/U16.json"
+        ],
+        [
+          "Test list",
+          "evidence/U16-tests.json"
+        ],
+        [
+          "Installer",
+          "evidence/U16-install.json"
+        ],
+        [
+          "Native Qt",
+          "evidence/U16-windows.json"
+        ],
+        [
+          "Offscreen Qt",
+          "evidence/U16-art.json"
+        ],
+        [
+          "Discovery",
+          "evidence/U16-picks.json"
+        ],
+        [
+          "Alternate inputs",
+          "evidence/U16-optional.json"
+        ],
+        [
+          "Rule changes",
+          "evidence/U16-switches.json"
+        ],
+        [
+          "Assembly options",
+          "evidence/U16-assembly.json"
+        ],
+        [
+          "Datum methods",
+          "evidence/U16-datums.json"
+        ],
+        [
+          "NX Emboss",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id651611/id652486/emboss_op.html"
+        ],
+        [
+          "NX Dimple",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/nx_sheet_metal/id994755/id994719/id271864/dimple_options.html"
+        ]
+      ],
+      "trial": [
+        "Open Find an input. Search for Composite Curve or Extrude. Switch from Single to Connected to Chain Between and compare the number of selected segments.",
+        "Open Thicken, choose Tangent Faces and compare the seed count with the listed faces. Switch language and theme. Verify the target and three dots are still easy to distinguish.",
+        "Search the gallery below for Emboss, then compare it with Sheet Form in the icon trial. Inspect small sizes in both palettes.",
+        "To revisit a sketch, Ctrl-click its Time Stamp or use Now in the Part Navigator. Return to the latest feature and use Show Sketch on the extrusion. The extra Ctrl gesture is an Ascend NX shortcut."
+      ],
+      "run": ".\\run.cmd test\n.\\run.cmd check-ui .runtime\\review-ui.json\n.\\run.cmd check-picks .runtime\\review-picks.json\n.\\run.cmd benchmark-base .runtime\\review-base.json\npython -IB -X utf8 docs/usability/replay_selection.py --display",
+      "date": "26 Dec 2026",
+      "rev": "a642007c9c03",
+      "state": "Review ready",
+      "shot": "evidence/U13-region.png",
+      "caption": "Extrude is waiting for an inside point. Hover previews the area and its boundaries before the source changes.",
+      "views": [
+        "Inside point",
+        "Timeline",
+        "Now",
+        "Show Sketch",
+        "Edit Sketch",
+        "Curve options",
+        "Japanese",
+        "Light",
+        "Dark",
+        "Long labels",
+        "Law Extension",
+        "Assembly"
+      ],
+      "extra": [
+        [
+          "evidence/U16-timeline.png",
+          "Ctrl-clicking the middle of the timeline shows the original 9,000 mm³ plate."
+        ],
+        [
+          "evidence/U16-now.png",
+          "The Now cell on the left bore brings back exactly one hole. Position 3 of 4 survives a reopen."
+        ],
+        [
+          "evidence/U16-sketch.png",
+          "The last Time Stamp restores the second hole. Show Sketch reveals the profile through the plate. Dragging the sidebar 80 px exposes the full header."
+        ],
+        [
+          "evidence/U16-edit.png",
+          "Double-click the selected curve to enter sketch editing. Cancel returns to the unchanged two-bore model."
+        ],
+        [
+          "evidence/U16-curve.png",
+          "Composite Curve options expose the active rule, object type, subtype, scope and priority."
+        ],
+        [
+          "evidence/U16-options-ja.png",
+          "Japanese section options in the light theme. The reference search stays in the same dialog."
+        ],
+        [
+          "evidence/U16-wall-en.png",
+          "Thicken asks for an explicit choice on mixed stock. At 330 logical pixels, the face and sheet controls share one row."
+        ],
+        [
+          "evidence/U16-wall-ja.png",
+          "The same panel in the dark theme. Its narrower layout preserves the pick controls."
+        ],
+        [
+          "evidence/U16-sweep-ja.png",
+          "The compact Sweep Along Guide panel keeps the selection buttons reachable. Some diagnostic text remains in English."
+        ],
+        [
+          "evidence/U16-law.png",
+          "Reference direction, edge selection and the length law in one panel."
+        ],
+        [
+          "evidence/U17-constraints.png",
+          "The Constraint Navigator lists the four solved mates of the two pins."
+        ]
+      ]
+    },
+    {
+      "key": "U17",
+      "label": "Assembly and STEP",
+      "title": "Keep both pins attached when the plate changes",
+      "owner": "Lead and assembly verification",
+      "intro": "The Guide exercise moves a pin, constrains it to a bore and mirrors it onto the other side. The part stays editable inside the displayed assembly. The robot and NX exchange runs provide separate checks.",
+      "now": "Coaxial and Touch reduce the pin’s motion to rotation. Lock and unlock that rotation, then mirror with a new bore reference. The two occurrences share one part definition. Constraint Navigator shows four solved mates.",
+      "next": "Test the operator’s preferred occurrence scope, repeated subassemblies and face changes on a representative product. Qualify appearance, metadata and larger exchange files separately.",
+      "input": "Name the component that should move, the fixed reference, the intended freedom and the STEP information your receiving team needs to retain.",
+      "question": "Which component, mate or exchanged property would you check first on your own assembly?",
+      "metrics": [
+        [
+          "4",
+          "Mates after mirror"
+        ],
+        [
+          "6",
+          "Assembly exchanges through NX"
+        ],
+        [
+          "5",
+          "Returned surface and solid examples"
+        ],
+        [
+          "3",
+          "Robot tip targets"
+        ]
+      ],
+      "links": [
+        [
+          "Review input options",
+          "SELECTION-REVIEW.html"
+        ],
+        [
+          "Mirrored pin measurements",
+          "evidence/U17-pins.json"
+        ],
+        [
+          "STEP assemblies",
+          "evidence/U17-exchange.json"
+        ],
+        [
+          "Surface measurements",
+          "evidence/U17-surfaces.json"
+        ],
+        [
+          "Robot result",
+          "evidence/U17-robot.json"
+        ],
+        [
+          "Return to tools",
+          "U16.html"
+        ]
+      ],
+      "checks": [
+        [
+          "Tested",
+          "Move, constrain and mirror",
+          "The left pin moved from (−28, 6, 18) mm before constraints to (−35, 0, 10) mm. Locking rotation left no freedom. The mirror retained one after unlocking. A constrained sideways move was refused."
+        ],
+        [
+          "Tested",
+          "Change the Work Part",
+          "The plate and both pin occurrences stayed visible. HalfSpacing moved the pins to ±40 mm. Undo restored ±35 mm. Redo and native reopen retained ±40 mm and all four mates."
+        ],
+        [
+          "Tested",
+          "Independent NX 2406.1700 transfer",
+          "Six fresh Guide exports covered AP203, AP214 and AP242 in millimeters and inches. NX wrote AP214 returns. All preserved six definitions, six occurrences, two nested uses and five solid placements. All 30 comparisons had zero measured symmetric volume difference."
+        ],
+        [
+          "Tested",
+          "Swept, Through Curves, Through Curve Mesh, Law Extension and Thicken",
+          "A separate AP242 millimeter model returned through NX as AP214. Each sheet or solid was matched by geometry. The largest area difference was below 0.000001 mm²."
+        ],
+        [
+          "Tested",
+          "UR10e benchmark",
+          "Seven links and 23 solids survived reopen. Six joints moved independently. Position only, an offset tool and fixed orientation passed. Unreachable and travel-limit requests were rejected. This is a CAD calculation only."
+        ],
+        [
+          "Open",
+          "Exchange limits",
+          "Native projects retain design history and mates. STEP shape and structure checks do not guarantee names, appearance overrides, semantic PMI or restoration of a source feature tree. No robot hardware was controlled."
+        ]
+      ],
+      "refs": [
+        [
+          "Replay the pins",
+          "check_mirrored_pins.py"
+        ],
+        [
+          "Assembly selections",
+          "evidence/U16-assembly.json"
+        ],
+        [
+          "Exchange rules",
+          "../EXCHANGE.md"
+        ],
+        [
+          "Robot guide",
+          "../guides/UR10E.md"
+        ],
+        [
+          "Verification notes",
+          "../VALIDATION.md"
+        ]
+      ],
+      "trial": [
+        "Open the public Guide assembly. In the Constraint Navigator inspect both pins. Try moving a seated pin sideways and read the feedback. Cancel the move.",
+        "Edit the mirror mapping or repeat the pin example on a copy. Verify that each pin refers to the correct bore and the plate top.",
+        "Make the plate the Work Part, change HalfSpacing to 40 mm, undo and redo. Check the position of both occurrences. Save a native copy before creating a STEP file."
+      ],
+      "run": ".\\run.cmd test tests.test_assembly_ui tests.integration.test_constraint_navigator tests.mirror_options.test_panel\n.\\run.cmd check-step-output .runtime\\new-guide --prepare\n.\\run.cmd check-surfaces .runtime\\new-surfaces --prepare",
+      "date": "26 Dec 2026",
+      "rev": "a642007c9c03",
+      "state": "Review ready",
+      "shot": "evidence/U17-constraints.png",
+      "caption": "Two Coaxial and two Touch constraints are solved on the Guide. Each pin can still rotate.",
+      "views": [
+        "Constraints",
+        "Axis",
+        "Blocked move",
+        "Mirror",
+        "Work Part"
+      ],
+      "extra": [
+        [
+          "evidence/U17-axis.png",
+          "The cylinder selected on the final plate resolves to the left bore axis. Two freedoms remain."
+        ],
+        [
+          "evidence/U17-blocked.png",
+          "A 4 mm transverse move conflicts with the existing mates. Cancel preserves the last good placement."
+        ],
+        [
+          "evidence/U17-mirror.png",
+          "Map Coaxial to Right bore and Touch to Plate top. Missing references block OK. The widened panel shows the mapping."
+        ],
+        [
+          "evidence/U17-work.png",
+          "With Plate-1 active and the Guide still displayed, the two pins follow the spacing change from 35 to 40 mm on either side."
+        ]
+      ]
     }
   ]
 }

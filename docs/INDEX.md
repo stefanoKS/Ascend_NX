@@ -1,23 +1,23 @@
 # Ascend NX documentation
 
-**26 December 2026 · U12 modeling and interaction review**
+**26 December 2026 · U16 modeling and interaction review**
 
 Start with the [one-page overview](usability/HANDOVER.html), [technical handover](../HANDOVER.md), [current status](../STATUS.md) and [offline HTML review](usability/index.html). The original reports, test lists and 23 December inventory refer to their own snapshots. Review the [build comparison](../STATUS.md#which-copy-to-use) before drawing conclusions from them.
 
 | I want to | Start here | Supporting material |
 | --- | --- | --- |
-| Review the current command list | [Search 639 entries](usability/U12-COMMANDS.html) · [U12](usability/U12.html) | [476 command routes](usability/evidence/U12-actions.json) · [190 part panels](usability/evidence/U12-base.json) |
+| Review the current command list | [Search 639 entries](usability/U16-COMMANDS.html) · [U16](usability/U16.html) | [476 command routes](usability/evidence/U16-actions.json) · [190 part panels](usability/evidence/U16-base.json) |
 | Move in history or show a sketch | [U9](usability/U9.html) · [Navigation steps](usability/NAVIGATOR-INTERACTION.md) | [Click tests](../tests/integration/test_history_pointer.py) · [Plate measurements](usability/evidence/U9-plate.json) |
-| Inspect a pick window or a symbol | [Selection by command](usability/SELECTION-REVIEW.html) · [U10](usability/U10.html) · [U11](usability/U11.html) | [Icon scope](usability/ICONS-OPTIONS.md) · [Alternate modes](usability/evidence/U12-optional.json) |
+| Inspect a pick window or a symbol | [Selection by command](usability/SELECTION-REVIEW.html) · [U10](usability/U10.html) · [U11](usability/U11.html) | [Icon scope](usability/ICONS-OPTIONS.md) · [Alternate modes](usability/evidence/U16-optional.json) |
 | Check the selected interval | [Three-cutter illustration](usability/evidence/U10-cut-selection.png) · [Curve guide](usability/CURVE-INTERACTION.md) | [Reopen results](usability/evidence/U10-span.json) · [Spline regression](../tests/extents/test_section_intent.py) |
 | Find or compare icons | [Search 671 entries](usability/U11.html#tools) · [Try 12 pairs](usability/ICON-REVIEW.html) | [Rendering checks](usability/evidence/U11-art.json) |
-| Compare a workflow with NX | [Comparison plan](usability/PARITY-PLAN.md) · [Reference key](NX-SOURCES.md) | [Gate criteria](usability/GATES.md) · [Review feedback](usability/U12.html#feedback-title) |
+| Compare a workflow with NX | [Comparison plan](usability/PARITY-PLAN.md) · [Reference key](NX-SOURCES.md) | [Gate criteria](usability/GATES.md) · [Review feedback](usability/U16.html#feedback-title) |
 | Pick objects or change view | [U5 navigators](usability/U5.html) · [Mouse and view comparison](usability/NX-CLICK-AUDIT.md) | [History and suppression](usability/NAVIGATOR-INTERACTION.md) · [Display controls](usability/evidence/U8-display-options.json) |
 | Edit sketches | [U6](usability/U6.html) · [Reentry, arcs and constraints](usability/SKETCH-INTERACTION.md) | [Dimension entry](guides/SKETCH.md) · [Sketch options](usability/evidence/U6-sketch-options.json) |
 | Select curves or position a datum | [U7](usability/U7.html) · [Path and station guide](usability/CURVE-INTERACTION.md) | [Datum methods](usability/evidence/U8-methods-options.json) · [Surface comparison](usability/NX-SURFACE-AUDIT.md) |
 | Check assembly positioning | [Assembly options](usability/ASSEMBLY-OPTIONS.md) · [Cylindrical Joint](usability/CYLINDRICAL-JOINT.md) | [Constraints](guides/MATE-OPTIONS.md) · [Occurrence selection](usability/NAVIGATOR-INTERACTION.md) |
 | Review detailed command gaps | [Modeling](usability/NX-MODELING-AUDIT.md) · [Editing](usability/NX-EDIT-AUDIT.md) | [Analysis](usability/NX-ANALYSIS-AUDIT.md) · [Tools](usability/NX-TOOLS-AUDIT.md) |
-| Verify a current case | [U12 tests](usability/U12-CHECKS.html) · [Case list](usability/evidence/U12-tests.json) | [U12 source and verdict](usability/evidence/U12.json) · [Guide runs](usability/evidence/U12-walkthrough.json) · [Installation](usability/evidence/U12-install.json) |
+| Verify a current case | [U16 tests](usability/U16-CHECKS.html) · [Case list](usability/evidence/U16-tests.json) | [U16 source and verdict](usability/evidence/U16.json) · [Guide runs](usability/evidence/U16-walkthrough.json) · [Installation](usability/evidence/U16-install.json) |
 | Find or change code | [Source map](../src/README.md) · [Application entry](../src/ui/main.py) | [Tests](../tests/README.md) · [Verification tools](../verification/README.md) |
 | Run a sample model | [Examples and launchers](../examples/README.md) | [Integrated workflow](guides/INTEGRATED.md) · [Robot assembly](guides/UR10E.md) |
 | Set up a Windows PC | [Get Install.bat](https://github.com/stefanoKS/Ascend_NX/blob/main/bat/Install.bat) · [First steps](../bat/GettingStarted.html) | [Install, repair and work offline](../bat/README.md) · [Installation review](usability/I0.html) |
@@ -33,6 +33,10 @@ Start with the [one-page overview](usability/HANDOVER.html), [technical handover
 | Review progress | [Status](../STATUS.md) | [Validation](VALIDATION.md) · [Filterable workbook](reports/GPT_NX-feature-evidence-2026-12-23.xlsx) |
 | Review a planned command | [Feature register](FEATURES.md) | [Command ratings](COVERAGE.md) · [Individual examples](ACTIONS.md) |
 | Prepare a future work order | [Plan](../PLAN.md) · [Agent instructions](../AGENTS.md) | [Orchestration](ORCHESTRATION.md) · [Acceptance tests](ACCEPTANCE.md) |
+
+## Current modeling checks
+
+[Selection steps](usability/SELECTION-GUIDE.md) · [U13 Inside picks](usability/U13.html) · [U14 Sections](usability/U14.html) · [U15 Faces and edges](usability/U15.html) · [U16 Integrated review](usability/U16.html) · [U17 Assembly and STEP](usability/U17.html)
 
 ## Follow an example
 

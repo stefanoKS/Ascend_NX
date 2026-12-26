@@ -31,7 +31,9 @@ Run [run.cmd](../run.cmd) from the repository root. [The development entry point
 
 The user profile, desktop launchers, private CAD and examples stay outside this folder. [Setup](../bat/setup/stage.py) and [packaging](../verification/portable.py) use explicit package lists. Review both if adding a new application package.
 
-## Follow a U5–U12 interaction
+## Follow a U5–U17 interaction
+
+For the latest work, trace `ui/commands/extents`, `ui/commands/surfaces`, `ui/selection` and `modeling` alongside the [native storage notes](../docs/ARCHITECTURE.md#selection-state-and-replay) and [operator examples](../docs/usability/SELECTION-GUIDE.md).
 
 The [current handover](../HANDOVER.md) identifies the reviewed source. The following entry points share one modeling session.
 

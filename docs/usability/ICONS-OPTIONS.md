@@ -1,5 +1,7 @@
 # U11 · Command artwork and selection options
 
+**U16 visual checks.** Use the [671-entry gallery](U16.html#tools), [recognition trial](ICON-REVIEW.html), [Windows layouts](evidence/U16-windows.json) and [offscreen layouts](evidence/U16-art.json). Each platform covered 156 available selection dialogs and 128 layouts from 16 commands in both languages, themes and widths. Both measured zero horizontal overflow. The first candidate had a dimension intercepting hover. The corrected version passed at both configured scales. Physical monitor behavior, in-context legibility and complete Japanese translation remain open.
+
 ## What operators can use
 
 Open a command from the ribbon, Command Finder or a shortcut menu. The icon at the left of its title bar opens **Dialog Options**. The yellow row identifies the active input. Use the target on that row to pick geometry, the ellipsis for **Selection Options**, or the rule list in the graphics area to change how the next pick grows. The diagram follows the stable choice when the language changes.

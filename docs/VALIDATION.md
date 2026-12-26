@@ -1,6 +1,41 @@
 # What the recorded tests establish
 
-## 26 December 2026 · Ascend NX
+## U16 integrated build and U17 assembly verification
+
+26 December 2026 UTC. [Start with the five reviews](usability/GATES.md) · [Named tests](usability/U16-CHECKS.html) · [Recorded results](usability/evidence/U16.json) · [Repeat the examples](../verification/README.md)
+
+The program commit is `4f7d6ff8c1c645c513a637808239b434bd0ef279`. The standalone installer in `5d8f0b2102f31ffbde7fc5ce5c2538249923a58a` pins that program. The [normalized snapshot](../verification/snapshot.py) contains 1,128 files and hashes to `a642007c9c03936459de6e9c4978b00ec6ee816e32271dfd1f906d229f97e76b`. A later documentation commit can have the same tested input hash. Keep the installer manifest and the Git IDs distinct from this fingerprint.
+
+### What was measured
+
+| Question | Evidence and result |
+| --- | --- |
+| Does normal discovery still pass? | All 2,469 tests from 358 modules passed in 2,345.253 s with no skips. The log order matches separate discovery. All 2,302 U12 names are present with 167 additional cases. See the [test list](usability/evidence/U16-tests.json). |
+| Can an old overlay block an edge? | At 150% and 200% a previous Start field received mouse motion over a short tangent edge. After the fix, the viewport received the move and displayed both seed and related highlights. Each [configured display run](../verification/README.md#repeat-the-display-checks) passed 506 tests in 60 modules. These are repeated cases. |
+| Does the model follow the timeline? | [Two-bore trial](usability/evidence/U16-history.json). Measured 9,000, 8,745.531 and 8,491.062 mm³ at positions 2, 3 and 4. The reopened sketch could be selected through the result. Double-click entered sketch editing. Cancel left state and depth unchanged. |
+| Are commands reachable? | [476 registered commands](usability/evidence/U16-actions.json). Finder reached all, 472 had menu paths and 120 were opened and cancelled. [190 part panels](usability/evidence/U16-base.json) opened. 82 default creations were undone, 189 saved edits previewed and one independent copy was checked. These sets overlap. Thicken deliberately waits for a source on the mixed fixture. |
+| What happens after the three dots? | [441 initial](usability/evidence/U16-picks.json) and [197 alternate](usability/evidence/U16-optional.json) part rows opened. Two dormant fields remained, `extrude.plane` and `resize_blend.end_plane`. Add [172 datum and WCS inputs](usability/evidence/U16-datums.json) and [77 constraint inputs](usability/evidence/U16-assembly.json) for 887 visits. [All 300 rule changes](usability/evidence/U16-switches.json) reopened, including 32 target changes. |
+| What shape was actually saved? | [30 path choices](usability/evidence/U16-curves.json), [six bore edits](usability/evidence/U16-direct.json), [five section cases](usability/evidence/U16-sections.json) and [six face and edge cases](usability/evidence/U16-surfaces.json). Use the [selection guide](usability/SELECTION-GUIDE.md) to compare the measured output with the intended geometry. |
+| Are icons and controls usable? | [Offscreen](usability/evidence/U16-art.json) and [hidden Windows widgets](usability/evidence/U16-windows.json). Sixteen commands × four language and theme combinations × two widths gave 128 layouts per platform with zero horizontal overflow. Each platform exercised 156 available selection inputs. Labels can still elide in narrow fields. The [671 gallery entries](usability/U16.html#tools) include shared actions. Recognition needs a human trial. |
+| Can one session finish the Guide? | W0–W6 ran five times after a warmup on each copy. Median elapsed times were 12.143 s [from source](usability/evidence/U16-walkthrough.json) and 10.262 s [installed](usability/evidence/U16-installed-walkthrough.json). Concurrent load varied. These timings are unsuitable for a speed comparison. |
+| Is the local install complete? | [Windows setup](usability/evidence/U16-install.json). All 23 checks and eight launcher runs passed. All 630 staged file hashes matched. All 622 installed modules imported. The installed Guide loaded 353 application modules from the installed folder. No production desktop link was required. T14 remains open. |
+| Do mates follow shared parts? | [Mirrored Guide](usability/evidence/U17-pins.json). The test selected the cylindrical face by geometry, used actual panel buttons, rejected a constrained move and incomplete mapping, then checked four rows in Constraint Navigator. After an edit the pin origins moved to X = ±40 mm. Undo, redo and native reopen preserved the intended poses. |
+| Did NX read the output? | [Six assembly returns](usability/evidence/U17-exchange.json) and [five features](usability/evidence/U17-surfaces.json) went through the independent NX 2406.1700 import and export path. The measured properties, transfer warnings and limitations are in the [exchange contract](EXCHANGE.md). |
+| Does the robot solver follow the imported links? | [UR10e result](usability/evidence/U17-robot.json). The part benchmark completed first. All six joint motions and three target solves were checked. Native reopen retained 23 solids in seven links. The unreachable goal and joint-limit trial were refused. No physical motion or safety validation was attempted. |
+
+### Why the earlier candidate was superseded
+
+The first combined build, `0decd9c5e578`, passed 2,468 default-scale tests in 2,472.345 s. One of 505 tests failed in each configured display run. A pointer trace showed a hidden-result callout still receiving the hover at the intended point. The underlying edge hit test was valid. The correction clears prior callouts and handles while a section selection is pending or an existing edge row is rearmed. It preserves the operator's dimension preference. A new test controls both checkbox states, a face pick and a pending chain. The earlier logs and both corrected scale orders are distinguished in [the integrated record](usability/evidence/U16.json).
+
+Only the configured screens represent the intended scale checks. At 150% an unconfigured 800 px offscreen display is only 533 logical pixels wide. The test point was outside it in one diagnostic trial. The two reviewed displays use 2,560 × 1,440 at 150% and 3,840 × 2,160 at 200%. Qt reported 1,707 × 960 and 1,920 × 1,080 logical pixels respectively.
+
+### Boundaries of this evidence
+
+The pinned runtime emits a deprecation warning for `Part.Conic.Center` in `src/core/cad_values.py`. Keep the current runtime pinned. Verify the `Location` accessor on the same curve fixtures before a future runtime upgrade.
+
+The [synthetic replay](usability/replay_selection.py) uses real Qt events, field setters and native file checks as specified per example. The assembly replay supplies occurrence selections directly and widens its capture panels. The STEP reader was independent. No live side-by-side interaction, monitor handoff, fresh physical PC or general NX equivalence is asserted. The licensed NX installation is unnecessary to launch, build or test the application. Private models and raw logs remain local.
+
+## Earlier 26 December 2026 results
 
 ### U12 · Selection, icons and modeling continuity
 

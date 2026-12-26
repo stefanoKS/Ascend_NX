@@ -1,8 +1,8 @@
 # Ascend NX technology and libraries
 
-**Windows x64 · 26 December 2026 · Holiday pause**
+**Windows x64 · 26 December 2026 · U16 build and U17 verification**
 
-Use [status](../STATUS.md) to identify the build, [command comparison](usability/U12-COMMANDS.html) and [selection by command](usability/SELECTION-REVIEW.html) for individual options and [U12](usability/U12.html) for the review. The resumed cycle uses the same runtime and geometry libraries.
+Use [status](../STATUS.md) to identify the build, [command comparison](usability/U16-COMMANDS.html) and [selection by command](usability/SELECTION-REVIEW.html) for individual options and [U16](usability/U16.html) for the review. The resumed cycle uses the same runtime and geometry libraries.
 
 Ascend NX is a local Python desktop application. It runs inside a private FreeCAD distribution that supplies the Python interpreter, native documents, a geometric modeling kernel and graphical libraries. The project implements the command flow, modeling operations, feature history, constraints, assembly behavior and interface. Normal modeling and STEP exchange work offline without Siemens NX, a paid CAD seat or a license server.
 
@@ -18,7 +18,15 @@ The [single-file installer](../bat/Install.bat) uses Windows PowerShell 5.1 and 
 
 The [WPF welcome window](../bat/setup/Setup.xaml) and [PowerShell worker](../bat/setup/Install-Core.ps1) install for the current Windows user. The [staging code](../bat/setup/stage.py) copies allowed packages, examples and notices, checks the result and gives each distinct build its own folder. Windows Script Host saves the shortcuts after a successful Guide check. The [launcher](../bat/Launch.pyw) starts the embedded interpreter with a private profile. The [Qt symbol](../src/ui/branding.py) also supplies [ten Windows icon sizes](../verification/desktop_icon.py) and the [setup artwork](../bat/AscendNX.png). No additional Python package is required.
 
-The [U12 installation record](usability/evidence/U12-install.json) lists library versions reported by the isolated interpreter. All 605 application modules from the 29 source packages imported from the staged directory. The eight other files are the launcher, two icon files, First steps, three STEP examples and runtime notes. The [installed Guide](usability/evidence/U12-installed-walkthrough.json) exercised 345 application modules. Actual command checks are reported separately. The [U8 installation](usability/evidence/U8-install.json) used 591 modules.
+The [U16 installation record](usability/evidence/U16-install.json) lists library versions reported by the isolated interpreter. All 622 application modules from the 29 source packages imported from the staged directory. The eight other files are the launcher, two icon files, First steps, three STEP examples and runtime notes. The [installed Guide](usability/evidence/U16-installed-walkthrough.json) exercised 345 application modules. Actual command checks are reported separately. The [U8 installation](usability/evidence/U8-install.json) used 591 modules.
+
+## U13–U17 implementation
+
+The existing pinned toolchain covers this cycle. The [installation record](usability/evidence/U16-install.json) reports FreeCAD 26.3.0, OCCT 8.0.2, Python 3.13.18, PySide6 and Qt 6.11.3, NumPy 2.5.3 and SciPy 1.18.1. The integrated build adds no runtime dependency. Siemens NX 2406.1700 served as an independent STEP reader and writer on the development PC. It is never part of the program or installer.
+
+- Python code in `src/modeling` and `src/ui/commands` resolves profile cells, saved source edges, multi-feature paths, wall faces and rim collections. [Architecture](ARCHITECTURE.md#selection-state-and-replay) identifies their native representation.
+- Qt handles the command windows, pointer events, translation, original icon artwork and graphics overlays. The desktop uses a common model and camera across tools. [Input checks](usability/SELECTION-REVIEW.html) exercise dialogs separately from exact CAD operations.
+- The [source](usability/evidence/U16-walkthrough.json) and [installed](usability/evidence/U16-installed-walkthrough.json) Guide checks use the same synthetic workflow. Offline HTML reads embedded data. Its feedback controls save locally.
 
 ## Technology behind U9–U12
 
@@ -42,7 +50,7 @@ The [selection review builder](usability/build_selection_review.py) combines the
 - The Qt [command window](../src/ui/command_window.py) hosts the existing editor. The [selection controls](../src/ui/selection/intent_bar.py), [active selection](../src/ui/selection/active_selection.py) and [filters](../src/ui/selection/filtering.py) route picks in the displayed assembly and Work Part. [Ribbon settings](../src/ui/shell/ribbon_options.py) and the [view toolbar](../src/ui/shell/view_toolbar.py) share the command registry.
 - Large [STEP transfers](../src/ui/transfer_worker.py) run in a separate process using the same interpreter and CAD libraries. [Progress and cancellation](../src/ui/transfer_progress.py) stay with the parent window. The [native storage check](../src/exchange/native_storage.py) verifies a narrowly bounded correction when serializing a newly imported body.
 - The [robot adapter](../src/assembly/ur10e_step.py) reads the shared e-Series model. The [solver](../src/assembly/kinematics/tool_ik.py) computes bounded joint angles using the existing numerical stack. An [independent forward calculation](../verification/ur10e.py) checks the result. No robot controller or online service is required.
-- The [review generator](usability/publish.py), [B0 catalog builder](usability/build_commands.py), [U8 comparison builder](usability/build_command_review.py) and [test index builder](usability/build_checks.py) produce local review pages. The [action inventory](usability/evidence/U12-actions.json) records routes and Command Finder labels. The [source map for comparisons](usability/evidence/U8-links.json) associates identifiers with reference articles. Rebuilding [the earlier topic guide](usability/build_options.py) used a separate CPython 3.10.6 installation with markdown-it-py 2.2.0 and mdurl 0.1.2. These MIT-licensed tools are for documentation only. The saved reviews open locally without Python or a server.
+- The [review generator](usability/publish.py), [B0 catalog builder](usability/build_commands.py), [U8 comparison builder](usability/build_command_review.py) and [test index builder](usability/build_checks.py) produce local review pages. The [action inventory](usability/evidence/U16-actions.json) records routes and Command Finder labels. The [source map for comparisons](usability/evidence/U8-links.json) associates identifiers with reference articles. Rebuilding [the earlier topic guide](usability/build_options.py) used a separate CPython 3.10.6 installation with markdown-it-py 2.2.0 and mdurl 0.1.2. These MIT-licensed tools are for documentation only. The saved reviews open locally without Python or a server.
 
 ## What is in the stack
 

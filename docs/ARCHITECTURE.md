@@ -1,6 +1,20 @@
 # Architecture and decision record
 
-**26 December 2026 · U12.** See [status](../STATUS.md), [command review](usability/U12-COMMANDS.html), [selection by input](usability/SELECTION-REVIEW.html) and [the handover](../HANDOVER.md). Operator acceptance and distribution review remain open.
+**26 December 2026 · U16.** See [status](../STATUS.md), [command review](usability/U16-COMMANDS.html), [selection by input](usability/SELECTION-REVIEW.html) and [the handover](../HANDOVER.md). Operator acceptance and distribution review remain open.
+
+## Selection state and replay
+
+The [U13–U17 examples](usability/SELECTION-GUIDE.md) separate four states. A suggestion does not bind an owner. A pending row owns the next pick. A valid preview can be inspected without modifying the document. Only a successful commit writes the feature and its references. Use the original work frame and selectable source geometry while displaying the result. Clear stale dimensions whenever a pending section would otherwise intercept the pointer. The active setting remains unchanged.
+
+| Area | Recorded data and failure behavior |
+| --- | --- |
+| Section cells | Supported interior picks can carry `region_guards`. Check the saved side after parent edits. Rejection preserves the document and undo depth. Older records and manual coordinates may lack guards. Repick to add one. |
+| Composite stations | The editor can represent a joined path as `section-path/2:`. The optional `station_sources` data records owner slots and the evidence needed to recover ordered geometry. Preserve direction and all dependencies. Ambiguity requires a new pick. |
+| Law Extension | `base_collections` and `reverse_base` describe a base on one owner. Keep these separate from the vector, distance law and tool direction. |
+| Chamfer and Edge Blend | `edge_intents` keeps mixed rule choices with their groups. If a saved reference no longer resolves uniquely, stop before changing the earlier result. |
+| Native and neutral files | References and mates live in the native design. The [exchange contract](EXCHANGE.md) describes geometry and assembly transfer. Neutral output cannot reconstruct these operations. |
+
+Keep an original native file before editing it with a newer build. Missing optional fields use the older path. Roll back by opening the untouched original in its matching build. The cycle did not qualify older applications for reading new selections.
 
 The [source map](../src/README.md) connects the shared catalog, UI, document, modeling and assembly packages. The developer launcher loads `src` and the project root. An installed application loads its versioned `src` directory. [Package locations](../src/core/locations.py) keep private files and runtime profiles independent of panel depth.
 

@@ -1,6 +1,8 @@
 # One modeling session in Ascend NX
 
-**26 December 2026 · U12 handover.** [Ribbon and command locations](RIBBON.md) · [U5 navigation review](usability/U5.html) · [U12 review](usability/U12.html) · [Command review](usability/U12-COMMANDS.html)
+See the [selection guide](usability/SELECTION-GUIDE.md) for input priority, section replacement, editable edges, picker recovery and assembly examples.
+
+**26 December 2026 · U16 handover.** [Ribbon and command locations](RIBBON.md) · [U5 navigation review](usability/U5.html) · [U16 review](usability/U16.html) · [Command review](usability/U16-COMMANDS.html)
 
 [History and Show Sketch](usability/U9.html) · [Input browser](usability/SELECTION-REVIEW.html) · [Per-tool selection](usability/U10.html) · [Method icons](usability/U11.html) · [NX comparison plan](usability/PARITY-PLAN.md)
 

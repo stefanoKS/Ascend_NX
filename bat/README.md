@@ -2,9 +2,9 @@
 
 **[Get Install.bat](https://github.com/stefanoKS/Ascend_NX/blob/main/bat/Install.bat)** · [First steps](GettingStarted.html) · [Runtime versions and notices](../runtime/README.md)
 
-## U12 build
+## U16 build
 
-The 26 December bootstrap uses application commit `c80d70ed77437058ec9ce374243dd3ef6f14e349`. A copy of Install.bat downloaded earlier remains pinned to its earlier application. Download the current file for an update. A full checkout uses the adjacent source files. The installed application includes **First steps**. The [handover](../HANDOVER.md), [current review](../docs/usability/index.html) and [installation evidence](../docs/usability/evidence/U12-install.json) travel with the source and private offline package.
+The 26 December bootstrap uses application commit `4f7d6ff8c1c645c513a637808239b434bd0ef279`. A copy of Install.bat downloaded earlier remains pinned to its earlier application. Download the current file for an update. A full checkout uses the adjacent source files. The installed application includes **First steps**. The [handover](../HANDOVER.md), [current review](../docs/usability/index.html) and [installation evidence](../docs/usability/evidence/U16-install.json) travel with the source and private offline package.
 
 Installation tests used separate folders on the development PC. An independent clean Windows test remains open. Keep any original FCStd models and their backups outside the installation directory.
 

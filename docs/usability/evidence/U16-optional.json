@@ -1,0 +1,4926 @@
+{
+  "source_sha256": "a642007c9c03936459de6e9c4978b00ec6ee816e32271dfd1f906d229f97e76b",
+  "startup": {
+    "commands": 190,
+    "constructed": 640,
+    "opened": 441,
+    "shortcut_buttons": 142,
+    "distinct_shortcuts": 47,
+    "commands_with_dialog": 190,
+    "rule_rows": 31,
+    "rules": {
+      "Adjacent faces": 11,
+      "Adjacent only": 10,
+      "Body edges": 8,
+      "Chain": 17,
+      "Coaxial faces": 10,
+      "Connected": 17,
+      "Connected faces": 11,
+      "Coplanar faces": 10,
+      "Equal radius": 10,
+      "Face edges": 9,
+      "Faces": 11,
+      "Feature": 20,
+      "Group": 5,
+      "Infer": 4,
+      "Loop": 16,
+      "Outer edges of faces": 8,
+      "Parallel faces": 10,
+      "Perimeter": 10,
+      "Same surface type": 10,
+      "Sheet edges": 4,
+      "Single": 20,
+      "Tangent": 17,
+      "Tangent faces": 11,
+      "region_pick": 4,
+      "section": 4,
+      "section_face": 4
+    }
+  },
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "qt": "6.11.3",
+  "occt": "8.0.2",
+  "commands": {
+    "threaded_hole": {
+      "inputs": [
+        {
+          "input": "point_refs",
+          "label": "Points",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "threaded_hole.point_refs",
+          "after": 2,
+          "trigger": "Method = Locations",
+          "titles": {}
+        },
+        {
+          "input": "source",
+          "label": "Point feature",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "threaded_hole.source",
+          "after": 3,
+          "trigger": "Method = Feature",
+          "titles": {}
+        },
+        {
+          "input": "direction",
+          "label": "Axis",
+          "control": "ReferenceStep",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "direction",
+            "axis",
+            "plane"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "threaded_hole.direction",
+          "after": 5,
+          "trigger": "Hole direction = Along vector",
+          "titles": {}
+        },
+        {
+          "input": "end_plane",
+          "label": "End plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "threaded_hole.end_plane",
+          "after": 8,
+          "trigger": "End = Until selected",
+          "titles": {}
+        },
+        {
+          "input": "start_plane",
+          "label": "Start plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "threaded_hole.start_plane",
+          "after": 9,
+          "trigger": "Start from = Selected plane",
+          "titles": {}
+        },
+        {
+          "input": "head_plane",
+          "label": "Seat plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "threaded_hole.head_plane",
+          "after": 11,
+          "trigger": "Seat depth = Until selected",
+          "titles": {}
+        },
+        {
+          "input": "targets",
+          "label": "Next bodies",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "threaded_hole.targets",
+          "after": 12,
+          "trigger": "Bodies = Series",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Expand Relief and chamfers",
+        "Method = Locations",
+        "Method = Feature",
+        "Method = Single",
+        "Hole direction = Along vector",
+        "Hole direction = Placement normal",
+        "Advanced start, end and drill point = on",
+        "End = Until selected",
+        "Start from = Selected plane",
+        "Entrance = Counterbore",
+        "Seat depth = Until selected",
+        "Bodies = Series"
+      ],
+      "actions": [
+        "expand=Relief and chamfers",
+        "placement=Locations",
+        "placement=Feature",
+        "placement=Single",
+        "hole_direction=Along vector",
+        "hole_direction=Placement normal",
+        "advanced_hole=on",
+        "termination=Until selected",
+        "start_mode=Selected plane",
+        "style=Counterbore",
+        "head_limit=Until selected",
+        "series=Series"
+      ],
+      "cancelled": true
+    },
+    "extrude": {
+      "inputs": [
+        {
+          "input": "target",
+          "label": "Select Body",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "extrude.target",
+          "after": 3,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        },
+        {
+          "input": "targets",
+          "label": "Select Additional Bodies",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 0,
+          "id": "extrude.targets",
+          "after": 3,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        },
+        {
+          "input": "position",
+          "label": "Inside Point",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "extrude.position",
+          "after": 4,
+          "trigger": "Section region = Datum point",
+          "titles": {}
+        },
+        {
+          "input": "start_ref",
+          "label": "Select Start Object",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "face",
+            "plane"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 16,
+          "id": "extrude.start_ref",
+          "after": 5,
+          "trigger": "Start limit = Until Selected",
+          "titles": {}
+        },
+        {
+          "input": "end_plane",
+          "label": "Select End Object",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "face",
+            "plane"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 16,
+          "id": "extrude.end_plane",
+          "after": 6,
+          "trigger": "Limit = Until Selected",
+          "titles": {}
+        },
+        {
+          "input": "tools",
+          "label": "Select Limit Bodies",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 0,
+          "id": "extrude.tools",
+          "after": 7,
+          "trigger": "Limit = Until Next",
+          "titles": {}
+        },
+        {
+          "input": "point_refs",
+          "label": "Select From and To Points",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 0,
+          "id": "extrude.point_refs",
+          "after": 8,
+          "trigger": "Method = Two Points",
+          "titles": {}
+        }
+      ],
+      "residual": [
+        "plane"
+      ],
+      "steps": [
+        "Expand Draft",
+        "Expand Offset",
+        "Boolean = Unite",
+        "Section region = Datum point",
+        "Start limit = Until Selected",
+        "Limit = Until Selected",
+        "Limit = Until Next",
+        "Method = Two Points"
+      ],
+      "actions": [
+        "expand=Draft",
+        "expand=Offset",
+        "boolean=Unite",
+        "region=Datum point",
+        "start_limit=Until Selected",
+        "limit=Until Selected",
+        "limit=Until Next",
+        "vector_method=Two Points"
+      ],
+      "cancelled": true
+    },
+    "revolve": {
+      "inputs": [
+        {
+          "input": "target",
+          "label": "Select Body",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "revolve.target",
+          "after": 2,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        },
+        {
+          "input": "targets",
+          "label": "Select Additional Bodies",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 0,
+          "id": "revolve.targets",
+          "after": 2,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        },
+        {
+          "input": "position",
+          "label": "Inside Point",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "revolve.position",
+          "after": 3,
+          "trigger": "Section region = Datum point",
+          "titles": {}
+        },
+        {
+          "input": "start_ref",
+          "label": "Select Start Object",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "face",
+            "plane"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 16,
+          "id": "revolve.start_ref",
+          "after": 4,
+          "trigger": "Start limit = Until Selected",
+          "titles": {}
+        },
+        {
+          "input": "end_plane",
+          "label": "Select End Object",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "face",
+            "plane"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 16,
+          "id": "revolve.end_plane",
+          "after": 5,
+          "trigger": "End limit = Until Selected",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Expand Offset",
+        "Boolean = Unite",
+        "Section region = Datum point",
+        "Start limit = Until Selected",
+        "End limit = Until Selected"
+      ],
+      "actions": [
+        "expand=Offset",
+        "boolean=Unite",
+        "region=Datum point",
+        "start_limit=Until Selected",
+        "limit=Until Selected"
+      ],
+      "cancelled": true
+    },
+    "block": {
+      "inputs": [
+        {
+          "input": "end_ref",
+          "label": "Far corner",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "block.end_ref",
+          "after": 1,
+          "trigger": "Method = Diagonal points",
+          "titles": {}
+        },
+        {
+          "input": "target",
+          "label": "Target body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "block.target",
+          "after": 2,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Method = Diagonal points",
+        "Boolean = Unite"
+      ],
+      "actions": [
+        "method=Diagonal points",
+        "boolean=Unite"
+      ],
+      "cancelled": true
+    },
+    "cylinder": {
+      "inputs": [
+        {
+          "input": "target",
+          "label": "Target body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "cylinder.target",
+          "after": 1,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Boolean = Unite"
+      ],
+      "actions": [
+        "boolean=Unite"
+      ],
+      "cancelled": true
+    },
+    "cone": {
+      "inputs": [
+        {
+          "input": "target",
+          "label": "Target body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "cone.target",
+          "after": 1,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Boolean = Unite"
+      ],
+      "actions": [
+        "boolean=Unite"
+      ],
+      "cancelled": true
+    },
+    "sphere": {
+      "inputs": [
+        {
+          "input": "target",
+          "label": "Target body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "sphere.target",
+          "after": 1,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Boolean = Unite"
+      ],
+      "actions": [
+        "boolean=Unite"
+      ],
+      "cancelled": true
+    },
+    "boolean": {
+      "inputs": [
+        {
+          "input": "tools",
+          "label": "Bodies",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "boolean.tools",
+          "after": 1,
+          "trigger": "Additional Tool Bodies = on",
+          "titles": {}
+        },
+        {
+          "input": "targets",
+          "label": "Bodies",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "boolean.targets",
+          "after": 3,
+          "trigger": "Additional Target Bodies = on",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Additional Tool Bodies = on",
+        "Boolean = Subtract",
+        "Additional Target Bodies = on"
+      ],
+      "actions": [
+        "more_tools=on",
+        "boolean=Subtract",
+        "more_targets=on"
+      ],
+      "cancelled": true
+    },
+    "hole": {
+      "inputs": [
+        {
+          "input": "point_refs",
+          "label": "Points",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "hole.point_refs",
+          "after": 2,
+          "trigger": "Method = Locations",
+          "titles": {}
+        },
+        {
+          "input": "source",
+          "label": "Point feature",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "hole.source",
+          "after": 3,
+          "trigger": "Method = Feature",
+          "titles": {}
+        },
+        {
+          "input": "direction",
+          "label": "Axis",
+          "control": "ReferenceStep",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "direction",
+            "axis",
+            "plane"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "hole.direction",
+          "after": 5,
+          "trigger": "Hole direction = Along vector",
+          "titles": {}
+        },
+        {
+          "input": "end_plane",
+          "label": "End plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "hole.end_plane",
+          "after": 8,
+          "trigger": "End = Until selected",
+          "titles": {}
+        },
+        {
+          "input": "start_plane",
+          "label": "Start plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "hole.start_plane",
+          "after": 9,
+          "trigger": "Start from = Selected plane",
+          "titles": {}
+        },
+        {
+          "input": "head_plane",
+          "label": "Seat plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "hole.head_plane",
+          "after": 11,
+          "trigger": "Seat depth = Until selected",
+          "titles": {}
+        },
+        {
+          "input": "targets",
+          "label": "Next bodies",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "hole.targets",
+          "after": 12,
+          "trigger": "Bodies = Series",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Expand Relief and chamfers",
+        "Method = Locations",
+        "Method = Feature",
+        "Method = Single",
+        "Hole direction = Along vector",
+        "Hole direction = Placement normal",
+        "Advanced start, end and drill point = on",
+        "End = Until selected",
+        "Start from = Selected plane",
+        "Type = Counterbore",
+        "Seat depth = Until selected",
+        "Bodies = Series"
+      ],
+      "actions": [
+        "expand=Relief and chamfers",
+        "placement=Locations",
+        "placement=Feature",
+        "placement=Single",
+        "hole_direction=Along vector",
+        "hole_direction=Placement normal",
+        "advanced_hole=on",
+        "termination=Until selected",
+        "start_mode=Selected plane",
+        "style=Counterbore",
+        "head_limit=Until selected",
+        "series=Series"
+      ],
+      "cancelled": true
+    },
+    "mirror": {
+      "inputs": [
+        {
+          "input": "position",
+          "label": "Reference point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "mirror.position",
+          "after": 1,
+          "trigger": "Method = Features",
+          "titles": {}
+        },
+        {
+          "input": "source",
+          "label": "Receiving body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "mirror.source",
+          "after": 1,
+          "trigger": "Method = Features",
+          "titles": {}
+        },
+        {
+          "input": "base",
+          "label": "Before feature",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "mirror.base",
+          "after": 2,
+          "trigger": "Compare before and after solids = on",
+          "titles": {}
+        },
+        {
+          "input": "end_plane",
+          "label": "Second plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "mirror.end_plane",
+          "after": 3,
+          "trigger": "Plane method = Midplane",
+          "titles": {}
+        },
+        {
+          "input": "origin",
+          "label": "First point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "mirror.origin",
+          "after": 4,
+          "trigger": "Plane method = Three points",
+          "titles": {}
+        },
+        {
+          "input": "start_ref",
+          "label": "Second point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "mirror.start_ref",
+          "after": 4,
+          "trigger": "Plane method = Three points",
+          "titles": {}
+        },
+        {
+          "input": "end_ref",
+          "label": "Third point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "mirror.end_ref",
+          "after": 4,
+          "trigger": "Plane method = Three points",
+          "titles": {}
+        },
+        {
+          "input": "direction",
+          "label": "Normal axis",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "mirror.direction",
+          "after": 5,
+          "trigger": "Plane method = Point and normal",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Method = Features",
+        "Compare before and after solids = on",
+        "Plane method = Midplane",
+        "Plane method = Three points",
+        "Plane method = Point and normal"
+      ],
+      "actions": [
+        "method=Features",
+        "before_after=on",
+        "plane_method=Midplane",
+        "plane_method=Three points",
+        "plane_method=Point and normal"
+      ],
+      "cancelled": true
+    },
+    "pattern": {
+      "inputs": [
+        {
+          "input": "frame",
+          "label": "From CSYS",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "csys"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "pattern.frame",
+          "after": 2,
+          "trigger": "Orientation = CSYS to CSYS",
+          "titles": {}
+        },
+        {
+          "input": "destination",
+          "label": "To CSYS",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "csys"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "pattern.destination",
+          "after": 2,
+          "trigger": "Orientation = CSYS to CSYS",
+          "titles": {}
+        },
+        {
+          "input": "axis2",
+          "label": "Row direction",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "pattern.axis2",
+          "after": 3,
+          "trigger": "Row spacing = Pitch and Span",
+          "titles": {}
+        },
+        {
+          "input": "point_refs",
+          "label": "Destinations",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "csys",
+            "point",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "pattern.point_refs",
+          "after": 4,
+          "trigger": "Spacing = Points",
+          "titles": {}
+        },
+        {
+          "input": "other",
+          "label": "Boundary object",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "curve",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 7,
+          "id": "pattern.other",
+          "after": 5,
+          "trigger": "Boundary = Face",
+          "titles": {}
+        },
+        {
+          "input": "tool",
+          "label": "Exclude curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "pattern.tool",
+          "after": 5,
+          "trigger": "Boundary = Face",
+          "titles": {}
+        },
+        {
+          "input": "direction",
+          "label": "Vector",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "pattern.direction",
+          "after": 7,
+          "trigger": "Project along = Vector",
+          "titles": {}
+        },
+        {
+          "input": "path",
+          "label": "Path curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "pattern.path",
+          "after": 8,
+          "trigger": "Layout = Along Curve",
+          "titles": {}
+        },
+        {
+          "input": "source",
+          "label": "Pattern",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "pattern.source",
+          "after": 9,
+          "trigger": "Layout = Reference",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Expand Boundary",
+        "Orientation = CSYS to CSYS",
+        "Row spacing = Pitch and Span",
+        "Spacing = Points",
+        "Boundary = Face",
+        "Project copies and follow face normal = on",
+        "Project along = Vector",
+        "Layout = Along Curve",
+        "Layout = Reference"
+      ],
+      "actions": [
+        "expand=Boundary",
+        "orientation=CSYS to CSYS",
+        "spacing2=Pitch and Span",
+        "spacing=Points",
+        "boundary=Face",
+        "follow_face=on",
+        "projection=Vector",
+        "layout=Along Curve",
+        "layout=Reference"
+      ],
+      "cancelled": true
+    },
+    "draft": {
+      "inputs": [
+        {
+          "input": "end_plane",
+          "label": "Parting plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "draft.end_plane",
+          "after": 3,
+          "trigger": "Draft type = Face · Stationary and parting",
+          "titles": {}
+        },
+        {
+          "input": "more_edges",
+          "label": "Other edges",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "edge"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "draft.more_edges",
+          "after": 6,
+          "trigger": "Select Housing Edge2",
+          "titles": {}
+        },
+        {
+          "input": "origin",
+          "label": "Plane through point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "draft.origin",
+          "after": 7,
+          "trigger": "Draft type = Parting edge",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Expand Settings",
+        "Solid = Housing",
+        "Draft type = Face · Stationary and parting",
+        "Draft type = Edge",
+        "Click Add stationary edge",
+        "Select Housing Edge2",
+        "Draft type = Parting edge"
+      ],
+      "actions": [
+        "expand=Settings",
+        "target=Housing",
+        "reference=Stationary and Parting",
+        "reference=Edge",
+        "!Add stationary edge",
+        "@Housing:Edge2",
+        "reference=Parting Edge"
+      ],
+      "cancelled": true
+    },
+    "pocket": {
+      "inputs": [
+        {
+          "input": "profile",
+          "label": "Profile",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "pocket.profile",
+          "after": 1,
+          "trigger": "Shape = Profile",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Shape = Profile"
+      ],
+      "actions": [
+        "pocket_type=Profile"
+      ],
+      "cancelled": true
+    },
+    "slot_cut": {
+      "inputs": [
+        {
+          "input": "end_plane",
+          "label": "Stop at",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "slot_cut.end_plane",
+          "after": 1,
+          "trigger": "Extent = To plane",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Extent = To plane"
+      ],
+      "actions": [
+        "slot_limit=To plane"
+      ],
+      "cancelled": true
+    },
+    "move_body": {
+      "inputs": [
+        {
+          "input": "targets",
+          "label": "Also move",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "curve",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 6,
+          "id": "move_body.targets",
+          "after": 1,
+          "trigger": "Click More objects",
+          "titles": {}
+        },
+        {
+          "input": "origin",
+          "label": "Center",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "move_body.origin",
+          "after": 2,
+          "trigger": "Pivot = Point",
+          "titles": {}
+        },
+        {
+          "input": "axis",
+          "label": "Axis",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "move_body.axis",
+          "after": 3,
+          "trigger": "Motion = Angle",
+          "titles": {}
+        },
+        {
+          "input": "start_ref",
+          "label": "From point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "move_body.start_ref",
+          "after": 4,
+          "trigger": "Motion = Point to point",
+          "titles": {}
+        },
+        {
+          "input": "end_ref",
+          "label": "To point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "move_body.end_ref",
+          "after": 4,
+          "trigger": "Motion = Point to point",
+          "titles": {}
+        },
+        {
+          "input": "axis2",
+          "label": "To axis",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "move_body.axis2",
+          "after": 5,
+          "trigger": "Motion = Align axes",
+          "titles": {}
+        },
+        {
+          "input": "destination",
+          "label": "To CSYS",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "csys"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "move_body.destination",
+          "after": 6,
+          "trigger": "Motion = CSYS to CSYS",
+          "titles": {}
+        },
+        {
+          "input": "path",
+          "label": "Guide curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "move_body.path",
+          "after": 7,
+          "trigger": "Motion = Along curve",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Click More objects",
+        "Pivot = Point",
+        "Motion = Angle",
+        "Motion = Point to point",
+        "Motion = Align axes",
+        "Motion = CSYS to CSYS",
+        "Motion = Along curve"
+      ],
+      "actions": [
+        "!More objects",
+        "pivot=Point",
+        "method=Angle",
+        "method=Point to point",
+        "method=Align axes",
+        "method=CSYS to CSYS",
+        "method=Along curve"
+      ],
+      "cancelled": true
+    },
+    "body_pattern": {
+      "inputs": [
+        {
+          "input": "frame",
+          "label": "From CSYS",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "csys"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "body_pattern.frame",
+          "after": 2,
+          "trigger": "Orientation = CSYS to CSYS",
+          "titles": {}
+        },
+        {
+          "input": "destination",
+          "label": "To CSYS",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "csys"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "body_pattern.destination",
+          "after": 2,
+          "trigger": "Orientation = CSYS to CSYS",
+          "titles": {}
+        },
+        {
+          "input": "axis2",
+          "label": "Row direction",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "body_pattern.axis2",
+          "after": 3,
+          "trigger": "Row spacing = Pitch and Span",
+          "titles": {}
+        },
+        {
+          "input": "point_refs",
+          "label": "Destinations",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "csys",
+            "point",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "body_pattern.point_refs",
+          "after": 4,
+          "trigger": "Spacing = Points",
+          "titles": {}
+        },
+        {
+          "input": "other",
+          "label": "Boundary object",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "curve",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 7,
+          "id": "body_pattern.other",
+          "after": 5,
+          "trigger": "Boundary = Face",
+          "titles": {}
+        },
+        {
+          "input": "tool",
+          "label": "Exclude curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "body_pattern.tool",
+          "after": 5,
+          "trigger": "Boundary = Face",
+          "titles": {}
+        },
+        {
+          "input": "direction",
+          "label": "Vector",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "body_pattern.direction",
+          "after": 7,
+          "trigger": "Project along = Vector",
+          "titles": {}
+        },
+        {
+          "input": "path",
+          "label": "Path curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "body_pattern.path",
+          "after": 8,
+          "trigger": "Layout = Along Curve",
+          "titles": {}
+        },
+        {
+          "input": "source",
+          "label": "Pattern",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "body_pattern.source",
+          "after": 9,
+          "trigger": "Layout = Reference",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Expand Boundary",
+        "Orientation = CSYS to CSYS",
+        "Row spacing = Pitch and Span",
+        "Spacing = Points",
+        "Boundary = Face",
+        "Project copies and follow face normal = on",
+        "Project along = Vector",
+        "Layout = Along Curve",
+        "Layout = Reference"
+      ],
+      "actions": [
+        "expand=Boundary",
+        "orientation=CSYS to CSYS",
+        "spacing2=Pitch and Span",
+        "spacing=Points",
+        "boundary=Face",
+        "follow_face=on",
+        "projection=Vector",
+        "layout=Along Curve",
+        "layout=Reference"
+      ],
+      "cancelled": true
+    },
+    "geometry_pattern": {
+      "inputs": [
+        {
+          "input": "frame",
+          "label": "From CSYS",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "csys"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "geometry_pattern.frame",
+          "after": 2,
+          "trigger": "Orientation = CSYS to CSYS",
+          "titles": {}
+        },
+        {
+          "input": "destination",
+          "label": "To CSYS",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "csys"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "geometry_pattern.destination",
+          "after": 2,
+          "trigger": "Orientation = CSYS to CSYS",
+          "titles": {}
+        },
+        {
+          "input": "axis2",
+          "label": "Row direction",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "geometry_pattern.axis2",
+          "after": 3,
+          "trigger": "Row spacing = Pitch and Span",
+          "titles": {}
+        },
+        {
+          "input": "point_refs",
+          "label": "Destinations",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "csys",
+            "point",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "geometry_pattern.point_refs",
+          "after": 4,
+          "trigger": "Spacing = Points",
+          "titles": {}
+        },
+        {
+          "input": "other",
+          "label": "Boundary object",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "curve",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 7,
+          "id": "geometry_pattern.other",
+          "after": 5,
+          "trigger": "Boundary = Face",
+          "titles": {}
+        },
+        {
+          "input": "tool",
+          "label": "Exclude curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "geometry_pattern.tool",
+          "after": 5,
+          "trigger": "Boundary = Face",
+          "titles": {}
+        },
+        {
+          "input": "direction",
+          "label": "Vector",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "geometry_pattern.direction",
+          "after": 7,
+          "trigger": "Project along = Vector",
+          "titles": {}
+        },
+        {
+          "input": "path",
+          "label": "Path curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "geometry_pattern.path",
+          "after": 8,
+          "trigger": "Layout = Along Curve",
+          "titles": {}
+        },
+        {
+          "input": "source",
+          "label": "Pattern",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "geometry_pattern.source",
+          "after": 9,
+          "trigger": "Layout = Reference",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Expand Boundary",
+        "Orientation = CSYS to CSYS",
+        "Row spacing = Pitch and Span",
+        "Spacing = Points",
+        "Boundary = Face",
+        "Project copies and follow face normal = on",
+        "Project along = Vector",
+        "Layout = Along Curve",
+        "Layout = Reference"
+      ],
+      "actions": [
+        "expand=Boundary",
+        "orientation=CSYS to CSYS",
+        "spacing2=Pitch and Span",
+        "spacing=Points",
+        "boundary=Face",
+        "follow_face=on",
+        "projection=Vector",
+        "layout=Along Curve",
+        "layout=Reference"
+      ],
+      "cancelled": true
+    },
+    "extract_geometry": {
+      "inputs": [
+        {
+          "input": "face",
+          "label": "Select Face",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face"
+          ],
+          "rules": {
+            "Faces": [],
+            "Tangent faces": [],
+            "Connected faces": [],
+            "Region": [],
+            "Adjacent only": [],
+            "Adjacent faces": [],
+            "Face chain": [],
+            "All faces": [],
+            "Coaxial faces": [],
+            "Coplanar faces": [],
+            "Parallel faces": [],
+            "Equal radius": [],
+            "Same surface type": [],
+            "Region boundary faces": []
+          },
+          "rule_types": {
+            "Faces": [
+              "all",
+              "face"
+            ],
+            "Tangent faces": [
+              "all",
+              "face"
+            ],
+            "Connected faces": [
+              "all",
+              "face"
+            ],
+            "Region": [
+              "all",
+              "face"
+            ],
+            "Adjacent only": [
+              "all",
+              "face"
+            ],
+            "Adjacent faces": [
+              "all",
+              "face"
+            ],
+            "Face chain": [
+              "all",
+              "face"
+            ],
+            "All faces": [
+              "all",
+              "face"
+            ],
+            "Coaxial faces": [
+              "all",
+              "face"
+            ],
+            "Coplanar faces": [
+              "all",
+              "face"
+            ],
+            "Parallel faces": [
+              "all",
+              "face"
+            ],
+            "Equal radius": [
+              "all",
+              "face"
+            ],
+            "Same surface type": [
+              "all",
+              "face"
+            ],
+            "Region boundary faces": [
+              "all",
+              "face"
+            ]
+          },
+          "references": 1,
+          "id": "extract_geometry.face",
+          "after": 1,
+          "trigger": "Type = Region of Faces",
+          "titles": {
+            "Faces": "Single Face",
+            "Tangent faces": "Tangent Faces",
+            "Connected faces": "Connected Faces",
+            "Region": "Region Faces",
+            "Adjacent only": "Adjacent Faces",
+            "Adjacent faces": "Face and Adjacent Faces",
+            "Face chain": "Face Chain",
+            "All faces": "Body Faces",
+            "Coaxial faces": "Coaxial Faces",
+            "Coplanar faces": "Coplanar Faces",
+            "Parallel faces": "Parallel Faces",
+            "Equal radius": "Equal Radius",
+            "Same surface type": "Same Surface Type",
+            "Region boundary faces": "Region Boundary Faces"
+          }
+        },
+        {
+          "input": "boundary_faces",
+          "label": "Boundary Faces",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "extract_geometry.boundary_faces",
+          "after": 1,
+          "trigger": "Type = Region of Faces",
+          "titles": {}
+        },
+        {
+          "input": "edges",
+          "label": "Select Curve",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "edge"
+          ],
+          "rules": {
+            "Single": [],
+            "Connected": [
+              "boundary_only"
+            ],
+            "Tangent": [
+              "tangent_angle",
+              "boundary_only"
+            ],
+            "Chain": [],
+            "Loop": [],
+            "Face edges": [],
+            "Perimeter": [],
+            "Outer edges of faces": [],
+            "Body edges": [],
+            "Feature": []
+          },
+          "rule_types": {
+            "Single": [
+              "all",
+              "edge"
+            ],
+            "Connected": [
+              "all",
+              "edge"
+            ],
+            "Tangent": [
+              "all",
+              "edge"
+            ],
+            "Chain": [
+              "all",
+              "face",
+              "edge"
+            ],
+            "Loop": [
+              "all",
+              "face",
+              "edge"
+            ],
+            "Face edges": [
+              "all",
+              "face"
+            ],
+            "Perimeter": [
+              "all",
+              "face"
+            ],
+            "Outer edges of faces": [
+              "all",
+              "face"
+            ],
+            "Body edges": [
+              "all",
+              "edge"
+            ],
+            "Feature": [
+              "all",
+              "edge"
+            ]
+          },
+          "references": 0,
+          "id": "extract_geometry.edges",
+          "after": 2,
+          "trigger": "Type = Composite Curve",
+          "titles": {
+            "Single": "Single Curve",
+            "Connected": "Connected Curves",
+            "Tangent": "Tangent Curves",
+            "Chain": "Chain Between",
+            "Loop": "Edge Loop",
+            "Face edges": "Face Edges",
+            "Perimeter": "Outer Loop of Face",
+            "Outer edges of faces": "Outer Edges of Faces",
+            "Body edges": "Body Edges",
+            "Feature": "Feature Edges"
+          }
+        },
+        {
+          "input": "tools",
+          "label": "Boundaries",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "extract_geometry.tools",
+          "after": 3,
+          "trigger": "Type = Region Boundary Faces",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Type = Region of Faces",
+        "Type = Composite Curve",
+        "Type = Region Boundary Faces"
+      ],
+      "actions": [
+        "extract=Region",
+        "extract=Edges",
+        "extract=Region boundary faces"
+      ],
+      "cancelled": true
+    },
+    "pull_face": {
+      "inputs": [
+        {
+          "input": "end_plane",
+          "label": "Mirror plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "pull_face.end_plane",
+          "after": 1,
+          "trigger": "Find faces = Mirror",
+          "titles": {}
+        },
+        {
+          "input": "plane",
+          "label": "Stop plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 12,
+          "id": "pull_face.plane",
+          "after": 2,
+          "trigger": "Limit = Until Selected",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Find faces = Mirror",
+        "Limit = Until Selected"
+      ],
+      "actions": [
+        "face_rule=Mirror",
+        "limit=Until Selected"
+      ],
+      "cancelled": true
+    },
+    "replace_blend": {
+      "inputs": [
+        {
+          "input": "base",
+          "label": "Radius body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "replace_blend.base",
+          "after": 1,
+          "trigger": "Inherit Radius from Face = on",
+          "titles": {}
+        },
+        {
+          "input": "face2",
+          "label": "Radius from Face",
+          "control": "ReferenceStep",
+          "opened": true,
+          "types": [
+            "all",
+            "face"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "replace_blend.face2",
+          "after": 1,
+          "trigger": "Inherit Radius from Face = on",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Inherit Radius from Face = on"
+      ],
+      "actions": [
+        "inherit_radius=on"
+      ],
+      "cancelled": true
+    },
+    "linear_dimension": {
+      "inputs": [
+        {
+          "input": "axis",
+          "label": "Direction",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "linear_dimension.axis",
+          "after": 1,
+          "trigger": "Measure = Along axis",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Measure = Along axis"
+      ],
+      "actions": [
+        "orientation=Along axis"
+      ],
+      "cancelled": true
+    },
+    "angular_dimension": {
+      "inputs": [
+        {
+          "input": "base",
+          "label": "Reference body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "angular_dimension.base",
+          "after": 1,
+          "trigger": "Angle type = From reference",
+          "titles": {}
+        },
+        {
+          "input": "face2",
+          "label": "Reference face",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "angular_dimension.face2",
+          "after": 1,
+          "trigger": "Angle type = From reference",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Angle type = From reference"
+      ],
+      "actions": [
+        "angle_type=From reference"
+      ],
+      "cancelled": true
+    },
+    "radial_dimension": {
+      "inputs": [
+        {
+          "input": "companions",
+          "label": "Resize with face",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 0,
+          "id": "radial_dimension.companions",
+          "after": 2,
+          "trigger": "Click Pick additional details",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Face = Outer R6 at (43, 16, 9) mm",
+        "Click Pick additional details"
+      ],
+      "actions": [
+        "face=Outer R6 at (43, 16, 9) mm",
+        "!Pick additional details"
+      ],
+      "cancelled": true
+    },
+    "copy_face": {
+      "inputs": [
+        {
+          "input": "end_plane",
+          "label": "Mirror plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "copy_face.end_plane",
+          "after": 1,
+          "trigger": "Find faces = Mirror",
+          "titles": {}
+        },
+        {
+          "input": "axis",
+          "label": "Motion axis",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "copy_face.axis",
+          "after": 2,
+          "trigger": "Motion = Along axis",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Find faces = Mirror",
+        "Motion = Along axis"
+      ],
+      "actions": [
+        "face_rule=Mirror",
+        "motion=Along axis"
+      ],
+      "cancelled": true
+    },
+    "pattern_face": {
+      "inputs": [
+        {
+          "input": "axis2",
+          "label": "Row direction",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "pattern_face.axis2",
+          "after": 1,
+          "trigger": "Rows = 2",
+          "titles": {}
+        },
+        {
+          "input": "position",
+          "label": "Reference point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "pattern_face.position",
+          "after": 2,
+          "trigger": "Layout = Along Curve",
+          "titles": {}
+        },
+        {
+          "input": "path",
+          "label": "Path curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "pattern_face.path",
+          "after": 2,
+          "trigger": "Layout = Along Curve",
+          "titles": {}
+        },
+        {
+          "input": "plane",
+          "label": "Mirror plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 12,
+          "id": "pattern_face.plane",
+          "after": 3,
+          "trigger": "Layout = Mirror",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Rows = 2",
+        "Layout = Along Curve",
+        "Layout = Mirror"
+      ],
+      "actions": [
+        "count2=2",
+        "layout=Along Curve",
+        "layout=Mirror"
+      ],
+      "cancelled": true
+    },
+    "move_face": {
+      "inputs": [
+        {
+          "input": "end_plane",
+          "label": "Mirror plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "move_face.end_plane",
+          "after": 1,
+          "trigger": "Find faces = Mirror",
+          "titles": {}
+        },
+        {
+          "input": "axis",
+          "label": "Motion axis",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "move_face.axis",
+          "after": 2,
+          "trigger": "Motion = Along axis",
+          "titles": {}
+        },
+        {
+          "input": "frame",
+          "label": "XYZ in",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "csys"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "move_face.frame",
+          "after": 3,
+          "trigger": "Motion = XYZ",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Find faces = Mirror",
+        "Motion = Along axis",
+        "Motion = XYZ"
+      ],
+      "actions": [
+        "face_rule=Mirror",
+        "motion=Along axis",
+        "motion=XYZ"
+      ],
+      "cancelled": true
+    },
+    "offset_region": {
+      "inputs": [
+        {
+          "input": "end_plane",
+          "label": "Mirror plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "offset_region.end_plane",
+          "after": 1,
+          "trigger": "Find faces = Mirror",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Find faces = Mirror"
+      ],
+      "actions": [
+        "face_rule=Mirror"
+      ],
+      "cancelled": true
+    },
+    "delete_face": {
+      "inputs": [
+        {
+          "input": "end_plane",
+          "label": "Mirror plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "delete_face.end_plane",
+          "after": 1,
+          "trigger": "Find faces = Mirror",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Find faces = Mirror"
+      ],
+      "actions": [
+        "face_rule=Mirror"
+      ],
+      "cancelled": true
+    },
+    "replace_face": {
+      "inputs": [
+        {
+          "input": "base",
+          "label": "Reference body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "replace_face.base",
+          "after": 1,
+          "trigger": "Support = Face",
+          "titles": {}
+        },
+        {
+          "input": "face2",
+          "label": "Reference face",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "replace_face.face2",
+          "after": 1,
+          "trigger": "Support = Face",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Support = Face"
+      ],
+      "actions": [
+        "replacement=Face"
+      ],
+      "cancelled": true
+    },
+    "resize_hole": {
+      "inputs": [
+        {
+          "input": "end_plane",
+          "label": "Mirror plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "resize_hole.end_plane",
+          "after": 1,
+          "trigger": "Find faces = Mirror",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Find faces = Mirror"
+      ],
+      "actions": [
+        "face_rule=Mirror"
+      ],
+      "cancelled": true
+    },
+    "resize_blend": {
+      "inputs": [],
+      "residual": [
+        "end_plane"
+      ],
+      "steps": [
+        "Find faces = Connected"
+      ],
+      "actions": [
+        "face_rule=Connected"
+      ],
+      "cancelled": true
+    },
+    "curve_line": {
+      "inputs": [
+        {
+          "input": "axis",
+          "label": "Reference axis",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "curve_line.axis",
+          "after": 1,
+          "trigger": "Definition = Along axis",
+          "titles": {}
+        },
+        {
+          "input": "direction",
+          "label": "Normal to",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 12,
+          "id": "curve_line.direction",
+          "after": 2,
+          "trigger": "Definition = Normal to plane",
+          "titles": {}
+        },
+        {
+          "input": "source",
+          "label": "First curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "curve_line.source",
+          "after": 3,
+          "trigger": "Definition = Common tangent",
+          "titles": {}
+        },
+        {
+          "input": "second",
+          "label": "Second curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "curve_line.second",
+          "after": 3,
+          "trigger": "Definition = Common tangent",
+          "titles": {}
+        },
+        {
+          "input": "end_plane",
+          "label": "End plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "curve_line.end_plane",
+          "after": 5,
+          "trigger": "End limit = Until plane",
+          "titles": {}
+        },
+        {
+          "input": "plane",
+          "label": "Start plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 12,
+          "id": "curve_line.plane",
+          "after": 6,
+          "trigger": "Start limit = Until plane",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Definition = Along axis",
+        "Definition = Normal to plane",
+        "Definition = Common tangent",
+        "Definition = At angle",
+        "End limit = Until plane",
+        "Start limit = Until plane"
+      ],
+      "actions": [
+        "method=Along axis",
+        "method=Normal to plane",
+        "method=Common tangent",
+        "method=At angle",
+        "end_limit=Until plane",
+        "start_limit=Until plane"
+      ],
+      "cancelled": true
+    },
+    "curve_arc": {
+      "inputs": [
+        {
+          "input": "start_ref",
+          "label": "Start point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "curve_arc.start_ref",
+          "after": 1,
+          "trigger": "Definition = Three points",
+          "titles": {}
+        },
+        {
+          "input": "origin",
+          "label": "Middle point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "curve_arc.origin",
+          "after": 1,
+          "trigger": "Definition = Three points",
+          "titles": {}
+        },
+        {
+          "input": "end_ref",
+          "label": "End point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "curve_arc.end_ref",
+          "after": 1,
+          "trigger": "Definition = Three points",
+          "titles": {}
+        },
+        {
+          "input": "source",
+          "label": "First curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "curve_arc.source",
+          "after": 2,
+          "trigger": "Definition = Two tangents",
+          "titles": {}
+        },
+        {
+          "input": "second",
+          "label": "Second curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "curve_arc.second",
+          "after": 2,
+          "trigger": "Definition = Two tangents",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Definition = Three points",
+        "Definition = Two tangents"
+      ],
+      "actions": [
+        "method=Three points",
+        "method=Two tangents"
+      ],
+      "cancelled": true
+    },
+    "curve_circle": {
+      "inputs": [
+        {
+          "input": "start_ref",
+          "label": "Start point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "curve_circle.start_ref",
+          "after": 1,
+          "trigger": "Definition = Three points",
+          "titles": {}
+        },
+        {
+          "input": "origin",
+          "label": "Middle point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "curve_circle.origin",
+          "after": 1,
+          "trigger": "Definition = Three points",
+          "titles": {}
+        },
+        {
+          "input": "end_ref",
+          "label": "End point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "curve_circle.end_ref",
+          "after": 1,
+          "trigger": "Definition = Three points",
+          "titles": {}
+        },
+        {
+          "input": "source",
+          "label": "First curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "curve_circle.source",
+          "after": 2,
+          "trigger": "Definition = Two tangents",
+          "titles": {}
+        },
+        {
+          "input": "second",
+          "label": "Second curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "curve_circle.second",
+          "after": 2,
+          "trigger": "Definition = Two tangents",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Definition = Three points",
+        "Definition = Two tangents"
+      ],
+      "actions": [
+        "method=Three points",
+        "method=Two tangents"
+      ],
+      "cancelled": true
+    },
+    "ellipse": {
+      "inputs": [
+        {
+          "input": "end_ref",
+          "label": "Major point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "ellipse.end_ref",
+          "after": 1,
+          "trigger": "Definition = Axis points",
+          "titles": {}
+        },
+        {
+          "input": "origin",
+          "label": "Minor point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "ellipse.origin",
+          "after": 1,
+          "trigger": "Definition = Axis points",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Definition = Axis points"
+      ],
+      "actions": [
+        "method=Axis points"
+      ],
+      "cancelled": true
+    },
+    "studio_spline": {
+      "inputs": [
+        {
+          "input": "axis",
+          "label": "Start direction",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "studio_spline.axis",
+          "after": 1,
+          "trigger": "Start = Direction",
+          "titles": {}
+        },
+        {
+          "input": "axis2",
+          "label": "End direction",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "studio_spline.axis2",
+          "after": 2,
+          "trigger": "End = Direction",
+          "titles": {}
+        },
+        {
+          "input": "source",
+          "label": "Start curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "studio_spline.source",
+          "after": 3,
+          "trigger": "Start = G1 · Tangent",
+          "titles": {}
+        },
+        {
+          "input": "second",
+          "label": "End curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "studio_spline.second",
+          "after": 4,
+          "trigger": "End = G1 · Tangent",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Start = Direction",
+        "End = Direction",
+        "Start = G1 · Tangent",
+        "End = G1 · Tangent"
+      ],
+      "actions": [
+        "start_condition=Direction",
+        "end_condition=Direction",
+        "start_condition=Tangent",
+        "end_condition=Tangent"
+      ],
+      "cancelled": true
+    },
+    "helix": {
+      "inputs": [
+        {
+          "input": "guide",
+          "label": "Spine",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "helix.guide",
+          "after": 1,
+          "trigger": "Path = Spine",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Path = Spine"
+      ],
+      "actions": [
+        "method=Spine"
+      ],
+      "cancelled": true
+    },
+    "point_set": {
+      "inputs": [
+        {
+          "input": "point_refs",
+          "label": "Project",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "point_set.point_refs",
+          "after": 1,
+          "trigger": "Method = Projection points",
+          "titles": {}
+        },
+        {
+          "input": "source",
+          "label": "Object",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "curve",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 7,
+          "id": "point_set.source",
+          "after": 2,
+          "trigger": "Method = Face grid",
+          "titles": {}
+        },
+        {
+          "input": "position",
+          "label": "Corner 1",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "point_set.position",
+          "after": 3,
+          "trigger": "Use diagonal point references = on",
+          "titles": {}
+        },
+        {
+          "input": "end_ref",
+          "label": "Corner 2",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "point_set.end_ref",
+          "after": 3,
+          "trigger": "Use diagonal point references = on",
+          "titles": {}
+        },
+        {
+          "input": "second",
+          "label": "Intersect with",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "curve",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 7,
+          "id": "point_set.second",
+          "after": 4,
+          "trigger": "Method = Intersections",
+          "titles": {}
+        },
+        {
+          "input": "plane",
+          "label": "Support plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 12,
+          "id": "point_set.plane",
+          "after": 5,
+          "trigger": "Method = Plane crossings",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Method = Projection points",
+        "Method = Face grid",
+        "Use diagonal point references = on",
+        "Method = Intersections",
+        "Method = Plane crossings"
+      ],
+      "actions": [
+        "distribution=Projection points",
+        "distribution=UV grid",
+        "diagonal=on",
+        "distribution=Intersections",
+        "distribution=Plane crossings"
+      ],
+      "cancelled": true
+    },
+    "bridge": {
+      "inputs": [
+        {
+          "input": "start_ref",
+          "label": "Point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "bridge.start_ref",
+          "after": 1,
+          "trigger": "Start = Point",
+          "titles": {}
+        },
+        {
+          "input": "axis",
+          "label": "Axis",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "bridge.axis",
+          "after": 1,
+          "trigger": "Start = Point",
+          "titles": {}
+        },
+        {
+          "input": "end_ref",
+          "label": "Point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "bridge.end_ref",
+          "after": 2,
+          "trigger": "End = Point",
+          "titles": {}
+        },
+        {
+          "input": "axis2",
+          "label": "Axis",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "bridge.axis2",
+          "after": 2,
+          "trigger": "End = Point",
+          "titles": {}
+        },
+        {
+          "input": "origin",
+          "label": "Through",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "bridge.origin",
+          "after": 3,
+          "trigger": "Shape = Through point",
+          "titles": {}
+        },
+        {
+          "input": "direction",
+          "label": "Depth axis",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "bridge.direction",
+          "after": 4,
+          "trigger": "Shape = Depth and skew",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Start = Point",
+        "End = Point",
+        "Shape = Through point",
+        "Shape = Depth and skew"
+      ],
+      "actions": [
+        "start_type=Point",
+        "end_type=Point",
+        "shape_control=Through point",
+        "shape_control=Depth and skew"
+      ],
+      "cancelled": true
+    },
+    "divide_curve": {
+      "inputs": [
+        {
+          "input": "point_refs",
+          "label": "Points",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 1,
+          "id": "divide_curve.point_refs",
+          "after": 1,
+          "trigger": "Divide by = Points",
+          "titles": {}
+        },
+        {
+          "input": "plane",
+          "label": "Support plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 12,
+          "id": "divide_curve.plane",
+          "after": 2,
+          "trigger": "Divide by = Plane",
+          "titles": {}
+        },
+        {
+          "input": "second",
+          "label": "Boundary",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "curve",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 7,
+          "id": "divide_curve.second",
+          "after": 3,
+          "trigger": "Divide by = Object",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Divide by = Points",
+        "Divide by = Plane",
+        "Divide by = Object"
+      ],
+      "actions": [
+        "method=Points",
+        "method=Plane",
+        "method=Object"
+      ],
+      "cancelled": true
+    },
+    "variational_sweep": {
+      "inputs": [
+        {
+          "input": "target",
+          "label": "Target body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "variational_sweep.target",
+          "after": 1,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Boolean = Unite"
+      ],
+      "actions": [
+        "boolean=Unite"
+      ],
+      "cancelled": true
+    },
+    "sweep": {
+      "inputs": [
+        {
+          "input": "chain_section",
+          "label": "Continue chain",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "sweep.chain_section",
+          "after": 5,
+          "trigger": "Click Chain more section curves",
+          "titles": {}
+        },
+        {
+          "input": "chain_guide",
+          "label": "Continue chain",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "sweep.chain_guide",
+          "after": 6,
+          "trigger": "Click Chain more guide curves",
+          "titles": {}
+        },
+        {
+          "input": "axis",
+          "label": "Up axis",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "sweep.axis",
+          "after": 7,
+          "trigger": "Alignment = Fixed up",
+          "titles": {}
+        },
+        {
+          "input": "path",
+          "label": "Spine",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "sweep.path",
+          "after": 8,
+          "trigger": "Alignment = Spine",
+          "titles": {}
+        },
+        {
+          "input": "target",
+          "label": "Target body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "sweep.target",
+          "after": 10,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        },
+        {
+          "input": "position",
+          "label": "Point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "sweep.position",
+          "after": 12,
+          "trigger": "Attach = Datum",
+          "titles": {}
+        },
+        {
+          "input": "point_refs",
+          "label": "Specify match points",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 0,
+          "id": "sweep.point_refs",
+          "after": 13,
+          "trigger": "Alignment = By points",
+          "titles": {}
+        },
+        {
+          "input": "source",
+          "label": "Select spine",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "edge",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "sweep.source",
+          "after": 14,
+          "trigger": "Orient sections normal to a spine = on",
+          "titles": {}
+        },
+        {
+          "input": "direction",
+          "label": "Specify vector",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "direction",
+            "axis",
+            "plane"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "sweep.direction",
+          "after": 15,
+          "trigger": "Orientation method = By vector direction",
+          "titles": {}
+        },
+        {
+          "input": "plane",
+          "label": "Select support face",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "sweep.plane",
+          "after": 16,
+          "trigger": "Orientation method = By face normals",
+          "titles": {}
+        },
+        {
+          "input": "start_ref",
+          "label": "Specify aim point",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "mixed",
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "face",
+            "plane"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "sweep.start_ref",
+          "after": 17,
+          "trigger": "Orientation method = By a point",
+          "titles": {}
+        },
+        {
+          "input": "second",
+          "label": "Select orientation curve",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "edge",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "sweep.second",
+          "after": 18,
+          "trigger": "Orientation method = By another curve",
+          "titles": {}
+        },
+        {
+          "input": "end_ref",
+          "label": "Specify scale point",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "component",
+            "face",
+            "edge",
+            "curve",
+            "csys",
+            "point",
+            "direction",
+            "axis",
+            "plane",
+            "annotation"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "sweep.end_ref",
+          "after": 19,
+          "trigger": "Section scaling = By a point",
+          "titles": {}
+        },
+        {
+          "input": "profile",
+          "label": "Select scale curve",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "component",
+            "face",
+            "edge",
+            "curve",
+            "csys",
+            "point",
+            "direction",
+            "axis",
+            "plane",
+            "annotation"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "sweep.profile",
+          "after": 20,
+          "trigger": "Section scaling = By another curve",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Expand Location and alignment",
+        "Expand Orientation and scaling",
+        "Expand Rebuild and tolerance",
+        "Expand Guide limits and additional options",
+        "Click Chain more section curves",
+        "Click Chain more guide curves",
+        "Alignment = Fixed up",
+        "Alignment = Spine",
+        "Alignment = Transport",
+        "Boolean = Unite",
+        "Placement = On guide",
+        "Attach = Datum",
+        "Alignment = By points",
+        "Orient sections normal to a spine = on",
+        "Orientation method = By vector direction",
+        "Orientation method = By face normals",
+        "Orientation method = By a point",
+        "Orientation method = By another curve",
+        "Section scaling = By a point",
+        "Section scaling = By another curve"
+      ],
+      "actions": [
+        "expand=Location and alignment",
+        "expand=Orientation and scaling",
+        "expand=Rebuild and tolerance",
+        "expand=Guide limits and additional options",
+        "!Chain",
+        "!Chain",
+        "orientation=Fixed up",
+        "orientation=Spine",
+        "orientation=Transport",
+        "boolean=Unite",
+        "placement=On guide",
+        "anchor=Datum",
+        "section_alignment=Points",
+        "guide_spine=on",
+        "orientation_method=By vector direction",
+        "orientation_method=By face normals",
+        "orientation_method=By a point",
+        "orientation_method=By another curve",
+        "scaling_method=By a point",
+        "scaling_method=By another curve"
+      ],
+      "cancelled": true
+    },
+    "tube": {
+      "inputs": [
+        {
+          "input": "target",
+          "label": "Target body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "tube.target",
+          "after": 1,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Boolean = Unite"
+      ],
+      "actions": [
+        "boolean=Unite"
+      ],
+      "cancelled": true
+    },
+    "swept": {
+      "inputs": [
+        {
+          "input": "axis",
+          "label": "Up axis",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "swept.axis",
+          "after": 7,
+          "trigger": "Orientation = Fixed up",
+          "titles": {}
+        },
+        {
+          "input": "path",
+          "label": "Spine",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "swept.path",
+          "after": 8,
+          "trigger": "Orientation = Spine",
+          "titles": {}
+        },
+        {
+          "input": "target",
+          "label": "Target body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "swept.target",
+          "after": 11,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        },
+        {
+          "input": "position",
+          "label": "Point",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "swept.position",
+          "after": 13,
+          "trigger": "Attach = Datum",
+          "titles": {}
+        },
+        {
+          "input": "source",
+          "label": "Select spine",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "edge",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "swept.source",
+          "after": 14,
+          "trigger": "Orient sections normal to a spine = on",
+          "titles": {}
+        },
+        {
+          "input": "direction",
+          "label": "Specify vector",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "direction",
+            "axis",
+            "plane"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 5,
+          "id": "swept.direction",
+          "after": 15,
+          "trigger": "Orientation method = By vector direction",
+          "titles": {}
+        },
+        {
+          "input": "plane",
+          "label": "Select support face",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "swept.plane",
+          "after": 16,
+          "trigger": "Orientation method = By face normals",
+          "titles": {}
+        },
+        {
+          "input": "start_ref",
+          "label": "Specify aim point",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "mixed",
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "face",
+            "plane"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "swept.start_ref",
+          "after": 17,
+          "trigger": "Orientation method = By a point",
+          "titles": {}
+        },
+        {
+          "input": "second",
+          "label": "Select orientation curve",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "edge",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "swept.second",
+          "after": 18,
+          "trigger": "Orientation method = By another curve",
+          "titles": {}
+        },
+        {
+          "input": "end_ref",
+          "label": "Specify scale point",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "component",
+            "face",
+            "edge",
+            "curve",
+            "csys",
+            "point",
+            "direction",
+            "axis",
+            "plane",
+            "annotation"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 2,
+          "id": "swept.end_ref",
+          "after": 19,
+          "trigger": "Section scaling = By a point",
+          "titles": {}
+        },
+        {
+          "input": "profile",
+          "label": "Select scale curve",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "sheet",
+            "feature",
+            "component",
+            "face",
+            "edge",
+            "curve",
+            "csys",
+            "point",
+            "direction",
+            "axis",
+            "plane",
+            "annotation"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "swept.profile",
+          "after": 20,
+          "trigger": "Section scaling = By another curve",
+          "titles": {}
+        },
+        {
+          "input": "point_refs",
+          "label": "Specify match points",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "point"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 0,
+          "id": "swept.point_refs",
+          "after": 24,
+          "trigger": "Alignment = By points",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Expand Spine",
+        "Expand Orientation method",
+        "Expand Scaling method",
+        "Expand Rebuild and tolerance",
+        "Expand Guide limits and additional options",
+        "Expand Boolean",
+        "Orientation = Fixed up",
+        "Orientation = Spine",
+        "Orientation = Transport",
+        "Body type = Solid",
+        "Boolean = Unite",
+        "Placement = On guide",
+        "Attach = Datum",
+        "Orient sections normal to a spine = on",
+        "Orientation method = By vector direction",
+        "Orientation method = By face normals",
+        "Orientation method = By a point",
+        "Orientation method = By another curve",
+        "Section scaling = By a point",
+        "Section scaling = By another curve",
+        "Orientation method = Automatic",
+        "Add Segment to sections",
+        "Add Bore to sections",
+        "Alignment = By points"
+      ],
+      "actions": [
+        "expand=Spine",
+        "expand=Orientation method",
+        "expand=Scaling method",
+        "expand=Rebuild and tolerance",
+        "expand=Guide limits and additional options",
+        "expand=Boolean",
+        "alignment=Fixed up",
+        "alignment=Spine",
+        "alignment=Transport",
+        "output=Solid",
+        "boolean=Unite",
+        "placement=On guide",
+        "anchor=Datum",
+        "guide_spine=on",
+        "orientation_method=By vector direction",
+        "orientation_method=By face normals",
+        "orientation_method=By a point",
+        "orientation_method=By another curve",
+        "scaling_method=By a point",
+        "scaling_method=By another curve",
+        "orientation_method=Automatic",
+        "+sections=Segment",
+        "+sections=Bore",
+        "section_alignment=Points"
+      ],
+      "cancelled": true
+    },
+    "through_curves": {
+      "inputs": [
+        {
+          "input": "sketch_support",
+          "label": "Sketch plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 12,
+          "id": "through_curves.sketch_support",
+          "after": 1,
+          "trigger": "Expand Sketch input",
+          "titles": {}
+        },
+        {
+          "input": "target",
+          "label": "Target body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "through_curves.target",
+          "after": 6,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        },
+        {
+          "input": "u_template",
+          "label": "Section template",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "through_curves.u_template",
+          "after": 7,
+          "trigger": "Method = Template",
+          "titles": {}
+        },
+        {
+          "input": "v_template",
+          "label": "Loft template",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "through_curves.v_template",
+          "after": 8,
+          "trigger": "Method = Template",
+          "titles": {}
+        },
+        {
+          "input": "align_axis",
+          "label": "Alignment axis",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "through_curves.align_axis",
+          "after": 9,
+          "trigger": "Match = Angle",
+          "titles": {}
+        },
+        {
+          "input": "align_spine",
+          "label": "Spine curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "through_curves.align_spine",
+          "after": 10,
+          "trigger": "Match = Spine curve",
+          "titles": {}
+        },
+        {
+          "input": "flow_axis",
+          "label": "Flow vector",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "through_curves.flow_axis",
+          "after": 12,
+          "trigger": "End flow = Vector",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Expand Sketch input",
+        "Expand Offsets and thickness",
+        "Expand Rebuild sections",
+        "Expand Rebuild loft",
+        "Body type = Solid",
+        "Boolean = Unite",
+        "Method = Template",
+        "Method = Template",
+        "Match = Angle",
+        "Match = Spine curve",
+        "First section = G1",
+        "End flow = Vector"
+      ],
+      "actions": [
+        "expand=Sketch input",
+        "expand=Offsets and thickness",
+        "expand=Rebuild sections",
+        "expand=Rebuild loft",
+        "output=Solid",
+        "boolean=Unite",
+        "u_rebuild=Template",
+        "v_rebuild=Template",
+        "section_match=Angle",
+        "section_match=Spine curve",
+        "start_continuity=G1",
+        "flow=Vector"
+      ],
+      "cancelled": true
+    },
+    "curve_mesh": {
+      "inputs": [
+        {
+          "input": "sketch_support",
+          "label": "Sketch plane",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "face",
+            "plane",
+            "mixed"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 12,
+          "id": "curve_mesh.sketch_support",
+          "after": 1,
+          "trigger": "Expand Sketch input",
+          "titles": {}
+        },
+        {
+          "input": "target",
+          "label": "Target body",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "body",
+            "solid",
+            "feature"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "curve_mesh.target",
+          "after": 6,
+          "trigger": "Boolean = Unite",
+          "titles": {}
+        },
+        {
+          "input": "u_template",
+          "label": "Primary template",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "curve_mesh.u_template",
+          "after": 7,
+          "trigger": "Method = Template",
+          "titles": {}
+        },
+        {
+          "input": "v_template",
+          "label": "Cross template",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "curve_mesh.v_template",
+          "after": 8,
+          "trigger": "Method = Template",
+          "titles": {}
+        },
+        {
+          "input": "mesh_spine",
+          "label": "Cross spine",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "curve_mesh.mesh_spine",
+          "after": 9,
+          "trigger": "Build = Fitted network",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Expand Sketch input",
+        "Expand Offsets and thickness",
+        "Expand Rebuild primary",
+        "Expand Rebuild cross",
+        "Body type = Solid",
+        "Boolean = Unite",
+        "Method = Template",
+        "Method = Template",
+        "Build = Fitted network"
+      ],
+      "actions": [
+        "expand=Sketch input",
+        "expand=Offsets and thickness",
+        "expand=Rebuild primary",
+        "expand=Rebuild cross",
+        "output=Solid",
+        "boolean=Unite",
+        "u_rebuild=Template",
+        "v_rebuild=Template",
+        "mesh_method=Fitted network"
+      ],
+      "cancelled": true
+    },
+    "thicken": {
+      "inputs": [
+        {
+          "input": "chain",
+          "label": "Select Boundary",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "edge"
+          ],
+          "rules": {
+            "edge": [],
+            "Loop": [],
+            "curve": [],
+            "Outer edges of faces": [],
+            "Face edges": []
+          },
+          "rule_types": {
+            "edge": [
+              "all",
+              "edge"
+            ],
+            "Loop": [
+              "all",
+              "edge"
+            ],
+            "curve": [
+              "all",
+              "curve"
+            ],
+            "Outer edges of faces": [
+              "all",
+              "face"
+            ],
+            "Face edges": [
+              "all",
+              "face"
+            ]
+          },
+          "references": 0,
+          "id": "thicken.chain",
+          "after": 4,
+          "trigger": "Click Add chain",
+          "titles": {
+            "edge": "Single Edge",
+            "Loop": "Edge Loop",
+            "curve": "Curve Feature",
+            "Outer edges of faces": "Outer Face Loop",
+            "Face edges": "Face Edges"
+          }
+        },
+        {
+          "input": "tool",
+          "label": "Pick target solid",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "solid"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 3,
+          "id": "thicken.tool",
+          "after": 6,
+          "trigger": "Operation = Unite",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Expand Piercing and variable offsets",
+        "Expand Settings",
+        "Click Add selected reference",
+        "Click Add chain",
+        "Click Cancel chain",
+        "Operation = Unite"
+      ],
+      "actions": [
+        "expand=Piercing and variable offsets",
+        "expand=Settings",
+        "!Add selected reference",
+        "!Add chain",
+        "!Cancel chain",
+        "boolean=Unite"
+      ],
+      "cancelled": true
+    },
+    "law_extension": {
+      "inputs": [
+        {
+          "input": "length_curve",
+          "label": "Law Curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "law_extension.length_curve",
+          "after": 4,
+          "trigger": "Law Type = By Law Curve",
+          "titles": {}
+        },
+        {
+          "input": "length_baseline",
+          "label": "Base Line",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "law_extension.length_baseline",
+          "after": 4,
+          "trigger": "Law Type = By Law Curve",
+          "titles": {}
+        },
+        {
+          "input": "angle_curve",
+          "label": "Law Curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "law_extension.angle_curve",
+          "after": 5,
+          "trigger": "Law Type = By Law Curve",
+          "titles": {}
+        },
+        {
+          "input": "angle_baseline",
+          "label": "Base Line",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "law_extension.angle_baseline",
+          "after": 5,
+          "trigger": "Law Type = By Law Curve",
+          "titles": {}
+        },
+        {
+          "input": "opposite_curve",
+          "label": "Law Curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "law_extension.opposite_curve",
+          "after": 7,
+          "trigger": "Law Type = By Law Curve",
+          "titles": {}
+        },
+        {
+          "input": "opposite_baseline",
+          "label": "Base Line",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "law_extension.opposite_baseline",
+          "after": 7,
+          "trigger": "Law Type = By Law Curve",
+          "titles": {}
+        },
+        {
+          "input": "supports",
+          "label": "Select Face",
+          "control": "SelectRow",
+          "opened": true,
+          "types": [
+            "all",
+            "sheet",
+            "face"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 13,
+          "id": "law_extension.supports",
+          "after": 8,
+          "trigger": "Type = Faces",
+          "titles": {}
+        },
+        {
+          "input": "axis",
+          "label": "Spine Vector",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "law_extension.axis",
+          "after": 9,
+          "trigger": "Spine = Vector",
+          "titles": {}
+        },
+        {
+          "input": "path",
+          "label": "Spine Curve",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "feature",
+            "curve"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "law_extension.path",
+          "after": 10,
+          "trigger": "Spine = Curve",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Expand Spine and Miter",
+        "Expand Settings",
+        "Expand Advanced Curve Fit",
+        "Law Type = By Law Curve",
+        "Law Type = By Law Curve",
+        "Extension Side = Asymmetric",
+        "Law Type = By Law Curve",
+        "Type = Faces",
+        "Spine = Vector",
+        "Spine = Curve"
+      ],
+      "actions": [
+        "expand=Spine and Miter",
+        "expand=Settings",
+        "expand=Advanced Curve Fit",
+        "length_law=By Law Curve",
+        "angle_law=By Law Curve",
+        "side=Asymmetric",
+        "opposite_law=By Law Curve",
+        "reference=Faces",
+        "spine_method=Vector",
+        "spine_method=Curve"
+      ],
+      "cancelled": true
+    },
+    "trim_sheet": {
+      "inputs": [
+        {
+          "input": "axis",
+          "label": "Projection axis",
+          "control": "FieldRow",
+          "opened": true,
+          "types": [
+            "all",
+            "axis"
+          ],
+          "rules": {},
+          "rule_types": {},
+          "references": 4,
+          "id": "trim_sheet.axis",
+          "after": 1,
+          "trigger": "Curve direction = Along axis",
+          "titles": {}
+        }
+      ],
+      "residual": [],
+      "steps": [
+        "Curve direction = Along axis"
+      ],
+      "actions": [
+        "projection=Along axis"
+      ],
+      "cancelled": true
+    }
+  },
+  "subtypes": {
+    "feature": [
+      "Arc 3D",
+      "Block",
+      "Circle 3D",
+      "Cylinder",
+      "Extract Geometry",
+      "Line 3D"
+    ],
+    "curve": [
+      "Line",
+      "Circular arc",
+      "Circle",
+      "Ellipse",
+      "Parabola",
+      "Hyperbola",
+      "B-spline",
+      "Bézier",
+      "Offset curve",
+      "Other curves"
+    ],
+    "face": [
+      "Planar",
+      "Cylindrical",
+      "Conical",
+      "Spherical",
+      "Toroidal",
+      "B-surface",
+      "Bézier",
+      "Revolved",
+      "Extruded",
+      "Offset",
+      "Other surfaces"
+    ],
+    "body": [
+      "Solid Body",
+      "Sheet Body"
+    ],
+    "solid": [
+      "Single solid",
+      "Multiple solids",
+      "With planar faces",
+      "With cylindrical faces",
+      "With conical faces",
+      "With spherical faces",
+      "With toroidal faces",
+      "With b-surface faces",
+      "With bézier faces",
+      "With revolved faces",
+      "With extruded faces",
+      "With offset faces",
+      "With other surfaces"
+    ],
+    "sheet": [
+      "Planar",
+      "Cylindrical",
+      "Conical",
+      "Spherical",
+      "Toroidal",
+      "B-surface",
+      "Bézier",
+      "Revolved",
+      "Extruded",
+      "Offset",
+      "Other surfaces"
+    ],
+    "edge": [
+      "Line",
+      "Circular arc",
+      "Circle",
+      "Ellipse",
+      "Parabola",
+      "Hyperbola",
+      "B-spline",
+      "Bézier",
+      "Offset curve",
+      "Other curves"
+    ]
+  },
+  "remaining": [
+    "extrude.plane",
+    "resize_blend.end_plane"
+  ],
+  "summary": {
+    "commands": 49,
+    "conditional": 199,
+    "opened": 197,
+    "residual": 2,
+    "cancelled": 49
+  }
+}

@@ -1,6 +1,6 @@
 # Orchestrating implementation
 
-**26 December 2026 UTC · Resumed after U8.** The lead coordinated three specialist assignments for [U9–U12](usability/GATES.md). [Handover](../HANDOVER.md#next-checkpoint) and the [next comparison](usability/PARITY-PLAN.md) set the review order. The [input inventory](usability/SELECTION-REVIEW.html), [command comparison](usability/U12-COMMANDS.html) and [verification record](VALIDATION.md) distinguish behavior from menu presence.
+**26 December 2026 UTC · Resumed after U8.** The lead coordinated three specialist assignments for [U13–U17](usability/GATES.md). [Handover](../HANDOVER.md#next-checkpoint) and the [next comparison](usability/PARITY-PLAN.md) set the review order. The [input inventory](usability/SELECTION-REVIEW.html), [command comparison](usability/U16-COMMANDS.html) and [verification record](VALIDATION.md) distinguish behavior from menu presence.
 
 ## Running a shared review
 
@@ -15,6 +15,19 @@ Use native Codex subagents for new assignments. Verify them in the lead’s live
 5. The lead checks the complete workflow, records limitations and produces the HTML review. Publish only the verified revision when authorized. Check that the installed copy behaves like the working copy. Preserve earlier evidence under its original identifier.
 
 Each handoff gives the revision, fixture, first different action, expected and measured result, modified paths, commands, pass or failure, outstanding questions and any pending approval. An idle chat or a completed run from an earlier cycle does not count as a current assignment.
+
+## U16 assignments and follow-up
+
+This table combines results by discipline across U13–U17. Three native Codex subagents worked in parallel on U15–U16. Their first tasks were Law Extension, Thicken and edge details. They continued with free rims in Extend Sheet, selection in Extract Geometry and narrow controls, icons and keyboard traversal. Use the [standing roles](../AGENTS.md#standing-delegation) to divide the next assignment. The earlier Work conversations cover U13–U14. Check the live roster each time. Names in a screenshot do not establish a running process, a model setting or write ownership.
+
+| Owner | Returned work | First follow-up and boundaries |
+| --- | --- | --- |
+| Geometry selection | Region candidates and inside-point protection, face growth and edge references. | Reproduce an ambiguous divided sketch on a small part. Own reference resolution and model tests. Coordinate any serialized field with the lead. |
+| Command dialogs | Section selection and member menus, ordered multi-owner stations, insertion, replacement and return to source geometry. | Replay a guide and a section with the same gesture. Own command state and pointer tests. Check Cancel midway, source visibility, active row, undo and reopen. |
+| Icons and visual consistency | Method and rule artwork, highlighting, labels, narrow controls, keyboard traversal and both palettes. | Read the exact Art and Windows reports before selecting a pair. Check at 16 px and both simulated scales. Keep visual assertions separate from operator recognition. |
+| Lead and integration | Combined source, pick lifecycle, surface and edge integration, dimension interception fix, regression runs, synthetic NX returns, installer, benchmark and publication. | Own shared contracts, executable fingerprint, release evidence and the final push. Verify the installed modules come from the actual installed directory. |
+
+These responsibilities describe the checks to cover. The lead can reassign a completed specialist to another discipline. Avoid concurrent writers in the same file. Apply the [escalation agreement](../AGENTS.md#escalation-review) before any approval request. The [next comparison](usability/PARITY-PLAN.md) starts with U18. No new assignment is running by virtue of this document.
 
 ## U12 assignments and follow-up
 
@@ -116,11 +129,11 @@ For a single agent, run the same work packets in dependency order. Switch roles 
 
 ## Next integration packet
 
-Choose the first reproducible part or interaction issue from [U12](usability/U12.html) or the owner's explicit priority. Use [the next plan](usability/PARITY-PLAN.md) to assign bounded tasks. Cross-part extraction remains an [isolated historical candidate](../HANDOVER.md#cross-part-extraction).
+Choose the first reproducible part or interaction issue from [U16](usability/U16.html) or the owner's explicit priority. Use [the next plan](usability/PARITY-PLAN.md) to assign bounded tasks. Cross-part extraction remains an [isolated historical candidate](../HANDOVER.md#cross-part-extraction).
 
 | Step | Acceptance evidence | Stop condition |
 | --- | --- | --- |
-| Baseline | Confirm working changes, revision, runtime and [U12 source](usability/evidence/U12.json). Read the [requirements](REQUIREMENTS.md) and [operator checks](ACCEPTANCE.md#operator-review-checks). | No editing over an unknown local change or active writer. |
+| Baseline | Confirm working changes, revision, runtime and [U16 source](usability/evidence/U16.json). Read the [requirements](REQUIREMENTS.md) and [operator checks](ACCEPTANCE.md#operator-review-checks). | No editing over an unknown local change or active writer. |
 | Reproduce | Identify the exact command, role, start selection, screen size, mouse and keyboard sequence, expected geometry and visible difference. Check official Siemens sources first. | A related API name cannot establish visual behavior. Keep unobserved details open. |
 | Resolve | Use a synthetic fixture. Verify normal and invalid input, cancellation, undo, save and reopen. Preserve Work Part, occurrence paths and the open caller. | Stop for unexpected mutation, ambiguity or loss of an existing reference. |
 | Integrate | Run the [appropriate checks](../verification/README.md) and complete the shared W0–W6 sequence on the same frozen input. Check the robot second if the change affects it. | A failed or interrupted run applies only to that candidate. Preserve prior results. |
@@ -131,8 +144,6 @@ Keep live Windows launchers stable through the end of a batch invocation. Use se
 ## Initial work packets
 
 These packets document the original trial assignments. The [next checkpoint](../HANDOVER.md#next-checkpoint) supersedes them for the next implementation request.
-
-These packets describe future implementation. They are not permission to launch agents.
 
 ### G1 to G4 · Independent verifier
 

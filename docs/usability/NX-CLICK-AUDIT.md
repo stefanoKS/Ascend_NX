@@ -1,5 +1,7 @@
 # U5 · Click audit for selection, visibility and view commands
 
+**Current comparison.** See the [pointer replay](evidence/U16-history.json), [section menu](U13.html) and [face and edge menus](U15.html) for the later additions. Ctrl on a Time Stamp or timeline position changes history. Ctrl on names preserves multiple selection. Treat these as Ascend NX bindings unless independently observed in the chosen NX role.
+
 **26 December 2026 · Holiday handover.** [U5 review](U5.html) · [U8 review](U8.html) · [Command review](COMMAND-REVIEW.html) · [Navigator instructions](NAVIGATOR-INTERACTION.md)
 
 This audit compares the Ascend source with Siemens NX 2406 help, Siemens workflow guides, installed menu registrations and public NXOpen documentation. It did not open the owner's NX session. The operator's exact role, menu order, gesture timing and display remain unmeasured. The recorded runs below have different scopes. This documentation update did not rerun them or approve a milestone.

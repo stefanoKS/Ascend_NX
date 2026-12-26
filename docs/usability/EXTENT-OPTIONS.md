@@ -1,5 +1,7 @@
 # Extrude and Revolve · M010 / M011
 
+**U13 and U16 update.** See [regions, collections and guards](SELECTION-GUIDE.md#regions-and-members) and [input browsing](SELECTION-REVIEW.html?rule=region_pick#extrude/section). The new examples supersede older single-source restrictions for the documented cases. Pending picks remove stale dimension hit targets. The accepted preview restores them if enabled.
+
 B0 focused evidence, 26 December 2026. These checks cover Ascend NX in the existing Work Part and internal-sketch workflow. They do not establish an integrated release gate, commercial NX compatibility or a visual comparison across NX roles.
 
 ## Reference and test basis

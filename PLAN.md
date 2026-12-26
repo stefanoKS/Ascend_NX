@@ -12,10 +12,13 @@
 | [U7](docs/usability/U7.html) covers path rules, spline input and datum stations. [U8](docs/usability/U8.html) covers pick windows, constraints and the [command comparison](docs/usability/COMMAND-REVIEW.html). | Check remaining settings for the chosen part command, including ambiguous and invalid input. Review assembly effects second. A menu entry alone does not close any requirement. |
 | [U9](docs/usability/U9.html) and [U10](docs/usability/U10.html) add clickable model history, sketch redisplay, section rules and per-station curve selection. | Check the same gesture and its effect in the intended role. Keep command-specific limitations visible. |
 | [U11](docs/usability/U11.html) and [U12](docs/usability/U12.html) document the artwork, input options and integrated results. | Run the [next comparison](docs/usability/PARITY-PLAN.md) on a real part with a branched profile, reused sketch and adjacent faces. Keep geometry, interaction and visual checks separate. |
+| [U13](docs/usability/U13.html) and [U14](docs/usability/U14.html) verify a selected cell, individual collection changes, joined sections and station replacement. | Compare branches, periodic seams and imported split edges. Keep a reproducer for the first wrong highlight. |
+| [U15](docs/usability/U15.html) covers faces, rims, mixed selections and regeneration. [U16](docs/usability/U16.html) covers control visibility, rule changes, history and display scale. | Compare operator recognition and placement in the target role. Check a physical display move in addition to simulated scaling. |
+| [U17](docs/usability/U17.html) covers mirrored pins, current Work Part, the robot and independent NX returns. | Preserve the six STEP combinations and five surface examples. Track structure, appearance and metadata independently. |
 
 ### Verification order
 
-1. Reconcile the [current handover](HANDOVER.md), local changes and [U12 evidence](docs/usability/evidence/U12.json). Preserve the owner’s files, prior reports and the unmerged prototype.
+1. Reconcile the [current handover](HANDOVER.md), local changes and [U16 evidence](docs/usability/evidence/U16.json). Preserve the owner’s files, prior reports and the unmerged prototype.
 2. Reproduce the first user-visible discrepancy against official Siemens documentation and the intended role. Verify the actual mouse sequence and measured output. Use the [operator checks](docs/ACCEPTANCE.md#operator-review-checks).
 3. On an authorized candidate, exercise valid and invalid picks, cancellation, undo, native reopen and the continuous session. Recheck affected STEP transfers independently. Avoid substituting a local export and import for external acceptance.
 4. Record the first unresolved difference, update the HTML gate, and leave distribution and M1–M4 open until the [release criteria](docs/VALIDATION.md#acceptance-still-open) are met. Drafting is last.

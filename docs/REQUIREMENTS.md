@@ -45,6 +45,11 @@ The [usability reviews](usability/GATES.md) use their own numbering. For example
 | [U10 · Selection](usability/U10.html) | U2, U7, U8 | Tie the graphics rule and selection window to the active row. Use compatible subtypes, ordered picks, direction and explicit stopping rules. Reject unresolved or incomplete selections. Preserve compatible inputs on tab changes. |
 | [U11 · Artwork](usability/U11.html) | U3, U5 | Give method, shortcut, intent and option controls original illustrations and usable hit targets at working sizes. Preserve meanings in both supported languages and themes. |
 | [U12 · Integrated review](usability/U12.html) | U9–U11 | Map part inputs to actual startup and alternate configurations. Verify source, staged install, interaction, geometry, error paths, saved native state and STEP workflows. Run the robot after the part check. Keep unavailable settings and independent acceptance visible. |
+| [U13 · Regions](usability/U13.html) | U9, U10 | Hover, disambiguate and accept a visible profile or a cell. Edit one collection, retain other selections and refuse invalidated side references. |
+| [U14 · Stations](usability/U14.html) | U13 | Retain ordered paths spanning supported curve features. Insert, edit and replace a section or guide without losing adjacent selections. |
+| [U15 · Face and edge intent](usability/U15.html) | U13, U14 | Pick faces or sheets explicitly when ambiguous. Preserve appropriate growth rules on rims, tangent sets and individual members through edit and reopen. |
+| [U16 · Integrated UI](usability/U16.html) | U13–U15 | Compare controls in both languages and themes, preserve keyboard traversal and keep preview overlays clear of pending input. Recheck the timeline and consumed sketches. |
+| [U17 · Product and exchange](usability/U17.html) | U16 part trials | Verify mapped mates, repeated definitions, Work Part and reversible edits. Run the robot second. Measure STEP structure and geometry in an independent system. |
 
 The [sketch](usability/SKETCH-INTERACTION.md) and [curve](usability/CURVE-INTERACTION.md) notes document method limits. An exercised example covers its stated inputs. Matching the operator's NX role, monitor layout, interaction cost and full option set still needs direct comparison.
 

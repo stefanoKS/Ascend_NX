@@ -1,5 +1,7 @@
 # Modeling command review · NX 2406
 
+**Current comparison.** Use [U13](U13.html), [U14](U14.html) and [U15](U15.html) for the newer region, section, guide and face selection results. The original audit below is historical.
+
 26 December 2026 · [Searchable records](evidence/U8-modeling-options.json) · [Curve and surface review](NX-SURFACE-AUDIT.md) · [Base command evidence](BASE-OPTIONS.md)
 
 This pass compares 74 Modeling commands and the three distinct Boolean presets. The 99 command IDs on Modeling also include 11 operations already covered in the curve and surface review and 14 sketch, datum and placement operations covered separately. Print CSYS is counted with additive manufacturing. The Hole split menu opens Hole or Threaded Hole. Series and other hole forms are editor options without separate routes.

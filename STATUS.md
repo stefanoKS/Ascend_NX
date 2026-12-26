@@ -1,10 +1,22 @@
 # Ascend NX status
 
-**26 December 2026 UTC.** The owner resumed development after U8. [U9–U12](docs/usability/GATES.md) focus on model history, sketch visibility, selection and icons. M0 remains the only accepted milestone. M1–M4 still need release evidence.
+**26 December 2026 UTC · U13–U17.** [Start with the design review](docs/usability/index.html) or the [operator guide](docs/usability/SELECTION-GUIDE.md). M0 is the only accepted milestone. M1–M4 and full NX equivalence remain open.
 
-[Build overview](docs/usability/HANDOVER.html) · [Technical handover](HANDOVER.md) · [HTML design review](docs/usability/index.html) · [Command comparison](docs/usability/U12-COMMANDS.html) · [Verification](docs/VALIDATION.md) · [Technology](docs/TECHNOLOGY.md) · [Guides](docs/INDEX.md)
+[One-page handover](docs/usability/HANDOVER.html) · [Engineering handover](HANDOVER.md) · [Command index](docs/usability/U16-COMMANDS.html) · [Inputs](docs/usability/SELECTION-REVIEW.html) · [Tests](docs/usability/U16-CHECKS.html) · [Validation](docs/VALIDATION.md) · [Libraries](docs/TECHNOLOGY.md)
 
-## U12 · Start here
+## Start here
+
+| Review | Verified action |
+| --- | --- |
+| [U13 · Regions and members](docs/usability/U13.html) | Pick an inside region from visible profiles. Keep the hole. Change a collection by right-clicking a member. Reject a parent edit that would silently move the saved point to a different side. |
+| [U14 · Sections and guides](docs/usability/U14.html) | Join free-curve features in one ordered row, replace an existing section, keep the other rows and reopen with the four source features. |
+| [U15 · Faces and edges](docs/usability/U15.html) | Inspect tangent face sets, distinguish an inner loop from the perimeter, mix edge rules, extend a free rim and reduce an extraction to a single face. |
+| [U16 · Inputs, icons and history](docs/usability/U16.html) | Reopen 300 rule choices, inspect 671 gallery entries and compare tool pairs. Ctrl-click real timeline positions, show the consumed profile, reopen and double-click to edit. Preview dimensions release the pointer during pending section picks. |
+| [U17 · Assembly and exchange](docs/usability/U17.html) | Constrain and mirror pins, change the active plate without hiding the assembly, verify four native mates and solve three robot targets. Six fresh Guide files and a five-body surface sample passed independent checks through NX 2406.1700. |
+
+**Integrated candidate `a642007c9c03`.** All [2,469 tests in 358 modules](docs/usability/U16-CHECKS.html) passed with no skips. The same 506 display tests passed separately at 150% and 200% on configured Qt screens. Five Guide runs passed from source and another five from the installed directory. [Measured setup](docs/usability/evidence/U16-install.json) covers 23 assertions, 630 staged files and eight launchers. See the [verification record](docs/VALIDATION.md) for the failed first display runs and their correction.
+
+## Earlier U12 results
 
 | Change | Verified action | Review |
 | --- | --- | --- |
@@ -31,15 +43,16 @@ All [2,302 tests in 340 modules](docs/usability/U12-CHECKS.html) passed with no 
 ## Still open
 
 - Check the operator’s NX role, mouse timing, selection feedback, dialog placement and physical display scaling. Japanese command titles and selected workflows work, with some English prompts and annotations remaining. Layer selection, rendering and some geometry filters still differ.
-- Exercise remaining command options individually, including the [five surface tools](docs/usability/BASE-COMMANDS.html#five), multi-piece section selection, free-form contacts and the limits in the [comparison](docs/usability/U12-COMMANDS.html). No percentage of NX equivalence is established.
-- Keep the [UR10e](docs/usability/B1.html) as the second benchmark. Seven components and six driven hinges were tested earlier. The [NX return](docs/guides/UR10E.md#independent-nx-import-and-return) has differences in volume estimates, labels and face partitioning and one reported storage correction. The [current robot check](docs/usability/evidence/U12-robot.json) uses the local solver. No new NX session ran for U9–U12.
+- Exercise imported seams, mixed owners, complex offsets, partial curves, closed-path orientation and advanced laws on representative parts. Use the [per-command audit](docs/usability/NX-SURFACE-AUDIT.md).
+- Keep the [UR10e](docs/usability/B1.html) second. The [current solver check](docs/usability/evidence/U17-robot.json) used the private assembly locally. The independent NX checks used the synthetic [Guide](docs/usability/evidence/U17-exchange.json) and [five features](docs/usability/evidence/U17-surfaces.json). The [earlier robot return](docs/guides/UR10E.md#independent-nx-import-and-return) has known label, face and storage differences.
 - T14 still requires an independent clean offline Windows environment. Operator acceptance, distribution and dependency review, the isolated cross-part prototype and M1–M4 sign-off remain open. Drafting waits for M4.
 
 ## Which copy to use
 
 | Copy | Evidence | Limit |
 | --- | --- | --- |
-| U12 integrated build | [Overview](docs/usability/evidence/U12.json), [selection](docs/usability/evidence/U12-picks.json), [Guide](docs/usability/evidence/U12-walkthrough.json), [installed Guide](docs/usability/evidence/U12-installed-walkthrough.json), [surface comparison](docs/usability/evidence/U12-surface.json) and [installation](docs/usability/evidence/U12-install.json) | Use `main`. Source prefix `45a35a2acda5`. Operator and independent offline qualification remain open. |
+| U16 and U17 | [Tested source](docs/usability/evidence/U16.json), [plate](docs/usability/evidence/U16-history.json), [inputs](docs/usability/SELECTION-REVIEW.html), [pins](docs/usability/evidence/U17-pins.json), [NX exchange](docs/usability/evidence/U17-exchange.json) and [setup](docs/usability/evidence/U16-install.json) | Use `main`. Program `4f7d6ff8c1c6`, installer `5d8f0b2102f3`, source `a642007c9c03`. |
+| U12 integrated build | [Overview](docs/usability/evidence/U12.json), [selection](docs/usability/evidence/U12-picks.json), [Guide](docs/usability/evidence/U12-walkthrough.json), [installed Guide](docs/usability/evidence/U12-installed-walkthrough.json), [surface comparison](docs/usability/evidence/U12-surface.json) and [installation](docs/usability/evidence/U12-install.json) | Historical comparison. Source prefix `45a35a2acda5`. Operator and independent offline qualification remain open. |
 | U8 holiday baseline | [Regression](docs/usability/U8-CHECKS.html), [five Guide runs](docs/usability/evidence/U8-walkthrough.json), [five installed runs](docs/usability/evidence/U8-installed-walkthrough.json), [interaction checks](docs/usability/evidence/U8-actions.json), [part checks](docs/usability/evidence/U8-base.json) and [installation](docs/usability/evidence/U8-install.json) | See the [U8 source record](docs/usability/evidence/U8.json), prefix `333f9100be3d`. Independent qualification remains open. |
 | C0 reorganization | [2,038 tests on the reorganized source](docs/usability/evidence/C0.json), full module import and eight launchers | Predates U5–U8. |
 | I0 regression | [2,038 distinct tests](docs/usability/evidence/I0-tests.json) passed in 1,544.023 s on source `40940a363306`. | 309 modules. No skips. |

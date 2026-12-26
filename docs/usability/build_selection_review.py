@@ -257,6 +257,17 @@ def render():
     values = dict(rows=rows, rules=rules["rules"], summary=stats, direct=direct["cases"],
                   curves=curves["cases"], segments=curves["segments_xy_mm"], assembly_types=sheets,
                   datum_types=datums["subtypes"], subtypes={**picks["subtypes"], **extra["subtypes"]})
+    if GATE == "U16":
+        trials = {}
+        for name in ("sections", "surfaces"):
+            measured = read(f"{GATE}-{name}.json")
+            if measured["source_sha256"] != picks["source_sha256"]:
+                raise ValueError(f"Check the source for the {name} examples")
+            for key, check in measured["checks"].items():
+                if any(check[stage] != check["reopened"] for stage in ("preview", "accepted", "redone")):
+                    raise ValueError(f"Geometry changed during {key}")
+                trials[key] = check
+        values["trials"] = trials
     source = json.dumps(values, ensure_ascii=False, separators=(",",":")).replace("</", r"<\/")
     page = PAGE.replace("U12", GATE).replace("U11.html", ART+".html")
     content = page.replace("{{data}}",source).replace("{{rev}}",escape(picks["source_sha256"][:12]))
@@ -331,6 +342,10 @@ input,select{width:100%;min-width:0;padding:8px 10px;background:var(--paper);bor
 .measured{display:grid;grid-template-columns:minmax(140px,208px) 1fr;align-items:center;gap:14px;
   margin-top:17px;padding-top:15px;border-top:1px solid var(--line);font-size:14px}
 .measured svg{width:100%;height:auto}.measured p{margin-top:4px}.measured a{font-size:13px}
+.example{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:#edf6f7;padding:12px;margin-top:16px;
+border-radius:5px;align-items:center}.example img{display:block;max-width:100%;max-height:135px;object-fit:contain;margin:auto}
+.example p{margin:4px 0;font-size:14px}.example a{font-size:13px}.example a:focus-visible{outline:3px solid #15798d}
+@media(max-width:640px){.example{grid-template-columns:1fr}.example img{max-height:190px}}
 @media(max-width:850px){.measured{grid-template-columns:1fr}.measured svg{max-width:225px}}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
 summary{cursor:pointer;font-weight:600}
@@ -453,6 +468,41 @@ function showMeasurement(id,field,k){
   (offset?'Offset its wall by 2 mm.':'Translate by 2 mm along X.')+' Dashed circles mark the original positions of the edited walls.</p><p>'+
   clean(measure)+'</p><a href="evidence/U12-direct.json">Measurements from preview and reopen</a></div>';
 }
+function example(id,field,rule){
+ const dst=$('example'),trials=data.trials;
+ if(!dst)return;
+ dst.hidden=true;
+ dst.replaceChildren();
+ if(!trials)return;
+ const pick=(key,title,photo,detail)=>{
+  const t=trials[key],area=t.quantity==='area_mm2';
+  const result=Number(t.reopened.toFixed(3))+(area?' mm²':' mm³');
+  const page=photo.split('-')[0]+'.html';
+  const file='evidence/'+photo+'.png';
+  dst.innerHTML='<a href="'+file+'" aria-label="Open the full-size command example"><img src="'+file+'" alt=""></a>'+
+    '<div><h3>'+clean(title)+'</h3><p>'+clean(detail)+'</p><p><b>'+result+'</b> after native reopen</p>'+
+    '<a href="'+page+'">See the full example</a></div>';
+  dst.hidden=false;
+ };
+ if(id==='extrude'&&rule==='region_pick')pick('region','Inside a divided plate','U13-region',
+   'Hover in the 16 × 24 mm bay. The highlighted area excludes a 6 mm hole. Click and extrude by 5 mm.');
+ if(id==='extrude'&&rule==='Tangent')pick('members','Retarget one selected rail','U13-member',
+   'On a second example, use a right-click to change one connected set to Tangent and keep the other line. The initial sheet was '+trials.members.initial+' mm².');
+ if(id==='through_curves'&&field==='sections'&&rule==='Chain')pick('stations','Two features per section','U14-joined',
+   'For a second example, join a 12 mm line and a 6 mm return at each level. Set the stations 20 mm apart. The model keeps all four parents.');
+ if(id==='thicken'&&field==='wall'&&rule==='Tangent faces')pick('wall','One pick, two faces','U15-wall',
+   'Select one of the two coplanar patches. The sharp corner stops the set. Offset the two selected faces by 2 mm.');
+ if(id==='law_extension'&&rule==='Loop')pick('inner','Inside rim','U15-loop',
+   'Use Vector (ABS Z), Constant at 3 mm. Select the top face, then the circular rim.');
+ if(id==='law_extension'&&rule==='Perimeter')pick('outer','Outside rim','U15-perimeter',
+   'Use Vector (ABS Z), Constant at 3 mm. Remove the previous loop first, then pick the same top face for its four exterior edges.');
+ if(id==='chamfer'&&['Single','Tangent'].includes(rule))pick('detail','Use two rules together','U15-rim',
+   'Keep Tangent active for both picks. Right-click the bore rim and use Edit Selection to change only that group to Single Curve.');
+ if(id==='extend_sheet'&&rule==='Connected')pick('extend','Stop at the internal seam','U15-rim-row',
+   'One free edge gave '+trials.extend.single_side+' mm². Connected found all six boundary edges and excluded the seam.');
+ if(id==='extract_geometry'&&field==='face'&&['Connected faces','Faces'].includes(rule))pick('extract','Keep one face','U15-extract',
+   'Collect seven connected faces, then right-click the bottom face and change that collection to a single face.');
+}
 function input(row,i) {
  let box=row.shown[i];
  $('tabs').innerHTML=row.shown.map((x,j)=>'<button class="'+(x.steps?'later':'')+'" title="'+(x.steps?'After changing the command options':'On opening')+'" data-row="'+j+'" aria-pressed="'+(j===i)+'">'+clean(x.label)+(row.shown.some(y=>x!==y&&x.label===y.label)&&x.steps?' · '+clean(x.steps.slice(-1)[0]):'')+'</button>').join('');
@@ -471,8 +521,10 @@ function input(row,i) {
  '<div><h3>Type filter</h3><div id="types" class="types"></div><div id="subtypes"></div><h3 id="heading">Selection intent</h3><ul id="mods"></ul><p id="next" role="status" class="active-row" hidden></p><p id="note" class="explain"></p></div></div>';
  if(ruleKeys.length) {
   panel.insertAdjacentHTML('beforeend','<div id="measured" class="measured" hidden></div>');
+  if(data.trials)panel.insertAdjacentHTML('beforeend','<div id="example" class="example" hidden></div>');
   function showRule(k) {
    showMeasurement(row.id,box.input,k);
+   example(row.id,box.input,k);
    for(const button of $('rules').children)button.setAttribute('aria-pressed',button.dataset.rule===k);
    chooseType(box.rule_types[k]);
    $('heading').textContent='Additional settings';
@@ -489,7 +541,7 @@ function input(row,i) {
    if(['pull_face','move_face','offset_region'].includes(row.id)&&k!=='Faces')notes.push('The suggested top face clears when you choose this rule. An incompatible explicit pick stays selected until you change it.');
    if(['Face edges','Perimeter','Outer edges of faces'].includes(k))notes.push('Click a face to collect its edges.');
    if(k==='section_face')notes.push('Select a planar face to take its boundary and normal.');
-   if(k==='region_pick')notes.push('Click inside a closed profile.');
+   if(k==='region_pick')notes.push(data.trials?'Hover inside a visible closed profile. Click to confirm the region. Select a source explicitly to restrict the search.':'Click inside a closed profile.');
    if(k==='Chain'&&box.input!=='edges')notes.push('Pick the first and last curves of the chain.');
    if(k==='Group')notes.push('Choose a feature group or one of its curves.');
    if(k==='Infer')notes.push('Hover first to check whether the preview shows a full profile, edge or planar face.');
@@ -503,7 +555,16 @@ function input(row,i) {
    if(k==='Adjacent only')notes.push('The seed face is excluded.');
    if(k==='Adjacent faces')notes.push('The seed face is included along with its neighbors.');
    if(row.id==='composite')notes.push('Composite Curve keeps complete edges. It cannot trim at an intersection.');
-   if(['sweep','swept','through_curves','curve_mesh'].includes(row.id))notes.push('Each station uses edges from one feature.');
+   if(['sweep','swept','through_curves','curve_mesh'].includes(row.id)){
+     if(!data.trials)notes.push('Each station uses edges from one feature.');
+     else if(k==='Chain')notes.push('An unambiguous open path can join separate curve features in one row. Check the order and direction before adding another row.');
+   }
+   if(data.trials&&row.id==='law_extension'){
+    if(k==='Loop')notes.push('Choose the supporting face, then a rim on that face.');
+    notes.push('Use one owner for the base selection.');
+   }
+   if(data.trials&&row.id==='thicken'&&box.input==='wall')notes.push('With multiple possible sources, pick a face or a sheet explicitly. Review the grown faces in the list.');
+   if(data.trials&&row.id==='extend_sheet')notes.push('Choose a free boundary. A shared seam cannot extend.');
    $('note').textContent=notes.join(' ')||(options.length?'Options depend on the active rule.':'No extra switches were shown for this rule.');
   }
   $('rules').innerHTML=ruleKeys.map(k=>'<button class="option" data-rule="'+clean(k)+'">'+
@@ -522,6 +583,13 @@ function input(row,i) {
 }
 function moreInfo(row) {
  let result='';
+ if(data.trials){
+  const review=['extrude','revolve'].includes(row.id)?['U13','Pick an inside region or change a collection']:
+   ['sweep','swept','through_curves','curve_mesh'].includes(row.id)?['U14','Add, reverse or replace a section']:
+   ['law_extension','thicken','fillet','chamfer','extract_geometry','extend_sheet'].includes(row.id)?['U15','Check face and edge membership']:
+   row.category==='assembly'?['U17','Inspect the mirrored pin example']:null;
+  if(review)result+='<p class="block"><a href="'+review[0]+'.html">'+review[1]+' ↗</a></p>';
+ }
  if(row.sequence?.length)result+='<div class="block"><h3>Preview on the assembly fixture</h3><ol>'+
  row.sequence.map(x=>'<li>'+clean(x)+'</li>').join('')+'</ol><p class="explain">The test used two occurrences of one plate and a cylindrical sleeve. The preview was cancelled.</p></div>';
  if(row.fields?.length)result+='<div class="block"><h3>Command controls</h3><div class="tags">'+tags(row.fields)+'</div></div>';

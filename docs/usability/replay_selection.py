@@ -1,0 +1,84 @@
+"""Run the U13–U17 synthetic examples without changing the recorded evidence.
+
+Use Python 3.10+ on a Windows checkout with the pinned runtime already present.
+Run from the project root. Every run creates a new folder under .runtime/checks.
+The optional --display switch also exercises both Qt platforms at two widths.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory, mkdtemp
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+RUNTIME = ROOT / ".runtime" / "FreeCAD_26.3-Windows-x86_64"
+PYTHON = RUNTIME / "bin" / "python.exe"
+CASES = (
+    ("check_history", "U16-history", "offscreen"),
+    ("check_sections", "U16-sections", "offscreen"),
+    ("check_surfaces_and_edges", "U16-surfaces", "offscreen"),
+    ("check_mirrored_pins", "U17-pins", "offscreen"),
+)
+DISPLAY = (
+    ("check_display", "U16-art", "offscreen"),
+    ("check_display", "U16-windows", "windows"),
+)
+
+
+def read(file):
+    return json.loads(file.read_text(encoding="utf-8"))
+
+
+def run(case, folder):
+    script, name, platform = case
+    target = folder / name
+    plugins = RUNTIME / "lib/qt6/plugins"
+    with TemporaryDirectory(dir=folder) as profile:
+        env = dict(os.environ, FREECAD_USER_HOME=profile, APPDATA=profile,
+                   LOCALAPPDATA=profile, TEMP=profile, TMP=profile,
+                   QT_PLUGIN_PATH=str(plugins),
+                   QT_QPA_PLATFORM_PLUGIN_PATH=str(plugins / "platforms"),
+                   QT_QPA_PLATFORM=platform, QT_SCALE_FACTOR="1")
+        env["PATH"] = str(PYTHON.parent) + os.pathsep + os.environ["PATH"]
+        print(name, platform, flush=True)
+        subprocess.run([str(PYTHON), "-IB", "-X", "utf8", str(HERE / (script + ".py")),
+                        str(target)], cwd=ROOT, env=env, check=True)
+    display = script == "check_display"
+    current = read(target / ("report.json" if display else "measurements.json"))
+    expected = read(HERE / "evidence" / (name + ".json"))
+    if current.get("qt_platform", current.get("platform", "offscreen")) != platform:
+        raise RuntimeError(f"{name} used an unexpected Qt platform")
+    if display and current["summary"]["horizontal_overflow"]:
+        raise RuntimeError(f"Horizontal overflow in {name}")
+    keys = ("summary", "methods") if display else ("checks",)
+    matched = all(current[key] == expected[key] for key in keys)
+    same_build = current["source_sha256"] == expected["source_sha256"]
+    if not matched:
+        raise RuntimeError(f"{name} differs from the stored example. Inspect {target}")
+    return dict(source_sha256=current["source_sha256"], same_build=same_build,
+                compared=list(keys), platform=platform)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--display", action="store_true", help="also check hidden Windows and offscreen layouts")
+    args = parser.parse_args()
+    if not PYTHON.exists():
+        parser.error("Run the project launcher once to prepare the pinned runtime.")
+    parent = ROOT / ".runtime/checks"
+    parent.mkdir(parents=True, exist_ok=True)
+    folder = Path(mkdtemp(prefix="selection-", dir=parent))
+    print("Results", folder, flush=True)
+    cases = CASES + (DISPLAY if args.display else ())
+    results = {case[1]: run(case, folder) for case in cases}
+    if len({v["source_sha256"] for v in results.values()}) != 1:
+        raise RuntimeError("The program changed during the checks. Repeat on a frozen checkout.")
+    (folder / "summary.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf8")
+    print("Matched", len(results), "reports on",
+          "the recorded build" if all(v["same_build"] for v in results.values()) else "a different build")
+
+
+if __name__ == "__main__":
+    main()

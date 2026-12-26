@@ -1,6 +1,6 @@
 # Ribbon guide for one Ascend NX session
 
-**26 December 2026 · U12 handover.** [Modeling workflow](WORKFLOWS.md) · [U5 navigation review](usability/U5.html) · [U12 review](usability/U12.html) · [Command review](usability/U12-COMMANDS.html)
+**26 December 2026 · U16 handover.** [Modeling workflow](WORKFLOWS.md) · [U5 navigation review](usability/U5.html) · [U16 review](usability/U16.html) · [Command review](usability/U16-COMMANDS.html)
 
 [History and Show Sketch](usability/U9.html) · [Input browser](usability/SELECTION-REVIEW.html) · [Per-tool selection](usability/U10.html) · [Method icons](usability/U11.html) · [NX comparison plan](usability/PARITY-PLAN.md)
 

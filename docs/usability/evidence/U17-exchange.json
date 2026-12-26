@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-26",
+  "reference": "NX 2406.1700",
+  "runtime": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "method": "Open each Guide.step with the corresponding NX importer into a separate native assembly. Load fully and export the displayed product as AP214 to Returned.step in the same units.",
+  "acceptance": "6 definitions, 6 occurrences including 2 nested, one shared definition used twice, 5 valid solid placements. Per body, center error below 1e-5 mm and symmetric difference below 1e-4 mm^3.",
+  "excluded": [
+    "semantic PMI",
+    "constraints",
+    "feature history",
+    "preservation of names and appearance"
+  ],
+  "results": [
+    {
+      "schema": "AP203",
+      "units": "mm",
+      "native_files": 6,
+      "input_sha256": "41ffc2bb985e327bf997d74161d8329fb7e58bfaab4930e094bd021dabbebe5b",
+      "return_sha256": "686e5acb69b0c2964b42ba6ebefb888d4d12ef1c9787145c580dbeec571c666c",
+      "source_styled_items": 0,
+      "return_schema": "AP214",
+      "return_units": "mm",
+      "returned": {
+        "file": "Returned.step",
+        "definitions": 6,
+        "occurrences": 6,
+        "solids": 5,
+        "repeated_product_uses": 2,
+        "volume_mm3": 79677.09721495182,
+        "geometry": [
+          {
+            "source": "Plate-1 / Right bore",
+            "center_error_mm": 3.167798438912987e-16,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-L / Pin head and shaft",
+            "center_error_mm": 5.2219976257072624e-17,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-R / Pin head and shaft",
+            "center_error_mm": 1.777124235050644e-15,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Left / Blind bore",
+            "center_error_mm": 1.0658141036401503e-14,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Right / Blind bore",
+            "center_error_mm": 7.105427357601002e-15,
+            "symmetric_difference_mm3": 0.0
+          }
+        ],
+        "transfer_notes": [
+          "Synthesized a missing STEP occurrence name",
+          "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+        ]
+      }
+    },
+    {
+      "schema": "AP203",
+      "units": "in",
+      "native_files": 6,
+      "input_sha256": "3c7f0eaf22a6d1447d1285565229b495189397085be632cf870486007e2a3e1d",
+      "return_sha256": "88887e78488da368e3f1b15a4dfdb58bd760c88a28332c902cf4624314d35dab",
+      "source_styled_items": 0,
+      "return_schema": "AP214",
+      "return_units": "in",
+      "returned": {
+        "file": "Returned.step",
+        "definitions": 6,
+        "occurrences": 6,
+        "solids": 5,
+        "repeated_product_uses": 2,
+        "volume_mm3": 79677.09721503528,
+        "geometry": [
+          {
+            "source": "Plate-1 / Right bore",
+            "center_error_mm": 5.40466842151009e-12,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-L / Pin head and shaft",
+            "center_error_mm": 1.3803404249441172e-11,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-R / Pin head and shaft",
+            "center_error_mm": 1.3803404249988656e-11,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Left / Blind bore",
+            "center_error_mm": 1.3571659209230023e-11,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Right / Blind bore",
+            "center_error_mm": 1.3560343248869702e-11,
+            "symmetric_difference_mm3": 0.0
+          }
+        ],
+        "transfer_notes": [
+          "Synthesized a missing STEP occurrence name",
+          "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+        ]
+      }
+    },
+    {
+      "schema": "AP214",
+      "units": "mm",
+      "native_files": 6,
+      "input_sha256": "ebd2ea45d7b49928415e5d986f046af2d2ec59c4599320237e62e0a87d71e9f9",
+      "return_sha256": "f9a3734f460778c651773503c076f052cbabfcb69611142cc0995f4b9b70d0cc",
+      "source_styled_items": 4,
+      "return_schema": "AP214",
+      "return_units": "mm",
+      "returned": {
+        "file": "Returned.step",
+        "definitions": 6,
+        "occurrences": 6,
+        "solids": 5,
+        "repeated_product_uses": 2,
+        "volume_mm3": 79677.09721495182,
+        "geometry": [
+          {
+            "source": "Plate-1 / Right bore",
+            "center_error_mm": 3.167798438912987e-16,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-L / Pin head and shaft",
+            "center_error_mm": 5.2219976257072624e-17,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-R / Pin head and shaft",
+            "center_error_mm": 1.777124235050644e-15,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Left / Blind bore",
+            "center_error_mm": 1.0658141036401503e-14,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Right / Blind bore",
+            "center_error_mm": 7.105427357601002e-15,
+            "symmetric_difference_mm3": 0.0
+          }
+        ],
+        "transfer_notes": [
+          "Synthesized a missing STEP occurrence name",
+          "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+        ]
+      }
+    },
+    {
+      "schema": "AP214",
+      "units": "in",
+      "native_files": 6,
+      "input_sha256": "c637157d736574a49c9998fd87df587819a403f9d8b0a976b4edb4920b497a4e",
+      "return_sha256": "8adda479e9a6613b430223b7514e02712f7c9d33fb643bab19f1a15ceee557ac",
+      "source_styled_items": 4,
+      "return_schema": "AP214",
+      "return_units": "in",
+      "returned": {
+        "file": "Returned.step",
+        "definitions": 6,
+        "occurrences": 6,
+        "solids": 5,
+        "repeated_product_uses": 2,
+        "volume_mm3": 79677.09721503528,
+        "geometry": [
+          {
+            "source": "Plate-1 / Right bore",
+            "center_error_mm": 5.40466842151009e-12,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-L / Pin head and shaft",
+            "center_error_mm": 1.3803404249441172e-11,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-R / Pin head and shaft",
+            "center_error_mm": 1.3803404249988656e-11,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Left / Blind bore",
+            "center_error_mm": 1.3571659209230023e-11,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Right / Blind bore",
+            "center_error_mm": 1.3560343248869702e-11,
+            "symmetric_difference_mm3": 0.0
+          }
+        ],
+        "transfer_notes": [
+          "Synthesized a missing STEP occurrence name",
+          "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+        ]
+      }
+    },
+    {
+      "schema": "AP242",
+      "units": "mm",
+      "native_files": 6,
+      "input_sha256": "63fb3e77c0ef9720ccf16255027b51ffe895b490f817e6f10d3b7f85e1e611ca",
+      "return_sha256": "5c1e5930a39dd2e96f4a7b163fa891d2bd66b729f3233a93df6602d332afabd9",
+      "source_styled_items": 4,
+      "return_schema": "AP214",
+      "return_units": "mm",
+      "returned": {
+        "file": "Returned.step",
+        "definitions": 6,
+        "occurrences": 6,
+        "solids": 5,
+        "repeated_product_uses": 2,
+        "volume_mm3": 79677.09721495182,
+        "geometry": [
+          {
+            "source": "Plate-1 / Right bore",
+            "center_error_mm": 3.167798438912987e-16,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-L / Pin head and shaft",
+            "center_error_mm": 5.2219976257072624e-17,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-R / Pin head and shaft",
+            "center_error_mm": 1.777124235050644e-15,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Left / Blind bore",
+            "center_error_mm": 1.0658141036401503e-14,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Right / Blind bore",
+            "center_error_mm": 7.105427357601002e-15,
+            "symmetric_difference_mm3": 0.0
+          }
+        ],
+        "transfer_notes": [
+          "Synthesized a missing STEP occurrence name",
+          "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+        ]
+      }
+    },
+    {
+      "schema": "AP242",
+      "units": "in",
+      "native_files": 6,
+      "input_sha256": "35ef7eb599bf6621fcd12cb57707d807b5a8a4ac29c7be0e442f0ec89e726265",
+      "return_sha256": "6e62d92028c11c2927429d7703dab81179c84ecc9ec7c8fb7e7f152ac21fd1a4",
+      "source_styled_items": 4,
+      "return_schema": "AP214",
+      "return_units": "in",
+      "returned": {
+        "file": "Returned.step",
+        "definitions": 6,
+        "occurrences": 6,
+        "solids": 5,
+        "repeated_product_uses": 2,
+        "volume_mm3": 79677.09721503528,
+        "geometry": [
+          {
+            "source": "Plate-1 / Right bore",
+            "center_error_mm": 5.40466842151009e-12,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-L / Pin head and shaft",
+            "center_error_mm": 1.380340424928705e-11,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Pin-R / Pin head and shaft",
+            "center_error_mm": 1.380340424932886e-11,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Left / Blind bore",
+            "center_error_mm": 1.3569394911768091e-11,
+            "symmetric_difference_mm3": 0.0
+          },
+          {
+            "source": "Stops-1 / Right / Blind bore",
+            "center_error_mm": 1.3560343248869702e-11,
+            "symmetric_difference_mm3": 0.0
+          }
+        ],
+        "transfer_notes": [
+          "Synthesized a missing STEP occurrence name",
+          "Body colors reflect the host transfer. Missing colors may use host defaults. Per-face and occurrence overrides are not preserved."
+        ]
+      }
+    }
+  ],
+  "source_sha256": "a642007c9c03936459de6e9c4978b00ec6ee816e32271dfd1f906d229f97e76b",
+  "summary": {
+    "assemblies": 6,
+    "body_comparisons": 30,
+    "largest_center_error_mm": 1.3803404249988656e-11,
+    "largest_symmetric_difference_mm3": 0.0
+  },
+  "log": {
+    "started_utc": "2026-12-26T16:31:19+00:00",
+    "finished_utc": "2026-12-26T16:36:16+00:00",
+    "log_sha256": "07ce23324251118778786ff650c25f7009fb326169726c58e817aebe9c30f336"
+  }
+}

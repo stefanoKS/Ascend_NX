@@ -1,5 +1,7 @@
 # NX 2406 comparison · Assembly
 
+**U17 verification.** [Mirror two pins](check_mirrored_pins.py) and inspect [the four solved mates](U17.html). [20 constraint types](evidence/U16-assembly.json) were checked across 77 picker visits on the integrated build. The older input report below remains tied to U12.
+
 26 December 2026 · [Command evidence](evidence/U5-assembly-options.json) · [Navigation and constraint review](NAVIGATOR-INTERACTION.md) · [Viewport checks](NX-CLICK-AUDIT.md)
 
 The [current catalog](../../src/ui/catalog.py), [window additions](../../src/ui/window.py) and [ribbon](../../src/ui/shell/ribbon.py) expose **84 Assembly commands and 20 constraint choices**. The 104 rows identify observed controls and remaining checks. They include shared datum tools, direct links and a robot fixture. They do not measure parity. Ribbon groups may collapse at narrower widths.

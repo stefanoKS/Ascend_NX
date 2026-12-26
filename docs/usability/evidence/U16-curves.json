@@ -1,0 +1,627 @@
+{
+  "source_sha256": "a642007c9c03936459de6e9c4978b00ec6ee816e32271dfd1f906d229f97e76b",
+  "segments_xy_mm": [
+    [
+      0,
+      0,
+      16,
+      0
+    ],
+    [
+      16,
+      0,
+      32,
+      0
+    ],
+    [
+      32,
+      0,
+      32,
+      12
+    ]
+  ],
+  "cases": [
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Single",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 1,
+      "quantity": "area_mm2",
+      "preview": 32.0,
+      "reopened": 32.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Tangent",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 2,
+      "quantity": "area_mm2",
+      "preview": 64.0,
+      "reopened": 64.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Connected",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 3,
+      "quantity": "area_mm2",
+      "preview": 88.0,
+      "reopened": 88.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Chain",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 2,
+      "quantity": "area_mm2",
+      "preview": 64.0,
+      "reopened": 64.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "extrude",
+      "field": "section",
+      "rule": "Feature",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 3,
+      "quantity": "area_mm2",
+      "preview": 88.0,
+      "reopened": 88.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Single",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 1,
+      "quantity": "area_mm2",
+      "preview": 201.06192983,
+      "reopened": 201.06192983,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Tangent",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 2,
+      "quantity": "area_mm2",
+      "preview": 804.24771932,
+      "reopened": 804.24771932,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Connected",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 3,
+      "quantity": "area_mm2",
+      "preview": 1407.43350881,
+      "reopened": 1407.43350881,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Chain",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 2,
+      "quantity": "area_mm2",
+      "preview": 804.24771932,
+      "reopened": 804.24771932,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "revolve",
+      "field": "section",
+      "rule": "Feature",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 3,
+      "quantity": "area_mm2",
+      "preview": 1407.43350881,
+      "reopened": 1407.43350881,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "composite",
+      "field": "sections",
+      "rule": "Single",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 1,
+      "quantity": "length_mm",
+      "preview": 16.0,
+      "reopened": 16.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "composite",
+      "field": "sections",
+      "rule": "Tangent",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 2,
+      "quantity": "length_mm",
+      "preview": 32.0,
+      "reopened": 32.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "composite",
+      "field": "sections",
+      "rule": "Connected",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 3,
+      "quantity": "length_mm",
+      "preview": 44.0,
+      "reopened": 44.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "composite",
+      "field": "sections",
+      "rule": "Chain",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 2,
+      "quantity": "length_mm",
+      "preview": 32.0,
+      "reopened": 32.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "composite",
+      "field": "sections",
+      "rule": "Feature",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 3,
+      "quantity": "length_mm",
+      "preview": 44.0,
+      "reopened": 44.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "sweep",
+      "field": "section",
+      "rule": "Single",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 1,
+      "quantity": "area_mm2",
+      "preview": 32.0,
+      "reopened": 32.0,
+      "undo_redo": true,
+      "solid_rejected": true
+    },
+    {
+      "command": "sweep",
+      "field": "section",
+      "rule": "Tangent",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 2,
+      "quantity": "area_mm2",
+      "preview": 64.0,
+      "reopened": 64.0,
+      "undo_redo": true,
+      "solid_rejected": true
+    },
+    {
+      "command": "sweep",
+      "field": "section",
+      "rule": "Connected",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 3,
+      "quantity": "area_mm2",
+      "preview": 88.0,
+      "reopened": 88.0,
+      "undo_redo": true,
+      "solid_rejected": true
+    },
+    {
+      "command": "sweep",
+      "field": "section",
+      "rule": "Chain",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 2,
+      "quantity": "area_mm2",
+      "preview": 64.0,
+      "reopened": 64.0,
+      "undo_redo": true,
+      "solid_rejected": true
+    },
+    {
+      "command": "sweep",
+      "field": "section",
+      "rule": "Feature",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 3,
+      "quantity": "area_mm2",
+      "preview": 88.0,
+      "reopened": 88.0,
+      "undo_redo": true,
+      "solid_rejected": true
+    },
+    {
+      "command": "swept",
+      "field": "sections",
+      "rule": "Single",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 1,
+      "quantity": "area_mm2",
+      "preview": 32.0,
+      "reopened": 32.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "swept",
+      "field": "sections",
+      "rule": "Tangent",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 2,
+      "quantity": "area_mm2",
+      "preview": 64.0,
+      "reopened": 64.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "swept",
+      "field": "sections",
+      "rule": "Connected",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 3,
+      "quantity": "area_mm2",
+      "preview": 88.0,
+      "reopened": 88.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "swept",
+      "field": "sections",
+      "rule": "Chain",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 2,
+      "quantity": "area_mm2",
+      "preview": 64.0,
+      "reopened": 64.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "swept",
+      "field": "sections",
+      "rule": "Feature",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "input_segments": 3,
+      "quantity": "area_mm2",
+      "preview": 88.0,
+      "reopened": 88.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "through_curves",
+      "field": "sections",
+      "rule": "Single",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          2
+        ]
+      ],
+      "input_segments": 1,
+      "quantity": "area_mm2",
+      "preview": 32.0,
+      "reopened": 32.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "through_curves",
+      "field": "sections",
+      "rule": "Tangent",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          2
+        ]
+      ],
+      "input_segments": 2,
+      "quantity": "area_mm2",
+      "preview": 64.0,
+      "reopened": 64.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "through_curves",
+      "field": "sections",
+      "rule": "Connected",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          2
+        ]
+      ],
+      "input_segments": 3,
+      "quantity": "area_mm2",
+      "preview": 88.0,
+      "reopened": 88.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "through_curves",
+      "field": "sections",
+      "rule": "Chain",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          2
+        ],
+        [
+          24,
+          0,
+          2
+        ]
+      ],
+      "input_segments": 2,
+      "quantity": "area_mm2",
+      "preview": 64.0,
+      "reopened": 64.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    },
+    {
+      "command": "through_curves",
+      "field": "sections",
+      "rule": "Feature",
+      "clicks_mm": [
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          2
+        ]
+      ],
+      "input_segments": 3,
+      "quantity": "area_mm2",
+      "preview": 88.0,
+      "reopened": 88.0,
+      "undo_redo": true,
+      "solid_rejected": false
+    }
+  ],
+  "method": "Use a 2 mm sheet, a 90 degree revolution about Y, two parallel sections 2 mm apart or a 2 mm guide with in-place sections. Chain Between ends on the second line. Sweep Along Guide first rejects Solid, then accepts Sheet.",
+  "scope": "Offscreen Qt clicks on one open three-segment sketch per section. Form setters provide non-selection parameters and the sweep guide. Compare extents and length or area in preview, on commit, after undo and redo and after reopening. Branches and multiple curve owners are not covered."
+}

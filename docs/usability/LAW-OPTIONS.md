@@ -1,5 +1,7 @@
 # Law Extension and signed wall controls
 
+**U15 update.** The [base collector](SELECTION-REVIEW.html?rule=Loop#law_extension/target) supports explicit loop and outer perimeter picks on one owner. [Rim examples](U15.html) compare 12π mm² with 180 mm². Inspect the direction of the curve separately from the direction of extension.
+
 Use **Surface → Base → Law Extension**. The [NX 2406 Law Extension page](https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.modeling/create_freeform_fff_law_extens_dialog) and the locally installed NXOpen descriptions for LawExtensionBuilder provided the reference for the controls. The following observations are for Ascend NX on the pinned Windows runtime. No Siemens code runs during these tests.
 
 ## Try it
@@ -18,7 +20,7 @@ Enter `Station = 25` for the station percentage. In the dimension beside the new
 
 | Control | Local behavior and measured evidence |
 | --- | --- |
-| Base and reference | One string of ordered edges or a curve. An edge on two nonparallel supporting faces requests a specific face. A displaced curve fails without projection. Projecting onto the selected plane restores a planar extension. |
+| Base and reference | One string of ordered edges or a curve. In Faces mode an edge on two nonparallel faces requests a specific support if none is established. A picked loop or perimeter face can already supply that support. A displaced curve fails without projection. Projecting onto the selected plane restores a planar extension. |
 | Length, angle and other side | Constant, linear or cubic variation, a dimension-checked equation at normalized stations, a graph with baseline, or editable transition stations. Length must stay positive. A length law that returns degrees is rejected. Curves and support bodies remain parents of the result. |
 | Direction and correction | For a face, the cross direction is determined from its normal and geometric exterior. For a free curve, a supplied vector gives the extension direction. Reversal and a 90° correction were measured against independent bounds. A vector parallel to the base fails. |
 | Side | One-sided, symmetric or asymmetric. Doubling the straight 110 mm² example gives 220 mm². The independent opposite law in the reverse-direction test gives 150 mm². |

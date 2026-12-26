@@ -1,0 +1,3596 @@
+{
+  "source_sha256": "a642007c9c03936459de6e9c4978b00ec6ee816e32271dfd1f906d229f97e76b",
+  "qt_platform": "windows",
+  "qt": "6.11.3",
+  "methods": {
+    "en-light": {
+      "datum": {
+        "plane": {
+          "items": [
+            {
+              "key": "principal",
+              "label": "Principal plane"
+            },
+            {
+              "key": "offset",
+              "label": "Offset from plane"
+            },
+            {
+              "key": "mid",
+              "label": "Midplane"
+            },
+            {
+              "key": "angle",
+              "label": "Rotate about axis"
+            },
+            {
+              "key": "three",
+              "label": "Three points"
+            },
+            {
+              "key": "bisector",
+              "label": "Bisector of two planes"
+            },
+            {
+              "key": "parallel",
+              "label": "Parallel through point"
+            },
+            {
+              "key": "normal",
+              "label": "Point and normal"
+            },
+            {
+              "key": "two",
+              "label": "Two points, normal to segment"
+            },
+            {
+              "key": "axis_point",
+              "label": "Axis and point"
+            },
+            {
+              "key": "axes",
+              "label": "Through two axes"
+            },
+            {
+              "key": "through",
+              "label": "Perpendicular to plane at axis"
+            },
+            {
+              "key": "perpendicular",
+              "label": "Normal to axis through point"
+            },
+            {
+              "key": "coincident",
+              "label": "Coincident plane"
+            },
+            {
+              "key": "coefficients",
+              "label": "Equation by coefficients"
+            },
+            {
+              "key": "work",
+              "label": "Fixed WCS plane"
+            },
+            {
+              "key": "view",
+              "label": "View plane at WCS origin"
+            },
+            {
+              "key": "series",
+              "label": "Offset instance"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "Planar face"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "Tangent to face"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "Normal to curve"
+            },
+            {
+              "key": "support/At angle along edge",
+              "label": "At angle along edge"
+            },
+            {
+              "key": "support/Two planes midway",
+              "label": "Two planes midway"
+            }
+          ]
+        },
+        "axis": {
+          "items": [
+            {
+              "key": "two",
+              "label": "Two points"
+            },
+            {
+              "key": "direction",
+              "label": "Point and direction"
+            },
+            {
+              "key": "principal",
+              "label": "Principal axis"
+            },
+            {
+              "key": "work",
+              "label": "Fixed WCS axis"
+            },
+            {
+              "key": "intersection",
+              "label": "Intersection of two planes"
+            },
+            {
+              "key": "normal",
+              "label": "Normal to plane through point"
+            },
+            {
+              "key": "parallel",
+              "label": "Parallel through point"
+            },
+            {
+              "key": "perpendicular",
+              "label": "Perpendicular to two directions"
+            },
+            {
+              "key": "foot",
+              "label": "Perpendicular from point to axis"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis"
+            },
+            {
+              "key": "offset",
+              "label": "Offset an axis"
+            },
+            {
+              "key": "existing",
+              "label": "Existing axis"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "Face axis"
+            },
+            {
+              "key": "support/Linear edge",
+              "label": "Linear edge"
+            },
+            {
+              "key": "support/Circle axis",
+              "label": "Circle axis"
+            },
+            {
+              "key": "support/Curve tangent",
+              "label": "Curve tangent"
+            },
+            {
+              "key": "support/Intersection of planes",
+              "label": "Intersection of planes"
+            }
+          ]
+        },
+        "point": {
+          "items": [
+            {
+              "key": "xyz",
+              "label": "Coordinates"
+            },
+            {
+              "key": "wcs",
+              "label": "Coordinates in frozen WCS"
+            },
+            {
+              "key": "mirror",
+              "label": "Mirror about plane"
+            },
+            {
+              "key": "existing",
+              "label": "Existing point"
+            },
+            {
+              "key": "between",
+              "label": "Between two points"
+            },
+            {
+              "key": "offset",
+              "label": "Rectangular offset"
+            },
+            {
+              "key": "vector",
+              "label": "Along direction"
+            },
+            {
+              "key": "cylindrical",
+              "label": "Cylindrical offset"
+            },
+            {
+              "key": "spherical",
+              "label": "Spherical offset"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis"
+            },
+            {
+              "key": "axis_plane",
+              "label": "Axis and plane intersection"
+            },
+            {
+              "key": "axes",
+              "label": "Two axes intersection"
+            },
+            {
+              "key": "planes",
+              "label": "Three planes intersection"
+            },
+            {
+              "key": "project",
+              "label": "Project onto plane"
+            },
+            {
+              "key": "closest",
+              "label": "Project onto axis"
+            },
+            {
+              "key": "on_axis",
+              "label": "Distance along axis"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement"
+            },
+            {
+              "key": "support/Endpoint",
+              "label": "Endpoint"
+            },
+            {
+              "key": "support/Midpoint",
+              "label": "Midpoint"
+            },
+            {
+              "key": "support/Arc center",
+              "label": "Arc center"
+            },
+            {
+              "key": "support/Along curve",
+              "label": "Along curve"
+            },
+            {
+              "key": "support/Curve parameter",
+              "label": "Curve parameter"
+            },
+            {
+              "key": "support/Intersection",
+              "label": "Intersection"
+            },
+            {
+              "key": "support/On face",
+              "label": "On face"
+            },
+            {
+              "key": "support/Body centroid",
+              "label": "Body centroid"
+            }
+          ]
+        },
+        "csys": {
+          "items": [
+            {
+              "key": "offset",
+              "label": "Offset and angles"
+            },
+            {
+              "key": "three",
+              "label": "Three points"
+            },
+            {
+              "key": "directions",
+              "label": "Two directions"
+            },
+            {
+              "key": "snapshot",
+              "label": "Capture current WCS"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis"
+            },
+            {
+              "key": "origin_dirs",
+              "label": "Origin and two directions"
+            },
+            {
+              "key": "plane_dir",
+              "label": "Plane, direction and point"
+            },
+            {
+              "key": "planes",
+              "label": "Three planes"
+            },
+            {
+              "key": "copy",
+              "label": "Existing coordinate system"
+            },
+            {
+              "key": "view",
+              "label": "Current view at WCS origin"
+            },
+            {
+              "key": "at_point",
+              "label": "Move origin to point"
+            },
+            {
+              "key": "vector",
+              "label": "Offset along direction"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "Planar face"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "Tangent to face"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "Normal to curve"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "Face axis"
+            },
+            {
+              "key": "support/Plane and direction",
+              "label": "Plane and direction"
+            }
+          ]
+        },
+        "wcs": {
+          "items": [
+            {
+              "key": "move",
+              "label": "Move and rotate"
+            },
+            {
+              "key": "align",
+              "label": "Align to CSYS"
+            },
+            {
+              "key": "plane",
+              "label": "Align to plane"
+            },
+            {
+              "key": "reset",
+              "label": "Reset to absolute"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis"
+            },
+            {
+              "key": "origin",
+              "label": "Set origin from point"
+            },
+            {
+              "key": "direction",
+              "label": "Change one direction"
+            },
+            {
+              "key": "three",
+              "label": "Three points"
+            },
+            {
+              "key": "orient",
+              "label": "Origin and two directions"
+            },
+            {
+              "key": "view",
+              "label": "Align to view"
+            },
+            {
+              "key": "local",
+              "label": "Rotate about local axis"
+            },
+            {
+              "key": "vector",
+              "label": "Offset along direction"
+            }
+          ]
+        }
+      }
+    },
+    "en-dark": {
+      "datum": {
+        "plane": {
+          "items": [
+            {
+              "key": "principal",
+              "label": "Principal plane"
+            },
+            {
+              "key": "offset",
+              "label": "Offset from plane"
+            },
+            {
+              "key": "mid",
+              "label": "Midplane"
+            },
+            {
+              "key": "angle",
+              "label": "Rotate about axis"
+            },
+            {
+              "key": "three",
+              "label": "Three points"
+            },
+            {
+              "key": "bisector",
+              "label": "Bisector of two planes"
+            },
+            {
+              "key": "parallel",
+              "label": "Parallel through point"
+            },
+            {
+              "key": "normal",
+              "label": "Point and normal"
+            },
+            {
+              "key": "two",
+              "label": "Two points, normal to segment"
+            },
+            {
+              "key": "axis_point",
+              "label": "Axis and point"
+            },
+            {
+              "key": "axes",
+              "label": "Through two axes"
+            },
+            {
+              "key": "through",
+              "label": "Perpendicular to plane at axis"
+            },
+            {
+              "key": "perpendicular",
+              "label": "Normal to axis through point"
+            },
+            {
+              "key": "coincident",
+              "label": "Coincident plane"
+            },
+            {
+              "key": "coefficients",
+              "label": "Equation by coefficients"
+            },
+            {
+              "key": "work",
+              "label": "Fixed WCS plane"
+            },
+            {
+              "key": "view",
+              "label": "View plane at WCS origin"
+            },
+            {
+              "key": "series",
+              "label": "Offset instance"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "Planar face"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "Tangent to face"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "Normal to curve"
+            },
+            {
+              "key": "support/At angle along edge",
+              "label": "At angle along edge"
+            },
+            {
+              "key": "support/Two planes midway",
+              "label": "Two planes midway"
+            }
+          ]
+        },
+        "axis": {
+          "items": [
+            {
+              "key": "two",
+              "label": "Two points"
+            },
+            {
+              "key": "direction",
+              "label": "Point and direction"
+            },
+            {
+              "key": "principal",
+              "label": "Principal axis"
+            },
+            {
+              "key": "work",
+              "label": "Fixed WCS axis"
+            },
+            {
+              "key": "intersection",
+              "label": "Intersection of two planes"
+            },
+            {
+              "key": "normal",
+              "label": "Normal to plane through point"
+            },
+            {
+              "key": "parallel",
+              "label": "Parallel through point"
+            },
+            {
+              "key": "perpendicular",
+              "label": "Perpendicular to two directions"
+            },
+            {
+              "key": "foot",
+              "label": "Perpendicular from point to axis"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis"
+            },
+            {
+              "key": "offset",
+              "label": "Offset an axis"
+            },
+            {
+              "key": "existing",
+              "label": "Existing axis"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "Face axis"
+            },
+            {
+              "key": "support/Linear edge",
+              "label": "Linear edge"
+            },
+            {
+              "key": "support/Circle axis",
+              "label": "Circle axis"
+            },
+            {
+              "key": "support/Curve tangent",
+              "label": "Curve tangent"
+            },
+            {
+              "key": "support/Intersection of planes",
+              "label": "Intersection of planes"
+            }
+          ]
+        },
+        "point": {
+          "items": [
+            {
+              "key": "xyz",
+              "label": "Coordinates"
+            },
+            {
+              "key": "wcs",
+              "label": "Coordinates in frozen WCS"
+            },
+            {
+              "key": "mirror",
+              "label": "Mirror about plane"
+            },
+            {
+              "key": "existing",
+              "label": "Existing point"
+            },
+            {
+              "key": "between",
+              "label": "Between two points"
+            },
+            {
+              "key": "offset",
+              "label": "Rectangular offset"
+            },
+            {
+              "key": "vector",
+              "label": "Along direction"
+            },
+            {
+              "key": "cylindrical",
+              "label": "Cylindrical offset"
+            },
+            {
+              "key": "spherical",
+              "label": "Spherical offset"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis"
+            },
+            {
+              "key": "axis_plane",
+              "label": "Axis and plane intersection"
+            },
+            {
+              "key": "axes",
+              "label": "Two axes intersection"
+            },
+            {
+              "key": "planes",
+              "label": "Three planes intersection"
+            },
+            {
+              "key": "project",
+              "label": "Project onto plane"
+            },
+            {
+              "key": "closest",
+              "label": "Project onto axis"
+            },
+            {
+              "key": "on_axis",
+              "label": "Distance along axis"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement"
+            },
+            {
+              "key": "support/Endpoint",
+              "label": "Endpoint"
+            },
+            {
+              "key": "support/Midpoint",
+              "label": "Midpoint"
+            },
+            {
+              "key": "support/Arc center",
+              "label": "Arc center"
+            },
+            {
+              "key": "support/Along curve",
+              "label": "Along curve"
+            },
+            {
+              "key": "support/Curve parameter",
+              "label": "Curve parameter"
+            },
+            {
+              "key": "support/Intersection",
+              "label": "Intersection"
+            },
+            {
+              "key": "support/On face",
+              "label": "On face"
+            },
+            {
+              "key": "support/Body centroid",
+              "label": "Body centroid"
+            }
+          ]
+        },
+        "csys": {
+          "items": [
+            {
+              "key": "offset",
+              "label": "Offset and angles"
+            },
+            {
+              "key": "three",
+              "label": "Three points"
+            },
+            {
+              "key": "directions",
+              "label": "Two directions"
+            },
+            {
+              "key": "snapshot",
+              "label": "Capture current WCS"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis"
+            },
+            {
+              "key": "origin_dirs",
+              "label": "Origin and two directions"
+            },
+            {
+              "key": "plane_dir",
+              "label": "Plane, direction and point"
+            },
+            {
+              "key": "planes",
+              "label": "Three planes"
+            },
+            {
+              "key": "copy",
+              "label": "Existing coordinate system"
+            },
+            {
+              "key": "view",
+              "label": "Current view at WCS origin"
+            },
+            {
+              "key": "at_point",
+              "label": "Move origin to point"
+            },
+            {
+              "key": "vector",
+              "label": "Offset along direction"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "Planar face"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "Tangent to face"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "Normal to curve"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "Face axis"
+            },
+            {
+              "key": "support/Plane and direction",
+              "label": "Plane and direction"
+            }
+          ]
+        },
+        "wcs": {
+          "items": [
+            {
+              "key": "move",
+              "label": "Move and rotate"
+            },
+            {
+              "key": "align",
+              "label": "Align to CSYS"
+            },
+            {
+              "key": "plane",
+              "label": "Align to plane"
+            },
+            {
+              "key": "reset",
+              "label": "Reset to absolute"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis"
+            },
+            {
+              "key": "origin",
+              "label": "Set origin from point"
+            },
+            {
+              "key": "direction",
+              "label": "Change one direction"
+            },
+            {
+              "key": "three",
+              "label": "Three points"
+            },
+            {
+              "key": "orient",
+              "label": "Origin and two directions"
+            },
+            {
+              "key": "view",
+              "label": "Align to view"
+            },
+            {
+              "key": "local",
+              "label": "Rotate about local axis"
+            },
+            {
+              "key": "vector",
+              "label": "Offset along direction"
+            }
+          ]
+        }
+      }
+    },
+    "ja-light": {
+      "datum": {
+        "plane": {
+          "items": [
+            {
+              "key": "principal",
+              "label": "主平面"
+            },
+            {
+              "key": "offset",
+              "label": "平面からオフセット"
+            },
+            {
+              "key": "mid",
+              "label": "中間平面"
+            },
+            {
+              "key": "angle",
+              "label": "軸回りに回転"
+            },
+            {
+              "key": "three",
+              "label": "3点"
+            },
+            {
+              "key": "bisector",
+              "label": "2平面の二等分面"
+            },
+            {
+              "key": "parallel",
+              "label": "点を通り平行"
+            },
+            {
+              "key": "normal",
+              "label": "点と法線"
+            },
+            {
+              "key": "two",
+              "label": "2点と線分に垂直"
+            },
+            {
+              "key": "axis_point",
+              "label": "軸と点"
+            },
+            {
+              "key": "axes",
+              "label": "2軸を通過"
+            },
+            {
+              "key": "through",
+              "label": "軸上で平面に垂直"
+            },
+            {
+              "key": "perpendicular",
+              "label": "点を通り軸に垂直"
+            },
+            {
+              "key": "coincident",
+              "label": "一致平面"
+            },
+            {
+              "key": "coefficients",
+              "label": "方程式の係数"
+            },
+            {
+              "key": "work",
+              "label": "固定WCS平面"
+            },
+            {
+              "key": "view",
+              "label": "WCS原点のビュー平面"
+            },
+            {
+              "key": "series",
+              "label": "オフセットインスタンス"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "平面フェース"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "面に接する"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "曲線に垂直"
+            },
+            {
+              "key": "support/At angle along edge",
+              "label": "エッジ回りの角度"
+            },
+            {
+              "key": "support/Two planes midway",
+              "label": "2平面の中間"
+            }
+          ]
+        },
+        "axis": {
+          "items": [
+            {
+              "key": "two",
+              "label": "2点"
+            },
+            {
+              "key": "direction",
+              "label": "点と方向"
+            },
+            {
+              "key": "principal",
+              "label": "主軸"
+            },
+            {
+              "key": "work",
+              "label": "固定WCS軸"
+            },
+            {
+              "key": "intersection",
+              "label": "2平面の交線"
+            },
+            {
+              "key": "normal",
+              "label": "点を通り平面に垂直"
+            },
+            {
+              "key": "parallel",
+              "label": "点を通り平行"
+            },
+            {
+              "key": "perpendicular",
+              "label": "2方向に垂直"
+            },
+            {
+              "key": "foot",
+              "label": "点から軸への垂線"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転"
+            },
+            {
+              "key": "offset",
+              "label": "軸をオフセット"
+            },
+            {
+              "key": "existing",
+              "label": "既存の軸"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "面の軸"
+            },
+            {
+              "key": "support/Linear edge",
+              "label": "直線エッジ"
+            },
+            {
+              "key": "support/Circle axis",
+              "label": "円の軸"
+            },
+            {
+              "key": "support/Curve tangent",
+              "label": "曲線の接線"
+            },
+            {
+              "key": "support/Intersection of planes",
+              "label": "2平面の交線"
+            }
+          ]
+        },
+        "point": {
+          "items": [
+            {
+              "key": "xyz",
+              "label": "座標"
+            },
+            {
+              "key": "wcs",
+              "label": "固定WCS座標"
+            },
+            {
+              "key": "mirror",
+              "label": "平面に対してミラー"
+            },
+            {
+              "key": "existing",
+              "label": "既存の点"
+            },
+            {
+              "key": "between",
+              "label": "2点の間"
+            },
+            {
+              "key": "offset",
+              "label": "直交オフセット"
+            },
+            {
+              "key": "vector",
+              "label": "指定方向"
+            },
+            {
+              "key": "cylindrical",
+              "label": "円柱座標オフセット"
+            },
+            {
+              "key": "spherical",
+              "label": "球面座標オフセット"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転"
+            },
+            {
+              "key": "axis_plane",
+              "label": "軸と平面の交点"
+            },
+            {
+              "key": "axes",
+              "label": "2軸の交点"
+            },
+            {
+              "key": "planes",
+              "label": "3平面の交点"
+            },
+            {
+              "key": "project",
+              "label": "平面に投影"
+            },
+            {
+              "key": "closest",
+              "label": "軸に投影"
+            },
+            {
+              "key": "on_axis",
+              "label": "軸方向の距離"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置"
+            },
+            {
+              "key": "support/Endpoint",
+              "label": "端点"
+            },
+            {
+              "key": "support/Midpoint",
+              "label": "中点"
+            },
+            {
+              "key": "support/Arc center",
+              "label": "円弧中心"
+            },
+            {
+              "key": "support/Along curve",
+              "label": "曲線に沿って"
+            },
+            {
+              "key": "support/Curve parameter",
+              "label": "曲線パラメータ"
+            },
+            {
+              "key": "support/Intersection",
+              "label": "交点"
+            },
+            {
+              "key": "support/On face",
+              "label": "面上"
+            },
+            {
+              "key": "support/Body centroid",
+              "label": "ボディの重心"
+            }
+          ]
+        },
+        "csys": {
+          "items": [
+            {
+              "key": "offset",
+              "label": "オフセットと角度"
+            },
+            {
+              "key": "three",
+              "label": "3点"
+            },
+            {
+              "key": "directions",
+              "label": "2方向"
+            },
+            {
+              "key": "snapshot",
+              "label": "現在のWCSを取得"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転"
+            },
+            {
+              "key": "origin_dirs",
+              "label": "原点と2方向"
+            },
+            {
+              "key": "plane_dir",
+              "label": "平面と方向と点"
+            },
+            {
+              "key": "planes",
+              "label": "3平面"
+            },
+            {
+              "key": "copy",
+              "label": "既存の座標系"
+            },
+            {
+              "key": "view",
+              "label": "WCS原点での現在のビュー"
+            },
+            {
+              "key": "at_point",
+              "label": "点に原点を移動"
+            },
+            {
+              "key": "vector",
+              "label": "指定方向にオフセット"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "平面フェース"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "面に接する"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "曲線に垂直"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "面の軸"
+            },
+            {
+              "key": "support/Plane and direction",
+              "label": "平面と方向"
+            }
+          ]
+        },
+        "wcs": {
+          "items": [
+            {
+              "key": "move",
+              "label": "移動と回転"
+            },
+            {
+              "key": "align",
+              "label": "座標系に合わせる"
+            },
+            {
+              "key": "plane",
+              "label": "平面に合わせる"
+            },
+            {
+              "key": "reset",
+              "label": "絶対座標にリセット"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転"
+            },
+            {
+              "key": "origin",
+              "label": "点を原点に設定"
+            },
+            {
+              "key": "direction",
+              "label": "1つの方向を変更"
+            },
+            {
+              "key": "three",
+              "label": "3点"
+            },
+            {
+              "key": "orient",
+              "label": "原点と2方向"
+            },
+            {
+              "key": "view",
+              "label": "ビューに合わせる"
+            },
+            {
+              "key": "local",
+              "label": "ローカル軸回りに回転"
+            },
+            {
+              "key": "vector",
+              "label": "指定方向にオフセット"
+            }
+          ]
+        }
+      }
+    },
+    "ja-dark": {
+      "datum": {
+        "plane": {
+          "items": [
+            {
+              "key": "principal",
+              "label": "主平面"
+            },
+            {
+              "key": "offset",
+              "label": "平面からオフセット"
+            },
+            {
+              "key": "mid",
+              "label": "中間平面"
+            },
+            {
+              "key": "angle",
+              "label": "軸回りに回転"
+            },
+            {
+              "key": "three",
+              "label": "3点"
+            },
+            {
+              "key": "bisector",
+              "label": "2平面の二等分面"
+            },
+            {
+              "key": "parallel",
+              "label": "点を通り平行"
+            },
+            {
+              "key": "normal",
+              "label": "点と法線"
+            },
+            {
+              "key": "two",
+              "label": "2点と線分に垂直"
+            },
+            {
+              "key": "axis_point",
+              "label": "軸と点"
+            },
+            {
+              "key": "axes",
+              "label": "2軸を通過"
+            },
+            {
+              "key": "through",
+              "label": "軸上で平面に垂直"
+            },
+            {
+              "key": "perpendicular",
+              "label": "点を通り軸に垂直"
+            },
+            {
+              "key": "coincident",
+              "label": "一致平面"
+            },
+            {
+              "key": "coefficients",
+              "label": "方程式の係数"
+            },
+            {
+              "key": "work",
+              "label": "固定WCS平面"
+            },
+            {
+              "key": "view",
+              "label": "WCS原点のビュー平面"
+            },
+            {
+              "key": "series",
+              "label": "オフセットインスタンス"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "平面フェース"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "面に接する"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "曲線に垂直"
+            },
+            {
+              "key": "support/At angle along edge",
+              "label": "エッジ回りの角度"
+            },
+            {
+              "key": "support/Two planes midway",
+              "label": "2平面の中間"
+            }
+          ]
+        },
+        "axis": {
+          "items": [
+            {
+              "key": "two",
+              "label": "2点"
+            },
+            {
+              "key": "direction",
+              "label": "点と方向"
+            },
+            {
+              "key": "principal",
+              "label": "主軸"
+            },
+            {
+              "key": "work",
+              "label": "固定WCS軸"
+            },
+            {
+              "key": "intersection",
+              "label": "2平面の交線"
+            },
+            {
+              "key": "normal",
+              "label": "点を通り平面に垂直"
+            },
+            {
+              "key": "parallel",
+              "label": "点を通り平行"
+            },
+            {
+              "key": "perpendicular",
+              "label": "2方向に垂直"
+            },
+            {
+              "key": "foot",
+              "label": "点から軸への垂線"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転"
+            },
+            {
+              "key": "offset",
+              "label": "軸をオフセット"
+            },
+            {
+              "key": "existing",
+              "label": "既存の軸"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "面の軸"
+            },
+            {
+              "key": "support/Linear edge",
+              "label": "直線エッジ"
+            },
+            {
+              "key": "support/Circle axis",
+              "label": "円の軸"
+            },
+            {
+              "key": "support/Curve tangent",
+              "label": "曲線の接線"
+            },
+            {
+              "key": "support/Intersection of planes",
+              "label": "2平面の交線"
+            }
+          ]
+        },
+        "point": {
+          "items": [
+            {
+              "key": "xyz",
+              "label": "座標"
+            },
+            {
+              "key": "wcs",
+              "label": "固定WCS座標"
+            },
+            {
+              "key": "mirror",
+              "label": "平面に対してミラー"
+            },
+            {
+              "key": "existing",
+              "label": "既存の点"
+            },
+            {
+              "key": "between",
+              "label": "2点の間"
+            },
+            {
+              "key": "offset",
+              "label": "直交オフセット"
+            },
+            {
+              "key": "vector",
+              "label": "指定方向"
+            },
+            {
+              "key": "cylindrical",
+              "label": "円柱座標オフセット"
+            },
+            {
+              "key": "spherical",
+              "label": "球面座標オフセット"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転"
+            },
+            {
+              "key": "axis_plane",
+              "label": "軸と平面の交点"
+            },
+            {
+              "key": "axes",
+              "label": "2軸の交点"
+            },
+            {
+              "key": "planes",
+              "label": "3平面の交点"
+            },
+            {
+              "key": "project",
+              "label": "平面に投影"
+            },
+            {
+              "key": "closest",
+              "label": "軸に投影"
+            },
+            {
+              "key": "on_axis",
+              "label": "軸方向の距離"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置"
+            },
+            {
+              "key": "support/Endpoint",
+              "label": "端点"
+            },
+            {
+              "key": "support/Midpoint",
+              "label": "中点"
+            },
+            {
+              "key": "support/Arc center",
+              "label": "円弧中心"
+            },
+            {
+              "key": "support/Along curve",
+              "label": "曲線に沿って"
+            },
+            {
+              "key": "support/Curve parameter",
+              "label": "曲線パラメータ"
+            },
+            {
+              "key": "support/Intersection",
+              "label": "交点"
+            },
+            {
+              "key": "support/On face",
+              "label": "面上"
+            },
+            {
+              "key": "support/Body centroid",
+              "label": "ボディの重心"
+            }
+          ]
+        },
+        "csys": {
+          "items": [
+            {
+              "key": "offset",
+              "label": "オフセットと角度"
+            },
+            {
+              "key": "three",
+              "label": "3点"
+            },
+            {
+              "key": "directions",
+              "label": "2方向"
+            },
+            {
+              "key": "snapshot",
+              "label": "現在のWCSを取得"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転"
+            },
+            {
+              "key": "origin_dirs",
+              "label": "原点と2方向"
+            },
+            {
+              "key": "plane_dir",
+              "label": "平面と方向と点"
+            },
+            {
+              "key": "planes",
+              "label": "3平面"
+            },
+            {
+              "key": "copy",
+              "label": "既存の座標系"
+            },
+            {
+              "key": "view",
+              "label": "WCS原点での現在のビュー"
+            },
+            {
+              "key": "at_point",
+              "label": "点に原点を移動"
+            },
+            {
+              "key": "vector",
+              "label": "指定方向にオフセット"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "平面フェース"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "面に接する"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "曲線に垂直"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "面の軸"
+            },
+            {
+              "key": "support/Plane and direction",
+              "label": "平面と方向"
+            }
+          ]
+        },
+        "wcs": {
+          "items": [
+            {
+              "key": "move",
+              "label": "移動と回転"
+            },
+            {
+              "key": "align",
+              "label": "座標系に合わせる"
+            },
+            {
+              "key": "plane",
+              "label": "平面に合わせる"
+            },
+            {
+              "key": "reset",
+              "label": "絶対座標にリセット"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転"
+            },
+            {
+              "key": "origin",
+              "label": "点を原点に設定"
+            },
+            {
+              "key": "direction",
+              "label": "1つの方向を変更"
+            },
+            {
+              "key": "three",
+              "label": "3点"
+            },
+            {
+              "key": "orient",
+              "label": "原点と2方向"
+            },
+            {
+              "key": "view",
+              "label": "ビューに合わせる"
+            },
+            {
+              "key": "local",
+              "label": "ローカル軸回りに回転"
+            },
+            {
+              "key": "vector",
+              "label": "指定方向にオフセット"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "visits": [
+    {
+      "palette": "en-light",
+      "command": "extrude",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 16,
+          "type_count": 5
+        },
+        {
+          "name": "sections",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "section_keys",
+          "rule_count": 16,
+          "type_count": 3
+        },
+        {
+          "name": "direction",
+          "rule_count": 0,
+          "type_count": 5
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "revolve",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 16,
+          "type_count": 5
+        },
+        {
+          "name": "sections",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "section_keys",
+          "rule_count": 16,
+          "type_count": 3
+        },
+        {
+          "name": "axis",
+          "rule_count": 0,
+          "type_count": 5
+        },
+        {
+          "name": "origin",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "sweep",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guide",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "sketch_support",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "swept",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guides",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "sketch_support",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "through_curves",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "first_point",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "last_point",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "curve_mesh",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guides",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "first_point",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "last_point",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "law_extension",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 7,
+          "type_count": 4
+        },
+        {
+          "name": "direction",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "thicken",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "wall",
+          "rule_count": 4,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "fillet",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "chamfer",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "extract_geometry",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 6
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "extend_sheet",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "end_plane",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "composite",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 8,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "bridge",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "rule_count": 2,
+          "type_count": 3
+        },
+        {
+          "name": "second",
+          "rule_count": 2,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "divide_curve",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "rule_count": 2,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "en-light",
+      "command": "move_face",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "face",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "extrude",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 16,
+          "type_count": 5
+        },
+        {
+          "name": "sections",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "section_keys",
+          "rule_count": 16,
+          "type_count": 3
+        },
+        {
+          "name": "direction",
+          "rule_count": 0,
+          "type_count": 5
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "revolve",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 16,
+          "type_count": 5
+        },
+        {
+          "name": "sections",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "section_keys",
+          "rule_count": 16,
+          "type_count": 3
+        },
+        {
+          "name": "axis",
+          "rule_count": 0,
+          "type_count": 5
+        },
+        {
+          "name": "origin",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "sweep",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guide",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "sketch_support",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "swept",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guides",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "sketch_support",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "through_curves",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "first_point",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "last_point",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "curve_mesh",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guides",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "first_point",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "last_point",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "law_extension",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 7,
+          "type_count": 4
+        },
+        {
+          "name": "direction",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "thicken",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "wall",
+          "rule_count": 4,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "fillet",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "chamfer",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "extract_geometry",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 6
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "extend_sheet",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "end_plane",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "composite",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 8,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "bridge",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "rule_count": 2,
+          "type_count": 3
+        },
+        {
+          "name": "second",
+          "rule_count": 2,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "divide_curve",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "rule_count": 2,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "en-dark",
+      "command": "move_face",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "face",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "extrude",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 16,
+          "type_count": 5
+        },
+        {
+          "name": "sections",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "section_keys",
+          "rule_count": 16,
+          "type_count": 3
+        },
+        {
+          "name": "direction",
+          "rule_count": 0,
+          "type_count": 5
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "revolve",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 16,
+          "type_count": 5
+        },
+        {
+          "name": "sections",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "section_keys",
+          "rule_count": 16,
+          "type_count": 3
+        },
+        {
+          "name": "axis",
+          "rule_count": 0,
+          "type_count": 5
+        },
+        {
+          "name": "origin",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "sweep",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guide",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "sketch_support",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "swept",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guides",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "sketch_support",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "through_curves",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "first_point",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "last_point",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "curve_mesh",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guides",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "first_point",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "last_point",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "law_extension",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 7,
+          "type_count": 4
+        },
+        {
+          "name": "direction",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "thicken",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "wall",
+          "rule_count": 4,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "fillet",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "chamfer",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "extract_geometry",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 6
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "extend_sheet",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "end_plane",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "composite",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 8,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "bridge",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "rule_count": 2,
+          "type_count": 3
+        },
+        {
+          "name": "second",
+          "rule_count": 2,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "divide_curve",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "rule_count": 2,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "ja-light",
+      "command": "move_face",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "face",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "extrude",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 16,
+          "type_count": 5
+        },
+        {
+          "name": "sections",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "section_keys",
+          "rule_count": 16,
+          "type_count": 3
+        },
+        {
+          "name": "direction",
+          "rule_count": 0,
+          "type_count": 5
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "revolve",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 16,
+          "type_count": 5
+        },
+        {
+          "name": "sections",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "section_keys",
+          "rule_count": 16,
+          "type_count": 3
+        },
+        {
+          "name": "axis",
+          "rule_count": 0,
+          "type_count": 5
+        },
+        {
+          "name": "origin",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "sweep",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guide",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "sketch_support",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "swept",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guides",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "sketch_support",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "through_curves",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "first_point",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "last_point",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "curve_mesh",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guides",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "first_point",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "last_point",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "law_extension",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 7,
+          "type_count": 4
+        },
+        {
+          "name": "direction",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "thicken",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "wall",
+          "rule_count": 4,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "fillet",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "chamfer",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "extract_geometry",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 6
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "extend_sheet",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "end_plane",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "composite",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 8,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "bridge",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "rule_count": 2,
+          "type_count": 3
+        },
+        {
+          "name": "second",
+          "rule_count": 2,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "divide_curve",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "source",
+          "rule_count": 2,
+          "type_count": 3
+        }
+      ]
+    },
+    {
+      "palette": "ja-dark",
+      "command": "move_face",
+      "sizes": [
+        {
+          "width": 330,
+          "height": 560,
+          "overflow": 0
+        },
+        {
+          "width": 396,
+          "height": 712,
+          "overflow": 0
+        }
+      ],
+      "inputs": [
+        {
+          "name": "face",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "rows": 156,
+    "visits": 64,
+    "widths": 128,
+    "horizontal_overflow": 0
+  },
+  "scope": "Synthetic part. Open and cancel available selection options. Check method and rule icons, and horizontal scrolling. Two panel sizes and four palette/language combinations. No human recognition, monitor or live NX comparison."
+}
