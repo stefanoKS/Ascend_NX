@@ -1,5 +1,9 @@
 # B0 · Swept, Sweep Along Guide and solid detail
 
+**Current review.** Use the [Swept inputs](SELECTION-REVIEW.html#swept), [Sweep Along Guide inputs](SELECTION-REVIEW.html#sweep) and [curve guide](CURVE-INTERACTION.md) for U10–U12. The **Chain** button continues a path with whole features. **Chain Between** uses two picked limits within one feature. **Stop at Intersection** and **Chain Between** exclude one another. Each sweep or loft station keeps one owner. Composite Curve keeps complete edges and cannot trim a span at a crossing.
+
+A [bounded section trial](evidence/U10-span.json) checks three cutter layouts. New stops include the geometric edge reference and crossing order, so removing a cutter or switching to the next interval on the same spline can no longer silently choose the replacement in these cases. See [the section and station tests](CURVE-INTERACTION.md) for the required pick position and limits.
+
 **Earlier review.** The counts and examples here refer to the original usability pass. Use the [mouse and selection comparison](NX-CLICK-AUDIT.md) and [curve rules](CURVE-INTERACTION.md) for later changes and remaining limits.
 
 Engineering evidence for the [B0 review](GATES.md). The shared feature dialog, part history and native B-rep remain in use. All measurements use synthetic work-part geometry in mm, mm² and mm³. The feature tests check changes to geometry and the offscreen panel tests check interaction. Operator review is still open.
@@ -97,7 +101,7 @@ Test names refer to [SweptOptions](../../tests/sweep_options/test_swept_options.
 - Rebuild uses degree 2–12, with up to 96 requested spans. Auto fit tests increasing degree on each span budget, then doubles the budget up to the cap. Fits check symmetric sampled distances and tangents at 33 positions per single edge. Whole-profile smoothing checks the two endpoint directions because a sharp junction has no unique tangent. No separate G2 curvature fit is provided.
 - Differences still needing review include NX's full angular law range and law library, multiple supporting faces for a common normal, section smoothing across every conic seam, and order-independent rails in attached mode. Position and tangent tolerances apply to numerical fitting. Existing analytic paths use kernel tolerances. With native in-place pipes, clearing Split can merge only compatible faces. Loop origin indices need reselection when topology changes.
 - Gap closure adjusts straight free ends on temporary copies. Gaps between two curved endpoints and ambiguous matches fail. Nested loops require one outer profile with separate holes. Offset walls require one profile, Solid output and distinct signed limits. Crossings or collapsed walls fail. The original sheet thickness control remains available separately.
-- Shared integration uses `ui.swept_tasks.advance(panel)` for the middle-button sequence and `ui.swept_tasks.dimension_guide(model, args, q)` for path callouts on picked edges or extended paths. The panel tests exercise both helpers. End-to-end shared event routing belongs to the lead.
+- Shared integration uses `ui.commands.surfaces.swept_tasks.advance(panel)` for the middle-button sequence and `ui.commands.surfaces.swept_tasks.dimension_guide(model, args, q)` for path callouts on picked edges or extended paths. The panel tests exercise both helpers. End-to-end shared event routing belongs to the lead.
 
 ## Solid detail
 

@@ -31,12 +31,15 @@ Run [run.cmd](../run.cmd) from the repository root. [The development entry point
 
 The user profile, desktop launchers, private CAD and examples stay outside this folder. [Setup](../bat/setup/stage.py) and [packaging](../verification/portable.py) use explicit package lists. Review both if adding a new application package.
 
-## Follow a U5–U8 interaction
+## Follow a U5–U12 interaction
 
-The [holiday handover](../HANDOVER.md) identifies the reviewed source. The following entry points share one modeling session.
+The [current handover](../HANDOVER.md) identifies the reviewed source. The following entry points share one modeling session.
 
 | Topic | Start here |
 | --- | --- |
+| Consumed sketch and timeline | [Display path](ui/viewport/section_display.py), [history pointer tests](../tests/integration/test_history_pointer.py) and [operator steps](../docs/usability/NAVIGATOR-INTERACTION.md) |
+| Section ordering and edge growth | [Extent collection](ui/commands/extents/extent_sections.py), [station inputs](ui/commands/curves/sweep_inputs.py), [explicit edge lists](ui/selection/explicit_edges.py) and [surface inputs](ui/commands/surfaces/surface_picks.py) |
+| Command inputs and icons | [Pick rows](ui/selection/field_rows.py), [selection diagrams](ui/selection/selection_art.py), [input audit](../verification/selection_checks.py) and [alternate configurations](../docs/usability/check_optional_inputs.py) |
 | Sidebar, Part and Constraint navigators | [Options](ui/shell/navigator_options.py), [history](ui/shell/part_navigator.py), [relations](ui/shell/constraint_navigator.py) |
 | Appearance and language | [Appearance](ui/shell/appearance.py), [theme](ui/shell/theme.py), [language](ui/shell/language.py) |
 | Clicks and selection | [Context menus](ui/shell/context_actions.py), [pick rows](ui/selection/pick_controls.py), [QuickPick](ui/selection/picking.py), [intent](ui/selection/intent_bar.py) |

@@ -1,0 +1,835 @@
+{
+  "source_sha256": "45a35a2acda509f212a487b7dfd03f7a28bfa3bf3f44c82d19d0eefd5fb8423c",
+  "qt_platform": "windows",
+  "visible_desktop": false,
+  "visits": [
+    {
+      "command": "extrude",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 16,
+          "type_count": 5
+        },
+        {
+          "name": "sections",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "section_keys",
+          "rule_count": 16,
+          "type_count": 3
+        },
+        {
+          "name": "direction",
+          "rule_count": 0,
+          "type_count": 5
+        }
+      ],
+      "capture": {
+        "size": [
+          1480,
+          895
+        ],
+        "sha256": "e4b76fc08296e35e3fd932a7d9f785ff0b91ef1dfdcd90d5f27b6e1adfb6beb8"
+      },
+      "dialog": {
+        "size": [
+          376,
+          538
+        ],
+        "sha256": "6f1cb55f2d410633570f93ef95b70cc89b99b545a4f2cbf5c9dd11e19af47d98"
+      },
+      "dimension_toggle": true
+    },
+    {
+      "command": "revolve",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 16,
+          "type_count": 5
+        },
+        {
+          "name": "sections",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "section_keys",
+          "rule_count": 16,
+          "type_count": 3
+        },
+        {
+          "name": "axis",
+          "rule_count": 0,
+          "type_count": 5
+        },
+        {
+          "name": "origin",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "composite",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 8,
+          "type_count": 3
+        }
+      ],
+      "capture": {
+        "size": [
+          1480,
+          895
+        ],
+        "sha256": "b6ae528fff82aa4413a8c80f265717a3574c2f30fc9e45f7ab5c9569b6038212"
+      },
+      "dialog": {
+        "size": [
+          344,
+          538
+        ],
+        "sha256": "4ac92e29814839223445ae818d71c1fafbc3dbd6d78af99b20963f569333d2c1"
+      },
+      "dimension_toggle": true
+    },
+    {
+      "command": "sweep",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "sketch_support",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "section",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guide",
+          "rule_count": 6,
+          "type_count": 3
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "swept",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "sketch_support",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guides",
+          "rule_count": 6,
+          "type_count": 3
+        }
+      ],
+      "capture": {
+        "size": [
+          1480,
+          895
+        ],
+        "sha256": "02debe7988acd30698e94d50d93d59e5b98f0dd987a188f1e2305baecad1715a"
+      },
+      "dialog": {
+        "size": [
+          376,
+          538
+        ],
+        "sha256": "feeb1f760168af1836a6f239c4b423f3f99e4b1bc0587d8929eb079caf99ea10"
+      },
+      "dimension_toggle": true
+    },
+    {
+      "command": "through_curves",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "first_point",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "last_point",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ],
+      "capture": {
+        "size": [
+          1480,
+          895
+        ],
+        "sha256": "02debe7988acd30698e94d50d93d59e5b98f0dd987a188f1e2305baecad1715a"
+      },
+      "dialog": {
+        "size": [
+          376,
+          538
+        ],
+        "sha256": "7d99e660bd13f6d2004178c674cdde238c28078cf04d7c392a19ac54708c2f28"
+      },
+      "dimension_toggle": true
+    },
+    {
+      "command": "curve_mesh",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guides",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "first_point",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "last_point",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "law_extension",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "direction",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 4,
+          "type_count": 3
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "thicken",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "wall",
+          "rule_count": 4,
+          "type_count": 3
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "fillet",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "chamfer",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "bridge",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "source",
+          "rule_count": 2,
+          "type_count": 3
+        },
+        {
+          "name": "second",
+          "rule_count": 2,
+          "type_count": 3
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "extract_edge",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 6
+        },
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "face",
+          "rule_count": 10,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "extend_sheet",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "end_plane",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "hole",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "x_plane",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "y_plane",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "plane",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "position",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 5
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "block",
+      "language": "en",
+      "theme": "light",
+      "inputs": [
+        {
+          "name": "plane",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "position",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "extrude",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 16,
+          "type_count": 5
+        },
+        {
+          "name": "sections",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "section_keys",
+          "rule_count": 16,
+          "type_count": 3
+        },
+        {
+          "name": "direction",
+          "rule_count": 0,
+          "type_count": 5
+        }
+      ],
+      "capture": {
+        "size": [
+          1480,
+          895
+        ],
+        "sha256": "cf459be4efab4b5d27e0cdc2df95eeb0ded06ed5fdf28dbf2ebaf67980bc2d4d"
+      },
+      "dialog": {
+        "size": [
+          376,
+          538
+        ],
+        "sha256": "1c1da722e72c1d8e946bc5a82e8942d1c8b1e57153eaf290eb332ce19baca31e"
+      },
+      "dimension_toggle": true
+    },
+    {
+      "command": "revolve",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "section",
+          "rule_count": 16,
+          "type_count": 5
+        },
+        {
+          "name": "sections",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "section_keys",
+          "rule_count": 16,
+          "type_count": 3
+        },
+        {
+          "name": "axis",
+          "rule_count": 0,
+          "type_count": 5
+        },
+        {
+          "name": "origin",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "composite",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 8,
+          "type_count": 3
+        }
+      ],
+      "capture": {
+        "size": [
+          1480,
+          895
+        ],
+        "sha256": "ab0ecfc50f894788c69031565959707af5807a060931d16d82519f6ed6a24220"
+      },
+      "dialog": {
+        "size": [
+          344,
+          538
+        ],
+        "sha256": "fd887ac96a61a84df067bbc2853d79ebbe546f0817c55368892652bc6d7852e1"
+      },
+      "dimension_toggle": true
+    },
+    {
+      "command": "sweep",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "sketch_support",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "section",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guide",
+          "rule_count": 6,
+          "type_count": 3
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "swept",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "sketch_support",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guides",
+          "rule_count": 6,
+          "type_count": 3
+        }
+      ],
+      "capture": {
+        "size": [
+          1480,
+          895
+        ],
+        "sha256": "9906bd1d78c85e594c76c42d82d530adce9bada43bcf17934655520868bdd956"
+      },
+      "dialog": {
+        "size": [
+          376,
+          538
+        ],
+        "sha256": "c516d79a780ea8a3372ad77db0ac57fd690f57b02c3a0a2e21513ad5ae1ae533"
+      },
+      "dimension_toggle": true
+    },
+    {
+      "command": "through_curves",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "first_point",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "last_point",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ],
+      "capture": {
+        "size": [
+          1480,
+          895
+        ],
+        "sha256": "9906bd1d78c85e594c76c42d82d530adce9bada43bcf17934655520868bdd956"
+      },
+      "dialog": {
+        "size": [
+          376,
+          538
+        ],
+        "sha256": "18829661f28932cebb58ecf22d99ed2d60d5bdb6219c4338f1c76dfd02a02358"
+      },
+      "dimension_toggle": true
+    },
+    {
+      "command": "curve_mesh",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "sections",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "guides",
+          "rule_count": 6,
+          "type_count": 3
+        },
+        {
+          "name": "first_point",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "last_point",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "law_extension",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "direction",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 4,
+          "type_count": 3
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "thicken",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "wall",
+          "rule_count": 4,
+          "type_count": 3
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "fillet",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "chamfer",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "bridge",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "source",
+          "rule_count": 2,
+          "type_count": 3
+        },
+        {
+          "name": "second",
+          "rule_count": 2,
+          "type_count": 3
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "extract_edge",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 6
+        },
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        },
+        {
+          "name": "face",
+          "rule_count": 10,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "extend_sheet",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "end_plane",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "edges",
+          "rule_count": 10,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "hole",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "x_plane",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "y_plane",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "plane",
+          "rule_count": 0,
+          "type_count": 3
+        },
+        {
+          "name": "position",
+          "rule_count": 0,
+          "type_count": 2
+        },
+        {
+          "name": "target",
+          "rule_count": 0,
+          "type_count": 5
+        }
+      ],
+      "dimension_toggle": true
+    },
+    {
+      "command": "block",
+      "language": "ja",
+      "theme": "dark",
+      "inputs": [
+        {
+          "name": "plane",
+          "rule_count": 0,
+          "type_count": 4
+        },
+        {
+          "name": "position",
+          "rule_count": 0,
+          "type_count": 2
+        }
+      ],
+      "dimension_toggle": true
+    }
+  ],
+  "actions": [
+    "Start with the base trial fixture",
+    "Open panel",
+    "Click each initially available ellipsis",
+    "Change rule where available and inspect types and symbols",
+    "Press Escape to close options and compare local state",
+    "Click the dimensions checkbox off and on",
+    "Click Cancel and check document, undo depth and picker cleanup"
+  ],
+  "scope": "16 part commands, English/light and Japanese/dark. Native Windows Qt platform with hidden test windows and isolated settings. Captures identify separately rendered widgets. Real monitor scaling and a live NX session remain open."
+}

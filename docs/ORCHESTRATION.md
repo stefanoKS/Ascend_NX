@@ -1,8 +1,23 @@
 # Orchestrating implementation
 
-**Holiday close · 26 December 2026 UTC.** All current specialist packets are closed. No one is assigned to work over the break. Only an explicit request starts a new packet. The [handover](../HANDOVER.md#next-checkpoint) sets the next review order. See the [U8 report](usability/U8.html), [command comparison](usability/COMMAND-REVIEW.html) and [records](VALIDATION.md).
+**26 December 2026 UTC · Resumed after U8.** The lead coordinated three specialist assignments for [U9–U12](usability/GATES.md). [Handover](../HANDOVER.md#next-checkpoint) and the [next comparison](usability/PARITY-PLAN.md) set the review order. The [input inventory](usability/SELECTION-REVIEW.html), [command comparison](usability/U12-COMMANDS.html) and [verification record](VALIDATION.md) distinguish behavior from menu presence.
 
-## Closeout and staffing
+## U12 assignments and follow-up
+
+| Owner | Work returned | First check on a follow-up |
+| --- | --- | --- |
+| Agent Lead and integration | Shared pick rows and command guards, edge tools, checkbox resizing, frozen integration runs, setup, release and review artifacts. | Reproduce the bug against [U12](usability/U12.html). Confirm change ownership, dependencies and the acceptance test before edits. |
+| Agent Frontend and command dialogs | [History, visibility and context actions](usability/NAVIGATOR-INTERACTION.md), including rollbacks and selector lifetimes. | Click through the two-bore plate. Reopen at the middle feature. Verify the sketch in the Work Part and another occurrence. |
+| Agent Backend and geometry selection | [Section and path rules](usability/CURVE-INTERACTION.md), chain endpoints, stations, network order and stale reference tests. | Change a parent, inspect the selected interval, compare exact area or length, then undo and reopen. |
+| Agent Icons and visual consistency | [Menu and selection artwork](usability/ICONS-OPTIONS.md), method labels, theme, sizing and hit-area checks. | Check similar-looking symbols at their displayed sizes, in both languages and themes. Report failures to the owning writer. |
+
+The three named project agents confirmed access during the review. The frontend check combined a held Ctrl-click, a Through Curves cancellation and restoration of the Solid Bodies filter. The backend review identified a 10 to 14 mm² error after one cutting line was deleted. Its follow-up identified repeated crossings of a single spline. Both reproductions are now in the [section tests](../tests/extents/test_section_intent.py). The icon review called out small Move Face and Move Edge symbols. Use the [recognition trial](usability/ICON-REVIEW.html) and collect the first missed pair. The lead owns the correction, evidence reconciliation and publication. Check assignment names and availability again at the next cycle.
+
+Use the [rule replay](usability/check_rule_switches.py) when an input changes. An open-and-cancel check missed six rejected choices on a provisional top face. Test [both bore walls](usability/check_direct_picks.py) and [the path in six commands](usability/check_curve_picks.py) after changes to the shared controls. A single geometric measure may miss a different selected hole or an equal-length interval.
+
+An independent pass can use a clean copy at the same revision. Do not run release discovery in a worktree receiving edits. If a fix is necessary, identify the failing gesture first, apply it once, create a new fingerprint and repeat all affected verification. Keep earlier results with their inputs. The lead merges the results and performs the single publication.
+
+## Earlier assignments and staffing
 
 | Work returned | Record for the next cycle |
 | --- | --- |
@@ -87,11 +102,11 @@ For a single agent, run the same work packets in dependency order. Switch roles 
 
 ## Next integration packet
 
-**Queued only.** After explicit resumption, start with the first reproducible part or interaction issue from [U8](usability/U8.html). If a different priority is specified, use that request. Cross-part extraction remains an [isolated historical candidate](../HANDOVER.md#cross-part-extraction).
+Choose the first reproducible part or interaction issue from [U12](usability/U12.html) or the owner's explicit priority. Use [the next plan](usability/PARITY-PLAN.md) to assign bounded tasks. Cross-part extraction remains an [isolated historical candidate](../HANDOVER.md#cross-part-extraction).
 
 | Step | Acceptance evidence | Stop condition |
 | --- | --- | --- |
-| Baseline | Confirm working changes, revision, runtime and [U8 source](usability/evidence/U8.json). Read the [requirements](REQUIREMENTS.md) and [operator checks](ACCEPTANCE.md#operator-review-checks). | No editing over an unknown local change or active writer. |
+| Baseline | Confirm working changes, revision, runtime and [U12 source](usability/evidence/U12.json). Read the [requirements](REQUIREMENTS.md) and [operator checks](ACCEPTANCE.md#operator-review-checks). | No editing over an unknown local change or active writer. |
 | Reproduce | Identify the exact command, role, start selection, screen size, mouse and keyboard sequence, expected geometry and visible difference. Check official Siemens sources first. | A related API name cannot establish visual behavior. Keep unobserved details open. |
 | Resolve | Use a synthetic fixture. Verify normal and invalid input, cancellation, undo, save and reopen. Preserve Work Part, occurrence paths and the open caller. | Stop for unexpected mutation, ambiguity or loss of an existing reference. |
 | Integrate | Run the [appropriate checks](../verification/README.md) and complete the shared W0–W6 sequence on the same frozen input. Check the robot second if the change affects it. | A failed or interrupted run applies only to that candidate. Preserve prior results. |

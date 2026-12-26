@@ -4,7 +4,7 @@ The intended operator already knows NX. The priority is to preserve familiar mod
 
 ## Reading this release specification
 
-During the holiday hold, [project status](../STATUS.md) identifies what is in each copy. The [validation record](VALIDATION.md) maps the published results to these requirements. Reviewed examples, partial support and release acceptance are distinct.
+[Project status](../STATUS.md) identifies what is in each copy. The [validation record](VALIDATION.md) maps the published results to these requirements. Reviewed examples, partial support and release acceptance are distinct.
 
 | Requirement family | Starting point | What remains to check |
 | --- | --- | --- |
@@ -41,6 +41,10 @@ The [usability reviews](usability/GATES.md) use their own numbering. For example
 | [U7 · Curves](usability/U7.html) | U3–U7, P02–P03, P06 | Start Sketch Spline, Spline by Poles and Studio Spline without generated points. Expose the supported endpoint conditions and identify linked points. Show the active curve rule, eligible inputs, selected path, direction and removal actions. Respect the command's supported rules and reject an ambiguous branch. |
 | [U7 · Datums on curves](usability/CURVE-INTERACTION.md#datums-on-a-curve) | U3–U5, P01, P06 | Choose an illustrated Point, Axis, Plane or Datum CSYS method and an exact supporting edge. Locate a station by length from either end, a percentage, a parameter or a supported point reference. Show position, units and direction. Preserve the parent reference and signed offset. Explain non-unique projections and undefined orientation before commit. |
 | [U8 · Command comparison](usability/U8.html) | U1–U7, P01–P08, A01–A06, X4 | For each [command under review](usability/COMMAND-REVIEW.html), identify its location, individual methods, selection order, left/right click behavior, feedback, valid result and recovery. Record the Siemens source and any unsupported setting, unresolved difference or untested workflow separately. |
+| [U9 · History and display](usability/U9.html) | U5, U6 | Make the current feature selectable in time order. Separate jump, suppression and multi-select. Restore a consumed sketch over its result, then hide or edit it. Preserve visibility and history across undo and native reopen. |
+| [U10 · Selection](usability/U10.html) | U2, U7, U8 | Tie the graphics rule and selection window to the active row. Use compatible subtypes, ordered picks, direction and explicit stopping rules. Reject unresolved or incomplete selections. Preserve compatible inputs on tab changes. |
+| [U11 · Artwork](usability/U11.html) | U3, U5 | Give method, shortcut, intent and option controls original illustrations and usable hit targets at working sizes. Preserve meanings in both supported languages and themes. |
+| [U12 · Integrated review](usability/U12.html) | U9–U11 | Map part inputs to actual startup and alternate configurations. Verify source, staged install, interaction, geometry, error paths, saved native state and STEP workflows. Run the robot after the part check. Keep unavailable settings and independent acceptance visible. |
 
 The [sketch](usability/SKETCH-INTERACTION.md) and [curve](usability/CURVE-INTERACTION.md) notes document method limits. An exercised example covers its stated inputs. Matching the operator's NX role, monitor layout, interaction cost and full option set still needs direct comparison.
 

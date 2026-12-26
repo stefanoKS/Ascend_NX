@@ -1,0 +1,471 @@
+{
+  "system": "Windows 11",
+  "machine": "AMD64",
+  "python": "3.13.18",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "qt": "6.11.3",
+  "qt_platform": "offscreen",
+  "gate": "U12",
+  "purpose": "Selection, history, sketch visibility and visual controls on the integrated build",
+  "source_sha256": "45a35a2acda509f212a487b7dfd03f7a28bfa3bf3f44c82d19d0eefd5fb8423c",
+  "inputs": 1093,
+  "code_commit": "c80d70ed77437058ec9ce374243dd3ef6f14e349",
+  "bootstrap_commit": "58166e30007d704c4547c1e3a84cf1457f2e5d03",
+  "installer_manifest_sha256": "36e9073408d0273add62a0be96beef81d8b79dd40ce5d1e19fcd047ce478188d",
+  "m0_record_sha256": "7f2bfdbd85db77e91bc33b339c7811eb358c3c1ccc37f03a4ce0e67aba3d8d31",
+  "suite_overlap": "Display runs repeat a subset of discovery. The same 364 tests ran at both scales. Other checks also reuse fixtures and actions.",
+  "changes_from_U8": {
+    "retained_test_names": 2192,
+    "additional_test_names": 110,
+    "removed_test_names": 0
+  },
+  "actions": {
+    "commands": 476,
+    "menu": 472,
+    "finder": 476,
+    "opened": 120,
+    "entries": 641,
+    "toolbar": 22,
+    "context_entries": {
+      "Background": 60,
+      "Body": 84,
+      "View popup": 61,
+      "Part Navigator columns": 15,
+      "Active command": 55,
+      "Sketch": 97
+    }
+  },
+  "parts": {
+    "commands": 476,
+    "ribbon": 463,
+    "opened": 190,
+    "committed": 83,
+    "native": 189,
+    "independent": 1
+  },
+  "selection": {
+    "part_startup": 441,
+    "part_later": 197,
+    "part_unused": [
+      "extrude.plane",
+      "resize_blend.end_plane"
+    ],
+    "datum_and_wcs": 172,
+    "assembly": 77,
+    "total_dialog_visits": 887,
+    "rule_menus": 34,
+    "tools_with_rule_menus": 25,
+    "rule_ids": 32,
+    "accepted_and_reopened": 297,
+    "active_field_changes": 32,
+    "direct_edit_cases": 6,
+    "curve_cases": 30,
+    "scope": "Availability, cancellation and active-rule retention on the recorded fixtures. Six direct edits and thirty curve choice trials included shape checks. See individual geometry and undo tests for stronger claims."
+  },
+  "artwork": {
+    "finder_routes": 658,
+    "lookup_terms": 1515,
+    "extra_samples": 380,
+    "gallery_entries": 671,
+    "checkboxes_per_language": 393,
+    "windows_panels": 32,
+    "windows_option_visits": 90,
+    "scope": "Some commands appear in several locations. Windows tests used hidden widgets. The simulated screens do not establish physical monitor behavior."
+  },
+  "guide": {
+    "source_trials": 5,
+    "installed_trials": 5,
+    "source_median_total_ms": 11411.274,
+    "installed_median_total_ms": 10592.141,
+    "scope": "After one warm-up on each copy during concurrent verification. Includes native and internal STEP exchange."
+  },
+  "installation": {
+    "setup_checks": 23,
+    "windows_launchers": 8,
+    "installed_files": 613,
+    "installed_modules": 605,
+    "walkthrough_modules": 345,
+    "scope": "Disposable local desktop and offline installation on the host. Independent Windows qualification remains open."
+  },
+  "surfaces": "Five new AP242 features measured against the previous exported properties. Also rechecked the archived NX AP214 result. No new NX conversion.",
+  "robot": {
+    "links": 7,
+    "solids": 23,
+    "joints": 6,
+    "targets": 3,
+    "reopened_error_mm": 3.788092517776508e-12,
+    "scope": "Model-specific software trial. No hardware or new NX session."
+  },
+  "earlier_results": {
+    "pre_change": {
+      "state": "passed",
+      "tests": 2192,
+      "seconds": 1757.038,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T10:55:06+00:00",
+      "finished_utc": "2026-12-26T11:24:27+00:00",
+      "log_sha256": "f68ec3284903a66dd0de0a3bcb630315ad0145aec9132dc62d9873ff0a753687",
+      "source_sha256": "333f9100be3d7aa359e7447bcee27b0131640601dea9d993a23cfb4c7cd7bd79"
+    },
+    "prior_candidate": {
+      "state": "passed",
+      "tests": 2290,
+      "seconds": 2091.359,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T12:13:39+00:00",
+      "finished_utc": "2026-12-26T12:48:36+00:00",
+      "log_sha256": "33dd35dfd368d771e4273cb5bae0cc86e24b8ea37af275a259120cf36da42792",
+      "bootstrap_commit": "49a8b11"
+    },
+    "notes": [
+      "A concurrent edit affected an early import. Full runs were restarted from separate frozen trees.",
+      "An earlier checkbox width change invalidated the Through Curves click test. The intermediate candidate passed after sizing the hit target.",
+      "Four new tests cover the Point XY icon after reconstruction and the locked alignment filter. The previous candidate predates those corrections.",
+      "A three-cutter deletion and then multiple spline crossings required independent guards. The preceding 2,299-case build predates the repeated contact check.",
+      "The 2,300-case candidate still applied six direct-edit choices to a placeholder face. A rule-by-rule probe reproduced that issue. The final test list adds two cases covering first picks and invalid rule recovery."
+    ],
+    "8651c75": {
+      "state": "passed",
+      "tests": 2294,
+      "seconds": 2081.985,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T12:39:28+00:00",
+      "finished_utc": "2026-12-26T13:14:15+00:00",
+      "log_sha256": "13ca27f1807ce0385363bd7d504c75781015f2c6e3737cae3024151a01359f3e"
+    },
+    "5e86b06": {
+      "state": "passed",
+      "tests": 2299,
+      "seconds": 2132.332,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T13:05:01+00:00",
+      "finished_utc": "2026-12-26T13:40:41+00:00",
+      "log_sha256": "fa28be5846fa1d06cfcc3b219603038cc6367776a44647d737514490197e3cc3"
+    },
+    "84b61fd": {
+      "state": "passed",
+      "tests": 2300,
+      "seconds": 2088.062,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T13:08:33+00:00",
+      "finished_utc": "2026-12-26T13:43:30+00:00",
+      "log_sha256": "a6203fcc6e4fd0d742a9c9be4c4f0c1f7b4c7dedd04140b469be44261f3a0f76"
+    }
+  },
+  "secondary_logs": {
+    "Command routes": {
+      "started_utc": "2026-12-26T13:34:35+00:00",
+      "finished_utc": "2026-12-26T13:35:04+00:00",
+      "log_sha256": "d5b52e5efb234f55f7ce46dab1b70e70f4dde2aa6409280fd1950fa5ae65b00a"
+    },
+    "Part panels": {
+      "started_utc": "2026-12-26T13:34:35+00:00",
+      "finished_utc": "2026-12-26T13:38:20+00:00",
+      "log_sha256": "43c2d2ea12c87be53fb17b4875094dd31ef1e91703048b5fc33c0e488ce590c2"
+    },
+    "Initial picks": {
+      "started_utc": "2026-12-26T13:34:35+00:00",
+      "finished_utc": "2026-12-26T13:35:42+00:00",
+      "log_sha256": "20c7ce2a1f417d1a68a452a54196e88c1bf0999ac8ce8afd2df35e63ae3ce205"
+    },
+    "Optional picks": {
+      "started_utc": "2026-12-26T13:35:54+00:00",
+      "finished_utc": "2026-12-26T13:36:33+00:00",
+      "log_sha256": "0bd919410073ceb240b04262e8b2d81efa41afbca0c1035d011aa8baba594536"
+    },
+    "Datum methods": {
+      "started_utc": "2026-12-26T13:34:35+00:00",
+      "finished_utc": "2026-12-26T13:35:14+00:00",
+      "log_sha256": "c2f06a2dfb3b363d0a6b11b8e9ea9f639be3da3366009fd1fe234980a39f1ec9"
+    },
+    "Assembly types": {
+      "started_utc": "2026-12-26T13:34:35+00:00",
+      "finished_utc": "2026-12-26T13:34:50+00:00",
+      "log_sha256": "63fc5c23b24148190ffb59e1f27fb59377686dd8f6680b0ddd93a571a089bee3"
+    },
+    "Native windows": {
+      "started_utc": "2026-12-26T13:37:35+00:00",
+      "finished_utc": "2026-12-26T13:38:14+00:00",
+      "log_sha256": "d770ccc99076ea98900baa043be57de4af86b8aca17edc576201c4c7ce140bb5"
+    },
+    "Checkbox sweep": {
+      "started_utc": "2026-12-26T13:34:37+00:00",
+      "finished_utc": "2026-12-26T13:35:57+00:00",
+      "log_sha256": "7096046ae8605f9f85a029db9d7dc1b977a532d9145cdc9bb5df3b9dfc4cd96d"
+    },
+    "Surface benchmark": {
+      "started_utc": "2026-12-26T13:34:35+00:00",
+      "finished_utc": "2026-12-26T13:34:50+00:00",
+      "log_sha256": "2d8e4a7484646948edf01cfc3c22a758a1c4544e03f341e21034c46b90d390e0"
+    },
+    "Guide workflow": {
+      "started_utc": "2026-12-26T13:34:53+00:00",
+      "finished_utc": "2026-12-26T13:36:25+00:00",
+      "log_sha256": "1531168de1ad473da2183edbc156264ccb383fd0fc5b0c4cfb6f098bf42ff018"
+    },
+    "Installed Guide": {
+      "started_utc": "2026-12-26T13:36:27+00:00",
+      "finished_utc": "2026-12-26T13:38:08+00:00",
+      "log_sha256": "53f7dd50328eeecd529d6ce6a60d81ec330f077b0fedee2031c640c6c499ac4f"
+    },
+    "Setup": {
+      "started_utc": "2026-12-26T13:34:53+00:00",
+      "finished_utc": "2026-12-26T13:37:02+00:00",
+      "log_sha256": "47c0f755f6990fbfdae15fac561f659dcf04ed90f9fe5af3d68945f81fda5422"
+    },
+    "Windows entry points": {
+      "started_utc": "2026-12-26T13:34:53+00:00",
+      "finished_utc": "2026-12-26T13:35:41+00:00",
+      "log_sha256": "14845ed19c1ea1920cae215f0383a430a947e8e3141a271eb4b629281b28faf7"
+    },
+    "Installed modules": {
+      "started_utc": "2026-12-26T13:36:05+00:00",
+      "finished_utc": "2026-12-26T13:36:16+00:00",
+      "log_sha256": "221c86576266255a7e0f5e3f3362773904662a128c50c7ca970f2ff6fdff45ff"
+    },
+    "Robot fixture": {
+      "started_utc": "2026-12-26T13:38:29+00:00",
+      "finished_utc": "2026-12-26T13:44:25+00:00",
+      "log_sha256": "b239daa61f936e4944f08f74adaa34905e409bb1d51dce5d2e0c70945dc488b8"
+    },
+    "Discovery index": {
+      "started_utc": "2026-12-26T13:33:16+00:00",
+      "finished_utc": "2026-12-26T13:33:20+00:00",
+      "log_sha256": "dc6b66d54bbcc8a4105c0f90fdc22325ecf66e8fa986cf37f1d5d2ed74247282"
+    },
+    "Two-bore direct edits": {
+      "started_utc": "2026-12-26T13:42:31+00:00",
+      "finished_utc": "2026-12-26T13:42:41+00:00",
+      "log_sha256": "bf76f4b301fcaf26b40c6056cdb5fe491f3e5684f69edd2e9800838630b4ef86"
+    },
+    "Rule choice and retention": {
+      "started_utc": "2026-12-26T13:36:34+00:00",
+      "finished_utc": "2026-12-26T13:39:28+00:00",
+      "log_sha256": "fd443f1a751804021265d0b7d18100e3d555b4bbaea39e71dcf9d718c292fe6a"
+    },
+    "Sketch picks on six commands": {
+      "started_utc": "2026-12-26T13:52:11+00:00",
+      "finished_utc": "2026-12-26T13:52:37+00:00",
+      "log_sha256": "5dca614ef5c0bbc62c58ec06145606225dc98844639c247b92ce8ac8f9a095ab"
+    }
+  },
+  "limits": [
+    "No physical monitor comparison or fresh NX session.",
+    "No independent clean Windows machine, operator sign-off or redistribution decision.",
+    "A successful trial does not establish that every workflow, rule, icon or feature setting matches Siemens NX."
+  ],
+  "suites": {
+    "discovery": {
+      "state": "passed",
+      "tests": 2302,
+      "seconds": 2039.216,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T13:34:14+00:00",
+      "finished_utc": "2026-12-26T14:08:25+00:00",
+      "log_sha256": "5474555a36d818034b156634c5965638fc2ce471298be11ac4ddb06b0a0d96a3",
+      "command": ".\\run.cmd test",
+      "source_modules": 340,
+      "matched_discovery_order": true,
+      "test_index_sha256": "6cad9474e6514f5ce448f7651d849e5a8f92dad6ae612fcdacacbbbf64ac1e89"
+    },
+    "150%": {
+      "source_sha256": "45a35a2acda509f212a487b7dfd03f7a28bfa3bf3f44c82d19d0eefd5fb8423c",
+      "modules": [
+        "tests.command_windows.test_host",
+        "tests.command_windows.test_references",
+        "tests.command_windows.test_resources",
+        "tests.integration.test_ribbon",
+        "tests.integration.test_ribbon_options",
+        "tests.integration.test_graphics_bar",
+        "tests.integration.test_selection_filters",
+        "tests.integration.test_selection_gestures",
+        "tests.selection_rules.test_active_selection",
+        "tests.selection_rules.test_sweep_regions",
+        "tests.tool_icons.test_branding",
+        "tests.tool_icons.test_tools",
+        "tests.tool_icons.test_view_toolbar",
+        "tests.tool_icons.test_selection_icons",
+        "tests.integration.test_continuous",
+        "tests.extents.test_nx_cells",
+        "tests.extents.test_nx_edge_intent",
+        "tests.exchange.test_transfer_ui",
+        "tests.command_windows.test_ik_task",
+        "tests.command_windows.test_appearance",
+        "tests.command_windows.test_auto_pair",
+        "tests.command_windows.test_datum_curve",
+        "tests.command_windows.test_pick_options",
+        "tests.integration.test_quickpick_preferences",
+        "tests.integration.test_constraint_navigator",
+        "tests.integration.test_part_navigator",
+        "tests.integration.test_navigator_interaction",
+        "tests.sketch_workflow.test_sketch_appearance",
+        "tests.sketch_workflow.test_interactions",
+        "tests.curve_inputs.test_curve_interaction",
+        "tests.mate_options.test_cylindrical_ui",
+        "tests.command_windows.test_assembly_picks",
+        "tests.command_windows.test_datum_size",
+        "tests.command_windows.test_reference_rows",
+        "tests.curve_inputs.test_path_chains",
+        "tests.curve_inputs.test_sweep_chain",
+        "tests.extents.test_section_bar",
+        "tests.extents.test_section_intent",
+        "tests.extents.test_section_interaction",
+        "tests.integration.test_history_pointer",
+        "tests.surface_options.test_surface_picks",
+        "tests.tool_icons.test_selection_art",
+        "tests.curve_inputs.test_curve_modifiers",
+        "tests.hole_options.test_nx_window"
+      ],
+      "tests": 364,
+      "qt_platform": "offscreen",
+      "scale": 1.5,
+      "pixels": [
+        2560,
+        1440
+      ],
+      "available_logical_px": [
+        1707,
+        960
+      ],
+      "state": "passed",
+      "seconds": 446.769,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T13:34:35+00:00",
+      "finished_utc": "2026-12-26T13:42:05+00:00",
+      "log_sha256": "00f4932a3be54a8e9d581b6b3e7dbf64d42de0767316d26b5c80218666ec1e20",
+      "matched_module_order": true
+    },
+    "200%": {
+      "source_sha256": "45a35a2acda509f212a487b7dfd03f7a28bfa3bf3f44c82d19d0eefd5fb8423c",
+      "modules": [
+        "tests.command_windows.test_host",
+        "tests.command_windows.test_references",
+        "tests.command_windows.test_resources",
+        "tests.integration.test_ribbon",
+        "tests.integration.test_ribbon_options",
+        "tests.integration.test_graphics_bar",
+        "tests.integration.test_selection_filters",
+        "tests.integration.test_selection_gestures",
+        "tests.selection_rules.test_active_selection",
+        "tests.selection_rules.test_sweep_regions",
+        "tests.tool_icons.test_branding",
+        "tests.tool_icons.test_tools",
+        "tests.tool_icons.test_view_toolbar",
+        "tests.tool_icons.test_selection_icons",
+        "tests.integration.test_continuous",
+        "tests.extents.test_nx_cells",
+        "tests.extents.test_nx_edge_intent",
+        "tests.exchange.test_transfer_ui",
+        "tests.command_windows.test_ik_task",
+        "tests.command_windows.test_appearance",
+        "tests.command_windows.test_auto_pair",
+        "tests.command_windows.test_datum_curve",
+        "tests.command_windows.test_pick_options",
+        "tests.integration.test_quickpick_preferences",
+        "tests.integration.test_constraint_navigator",
+        "tests.integration.test_part_navigator",
+        "tests.integration.test_navigator_interaction",
+        "tests.sketch_workflow.test_sketch_appearance",
+        "tests.sketch_workflow.test_interactions",
+        "tests.curve_inputs.test_curve_interaction",
+        "tests.mate_options.test_cylindrical_ui",
+        "tests.command_windows.test_assembly_picks",
+        "tests.command_windows.test_datum_size",
+        "tests.command_windows.test_reference_rows",
+        "tests.curve_inputs.test_path_chains",
+        "tests.curve_inputs.test_sweep_chain",
+        "tests.extents.test_section_bar",
+        "tests.extents.test_section_intent",
+        "tests.extents.test_section_interaction",
+        "tests.integration.test_history_pointer",
+        "tests.surface_options.test_surface_picks",
+        "tests.tool_icons.test_selection_art",
+        "tests.curve_inputs.test_curve_modifiers",
+        "tests.hole_options.test_nx_window"
+      ],
+      "tests": 364,
+      "qt_platform": "offscreen",
+      "scale": 2.0,
+      "pixels": [
+        3840,
+        2160
+      ],
+      "available_logical_px": [
+        1920,
+        1080
+      ],
+      "state": "passed",
+      "seconds": 465.64,
+      "exit": 0,
+      "skipped": 0,
+      "started_utc": "2026-12-26T13:34:35+00:00",
+      "finished_utc": "2026-12-26T13:42:24+00:00",
+      "log_sha256": "9a0a5c7a5a59e0fa17f0ba1e4202e06f0a36acb3d4e62c29b2950a5e45bdcf8b",
+      "matched_module_order": true
+    }
+  },
+  "records_sha256": {
+    "U10-composite.png": "4cab7490c7397fbed2f0f6f6ce81391285c04fb8cdcd8320425866852731e870",
+    "U10-cut-selection.png": "95c1d6fffc23931b7f9fd86fcc9ea73819396a6c62ed31cc561d901e47266604",
+    "U10-extrude.png": "d758c42a04be6fbfea2d6a9324b9c3c4f6e95e93c01db36575c1a5fc45996a15",
+    "U10-guides.png": "97e8ad6ff5788dda070420aca38d783daf61fc1717dfd5681b625636f5deef8c",
+    "U10-intent.png": "f2c0315a01d6fad94b1f8912e2a7c872dc9e12c82af1da33103ba3a4b5bfda75",
+    "U10-span.json": "0bb818b4d4f25d9bf4d90ece81911617b95969e2a11b8dfdf8c2570f223aca41",
+    "U10-stations.png": "14c878f5894ff70c44ed17f2188cf1f8857ef0c65c519f5382c4a79f30b38c18",
+    "U10-tangent.png": "b1bec6d1feb0aff6c3f7d4ae23c58507627710f976f6f087003d845c6afa9d24",
+    "U10-workspace.png": "bb32076e029e3e3b90cd36a819b9e5502f0fbe5c5a79ee15bc558eb580879a83",
+    "U11-art.json": "b97f09030e935782bddff4103027c8dbe60bbc873e41e6b8488c5c122380896b",
+    "U11-command.png": "71ab535dd15c57483f3ae0c6d95f6950962b575063f58c0898c64d4f10360242",
+    "U11-csys.png": "771186d294414b166d60d17d6d6cf13b5a5ade917bc51a0141f0265ce1f9d9c3",
+    "U11-gallery.json": "280d10532b797f0716bff301b8aad9c90ce42ca49167310f4295d5ba491b7815",
+    "U11-nearest.png": "977bcf4c34f378e98abb041d548eb02357748c4eeb73cf8bf2bc7f696b321147",
+    "U11-plane.png": "0c3536f0010cd0b10876b32297a4ca0f8023f803ddef995dbade7f350ef80fcb",
+    "U11-point.png": "c8842bd23faf9fca54fcde82e20e5bac052e6db993267ae00718979acb2737d3",
+    "U11-rule.png": "2bd68d453ded975beaa47320e335bf2a28b89f16040bb9e041b80d62bf0f63d5",
+    "U11-shortcut.png": "2a22fb7653db2d9d5c9bd35585be65497cb4ca1e1d0133875ca3a6cb06f88a29",
+    "U11-xy-ja.png": "06f6de2dc703656268408a31e13efd24a06e58063e8bef4f277c9f345270825c",
+    "U11-xy.png": "78c2eeabc2122df1e08146185d1a4b94e6c39f585a57b6cfaeb1fc577ae9f1f8",
+    "U12-actions.json": "2b75649842c5a96b501893ed5c8dbb8404f1a4af75f075c992e914630413342f",
+    "U12-align.png": "a5515cdeff6163a04cff60ef340bc8a36931dfcaa32356d2d49e0f11142ecf28",
+    "U12-assembly.json": "d6819100ffcb85d59f4f8b3da32c637b12d0c9da20b67e4e2bd56f3937c88f70",
+    "U12-base.json": "7bfaf967b7581a8fa9cd51688232746c1268478a53db1ded9178ba9f0374ff25",
+    "U12-choices.png": "916ad239b844d8699ce15355c9bfaeecdb9d39470a024a05f49eaf256dfe1646",
+    "U12-curves.json": "57a93422d076b9099003ec60adec232b6cdb085e1f39dde2a377dfc6d715d5fa",
+    "U12-datums.json": "ec569339ce49fa60522ef63e1b36a93096706b7dabc2a10394290a88bb0d72bb",
+    "U12-direct.json": "64116d05298260827bc248e0309a529ed88dbb7425e337959148fc62f75bc8d5",
+    "U12-install.json": "c454136c9660082628316c08f934f7bc27d00498b3cf06056fad90793e66da83",
+    "U12-installed-walkthrough.json": "a33c089d639b141faf24e01562e03e9ad41629dfbb01aa6f3b257f75dad2cbf4",
+    "U12-optional.json": "da41458b9a57d11366049fe227e32134eba4e43fefacc1c5eca70e30c9c5b3b2",
+    "U12-panel.png": "204c0b41d1acfd06c2fee38dec631ce9d9792d01e4df57c30590e759196d0b67",
+    "U12-picks.json": "17c26278cdd6fd5fe9b19de499b6cd22dee861b52cbeda5775f8ac36f3d1dcb9",
+    "U12-robot.json": "7266ec95fa03e92eb37a40b9c3e26b958f318aa1f11bf4c8bdcfa7a2618741f4",
+    "U12-rules.json": "7b444aa3d8896338d8a827213c2620500f2d057ec156d9711391623e967d1b7e",
+    "U12-surface.json": "c7ad84683428ef7035ed9415137b7df506fab4ed43c6ed74322a584a97468595",
+    "U12-switches.json": "3eb4aef8befdcaee5e74b6f538103e93dede85af53d561da579d6b9387d28f5b",
+    "U12-tests.json": "6cad9474e6514f5ce448f7651d849e5a8f92dad6ae612fcdacacbbbf64ac1e89",
+    "U12-theme.png": "27a4a7b47715fc4a6472bd83296a8dd1b33c9aad6d140f1a5ac2613f49ada820",
+    "U12-thicken.png": "651f55ebec35b6ecd24ae347ef67e687eaf3dface3fc05a2fc8f10641efa9fdc",
+    "U12-walkthrough.json": "9f4826da89e739a0e43b917b752e8d785f3ecf1f3ffd6b2630588ecaed7b3156",
+    "U12-windows.json": "f2718e1bf2c43deff4d59cddfb60b2cd4adff5fb52d158edf00609df3fc922d8",
+    "U9-edit.png": "554e0d2a125b66afdf8c92a8e868f8eac4a02e8657c571c953139f376b2bc842",
+    "U9-plate.json": "f8469fee500447c2ce6691caa25f042dacd66a734d0d76890641b44a6e34a04a",
+    "U9-plate.png": "571a57ea4082117263cf225caf6c640a40d1f135b59882a1797cabc11080a299",
+    "U9-reopen.png": "05fea7fb99ba1dbfea526219ca3611e6ce4f207cfa01d4ffbcc88c80d2628678",
+    "U9-show.png": "abdce7cb4523a51fba980de7437e36dd999ab3326491f45390dffda8e2803fbb",
+    "U9-timeline.png": "5c52ed3086ec177bc7ea61e40c13b107b182b88af69bd0cc36161f02d24a8f39",
+    "U9-visible.png": "9f737357497eb3eb19a40e4cbe58766c108cde63b21239d8c9de74c605d4f8c3"
+  }
+}

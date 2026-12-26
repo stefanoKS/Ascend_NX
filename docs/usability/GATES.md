@@ -1,6 +1,17 @@
 # Usability review gates
 
-**Holiday pause · 26 December 2026 UTC.** This file preserves criteria and review questions. The [current handover](../../HANDOVER.md) takes priority. No active assignment or owner response is due. A new instruction is needed to resume. The [13 offline reviews](index.html) distinguish engineering results from acceptance. The [one-page overview](HANDOVER.html) summarizes the pause.
+## U9–U12 · Selection and feedback
+
+The owner resumed development on 26 December 2026 after U8. Use the [U8 comparison](U8.html) as the comparison point. See [U9](U9.html), [U10](U10.html), [U11](U11.html) and [U12](U12.html) or the [next plan](PARITY-PLAN.md). Each new review records the actual outcome, evidence, remaining differences, next action and requested operator feedback. Record a setting only when it has an observable effect on a pick, preview or result.
+
+| Gate and owner | User action | Checks for the lead and operator |
+| --- | --- | --- |
+| U9 · Navigator and visibility | Click Current Feature or Ctrl-click a timeline position. Return to the latest feature. Show an extruded sketch and pick it again. | Check the displayed geometry, undo, save and reopen, suppression, repeated uses, ordinary multiple selection and Show Parents. Identify the exact column and modifier used in the target role. |
+| U10 · Curve selection | Start with Extrude or Revolve. Select an edge, a connected or tangent run, a whole sketch, face edges or a bounded region. Adjust selection from the active row or graphics area. | Verify the actual edges, direction, tangent limit and restrictions. Include reversed chains, invalid branches, hidden sources, cancellation, undo, edits and reopen. Check each supported curve consumer separately and report gaps. |
+| U11 · Artwork and controls | Find a command by icon. Open a method, rule, filter and detailed options menu. Switch appearance and scale the window. | Check distinct artwork, labels, large and small sizes, dark and light themes, English and Japanese, inactive controls and keyboard access. Identify remaining ambiguous symbols. |
+| U12 · Integrated review | Trace each tool to its inputs. Exercise a continuous modeling session, then the assembly fixture. | Compare command entry, click order, selection restrictions, visible feedback, preview, commit and escape paths against official references. Run the baseline and candidate suites, verify Windows setup, refresh handover and publish the verified revision. Keep unmeasured behaviors open. |
+
+Use [Siemens’ Part Navigator columns](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654296/id654261/partnav_stnd_col_names.html) and [selection intent reference](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/selecting_objects/xid1852418/uiu_selection_intent_ov.html) for the first comparisons. Preserve the distinction between a documented gesture and an additional operator shortcut.
 
 ## U5–U8 · Operator feedback from 26 December
 
@@ -63,7 +74,7 @@ U1, U2 and U3 can proceed concurrently on separate files once U0 is recorded. On
 
 ## Coordination
 
-The following assignments describe U0–U4. See the [specialist returns](../ORCHESTRATION.md#closeout-and-staffing) for U5–U8.
+The following assignments describe U0–U4. See the [specialist returns](../ORCHESTRATION.md#earlier-assignments-and-staffing) for U5–U8.
 
 All three specialists confirmed the [lead review rule](../ORCHESTRATION.md#lead-confirmation-before-escalation). A specialist reports the exact command and expected effects to the lead before requesting escalation. Only the lead coordinates necessary owner approvals or repository publication.
 
@@ -81,11 +92,27 @@ The installed NX 2406.1700 public API descriptions for BlockDialog, FaceCollecto
 
 ## Review package
 
-Start with the current [command and selection review](U8.html) and [searchable comparison](COMMAND-REVIEW.html). The current interaction series also includes [U5 navigation](U5.html), [U6 sketch](U6.html) and [U7 curve placement](U7.html). For the distribution workflow and folder changes see [I0 setup](I0.html) and [C0 layout](C0.html). Each report identifies its own source.
+Start with [U12](U12.html). Use [U9](U9.html) to reproduce the history and sketch issue, [U10](U10.html) to compare curve and edge selection and [U11](U11.html#tools) to review the icon gallery. [U5](U5.html), [U6](U6.html), [U7](U7.html) and [U8](U8.html) keep the earlier navigator, sketch, curve and menu evidence. For installation and the project layout see [I0](I0.html) and [C0](C0.html).
 
-The comparison uses ten option files under `evidence`. They contain 650 rows across 639 distinct IDs. Eleven shared IDs have two observations each. The [topic map](evidence/U8-links.json), [interaction check](evidence/U8-actions.json) and [base trial](evidence/U8-base.json) must agree. [Current checks](U8-CHECKS.html) use the [U8 case record](evidence/U8-tests.json). The comparison lists the tested Finder query for all 476 catalog commands and 97 datum and WCS choices. It keeps the ribbon title separate when the actual query differs. The 20 relation and three Boolean choices were opened from menus. Historical pages retain their original scope.
+The comparison uses ten option files under `evidence`. They contain 650 rows across 639 distinct IDs. Eleven shared IDs have two observations each. The [topic map](evidence/U8-links.json), [interaction check](evidence/U12-actions.json) and [base trial](evidence/U12-base.json) cover the same set of command IDs where applicable. The topic map and historical option notes come from U8. [Current checks](U12-CHECKS.html) use the [U12 case record](evidence/U12-tests.json). The comparison lists the tested Finder query for all 476 catalog commands and 97 datum and WCS choices. It keeps the ribbon title separate when the actual query differs. The 20 relation and three Boolean choices were opened from menus. Historical pages retain their original scope.
 
 Use [U0](U0.html) for the original baseline, [U1](U1.html) for windows, [U2](U2.html) for selection, [U3](U3.html) for icons and [U4](U4.html) for the integrated run. Start functional review with [B0](B0.html), then [B1](B1.html). The deliberate **Partial** label identifies open settings and geometry cases. **Review ready** means that operator input is still welcome.
+
+For the current build, use [selection by command](SELECTION-REVIEW.html), [all commands](U12-COMMANDS.html), [the test browser](U12-CHECKS.html) and [one-page handover](HANDOVER.html). The generator checks matching source IDs for the UI, part and input data. It reads the stored rule illustrations and exact captions from the tested menus. To refresh the artwork for a new build, first capture command inputs on the same source. The [isolated probes](../../verification/README.md#conditional-selection-checks) supply `U12-optional.json`, `U12-switches.json`, `U12-direct.json` and `U12-curves.json`. The labels also depend on `U11-art.json` and the assembly and datum checks. Collect and inspect the reports outside the published evidence first. Keep earlier results with their own fingerprint. Then use the pinned interpreter with a disposable offscreen profile to run `docs/usability/build_selection_review.py --art`. Next run `docs/usability/build_gallery.py --u12` using that same interpreter and profile. This updates [the U11 gallery](evidence/U11-gallery.json) from the command catalog and stored rule illustrations. Use [these verification steps](../../verification/README.md) for the input probes. The optional artwork refresh needs the application runtime. To rebuild the pages from captured data only, use Python 3.10 or later below.
+
+```powershell
+python -IB docs/usability/build_command_review.py --u12
+python -IB docs/usability/build_selection_review.py
+python -IB docs/usability/build_icon_review.py
+python -IB docs/usability/build_checks.py --u12
+python -IB docs/usability/publish.py
+```
+
+The [recognition trial](ICON-REVIEW.html) checks two command symbols at a time using the light and dark vectors from the matching checkout. It shuffles twelve pairs. An operator can download a local text record of the first choice, palette, size and language. A browser check of the score and labels confirms the page works. Only an operator can assess which icons are recognizable.
+
+### Earlier reviews
+
+Use a checkout of the relevant historical build to regenerate earlier sources, artwork or counts. Avoid writing older results into current evidence.
 
 Edit the gate content in [reviews.json](reviews.json). Run the following commands from the project root with a documentation interpreter. Use Python 3.10 or newer. Only the first needs [additional documentation libraries](../TECHNOLOGY.md#command-translation-and-review-services). The generated HTML, images, style and evidence folders travel together. Opening `index.html` from a local copy requires no server.
 

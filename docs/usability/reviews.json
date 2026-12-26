@@ -1,7 +1,7 @@
 {
   "date": "26 Dec 2026",
   "revision": "6d79615871d0",
-  "focus": 12,
+  "focus": 16,
   "environment": "Windows 11 x64 · FreeCAD 26.3 · Qt 6.11.3",
   "gates": [
     {
@@ -1660,6 +1660,643 @@
         "After reviewing the part commands, use the earlier B1 robot review to inspect the independent STEP comparison and its open discrepancy."
       ],
       "run": ".\\run.cmd check-ui .runtime\\review-ui.json\n.\\run.cmd benchmark-base .runtime\\review-base.json\n.\\run.cmd test"
+    },
+    {
+      "key": "U9",
+      "label": "History and visibility",
+      "title": "Move through history and show the sketch again",
+      "owner": "Navigator and assembly",
+      "date": "26 Dec 2026",
+      "rev": "45a35a2acda5",
+      "state": "Review ready",
+      "intro": "An extruded plate has a left bore and a right bore. Move back one feature to remove the second bore from the current shape, or expose the original outline without changing the plate.",
+      "now": "Click the timeline or Now. Ctrl-click a Time Stamp cell to jump. In Part Navigator, right-click an Extrude or Revolve row and choose Show Sketch. Double-click the visible outline to edit.",
+      "next": "Use a shared part, change the Work Part and try the same clicks. Check a section cut, a hidden layer and a suppressed child before returning to the end of history.",
+      "input": "Confirm where you expect a Ctrl-click to move history. On a feature name it selects multiple items. On a time position it changes the current feature.",
+      "question": "Which column or timeline gesture should change the current feature in your NX role?",
+      "metrics": [
+        [
+          "4",
+          "Features in the plate"
+        ],
+        [
+          "3",
+          "Measured solid states"
+        ],
+        [
+          "1",
+          "Undo step per jump"
+        ],
+        [
+          "3",
+          "Saved states reopened"
+        ]
+      ],
+      "shot": "evidence/U9-visible.png",
+      "caption": "The eye on Plate outline and the teal outline over the plate show that the consumed sketch is visible. Both bores remain.",
+      "views": [
+        "Sketch visible",
+        "Before",
+        "Right-click",
+        "History",
+        "Reopened",
+        "Edit"
+      ],
+      "extra": [
+        [
+          "evidence/U9-plate.png",
+          "The two-hole plate at 4/4 with its consumed sketch hidden."
+        ],
+        [
+          "evidence/U9-show.png",
+          "Show Sketch appears on the Extrude shortcut menu. The same menu offers Make Current Feature and Suppress."
+        ],
+        [
+          "evidence/U9-timeline.png",
+          "The timeline is at 2/4. Both bores are rolled back and the Now arrow marks Extrude plate."
+        ],
+        [
+          "evidence/U9-reopen.png",
+          "Recovered sketch visibility after a native save and reopen."
+        ],
+        [
+          "evidence/U9-edit.png",
+          "A double-click on the recovered outline opens the sketch editor."
+        ]
+      ],
+      "links": [
+        [
+          "Navigator guide",
+          "NAVIGATOR-INTERACTION.md"
+        ],
+        [
+          "Plate measurements",
+          "evidence/U9-plate.json"
+        ],
+        [
+          "History tests",
+          "U12-CHECKS.html?find=history%20pointer"
+        ],
+        [
+          "Earlier navigation",
+          "U5.html"
+        ]
+      ],
+      "checks": [
+        [
+          "Tested",
+          "The shape follows the timeline",
+          "The 40 × 25 × 9 mm plate has a volume of 9,000 mm³. With one Ø6 through bore this becomes 8,745.5310 mm³. With two it becomes 8,491.0620 mm³. The volumes matched the calculated values."
+        ],
+        [
+          "Tested",
+          "Show, hide and edit",
+          "The context menu and the Show column restore the same consumed outline. A Curve pick reached the sketch ahead of the body. Editing and cancelling kept the model intact. The native file retained the visibility choice."
+        ],
+        [
+          "Tested",
+          "No accidental jump",
+          "Escape during a drag cancelled it. Switching the work target or changing the model invalidates a pending drag. The 3/4 file reopened at the first bore and the final arrow restored the other bore."
+        ],
+        [
+          "Limited",
+          "Scope of the shortcut",
+          "The documented Current Feature column inspired Now. Ctrl on the bar, Now or Time Stamp is an additional operator shortcut. Ascend’s Show Sketch targets direct sketch inputs. The Siemens Show Parents action can include other parents. Layers, temporary hiding, isolation, suppression and rollback still control display."
+        ]
+      ],
+      "refs": [
+        [
+          "Siemens · Current Feature column",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654296/id654261/partnav_stnd_col_names.html"
+        ],
+        [
+          "Siemens · feature menu",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654296/id654326/partnav_mb3_popup_selection.html"
+        ],
+        [
+          "Siemens · timestamp order",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654296/id654261/partnav_timestamp.html"
+        ],
+        [
+          "Source tests",
+          "../../tests/integration/test_history_pointer.py"
+        ]
+      ],
+      "trial": [
+        "Start with a blank part. Sketch a 40 by 25 mm rectangle on XY with a corner at the origin. Finish Sketch and Extrude 9 mm. Make two separate Ø6 through Hole features, each with Positions set to Single, at (11, 12.5) and (29, 12.5) mm.",
+        "Right-click the Part Navigator header. Enable Now, Time Stamp and Show Timeline. Widen the sidebar if needed. Click the second position on the rail. Ctrl-click the first bore’s Now cell, then the second bore’s Time Stamp.",
+        "In Part Navigator, right-click the Extrude row and choose Show Sketch. Click the eye to hide it, then the dash to show it again. Choose Curves and click the outline. Restore No Selection Filter, double-click the outline and cancel.",
+        "Return to the first bore. Save and reopen in the native format. Use the arrow at the end to restore the final feature."
+      ],
+      "run": ".\\run.cmd test tests.integration.test_history_pointer"
+    },
+    {
+      "key": "U10",
+      "label": "Curve selection",
+      "title": "Choose exactly which curves form the section",
+      "owner": "Curve and geometry selection",
+      "date": "26 Dec 2026",
+      "rev": "45a35a2acda5",
+      "state": "Review ready",
+      "intro": "Start from the highlighted input. The same click can mean one edge, a tangent run or a bounded section. The active rule determines which references the command takes.",
+      "now": "Extrude and Revolve offer 16 section choices. Composite Curve has eight rules. Sweep and loft inputs retain ordered stations. Use the ellipsis to stage the filter and rule before picking.",
+      "next": "Compare an intersecting sketch, a branch, an inner loop and a reversed guide against the same NX part. Check highlights, direction, changed parents and reopened results.",
+      "input": "Report the command, row, rule and the first edge that joined or disappeared unexpectedly. A small example with the expected section helps.",
+      "question": "Which rule, modifier or selection order feels different on your curve?",
+      "metrics": [
+        [
+          "16",
+          "Extrude / Revolve choices"
+        ],
+        [
+          "8",
+          "Composite rules"
+        ],
+        [
+          "6",
+          "Station rules"
+        ],
+        [
+          "10",
+          "Edge growth choices on supported tools"
+        ]
+      ],
+      "shot": "evidence/U10-workspace.png",
+      "caption": "The graphics-area Curve Rule controls the active Extrude section. This window capture excludes the floating command panel, shown separately.",
+      "views": [
+        "Graphics view",
+        "Cut span",
+        "Panel",
+        "Rule list",
+        "Tangent",
+        "Composite",
+        "Through Curves",
+        "Swept"
+      ],
+      "extra": [
+        [
+          "evidence/U10-cut-selection.png",
+          "Extrude · The selected 5 mm span ends at the middle cutter. Removing that cutter is rejected. The edge at the far right cannot replace it."
+        ],
+        [
+          "evidence/U10-extrude.png",
+          "Select Curve is active. Use its ellipsis for additional settings, or use the target to pick in the view."
+        ],
+        [
+          "evidence/U10-intent.png",
+          "The 16 choices include a complete section, individual curves, chains, face boundaries, sheet edges and region boundaries."
+        ],
+        [
+          "evidence/U10-tangent.png",
+          "Tangent Curves in Extrude. Set the angle and limits for this row. The displayed filter is Curves."
+        ],
+        [
+          "evidence/U10-composite.png",
+          "The Composite Curve options show its supported settings. It keeps complete edges."
+        ],
+        [
+          "evidence/U10-stations.png",
+          "Japanese dark theme. The active Sections row is waiting for its first station."
+        ],
+        [
+          "evidence/U10-guides.png",
+          "The Swept section options in Japanese expose tangent, direction and termination controls."
+        ]
+      ],
+      "links": [
+        [
+          "Compare five rules",
+          "SELECTION-REVIEW.html?rule=Tangent#extrude/section"
+        ],
+        [
+          "Explore inputs",
+          "SELECTION-REVIEW.html#extrude/section"
+        ],
+        [
+          "Three cutter layouts",
+          "evidence/U10-span.json"
+        ],
+        [
+          "Geometry trials",
+          "CURVE-INTERACTION.md"
+        ],
+        [
+          "Swept and Guide",
+          "SELECTION-OPTIONS.md"
+        ],
+        [
+          "Path checks",
+          "U12-CHECKS.html?find=path%20chains"
+        ]
+      ],
+      "checks": [
+        [
+          "Measured",
+          "Select the same first segment in six commands",
+          "Single selected 16 mm, Tangent stopped at 32 mm and Connected followed the corner to 44 mm. Compare the selected path and measured output using the five rules on this path. All 30 cases passed preview, OK, undo, redo and native reopen."
+        ],
+        [
+          "Tested",
+          "Trim at the clicked span",
+          "The selected span is 5 mm. A 2 mm sheet extrusion measures 10 mm². Moving an independent single-line cutter from 8 to 10 mm keeps the same reference. After reopen and edit the area became 14 mm². Deleting a required support is a different case."
+        ],
+        [
+          "Tested",
+          "Keep the same cutting edge",
+          "With cuts at X = 3, 8 and 10 mm, deleting the 8 mm line rejected the edit. All three layouts retained 10 mm² and their undo depth, both live and after reopening. A spline with three crossings also kept its original interval, even when a neighboring span was the same length."
+        ],
+        [
+          "Tested",
+          "Pick limits and reverse",
+          "On the 6 × 4 mm rectangle, the short and reversed paths produced 20 and 40 mm² of sheet respectively. Chain Between requires both picks. Stop at Intersection needs a position and is exclusive with Chain Between."
+        ],
+        [
+          "Tested",
+          "Protect an unfinished selection",
+          "The previous result cannot be committed while a chain is incomplete. Opening another row invalidates the earlier options window. Through Curves preserves the ordered edge picks when a named feature is added."
+        ],
+        [
+          "Limited",
+          "Where rules differ",
+          "Composite Curve stores complete edges. Each sweep or loft station uses one owner. Start a separate station or use the supported continuation control for another feature. Measured intersection spans concern the tested line, circular and spline cases. Other topology and production tolerances remain open."
+        ]
+      ],
+      "refs": [
+        [
+          "30 curve picks",
+          "evidence/U12-curves.json"
+        ],
+        [
+          "Siemens · scene rules",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/selecting_objects/xid1852418/uiu_selection_intent_ov.html"
+        ],
+        [
+          "Siemens · section construction",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654176/feat_sel_intent_egsection.html"
+        ],
+        [
+          "Siemens · collection edits",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654176/feat_sel_intent_modify.html"
+        ],
+        [
+          "Thicken chain",
+          "SELECTION-REVIEW.html#thicken/chain"
+        ]
+      ],
+      "trial": [
+        "Open Extrude and activate Select Curve. Choose Single Curve in the view, hover a side, then switch to Connected Curves. Compare the highlight.",
+        "Open the ellipsis and try Tangent Curves. Set a tolerance. Cancel the options and check the previous rule, then accept a change.",
+        "On a closed outline choose Chain Between. Pick a first edge. Verify the command waits for the second pick, then reverse the direction.",
+        "Clear the earlier section. Set Sheet output. On a sketch with two intersections, choose Connected Curves or Tangent Curves, enable Stop at Intersection and pick between the intersections. Compare the span with a whole-edge Composite Curve. Save and reopen the native file."
+      ],
+      "run": ".\\run.cmd test tests.extents.test_section_intent tests.curve_inputs.test_path_chains tests.curve_inputs.test_sweep_chain tests.surface_options.test_surface_picks"
+    },
+    {
+      "key": "U11",
+      "label": "Icons and controls",
+      "title": "Recognize the method before clicking",
+      "owner": "Artwork and independent UI review",
+      "date": "26 Dec 2026",
+      "rev": "45a35a2acda5",
+      "state": "Review ready",
+      "intro": "The menu diagrams show what each construction needs. The command, input, rule and target have separate jobs. Use the examples below to compare their meaning at normal size.",
+      "now": "The Point XY shortcut keeps its icon after method and palette changes. The gallery lists commands, methods, rules and view controls. Compare similar symbols in a 12-pair trial at 16, 24 or 32 pixels.",
+      "next": "Compare near pairs on the actual monitor. Inspect the diagrams in the collapsed ribbon, a narrow popup and the dark theme. Check how long Japanese captions fit when the font changes.",
+      "input": "Name two symbols that still feel too similar at a glance. Include the displayed menu, language, theme and monitor scale.",
+      "question": "Which icon would you hesitate to use without reading the label?",
+      "metrics": [
+        [
+          "97",
+          "Datum and WCS methods"
+        ],
+        [
+          "658",
+          "Distinct search routes"
+        ],
+        [
+          "1,515",
+          "Lookup terms"
+        ],
+        [
+          "393",
+          "Visible checkboxes per language"
+        ]
+      ],
+      "shot": "evidence/U11-command.png",
+      "caption": "48 representative commands in both palettes at 16, 24 and 32 pixels. Open full size to assess the actual glyphs.",
+      "views": [
+        "Command strip",
+        "Plane",
+        "Point",
+        "Coordinate system",
+        "XY pick",
+        "Japanese XY",
+        "Rule symbols",
+        "Shortcuts",
+        "Similar pairs"
+      ],
+      "extra": [
+        [
+          "evidence/U11-plane.png",
+          "Dark theme. Plane construction diagrams illustrate the supporting geometry."
+        ],
+        [
+          "evidence/U11-point.png",
+          "Japanese point menu. The full-height capture shows all 25 methods."
+        ],
+        [
+          "evidence/U11-csys.png",
+          "CSYS methods include distinct reference constructions."
+        ],
+        [
+          "evidence/U11-xy.png",
+          "Point in a frozen WCS. The Pick XY action retains its point icon after the method changes."
+        ],
+        [
+          "evidence/U11-xy-ja.png",
+          "Returning to coordinates in Japanese dark mode keeps the action and the preferred palette."
+        ],
+        [
+          "evidence/U11-rule.png",
+          "Curve, edge and face rules and selection options use original vector artwork."
+        ],
+        [
+          "evidence/U11-shortcut.png",
+          "Original pick buttons illustrate the operation or its target."
+        ],
+        [
+          "evidence/U11-nearest.png",
+          "These 16 candidate pairs had similar grayscale masks in the comparison. Human recognition remains to be checked."
+        ]
+      ],
+      "links": [
+        [
+          "Search 671 gallery entries",
+          "#tools"
+        ],
+        [
+          "Try 12 pairs",
+          "ICON-REVIEW.html"
+        ],
+        [
+          "Browse methods",
+          "SELECTION-REVIEW.html#plane/offset"
+        ],
+        [
+          "Artwork guide",
+          "ICONS-OPTIONS.md"
+        ],
+        [
+          "All command symbols",
+          "U12-COMMANDS.html"
+        ],
+        [
+          "Render measurements",
+          "evidence/U11-art.json"
+        ]
+      ],
+      "checks": [
+        [
+          "Tested",
+          "Five method families",
+          "24 Plane, 18 Axis, 25 Point, 18 CSYS and 12 WCS choices. In each of four theme and language combinations the 23 px images were distinct within a given menu."
+        ],
+        [
+          "Tested",
+          "Repair after rebuilding the form",
+          "Point lost the XY pick symbol when the form was replaced. Four rebuild checks failed before the fix. The repaired controls switch in both directions. The independent pointer exercise placed a point within one display pixel and cancelled without changing the part."
+        ],
+        [
+          "Tested",
+          "Checkbox and caption sizes",
+          "Wider pick rows once pushed the center of a checkbox outside the clickable caption. The revised sizing passed all 393 visible checkbox checks in English light and Japanese dark. The Japanese Apply to all caption can grow in Through Curves."
+        ],
+        [
+          "Limited",
+          "Interpreting the counts",
+          "1,527 live Finder rows include case-only aliases. The 380 additional illustrations are family samples. An icon can have several routes. Text-only actions, symbols such as × and status marks are separate. Small-size recognition, mixed-language prompts and real monitor transitions still need an operator."
+        ]
+      ],
+      "refs": [
+        [
+          "Selection data",
+          "evidence/U12-picks.json"
+        ],
+        [
+          "Datum method data",
+          "evidence/U12-datums.json"
+        ],
+        [
+          "Button tests",
+          "../../tests/tool_icons/test_selection_art.py"
+        ],
+        [
+          "Rendering tool",
+          "../../tests/tool_icons/render_u11.py"
+        ]
+      ],
+      "trial": [
+        "Open Datum Plane. Compare offset, three points and rotation about an axis. Switch the language while the command is open.",
+        "Open Datum Point. Switch from coordinates to frozen WCS and back. Check the Pick XY button in both appearances.",
+        "Switch to the Through Curves panel and resize it. Click Apply to all and Keep input curves visible. Cancel the command.",
+        "Open Try 12 pairs and start at 16 px. Repeat in the other palette. Note which detail separates Move Face from Move Edge or Emboss from Sheet Metal’s Form. Download your answers if useful."
+      ],
+      "run": ".\\run.cmd test tests.tool_icons.test_selection_art tests.command_windows.test_datum_size tests.command_windows.test_appearance"
+    },
+    {
+      "key": "U12",
+      "label": "Integrated review",
+      "title": "Find the right input for the next pick",
+      "owner": "Lead and integration",
+      "date": "26 Dec 2026",
+      "rev": "45a35a2acda5",
+      "state": "Review ready",
+      "intro": "Search by command, construction method or assembly constraint. See how to reveal a field, what each rule accepts and which examples were checked in the model.",
+      "now": "Choose a tool, then a rule. The guide shows which input becomes active after OK. Pick Coaxial Faces or Equal Radius in Move Face, Pull Face or Offset Region to compare one hole with two. The guide also covers 97 datum and WCS methods and 20 constraints.",
+      "next": "Use one production-like part to compare the first unexpected pick. Check positioning and sharing in the assembly second. The next plan separates missing functions from visual differences and operator preferences.",
+      "input": "Open the browser on your most important command. Report the first click, selection or preview that differs from your NX setup, including the active row, rule, role and screen scale.",
+      "question": "What is the first action that still interrupts your normal NX workflow?",
+      "metrics": [
+        [
+          "307",
+          "Tools and methods inspected"
+        ],
+        [
+          "887",
+          "Selection windows exercised"
+        ],
+        [
+          "20",
+          "Constraint previews"
+        ],
+        [
+          "5 + 5",
+          "Guide runs before and after install"
+        ]
+      ],
+      "shot": "evidence/U9-visible.png",
+      "caption": "The sketch can be shown over a finished plate. The history bar, Show, Now, Suppress and Time Stamp columns remain available.",
+      "views": [
+        "Part Navigator",
+        "Sweep inputs",
+        "Thicken",
+        "Align",
+        "Three dots",
+        "Display"
+      ],
+      "extra": [
+        [
+          "evidence/U12-panel.png",
+          "Swept with sections and guides. Set the active input before choosing the next curve."
+        ],
+        [
+          "evidence/U12-thicken.png",
+          "Thicken in Japanese dark mode. Add chain exposes a second set of selection rules."
+        ],
+        [
+          "evidence/U12-align.png",
+          "The moving face is selected. The stationary-object row becomes active with options and a target on the right."
+        ],
+        [
+          "evidence/U12-choices.png",
+          "Stationary-object choices in Align. Only compatible reference paths are offered."
+        ],
+        [
+          "evidence/U12-theme.png",
+          "The Japanese dark workspace with Through Curves active. This capture of the main window excludes the floating panel."
+        ]
+      ],
+      "links": [
+        [
+          "Find an input",
+          "SELECTION-REVIEW.html"
+        ],
+        [
+          "Compare bore picks",
+          "SELECTION-REVIEW.html?rule=Equal%20radius#move_face/face"
+        ],
+        [
+          "All commands",
+          "U12-COMMANDS.html"
+        ],
+        [
+          "Test results",
+          "U12-CHECKS.html"
+        ],
+        [
+          "Handover",
+          "HANDOVER.html"
+        ],
+        [
+          "Next comparisons",
+          "PARITY-PLAN.md"
+        ]
+      ],
+      "checks": [
+        [
+          "Tested",
+          "Full discovery",
+          "All 2,302 tests in 340 modules passed with no skips. The ordered names matched independent discovery. The suite retained every U8 test and added 110. The display checks repeated a subset."
+        ],
+        [
+          "Tested",
+          "Open and cancel options on the part",
+          "441 rows opened at startup and 197 more after changing the command. The audit covered 34 rule menus across 25 tools. The 638 controls include two different selectors for the same Replace Blend field. Extrude’s internal plane and Resize Blend’s mirror plane stayed dormant."
+        ],
+        [
+          "Tested",
+          "Accept and reopen every listed rule",
+          "All 297 choices stayed active when reopened from the viewport bar. In 32 cases, Extrude or Revolve switched between Select Curve and Select Section Edges. The bar shows the rule for the new input. Cancel restored the starting filters and undo history."
+        ],
+        [
+          "Measured",
+          "Edit one bore or two",
+          "Move Face, Pull Face and Offset Region wait for the first real face when you choose a growth rule. On a two-hole plate, Coaxial Faces selected only the clicked cylinder. Equal Radius selected both. Six trials checked centers, radii and volume before and after native reopening."
+        ],
+        [
+          "Tested",
+          "Datum and assembly input order",
+          "160 initial and 12 conditional reference windows across the datum methods. All 20 assembly constraints reached preview on compatible geometry. 77 selection windows opened and cancelled. Align accepts point references. Align / Lock now excludes them and restores the starting filter on Cancel."
+        ],
+        [
+          "Tested",
+          "Scale and operating system",
+          "32 command visits on the Windows Qt platform verified 90 input clicks and close paths. At each of 150% and 200% scaling, 364 tests passed. The screens were simulated. All 23 setup checks passed on this PC."
+        ],
+        [
+          "Tested",
+          "Model, save and inspect",
+          "The base sample supported 83 immediate creations with undo. 189 saved examples reopened and produced an edit preview. One independent copy retained no editable source. The Guide passed five times from source and five times installed. The surface check compared a new AP242 fixture with an archived NX AP214 reference."
+        ],
+        [
+          "Measured",
+          "Robot after the part benchmark",
+          "Seven links, six driven hinges, three inverse kinematics targets and two rejected targets. Reopening the fixed-orientation result retained the 23 solids. The geometry-specific kinematic model differs slightly from the nominal catalog dimensions."
+        ],
+        [
+          "Limited",
+          "Next acceptance work",
+          "The measurements describe these fixtures. A named method, accessible popup or constraint preview cannot establish every option, committed mate or external exchange. Remaining items include production topology, precise mouse timing, localization, a fresh NX comparison, T14 and M1–M4. Drafting follows M4."
+        ]
+      ],
+      "refs": [
+        [
+          "Measured build",
+          "evidence/U12.json"
+        ],
+        [
+          "Part trials",
+          "evidence/U12-base.json"
+        ],
+        [
+          "Alternate inputs",
+          "evidence/U12-optional.json"
+        ],
+        [
+          "Curve trials",
+          "evidence/U12-curves.json"
+        ],
+        [
+          "Accepted rules",
+          "evidence/U12-switches.json"
+        ],
+        [
+          "Two-bore results",
+          "evidence/U12-direct.json"
+        ],
+        [
+          "Datum",
+          "evidence/U12-datums.json"
+        ],
+        [
+          "Assembly",
+          "evidence/U12-assembly.json"
+        ],
+        [
+          "Robot",
+          "evidence/U12-robot.json"
+        ],
+        [
+          "Surface comparison",
+          "evidence/U12-surface.json"
+        ],
+        [
+          "Installation",
+          "evidence/U12-install.json"
+        ],
+        [
+          "Siemens · selection",
+          "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/selecting_objects/xid1852418/uiu_selection_intent_ov.html"
+        ]
+      ],
+      "trial": [
+        "Use Find an input above. Search for Extrude and choose Tangent Curves. Select a second row to see the choices for that input. The plus sign marks a later step.",
+        "On a real part, pick two limits and change the section. Use the timeline to inspect the pre-feature result. Return to the end, show the sketch, then cancel an edit.",
+        "Try Datum Plane at a normal to a curve. Inspect the point and direction inputs after changing the placement option.",
+        "Open the Guide assembly. Try Align with two planes and inspect the stationary object with the ellipsis. Cancel. Return to your original filter and verify the assembly is unchanged.",
+        "Save your feedback from this page. Include what you selected, the first unexpected result and the rule you expected."
+      ],
+      "run": ".\\run.cmd check-picks .runtime\\review-picks.json\n.\\run.cmd benchmark-base .runtime\\review-base.json\n.\\run.cmd test"
     }
   ]
 }

@@ -1,0 +1,162 @@
+{
+  "date_utc": "2026-12-26T13:36:53+00:00",
+  "command": "verification.walkthrough.main() with the installed interpreter, installed application modules and a separate copy of U12 tests",
+  "source_sha256": "45a35a2acda509f212a487b7dfd03f7a28bfa3bf3f44c82d19d0eefd5fb8423c",
+  "qt_platform": "offscreen",
+  "system": "Windows 11",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 23 Model 49 Stepping 0, AuthenticAMD",
+  "python": "3.13.18",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "qt": "6.11.3",
+  "stages": {
+    "W0": "Assembly and Plate Work Part, expression, CSYS, offset, WCS move and reset",
+    "W1": "Preserve plane selection across tabs, sketch inside Extrude, verify blank",
+    "W2": "Section-first sheet, trim, construction, mirrored hole, new pin and revolve",
+    "W3": "Move, constrain, lock, blocked drag, release seat, cancel, resume and conflict",
+    "W4": "Mirror pin, edit linked spacing, undo, compare shared and unique head edits",
+    "W5": "Save, reopen, edit spacing, undo, export STEP, import STEP in the same application",
+    "W6": "Heal and undo, reject invalid offset, raise, enlarge, blend, reopen and revise offset"
+  },
+  "limits": "Scripted Qt command timings with geometry assertions and a viewport capture at each checkpoint. File chooser and transfer confirmations automated. Includes real STEP and native file I/O. One hidden window per sequence, warm process. Excludes application startup and operator time. Asymmetric stop and independent NX tests run separately.",
+  "start": {
+    "working_mib": 106.531,
+    "private_mib": 6098.914,
+    "peak_working_mib": 107.18,
+    "handles": 292,
+    "documents": 0
+  },
+  "warmup_ms": {
+    "W0": 584.817,
+    "W1": 2238.599,
+    "W2": 2296.115,
+    "W3": 2697.697,
+    "W4": 2365.228,
+    "W5": 2598.32,
+    "W6": 2188.969
+  },
+  "after_warmup": {
+    "working_mib": 549.859,
+    "private_mib": 6771.777,
+    "peak_working_mib": 695.875,
+    "handles": 561,
+    "documents": 0
+  },
+  "trials": [
+    {
+      "stages_ms": {
+        "W0": 421.162,
+        "W1": 1110.385,
+        "W2": 2130.119,
+        "W3": 1409.759,
+        "W4": 2180.447,
+        "W5": 2595.201,
+        "W6": 2821.465
+      },
+      "total_ms": 12668.538,
+      "after": {
+        "working_mib": 572.395,
+        "private_mib": 6817.383,
+        "peak_working_mib": 733.984,
+        "handles": 561,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 389.275,
+        "W1": 1043.582,
+        "W2": 2108.265,
+        "W3": 1439.042,
+        "W4": 2271.529,
+        "W5": 1188.541,
+        "W6": 1997.197
+      },
+      "total_ms": 10437.431,
+      "after": {
+        "working_mib": 575.098,
+        "private_mib": 6816.074,
+        "peak_working_mib": 736.945,
+        "handles": 559,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 397.497,
+        "W1": 914.232,
+        "W2": 2227.533,
+        "W3": 1472.191,
+        "W4": 2402.292,
+        "W5": 1159.039,
+        "W6": 2029.771
+      },
+      "total_ms": 10602.555,
+      "after": {
+        "working_mib": 597.219,
+        "private_mib": 6844.664,
+        "peak_working_mib": 743.953,
+        "handles": 559,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 361.663,
+        "W1": 910.241,
+        "W2": 2173.627,
+        "W3": 1438.289,
+        "W4": 2314.113,
+        "W5": 1162.284,
+        "W6": 1994.514
+      },
+      "total_ms": 10354.731,
+      "after": {
+        "working_mib": 620.336,
+        "private_mib": 6873.574,
+        "peak_working_mib": 744.648,
+        "handles": 555,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 383.412,
+        "W1": 858.189,
+        "W2": 2186.339,
+        "W3": 1462.852,
+        "W4": 2358.619,
+        "W5": 1241.865,
+        "W6": 2100.865
+      },
+      "total_ms": 10592.141,
+      "after": {
+        "working_mib": 623.664,
+        "private_mib": 6884.527,
+        "peak_working_mib": 746.852,
+        "handles": 555,
+        "documents": 0
+      }
+    }
+  ],
+  "medians_ms": {
+    "W0": 389.275,
+    "W1": 914.232,
+    "W2": 2173.627,
+    "W3": 1439.042,
+    "W4": 2314.113,
+    "W5": 1188.541,
+    "W6": 2029.771
+  },
+  "median_total_ms": 10592.141,
+  "installed_modules": 345,
+  "installed_files": 613,
+  "build_directory": "9009fad87195d27d",
+  "input_scope": "All staged files matched the reviewed build byte for byte. The isolated synthetic tests and fixtures came from the same frozen verification source. No developer application modules were used."
+}

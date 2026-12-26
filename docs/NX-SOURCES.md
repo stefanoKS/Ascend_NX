@@ -1,14 +1,25 @@
 # NX source key and coverage boundaries
 
-**26 December 2026 · Holiday pause.** See [Status](../STATUS.md) for the reviewed revision, [Command Review](usability/COMMAND-REVIEW.html) for individual actions and [U8](usability/U8.html) for unresolved checks. This guide records reference material. The review grants no authorization to resume development or release the application.
+**26 December 2026 · U12.** See [status](../STATUS.md), [command review](usability/U12-COMMANDS.html), [selection by command](usability/SELECTION-REVIEW.html) and [the review](usability/U12.html). Each reference describes the supported part of a workflow. Product equivalence remains open.
 
 The comparison target is mechanical design in NX 2406.1700. The [Siemens new-user page](https://www.siemens.com/en-us/products/designcenter/cad-software/new-user/) introduces the main workflows. For individual controls, prefer the release-specific help below. The [reference notes](usability/NX-REFERENCE.md) cover command windows, keyboard and mouse behavior, visual cues and earlier review gates.
 
 ## Reading the command review
 
-1. Look up a command in the [action index](usability/evidence/U8-actions.json). The English and Japanese labels and tab paths describe Ascend NX. The finder flag records a search check within this program.
+1. Look up a command in the [action index](usability/evidence/U12-actions.json). The English and Japanese labels and tab paths describe Ascend NX. The finder flag records a search check within this program.
 2. Use the same internal ID in the [topic map](usability/evidence/U8-links.json). A Siemens dialog topic can establish available choices. Read-only NXOpen metadata can establish the associated feature class, selection rule or property. Neither proves a particular click sequence or pixel position in a configured role.
 3. Read the observed behavior and the gap together. The [click audit](usability/NX-CLICK-AUDIT.md) separates documented interactions from local choices. For a complete comparison, check placement, left and right clicks, preview, invalid picks, cancellation and the saved result in a specified role. Unchecked behavior remains open.
+
+## NX 2406 topics used for U9–U12
+
+| Workflow | Official reference | Evidence boundary |
+| --- | --- | --- |
+| Feature position | [Part Navigator columns](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654296/id654261/partnav_stnd_col_names.html) and [feature menu](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654296/id654326/partnav_mb3_popup_selection.html) | The column and menu can change the current feature. Ctrl-click on the bar and Time Stamp is the operator's requested shortcut in Ascend NX. The reviewed pages did not establish Ctrl-click anywhere on a row as a stock NX command. |
+| Display after Extrude | [Show Parents and Show or Hide](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654296/id654326/partnav_mb3_popup_selection.html) | The Ascend NX quick action shows directly consumed sketches. NX describes more general parent display, influenced by layer settings. [Display test](usability/U9.html). |
+| Scene rules | [Scene toolbar](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/selecting_objects/xid1852418/uiu_selection_intent_ov.html) and [rule choices](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654176/xid930484.html) | The available rule depends on the active collector. Use the [input inventory](usability/SELECTION-REVIEW.html) to inspect what appeared in Ascend NX at startup and after changes. |
+| Section editing | [Build a section](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654176/feat_sel_intent_egsection.html), [region](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654176/feat_sel_intent_egregions.html) and [edit a collection](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654176/feat_sel_intent_modify.html) | [Actual trials](usability/CURVE-INTERACTION.md) record which chain, region, face and station cases have geometry evidence. Other options and the physical NX layout still require comparison. |
+
+The existing U8 source map includes related Siemens topics. It was reused for the 639 comparison entries, with focused checks of the topics above. There was no new observation of a live NX workstation or fresh translation by NX in U9–U12. No Siemens UI assets or proprietary libraries ship with the application.
 
 ## NX 2406 topics used for U5–U8
 

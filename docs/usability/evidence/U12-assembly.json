@@ -1,0 +1,2797 @@
+{
+  "source_sha256": "45a35a2acda509f212a487b7dfd03f7a28bfa3bf3f44c82d19d0eefd5fb8423c",
+  "freecad": [
+    "26",
+    "3",
+    "0"
+  ],
+  "qt": "6.11.3",
+  "fixture": "Two occurrences of one 14 x 10 x 6 mm plate and a separate cylindrical sleeve",
+  "method": "Offscreen Qt menu clicks, selection option edits then Cancel, compatible preview then Cancel",
+  "limits": "No solver coverage claim, committed relations, reopen, external models or live NX comparison.",
+  "summary": {
+    "align_point_mismatches": 0,
+    "expected": 20,
+    "discovered": 20,
+    "inspected": 20,
+    "previewed": 20,
+    "openings": 58,
+    "additional_inputs": 19,
+    "options_cancelled": 77,
+    "distinct_action_icons": 20,
+    "option_icons": 77,
+    "target_icons": 77,
+    "complete_filter_icons": 77,
+    "state_preserved": 20,
+    "filters_restored": 20,
+    "pointer_cleared": 20
+  },
+  "missing": [],
+  "errors": [],
+  "catalog": {
+    "priority": [
+      {
+        "id": "auto",
+        "label": "Selection Priority",
+        "icon": true
+      },
+      {
+        "id": "feature",
+        "label": "Feature Priority",
+        "icon": true
+      },
+      {
+        "id": "face",
+        "label": "Face Priority",
+        "icon": true
+      },
+      {
+        "id": "body",
+        "label": "Body Priority",
+        "icon": true
+      },
+      {
+        "id": "edge",
+        "label": "Edge Priority",
+        "icon": true
+      },
+      {
+        "id": "component",
+        "label": "Component Priority",
+        "icon": true
+      }
+    ],
+    "scope": [
+      {
+        "id": "all",
+        "label": "Entire Assembly",
+        "icon": true
+      },
+      {
+        "id": "work",
+        "label": "Within Work Part Only",
+        "icon": true
+      },
+      {
+        "id": "children",
+        "label": "Work Part and Components",
+        "icon": true
+      }
+    ],
+    "types": {
+      "all": {
+        "id": "all",
+        "label": "No Selection Filter",
+        "icon": true,
+        "subtypes": [
+          {
+            "id": "",
+            "label": "All",
+            "icon": true
+          }
+        ]
+      },
+      "face": {
+        "id": "face",
+        "label": "Faces",
+        "icon": true,
+        "subtypes": [
+          {
+            "id": "",
+            "label": "All",
+            "icon": true
+          },
+          {
+            "id": "Plane",
+            "label": "Planar",
+            "icon": true
+          },
+          {
+            "id": "Cylinder",
+            "label": "Cylindrical",
+            "icon": true
+          },
+          {
+            "id": "Cone",
+            "label": "Conical",
+            "icon": true
+          },
+          {
+            "id": "Sphere",
+            "label": "Spherical",
+            "icon": true
+          },
+          {
+            "id": "Torus",
+            "label": "Toroidal",
+            "icon": true
+          },
+          {
+            "id": "BSplineSurface",
+            "label": "B-surface",
+            "icon": true
+          },
+          {
+            "id": "BezierSurface",
+            "label": "Bézier",
+            "icon": true
+          },
+          {
+            "id": "SurfaceOfRevolution",
+            "label": "Revolved",
+            "icon": true
+          },
+          {
+            "id": "SurfaceOfExtrusion",
+            "label": "Extruded",
+            "icon": true
+          },
+          {
+            "id": "OffsetSurface",
+            "label": "Offset",
+            "icon": true
+          },
+          {
+            "id": "Other",
+            "label": "Other surfaces",
+            "icon": true
+          }
+        ]
+      },
+      "edge": {
+        "id": "edge",
+        "label": "Edges",
+        "icon": true,
+        "subtypes": [
+          {
+            "id": "",
+            "label": "All",
+            "icon": true
+          },
+          {
+            "id": "Line",
+            "label": "Line",
+            "icon": true
+          },
+          {
+            "id": "Arc",
+            "label": "Circular arc",
+            "icon": true
+          },
+          {
+            "id": "Circle",
+            "label": "Circle",
+            "icon": true
+          },
+          {
+            "id": "Ellipse",
+            "label": "Ellipse",
+            "icon": true
+          },
+          {
+            "id": "Parabola",
+            "label": "Parabola",
+            "icon": true
+          },
+          {
+            "id": "Hyperbola",
+            "label": "Hyperbola",
+            "icon": true
+          },
+          {
+            "id": "BSplineCurve",
+            "label": "B-spline",
+            "icon": true
+          },
+          {
+            "id": "BezierCurve",
+            "label": "Bézier",
+            "icon": true
+          },
+          {
+            "id": "OffsetCurve",
+            "label": "Offset curve",
+            "icon": true
+          },
+          {
+            "id": "Other",
+            "label": "Other curves",
+            "icon": true
+          }
+        ]
+      },
+      "point": {
+        "id": "point",
+        "label": "Points",
+        "icon": true,
+        "subtypes": [
+          {
+            "id": "",
+            "label": "All",
+            "icon": true
+          }
+        ]
+      },
+      "axis": {
+        "id": "axis",
+        "label": "Axes",
+        "icon": true,
+        "subtypes": [
+          {
+            "id": "",
+            "label": "All",
+            "icon": true
+          }
+        ]
+      },
+      "plane": {
+        "id": "plane",
+        "label": "Planes",
+        "icon": true,
+        "subtypes": [
+          {
+            "id": "",
+            "label": "All",
+            "icon": true
+          }
+        ]
+      },
+      "component": {
+        "id": "component",
+        "label": "Components",
+        "icon": true,
+        "subtypes": [
+          {
+            "id": "",
+            "label": "All",
+            "icon": true
+          }
+        ]
+      },
+      "csys": {
+        "id": "csys",
+        "label": "Coordinate frames",
+        "icon": true,
+        "subtypes": [
+          {
+            "id": "",
+            "label": "All",
+            "icon": true
+          }
+        ]
+      }
+    }
+  },
+  "commands": {
+    "constraint/Align": {
+      "label": "Align",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints"
+      ],
+      "action_icon": "0b36c13fdc480e6e",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Select Motion Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": true,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 37,
+          "types": [
+            "all",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "point_check": {
+            "filter_offered": true,
+            "named_origin": true,
+            "valid_reference": true
+          },
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Select Stationary Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": true,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 44,
+          "types": [
+            "all",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "point_check": {
+            "filter_offered": true,
+            "named_origin": true,
+            "valid_reference": true
+          },
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Align",
+      "panel": "Align",
+      "first_active": "moving",
+      "initial_switches": [
+        "Prefer Center/Axis Over Object"
+      ],
+      "input_order": [
+        "moving",
+        "reference"
+      ],
+      "extra_switches": [
+        "Lock rotation",
+        "Delay Position Update"
+      ],
+      "pick_sequence": [
+        "Plate 1 top face",
+        "Plate 2 top face"
+      ],
+      "status": "previewed",
+      "preview_kind": "Align",
+      "last_active": "reference",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Touch": {
+      "label": "Touch",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints"
+      ],
+      "action_icon": "8a372575c82ae220",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Select Motion Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Select Stationary Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Touch",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse Direction",
+        "Lock rotation",
+        "Delay Position Update",
+        "Edit values in view"
+      ],
+      "input_order": [
+        "moving",
+        "reference"
+      ],
+      "pick_sequence": [
+        "Plate 1 top face",
+        "Plate 2 top face"
+      ],
+      "status": "previewed",
+      "preview_kind": "Touch",
+      "last_active": "reference",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Distance": {
+      "label": "Distance",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints"
+      ],
+      "action_icon": "0eeafe1386b6e4e3",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Select Motion Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Select Stationary Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Distance",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse Direction",
+        "Lock rotation",
+        "Delay Position Update",
+        "Edit values in view"
+      ],
+      "input_order": [
+        "moving",
+        "reference"
+      ],
+      "pick_sequence": [
+        "Plate 1 top face",
+        "Plate 2 top face"
+      ],
+      "status": "previewed",
+      "preview_kind": "Distance",
+      "last_active": "reference",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Coaxial": {
+      "label": "Coaxial",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints"
+      ],
+      "action_icon": "e8ef713a70e9b216",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Select Motion Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Select Stationary Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Coaxial",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse Direction",
+        "Lock rotation",
+        "Delay Position Update"
+      ],
+      "input_order": [
+        "moving",
+        "reference"
+      ],
+      "pick_sequence": [
+        "Plate 1",
+        "Plate 2",
+        "Plate 1 ABS.X",
+        "Plate 2 ABS.X"
+      ],
+      "status": "previewed",
+      "preview_kind": "Coaxial",
+      "last_active": "reference",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Angle": {
+      "label": "Angle",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints"
+      ],
+      "action_icon": "85b1c2040c9b314c",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Select Motion Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Select Stationary Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "about",
+          "title": "Reference axis",
+          "stage": "Signed angle about an axis",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Angle",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse Direction",
+        "Signed angle about an axis",
+        "Lock rotation",
+        "Delay Position Update",
+        "Edit values in view"
+      ],
+      "input_order": [
+        "moving",
+        "reference"
+      ],
+      "pick_sequence": [
+        "Plate 1 top face",
+        "Plate 2 top face"
+      ],
+      "status": "previewed",
+      "preview_kind": "Angle",
+      "last_active": "reference",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Parallel": {
+      "label": "Parallel",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints"
+      ],
+      "action_icon": "b0a84b5d3ce2ae6a",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Select Motion Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Select Stationary Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Parallel",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse Direction",
+        "Lock rotation",
+        "Delay Position Update"
+      ],
+      "input_order": [
+        "moving",
+        "reference"
+      ],
+      "pick_sequence": [
+        "Plate 1 top face",
+        "Plate 2 top face"
+      ],
+      "status": "previewed",
+      "preview_kind": "Parallel",
+      "last_active": "reference",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Perpendicular": {
+      "label": "Perpendicular",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints"
+      ],
+      "action_icon": "4b3b0ccc4cdbc9cb",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Select Motion Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Select Stationary Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Perpendicular",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse Direction",
+        "Lock rotation",
+        "Delay Position Update"
+      ],
+      "input_order": [
+        "moving",
+        "reference"
+      ],
+      "pick_sequence": [
+        "Plate 1 top face",
+        "Plate 2 top face"
+      ],
+      "status": "previewed",
+      "preview_kind": "Perpendicular",
+      "last_active": "reference",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Align/Lock": {
+      "label": "Align / Lock",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints",
+        "More Constraints"
+      ],
+      "action_icon": "7988785d67ac25a6",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Select Motion Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": true,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 34,
+          "types": [
+            "all",
+            "face",
+            "edge",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "point_check": {
+            "filter_offered": false,
+            "named_origin": false,
+            "valid_reference": false
+          },
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Select Stationary Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": true,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 40,
+          "types": [
+            "all",
+            "face",
+            "edge",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "point_check": {
+            "filter_offered": false,
+            "named_origin": false,
+            "valid_reference": false
+          },
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Align / Lock",
+      "panel": "Align",
+      "first_active": "moving",
+      "initial_switches": [],
+      "input_order": [
+        "moving",
+        "reference"
+      ],
+      "extra_switches": [
+        "Delay Position Update"
+      ],
+      "pick_sequence": [
+        "Plate 1 top face",
+        "Plate 2 top face"
+      ],
+      "status": "previewed",
+      "preview_kind": "Align",
+      "last_active": "reference",
+      "lock": true,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Concentric": {
+      "label": "Concentric",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints",
+        "More Constraints"
+      ],
+      "action_icon": "d1cb3206705fa17a",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Select Motion Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Select Stationary Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Concentric",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse Direction",
+        "Lock rotation",
+        "Delay Position Update",
+        "Edit values in view"
+      ],
+      "input_order": [
+        "moving",
+        "reference"
+      ],
+      "pick_sequence": [
+        "Plate 1",
+        "Plate 2",
+        "Plate 1 ABS.X",
+        "Plate 2 ABS.X"
+      ],
+      "status": "previewed",
+      "preview_kind": "Concentric",
+      "last_active": "reference",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Coincident": {
+      "label": "Coincident",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints",
+        "More Constraints"
+      ],
+      "action_icon": "43cf76d661678879",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Select Motion Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Select Stationary Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Coincident",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse Direction",
+        "Lock rotation",
+        "Delay Position Update",
+        "Edit values in view"
+      ],
+      "input_order": [
+        "moving",
+        "reference"
+      ],
+      "pick_sequence": [
+        "Plate 1",
+        "Plate 2",
+        "Plate 1 ABS.O",
+        "Plate 2 ABS.O"
+      ],
+      "status": "previewed",
+      "preview_kind": "Coincident",
+      "last_active": "reference",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Lock rotation": {
+      "label": "Lock rotation",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints",
+        "More Constraints"
+      ],
+      "action_icon": "dfa1528e7629809c",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Moving part",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "csys",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "csys",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Reference",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "csys",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "csys",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Constrain",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse reference direction",
+        "Delay Position Update",
+        "Edit values in view"
+      ],
+      "input_order": [
+        "moving",
+        "local",
+        "reference",
+        "remote"
+      ],
+      "pick_sequence": [
+        "Plate 1",
+        "Plate 2",
+        "Plate 1 ABS.X",
+        "Plate 2 ABS.X"
+      ],
+      "status": "previewed",
+      "preview_kind": "Lock rotation",
+      "last_active": "remote",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Rigid": {
+      "label": "Rigid",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints",
+        "More Constraints"
+      ],
+      "action_icon": "aec03a4744207f47",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Moving part",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "csys",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "csys",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Reference",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "csys",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "csys",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Constrain",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse reference direction",
+        "Delay Position Update",
+        "Edit values in view"
+      ],
+      "input_order": [
+        "moving",
+        "local",
+        "reference",
+        "remote"
+      ],
+      "pick_sequence": [
+        "Plate 1",
+        "Plate 2",
+        "Plate 1 ABS",
+        "Plate 2 ABS"
+      ],
+      "status": "previewed",
+      "preview_kind": "Rigid",
+      "last_active": "remote",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Bond": {
+      "label": "Bond",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints",
+        "More Constraints"
+      ],
+      "action_icon": "fdc19af1093a0664",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Moving part",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Reference",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Constrain",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Delay Position Update"
+      ],
+      "input_order": [
+        "moving",
+        "reference"
+      ],
+      "pick_sequence": [
+        "Plate 1 occurrence",
+        "Plate 2 occurrence"
+      ],
+      "status": "previewed",
+      "preview_kind": "Bond",
+      "last_active": "reference",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Center": {
+      "label": "Center",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints",
+        "More Constraints"
+      ],
+      "action_icon": "c20d2b2ced42216c",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Moving part",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local2",
+          "title": "Other side",
+          "stage": "Opening",
+          "required": false,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "plain",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Reference",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote2",
+          "title": "Other boundary",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Constrain",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse reference direction",
+        "Lock rotation",
+        "Delay Position Update",
+        "Edit values in view"
+      ],
+      "input_order": [
+        "moving",
+        "local",
+        "local2",
+        "reference",
+        "remote",
+        "remote2"
+      ],
+      "pick_sequence": [
+        "Plate 1 top face",
+        "Plate 2 top face",
+        "Plate 2 bottom face"
+      ],
+      "status": "previewed",
+      "preview_kind": "Center",
+      "last_active": "remote2",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Auto Align": {
+      "label": "Auto Align",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints",
+        "More Constraints"
+      ],
+      "action_icon": "287b3fd39d44405a",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Select Motion Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Select Stationary Object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "References by Name",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Auto Align",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse Last Constraint",
+        "Lock rotation",
+        "Delay Position Update",
+        "Prefer Center/Axis Over Object"
+      ],
+      "input_order": [
+        "moving",
+        "reference"
+      ],
+      "pick_sequence": [
+        "Plate 1 top face",
+        "Plate 2 top face"
+      ],
+      "status": "previewed",
+      "preview_kind": "Auto Align",
+      "last_active": "reference",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Slide": {
+      "label": "Slider Joint",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints",
+        "Joints"
+      ],
+      "action_icon": "3d8d4e013abdcc81",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Moving part",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Reference",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Constrain",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse reference direction",
+        "Delay Position Update",
+        "Edit values in view"
+      ],
+      "input_order": [
+        "moving",
+        "local",
+        "reference",
+        "remote"
+      ],
+      "pick_sequence": [
+        "Plate 1",
+        "Plate 2",
+        "Plate 1 ABS.X",
+        "Plate 2 ABS.X"
+      ],
+      "status": "previewed",
+      "preview_kind": "Slide",
+      "last_active": "remote",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Hinge": {
+      "label": "Hinge Joint",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints",
+        "Joints"
+      ],
+      "action_icon": "a3dd2a7df6364d06",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Moving part",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Reference",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Constrain",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse reference direction",
+        "Lock rotation",
+        "Delay Position Update",
+        "Edit values in view"
+      ],
+      "input_order": [
+        "moving",
+        "local",
+        "reference",
+        "remote"
+      ],
+      "pick_sequence": [
+        "Plate 1",
+        "Plate 2",
+        "Plate 1 ABS.X",
+        "Plate 2 ABS.X"
+      ],
+      "status": "previewed",
+      "preview_kind": "Hinge",
+      "last_active": "remote",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Cylindrical": {
+      "label": "Cylindrical Joint",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints",
+        "Joints"
+      ],
+      "action_icon": "1e7f58bf8e985e50",
+      "inputs": [
+        {
+          "key": "local",
+          "title": "Specify Vector",
+          "stage": "Opening",
+          "required": true,
+          "compact": true,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 11,
+          "types": [
+            "all",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local2",
+          "title": "Specify Point",
+          "stage": "Opening",
+          "required": true,
+          "compact": true,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 1,
+          "types": [
+            "all",
+            "edge",
+            "point"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Specify Vector",
+          "stage": "Opening",
+          "required": true,
+          "compact": true,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 14,
+          "types": [
+            "all",
+            "face",
+            "edge",
+            "axis"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote2",
+          "title": "Specify Point",
+          "stage": "Opening",
+          "required": true,
+          "compact": true,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 1,
+          "types": [
+            "all",
+            "edge",
+            "point"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Cylindrical",
+      "panel": "CylindricalTask",
+      "first_active": "local",
+      "initial_switches": [
+        "Delay Position Update",
+        "Reverse Second Vector",
+        "Distance",
+        "Lower Limit",
+        "Upper Limit",
+        "Angle",
+        "Lower Limit",
+        "Upper Limit"
+      ],
+      "input_order": [
+        "local",
+        "local2",
+        "remote",
+        "remote2"
+      ],
+      "pick_sequence": [
+        "Plate 1 Z axis",
+        "Plate 1 axis origin",
+        "Plate 2 Z axis",
+        "Plate 2 axis origin"
+      ],
+      "status": "previewed",
+      "preview_kind": "Cylindrical",
+      "last_active": "remote2",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Ball": {
+      "label": "Ball Joint",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints",
+        "Joints"
+      ],
+      "action_icon": "ba58eab851602554",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Moving part",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "csys",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "csys",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Reference",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "csys",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 8,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "edge",
+            "csys",
+            "point",
+            "axis",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Constrain",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse reference direction",
+        "Lock rotation",
+        "Delay Position Update",
+        "Edit values in view"
+      ],
+      "input_order": [
+        "moving",
+        "local",
+        "reference",
+        "remote"
+      ],
+      "pick_sequence": [
+        "Plate 1",
+        "Plate 2",
+        "Plate 1 ABS.O",
+        "Plate 2 ABS.O"
+      ],
+      "status": "previewed",
+      "preview_kind": "Ball",
+      "last_active": "remote",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    },
+    "constraint/Planar": {
+      "label": "Planar Joint",
+      "menu": [
+        "Assembly",
+        "Assembly Constraints",
+        "Joints"
+      ],
+      "action_icon": "fbcd96ffe102ecd6",
+      "inputs": [
+        {
+          "key": "moving",
+          "title": "Moving part",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": false,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "asterisk",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "local",
+          "title": "Moving object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "reference",
+          "title": "Reference",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 4,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        },
+        {
+          "key": "remote",
+          "title": "Fixed object",
+          "stage": "Opening",
+          "required": true,
+          "compact": false,
+          "status_icon": true,
+          "target_icon": true,
+          "options_icon": true,
+          "indicator": "icon",
+          "popup": "Selection Options",
+          "entries": 3,
+          "types": [
+            "all",
+            "component",
+            "face",
+            "plane"
+          ],
+          "type_icons": true,
+          "status": "opened_cancelled"
+        }
+      ],
+      "title": "Constrain",
+      "panel": "AssemblyTask",
+      "first_active": "moving",
+      "initial_switches": [
+        "Reverse reference direction",
+        "Lock rotation",
+        "Delay Position Update",
+        "Edit values in view"
+      ],
+      "input_order": [
+        "moving",
+        "local",
+        "reference",
+        "remote"
+      ],
+      "pick_sequence": [
+        "Plate 1 top face",
+        "Plate 2 top face"
+      ],
+      "status": "previewed",
+      "preview_kind": "Planar",
+      "last_active": "remote",
+      "lock": false,
+      "cancelled": true,
+      "unchanged": true,
+      "filters_restored": true,
+      "pointer_cleared": true
+    }
+  }
+}

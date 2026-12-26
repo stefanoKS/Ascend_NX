@@ -1,0 +1,2306 @@
+{
+  "inventory": {
+    "FreeCAD": "26.3.0",
+    "Python": "3.13.18",
+    "PySide6": "6.11.3",
+    "Qt": "6.11.3",
+    "platform": "offscreen",
+    "commands": 476,
+    "ribbon": 463,
+    "search_routes": 658,
+    "search_titles": 1515,
+    "additional": {
+      "actions": 72,
+      "selection": 16,
+      "view": 10,
+      "rule": 40,
+      "option": 17,
+      "type": 17,
+      "shortcut": 18,
+      "scope": 3,
+      "surface": 11,
+      "curve": 10,
+      "solid": 13,
+      "plane": 19,
+      "axis": 13,
+      "point": 17,
+      "csys": 13,
+      "wcs": 12,
+      "geometry": 19,
+      "constraint": 21,
+      "sketch": 39
+    }
+  },
+  "methods": {
+    "light": {
+      "datum": {
+        "plane": {
+          "width": 356,
+          "method_count": 24,
+          "items": [
+            {
+              "key": "principal",
+              "label": "Principal plane",
+              "digest23": "838f59f3582db919618801f42ba805f42bb3b2cdca7ebc2cf44263dbf2b773e7"
+            },
+            {
+              "key": "offset",
+              "label": "Offset from plane",
+              "digest23": "7acbf10ae0fa56970a500f563546435fe84261b0035d8442489c8eb2b74b4ca3"
+            },
+            {
+              "key": "mid",
+              "label": "Midplane",
+              "digest23": "22b338ba9184ec927f79888fb8aa4d0aaab9a325c472996e54b4ebeadd8c6c5f"
+            },
+            {
+              "key": "angle",
+              "label": "Rotate about axis",
+              "digest23": "29a96986d96096b88692377db65f5463a1420bb3e996d67ee48ff61024ed720c"
+            },
+            {
+              "key": "three",
+              "label": "Three points",
+              "digest23": "f0a9a5391754b3c6eb4f4c3937c3f3e0a77cbc2460b5dc5b70efd401294d2436"
+            },
+            {
+              "key": "bisector",
+              "label": "Bisector of two planes",
+              "digest23": "45a1acecb3bc82b3ca1f3efcf148abfde91bb3d8bc0e549194be2de08ec55fc0"
+            },
+            {
+              "key": "parallel",
+              "label": "Parallel through point",
+              "digest23": "9723fe4c32d655d6033a4db7762c42d1773fda6671c5eb19c7af9644805f8c1e"
+            },
+            {
+              "key": "normal",
+              "label": "Point and normal",
+              "digest23": "f1d6c14ec3639b80f0b66329534a32fb30731bfb8bda5024f67ee35d8c2de653"
+            },
+            {
+              "key": "two",
+              "label": "Two points, normal to segment",
+              "digest23": "43be2e3318d6ebcfe8c01cb77956929913d9bdc9fb3af3cc6bfc4bde5eccea27"
+            },
+            {
+              "key": "axis_point",
+              "label": "Axis and point",
+              "digest23": "1f882c8c31ca6e002f758ce00e8adb3eef796aa606b25924e70517fece91b473"
+            },
+            {
+              "key": "axes",
+              "label": "Through two axes",
+              "digest23": "ab93b6ebbcd843c7582853258e9df707097c17f6564dd205630ac84d2f5c0c29"
+            },
+            {
+              "key": "through",
+              "label": "Perpendicular to plane at axis",
+              "digest23": "3e2c728617cc96a9b65ce2d2426fb8db94d9a361c6a5167529297660d1295a3f"
+            },
+            {
+              "key": "perpendicular",
+              "label": "Normal to axis through point",
+              "digest23": "0ffc5fd9f420d90c95c91cfbc777947ebefe5a3c2a58c5aa81307a0a210c69ce"
+            },
+            {
+              "key": "coincident",
+              "label": "Coincident plane",
+              "digest23": "17ddac16662b2e5712f0edee0df537b57fe92996d017c3847024d27d2728a7fa"
+            },
+            {
+              "key": "coefficients",
+              "label": "Equation by coefficients",
+              "digest23": "d77bb2068d76f872b10f9d5af85e28f2f9ee04787c873130d6206f15b07c2b8c"
+            },
+            {
+              "key": "work",
+              "label": "Fixed WCS plane",
+              "digest23": "d650d43e7ee6272ca08928eb529c0afe55b7bea4961957cc1c4cbd2fbb288912"
+            },
+            {
+              "key": "view",
+              "label": "View plane at WCS origin",
+              "digest23": "0d947ab5741e32d2abad2bea6852515dc61896f39b1c5fdff8d00673c8ad6170"
+            },
+            {
+              "key": "series",
+              "label": "Offset instance",
+              "digest23": "59fad15e8612293884163fee7e7b15918060f85c1166f09817229c15bde0199d"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement",
+              "digest23": "6438de4e532520391d90d89363ec95ff7c3b279d4b3b7798613026a45f20f27d"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "Planar face",
+              "digest23": "f64aeb241bea12653284053db94d1cade609c1fd8b0c4c7650e6aae0a6fc9e1b"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "Tangent to face",
+              "digest23": "4534dc0193b62d05a6e92892ab0c1bf8bfea7f9abd2b6c6e26ef611f15a9ba11"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "Normal to curve",
+              "digest23": "7ece0a1bea18f3c577ab03807e60be2346bd32182979ac5e43fd346cd3c9f639"
+            },
+            {
+              "key": "support/At angle along edge",
+              "label": "At angle along edge",
+              "digest23": "f3fb5562a2ae5124b82ec33a90971f139342720b45d795a42f8317480f269b85"
+            },
+            {
+              "key": "support/Two planes midway",
+              "label": "Two planes midway",
+              "digest23": "d3b3c3ae86988f93e3058cce9e0dd490a5e68e347bd8a24b98ec49747f29f5f8"
+            }
+          ],
+          "parent": "Absolute CSYS",
+          "edit_width": 93,
+          "text_width": 84
+        },
+        "axis": {
+          "width": 380,
+          "method_count": 18,
+          "items": [
+            {
+              "key": "two",
+              "label": "Two points",
+              "digest23": "83cf13af1ed2d94a811f6e85be48a043af73f9d2e3afba2da2842c1417394d93"
+            },
+            {
+              "key": "direction",
+              "label": "Point and direction",
+              "digest23": "c11015893968734f102f0f41d90b8262aa9bf2c05303329fc5d2a61a8033e750"
+            },
+            {
+              "key": "principal",
+              "label": "Principal axis",
+              "digest23": "adf41ea7cdf527c92ed527a43ac9c478bd15aca4b217045747883e4f70ada352"
+            },
+            {
+              "key": "work",
+              "label": "Fixed WCS axis",
+              "digest23": "cac1a7169eed643710c1908e45ad3b5431b71b2cb16627e177c521b64bf7c8b7"
+            },
+            {
+              "key": "intersection",
+              "label": "Intersection of two planes",
+              "digest23": "b7b9ace3a6c5c3d38393518c13e271bde699bac36d43a8694a2d34f47e3a311d"
+            },
+            {
+              "key": "normal",
+              "label": "Normal to plane through point",
+              "digest23": "cef3064f79265292cce0a010971eccedbc768843e3a8f6875d1260295bf2dacb"
+            },
+            {
+              "key": "parallel",
+              "label": "Parallel through point",
+              "digest23": "e3e6814f80ad9ceff2a0c12bc01647fb314695bec34538b62b290fa7e479f5da"
+            },
+            {
+              "key": "perpendicular",
+              "label": "Perpendicular to two directions",
+              "digest23": "14d4ead9e4b565c23009cc69a073e06b8b103078f0f3534c3c1f21d4e6bccb66"
+            },
+            {
+              "key": "foot",
+              "label": "Perpendicular from point to axis",
+              "digest23": "a5b3cbe74b096c69caffbaf2aea8c1e829cd624d7fd4818780ac7ff463dd451e"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis",
+              "digest23": "019e62581495e81eb82cc5484c7a745c3b6a2c49c2b94f8e6b9893ea0fedd149"
+            },
+            {
+              "key": "offset",
+              "label": "Offset an axis",
+              "digest23": "5c73c80f5f1813c14d27f3d0a102a20ac98e49c54eb0074627674baa8d9462ab"
+            },
+            {
+              "key": "existing",
+              "label": "Existing axis",
+              "digest23": "814deccfc4de98ffa61ad0a8adc57c3a14dd615e2f3b08a53d0b4b54ce9ab356"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement",
+              "digest23": "4e3a3fee8b95c3d566dcf276fedbc9d061c65173aed7c0a09046cf9ed47c9f03"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "Face axis",
+              "digest23": "e48e13dc40ee3fa08010ad7550c04d44473f3d77c979c661d11b87cf407870ef"
+            },
+            {
+              "key": "support/Linear edge",
+              "label": "Linear edge",
+              "digest23": "33df9e8817d13ae1472762c752a9a00431e0e5f07dcd73197e83dcfbc6f3419b"
+            },
+            {
+              "key": "support/Circle axis",
+              "label": "Circle axis",
+              "digest23": "8645099dd7ad7584f29c3e6bde0df2b983630201b701bb77f7d9e9aa8d8aef1f"
+            },
+            {
+              "key": "support/Curve tangent",
+              "label": "Curve tangent",
+              "digest23": "b59f940f9f033c58aa8b637d2c4320903f4bc1889e8ee14bebb54bfe2a60e448"
+            },
+            {
+              "key": "support/Intersection of planes",
+              "label": "Intersection of planes",
+              "digest23": "47a66a0e89d7db6f5edb431c610d4582a54c828bb4013c884a759f36cb2f6f48"
+            }
+          ]
+        },
+        "point": {
+          "width": 380,
+          "method_count": 25,
+          "items": [
+            {
+              "key": "xyz",
+              "label": "Coordinates",
+              "digest23": "032434ae5f5505a1beb598be13390168d7ab765fffb670b2dfbbee32dcfb0159"
+            },
+            {
+              "key": "wcs",
+              "label": "Coordinates in frozen WCS",
+              "digest23": "ed1b5ae11c802733f3c2ef7c9a3279ff1324f629b4be6d43dc26aec5accbf26a"
+            },
+            {
+              "key": "mirror",
+              "label": "Mirror about plane",
+              "digest23": "0143cd4b27816d7c6371548911a4b9e41361f5228a69826acf9538fd558b03a2"
+            },
+            {
+              "key": "existing",
+              "label": "Existing point",
+              "digest23": "7e486faf18f59c14a8721af3a413b0ba51373ee52abf19f68e126fd29b13ebca"
+            },
+            {
+              "key": "between",
+              "label": "Between two points",
+              "digest23": "f0a1b23bc75e3b161e1b3f569ad6c50a93a1cf5888cdf6399f6112041d5cc3b9"
+            },
+            {
+              "key": "offset",
+              "label": "Rectangular offset",
+              "digest23": "0bea7a7fb0c629374c67dca1d97ca7d2a608feab87e2b64f09bc639874bedc95"
+            },
+            {
+              "key": "vector",
+              "label": "Along direction",
+              "digest23": "1013a321a4ba001d5a4a5e34e356aeea1e41ef7d96c81a809d0c1e38ab9c4324"
+            },
+            {
+              "key": "cylindrical",
+              "label": "Cylindrical offset",
+              "digest23": "f1e163015a4fc913fcd715f7b4b32e100268199d262aee4930f94bf4e06aaf8e"
+            },
+            {
+              "key": "spherical",
+              "label": "Spherical offset",
+              "digest23": "6a2bcd4a38ce8aa4a189f2751ac4e2aa635f839bd14559769700c5bb6ae65e67"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis",
+              "digest23": "3207d3e598a2ace1eb76f3479dcc4d79d299e375f7b90f2116ee9519b7eab86e"
+            },
+            {
+              "key": "axis_plane",
+              "label": "Axis and plane intersection",
+              "digest23": "fa6c35891ffa35247812736ba23828512b014140f71f65547a4742607b3426f2"
+            },
+            {
+              "key": "axes",
+              "label": "Two axes intersection",
+              "digest23": "cd8f27fa3d06df47858344f655e45c6194f5a9262913aee3621636e9cac21a20"
+            },
+            {
+              "key": "planes",
+              "label": "Three planes intersection",
+              "digest23": "516f5e8a681ccaff780b49aa9c10a9ec6fe066f4776daff38c7b362349c32ce6"
+            },
+            {
+              "key": "project",
+              "label": "Project onto plane",
+              "digest23": "dc8e4a56a95aae84633eb5017a89c29f9d7bed9eff6651b1571dc3552edac762"
+            },
+            {
+              "key": "closest",
+              "label": "Project onto axis",
+              "digest23": "8d29c9a3f3a14e03fde03b0b48bb1a7ac9e8433f3b41177caecec5ee3708d4e1"
+            },
+            {
+              "key": "on_axis",
+              "label": "Distance along axis",
+              "digest23": "2b1c66f1e0f34d1d3e3a337e600e1b9bba533068c31f1deec843ad2b6f021cf6"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement",
+              "digest23": "b994ecdbe16807c37e514cf820266d0f8ca975fd20a78d4eaddaa0122ed88315"
+            },
+            {
+              "key": "support/Endpoint",
+              "label": "Endpoint",
+              "digest23": "0da866cd8c8510f8e8ff8b8ba8cb64a71cffc5041fec54f85708b22af952256d"
+            },
+            {
+              "key": "support/Midpoint",
+              "label": "Midpoint",
+              "digest23": "679b89890a4cbada27ac1534178f2499fbb999f5b2e693afccd76795283fc41e"
+            },
+            {
+              "key": "support/Arc center",
+              "label": "Arc center",
+              "digest23": "eb1dfe6852bdfdad8319b6e29670dba45a78588c5f04c3ddb2f4a7edf246ea0a"
+            },
+            {
+              "key": "support/Along curve",
+              "label": "Along curve",
+              "digest23": "60a58d8ea55a49517c032830f7e89117c606675ad571eb68815fcc7e5a1346c0"
+            },
+            {
+              "key": "support/Curve parameter",
+              "label": "Curve parameter",
+              "digest23": "4be9de2118de337c9882f612bc95f8a910bf254fa6208a48bb4ca9189ee47b9b"
+            },
+            {
+              "key": "support/Intersection",
+              "label": "Intersection",
+              "digest23": "af42551508dce6a1ba760a37c18ab101fa115b976882075aeacfe9eea7b5b347"
+            },
+            {
+              "key": "support/On face",
+              "label": "On face",
+              "digest23": "c5070c4d89a0d8fffd63db2a63a19f016fc552b3e55d242674cf4e0fd409fcfd"
+            },
+            {
+              "key": "support/Body centroid",
+              "label": "Body centroid",
+              "digest23": "7667bb3d6e37f8d7f7c9732f0dfe37fb5ad9434a614c5856ef8a09f7d04fbcfd"
+            }
+          ],
+          "parent": "Absolute CSYS",
+          "edit_width": 127,
+          "text_width": 84
+        },
+        "csys": {
+          "width": 380,
+          "method_count": 18,
+          "items": [
+            {
+              "key": "offset",
+              "label": "Offset and angles",
+              "digest23": "b0e2ea849f5dbefb6081ce2c71c701e35ee8bcd3c9f860c8da98399254c08afa"
+            },
+            {
+              "key": "three",
+              "label": "Three points",
+              "digest23": "a866c8c5786036f7fa3d083a1257ba2ff53d7d4bec1f0ca52b480ce546d72f85"
+            },
+            {
+              "key": "directions",
+              "label": "Two directions",
+              "digest23": "dce3ecb833018d042b3295913ccf83c3bb26c66625dc4de527f0fb1ee5603a3e"
+            },
+            {
+              "key": "snapshot",
+              "label": "Capture current WCS",
+              "digest23": "7a2b31d78bfeb11c407edbfea49948732bfea57356ebeda489b786df3659b481"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis",
+              "digest23": "97974ba3ee567b983c4ba9b8ece6ffc21af11e662270838ab10b7b5bcb827190"
+            },
+            {
+              "key": "origin_dirs",
+              "label": "Origin and two directions",
+              "digest23": "cfaf4055dec97ba965ae0a3885ea44700a488288550e677f2eb12ea2aedd3515"
+            },
+            {
+              "key": "plane_dir",
+              "label": "Plane, direction and point",
+              "digest23": "2e0412638fe682e82d2700244c406bbf172d626b71ef034566bd0853b6cffaee"
+            },
+            {
+              "key": "planes",
+              "label": "Three planes",
+              "digest23": "d3d1074028a20fdab98134f8cd9d24e7bb42a87840f1cc3918d5b847e5080d1f"
+            },
+            {
+              "key": "copy",
+              "label": "Existing coordinate system",
+              "digest23": "b0bc31560bd32d5d6f86fdda97dd17af97788b95093bc8edc4902af238bdbceb"
+            },
+            {
+              "key": "view",
+              "label": "Current view at WCS origin",
+              "digest23": "d44f8d82c133e63791f532ed13a02ee9c956bcb8ee4444c838a21609e376a593"
+            },
+            {
+              "key": "at_point",
+              "label": "Move origin to point",
+              "digest23": "932eac15f5061a8f17090bd164daec189584d095e6751ef6a971d40a757f16b9"
+            },
+            {
+              "key": "vector",
+              "label": "Offset along direction",
+              "digest23": "1530fdbee35dd573cfbe833b121817dc7052c2e0987b9933259aff5b01b9f7e2"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement",
+              "digest23": "ff15b30d51489c3b8285d067a291856164424ee6f8bf539010057f641a07960b"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "Planar face",
+              "digest23": "1be3334536cd9a5fec383cd8a7586ccc3332935e093f8a835b9753cfdd0ac425"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "Tangent to face",
+              "digest23": "37121ffcacae292732404a6815bd54774f3a864153f2a8ef3d07a761a5afc480"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "Normal to curve",
+              "digest23": "44bb376b66a865b181508c05682389764a81d394fedcbbf43fb069293d93f134"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "Face axis",
+              "digest23": "6c9b8b875c78346443c7cd99af078f3842bd5bf06573d34d7a4cd02cc9bed8d4"
+            },
+            {
+              "key": "support/Plane and direction",
+              "label": "Plane and direction",
+              "digest23": "582436afa695dbdb2beca7e79fdd2788a9af6d3215cfb1a39f85cc7dde626fc1"
+            }
+          ],
+          "parent": "Absolute CSYS",
+          "edit_width": 117,
+          "text_width": 84
+        },
+        "wcs": {
+          "width": 380,
+          "method_count": 12,
+          "items": [
+            {
+              "key": "move",
+              "label": "Move and rotate",
+              "digest23": "d9ca6b9abde0f9d16cae9e5b944cf3f5863fc76d9dd8d6a62486b1a50e5f2612"
+            },
+            {
+              "key": "align",
+              "label": "Align to CSYS",
+              "digest23": "893a3686eb0e5f75d956f0ad75a5b8d90f23b41e8848052727278f1f052b76bc"
+            },
+            {
+              "key": "plane",
+              "label": "Align to plane",
+              "digest23": "107ed452222f2d9dddc9de6b54769c795e4b29b1331d3e81405fd5982de43835"
+            },
+            {
+              "key": "reset",
+              "label": "Reset to absolute",
+              "digest23": "1d1c4738ee1c20cd528a8f2c098061d9a1607e471a89d74f103128cc23c5c506"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis",
+              "digest23": "6de83312f64f59a00f1d4d378ea64e22ef915b84cb674575c76524f3e783059b"
+            },
+            {
+              "key": "origin",
+              "label": "Set origin from point",
+              "digest23": "62f749bbf9e6cb44d85b0c94a6a1051aeb7a60f432bfada98db0b330e6265c10"
+            },
+            {
+              "key": "direction",
+              "label": "Change one direction",
+              "digest23": "f50e2ba3290bcce03631652ea183685098d78edc27ec9b02cb9c2fcd035df13b"
+            },
+            {
+              "key": "three",
+              "label": "Three points",
+              "digest23": "fadc66661f742338e5a0c41194f0fa036e343080051d317ad83c9ede5133141d"
+            },
+            {
+              "key": "orient",
+              "label": "Origin and two directions",
+              "digest23": "54704f391e96def5100e5631f900ce9c585d1f6ef16dd0b71f052bec886dea4a"
+            },
+            {
+              "key": "view",
+              "label": "Align to view",
+              "digest23": "a507ee252a9adc582c6d3b78aa0f2f263f27cb19e381d7fa4a1710ef5626a62f"
+            },
+            {
+              "key": "local",
+              "label": "Rotate about local axis",
+              "digest23": "bc6709545fb1c32ec3f891cb165e4b0979ac5e707b789dcc6d6e2c62b077a8b7"
+            },
+            {
+              "key": "vector",
+              "label": "Offset along direction",
+              "digest23": "1c4ff4bac8c9a7b13867328c97c88ccc9406b3c89344f5fd73297646468e4449"
+            }
+          ]
+        }
+      },
+      "finder_labels": 1527,
+      "finder_routes": 658
+    },
+    "dark": {
+      "datum": {
+        "plane": {
+          "width": 356,
+          "method_count": 24,
+          "items": [
+            {
+              "key": "principal",
+              "label": "Principal plane",
+              "digest23": "2521fbbedf00150fabd1810c1210e37da74d3c7a013a61369dffd31e9a43cc2c"
+            },
+            {
+              "key": "offset",
+              "label": "Offset from plane",
+              "digest23": "74cf331917ec6567c28feb43e5b443ed628c12393c083a9ddfde5d42fd92a205"
+            },
+            {
+              "key": "mid",
+              "label": "Midplane",
+              "digest23": "d5196915c064fe76c58f52d8e5451aa282ba902727471719cf2323415bdc97f8"
+            },
+            {
+              "key": "angle",
+              "label": "Rotate about axis",
+              "digest23": "29226cc417aa99cc4a9c6f38740826bad929fdb8efd8ac283a98811974781a76"
+            },
+            {
+              "key": "three",
+              "label": "Three points",
+              "digest23": "4c540f765399cbf61499892129eb1e184532e3189fcd4cdb721297f5e2dafc5d"
+            },
+            {
+              "key": "bisector",
+              "label": "Bisector of two planes",
+              "digest23": "d4abbf0de7adb8158d8116c5c3d47c8bb6159b93491cf0de76d7badf70c78fb0"
+            },
+            {
+              "key": "parallel",
+              "label": "Parallel through point",
+              "digest23": "d2e2ac375c39dbe458810d29e0b0c9b421673160c9789cae5d5811723937c763"
+            },
+            {
+              "key": "normal",
+              "label": "Point and normal",
+              "digest23": "2ed86847989c20331e31431e0648bc82ee4d855cb03163b74d0da11a6457aa97"
+            },
+            {
+              "key": "two",
+              "label": "Two points, normal to segment",
+              "digest23": "887036854688aac2e1f8e21babdf88413972d480cac9ad8c37620aeea3c05c06"
+            },
+            {
+              "key": "axis_point",
+              "label": "Axis and point",
+              "digest23": "0618092790fd1b4ef6e3333d576ed293ee0556f14476fd18ef227d51dcafe8c9"
+            },
+            {
+              "key": "axes",
+              "label": "Through two axes",
+              "digest23": "b59d85027cf2ef377b77cf0506b4fc15326187a9c8a9502818382b31b4f26a33"
+            },
+            {
+              "key": "through",
+              "label": "Perpendicular to plane at axis",
+              "digest23": "406f1fb8933234069541f870ac47427e3c079759e0501d0af51beed50ec0d925"
+            },
+            {
+              "key": "perpendicular",
+              "label": "Normal to axis through point",
+              "digest23": "1c6c3c38a8893c5c5b45b0ddcc86805d29c85b6bf750cbeb78a7c8abf1e93739"
+            },
+            {
+              "key": "coincident",
+              "label": "Coincident plane",
+              "digest23": "88a258f21250ea11695bad58f16ab896197bb2ecaa8a11ee132abea483356699"
+            },
+            {
+              "key": "coefficients",
+              "label": "Equation by coefficients",
+              "digest23": "52ee1470fade41d80757596b6201d96ef207fbd6207730c64290218e9f2df356"
+            },
+            {
+              "key": "work",
+              "label": "Fixed WCS plane",
+              "digest23": "8d74b193f291d93e47e77b18fc23dbea3390fe9411e7b5a8551d8497f50c4f99"
+            },
+            {
+              "key": "view",
+              "label": "View plane at WCS origin",
+              "digest23": "cd33765df951a63123e6ca6458281b6fab1090df5ccfb906f210ca9a9fdcc791"
+            },
+            {
+              "key": "series",
+              "label": "Offset instance",
+              "digest23": "da57e4314db83ba383ea7c6261af6e6c1509ff66f6d70184622e161b960de981"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement",
+              "digest23": "ed2555d96d815df3d36b5f618b59f204ff2c28575cd0a7de6da62bba2bce34b9"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "Planar face",
+              "digest23": "67b5c2055752cae16ee0e2afee1865aa44b6278dcacaf0057a992874492db41d"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "Tangent to face",
+              "digest23": "b70c1c4b5a0ab7c79c35006baeb680b9d0d8f1ebb9b42b92912ed12a48e25057"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "Normal to curve",
+              "digest23": "ffe6f23388c4eb0dfb25ec318859a42074580fbaf1331dbf2745bc986575a679"
+            },
+            {
+              "key": "support/At angle along edge",
+              "label": "At angle along edge",
+              "digest23": "4167af9a55ccb7212d8190d7566c0f9d5b3e3eed4ebf9a7e406cfa51c21b3b1a"
+            },
+            {
+              "key": "support/Two planes midway",
+              "label": "Two planes midway",
+              "digest23": "91cf53fbc44f17502139bc288a35a6ace7c90de736511ff76e8cea2772f1e957"
+            }
+          ],
+          "parent": "Absolute CSYS",
+          "edit_width": 93,
+          "text_width": 84
+        },
+        "axis": {
+          "width": 380,
+          "method_count": 18,
+          "items": [
+            {
+              "key": "two",
+              "label": "Two points",
+              "digest23": "de7d9ac1115c1c7892450d5b696caa8b1f005a70bc41de2eb5f96b1a8080ba45"
+            },
+            {
+              "key": "direction",
+              "label": "Point and direction",
+              "digest23": "809027b8c2d99a8c6dd87fcdd3ce0ec9bd21d75febe55a9e6a315479989612e8"
+            },
+            {
+              "key": "principal",
+              "label": "Principal axis",
+              "digest23": "34be99097f68319c53e478b2958b9ca48cbd2c20dc03e4a5885a6b95a6b99b18"
+            },
+            {
+              "key": "work",
+              "label": "Fixed WCS axis",
+              "digest23": "b91a52fbb87fbc465ebf3d260d4384a0e63d42b165a657c1ceafc3ba9b9ff441"
+            },
+            {
+              "key": "intersection",
+              "label": "Intersection of two planes",
+              "digest23": "bbcbfc2247dbb89db47363258b2ee890248eae6ab6042b6ecf11decd56a07f34"
+            },
+            {
+              "key": "normal",
+              "label": "Normal to plane through point",
+              "digest23": "59cef57bf2d034db99c6282d792795cc3c5be8834580129ee0afca5839818cfb"
+            },
+            {
+              "key": "parallel",
+              "label": "Parallel through point",
+              "digest23": "2fdedf101c00706930f1d1150d3b3dea3e71660d598bf616580386f4919ae988"
+            },
+            {
+              "key": "perpendicular",
+              "label": "Perpendicular to two directions",
+              "digest23": "ad241e55a8976015bc1387d9abf2c4d178e17db06e8bf034b0930c7e96bbb0fe"
+            },
+            {
+              "key": "foot",
+              "label": "Perpendicular from point to axis",
+              "digest23": "4bd0898799ef9bcba12a0d78e74abe6c2522d6d6f698bab8437373d84c304531"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis",
+              "digest23": "6dc6895efee9838614c63df9d7cd7b6085c7078c7ac3da98a4d6fcaeeb554e11"
+            },
+            {
+              "key": "offset",
+              "label": "Offset an axis",
+              "digest23": "67eda32a695ed75e394b068c4dfe7412cd7bd3828867c12c721a44a6595cc038"
+            },
+            {
+              "key": "existing",
+              "label": "Existing axis",
+              "digest23": "1df0d3ed30f001cc08f0c1d98d778c66c28c90895b6847db5a1734925d7953da"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement",
+              "digest23": "4d108eecd54e7febef443b6bdc4fb80786149827dd33f10028f2ae6643670fe4"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "Face axis",
+              "digest23": "59d5884dfd8812878f5a21347ec63d9fb84cf5b82649a556197b4397e6d8fde8"
+            },
+            {
+              "key": "support/Linear edge",
+              "label": "Linear edge",
+              "digest23": "2bd534f41c85be868ea0bef9bc78da961d3630da7eee7ccb6e739f189c9698c8"
+            },
+            {
+              "key": "support/Circle axis",
+              "label": "Circle axis",
+              "digest23": "c1f7f6b0a555ead780f855eebd6f4e2a75afa027c080167c89b21699a6c8ac4a"
+            },
+            {
+              "key": "support/Curve tangent",
+              "label": "Curve tangent",
+              "digest23": "181472bf03c48c9bc9f6f632b16b1e8122e0654f2aed34f0ac85a26df4e53da0"
+            },
+            {
+              "key": "support/Intersection of planes",
+              "label": "Intersection of planes",
+              "digest23": "134350c25ce9aa7f5b93bbc66e03d41cce077f5ea6be88577514ef7a4f626615"
+            }
+          ]
+        },
+        "point": {
+          "width": 380,
+          "method_count": 25,
+          "items": [
+            {
+              "key": "xyz",
+              "label": "Coordinates",
+              "digest23": "fca5eff5e3f83047c12675a87ad276d016f75da0360d492c35299ad3c25354dc"
+            },
+            {
+              "key": "wcs",
+              "label": "Coordinates in frozen WCS",
+              "digest23": "57b0b4171741e3303507d4539483460531b2d21bf4aa0400f243e4af024be2aa"
+            },
+            {
+              "key": "mirror",
+              "label": "Mirror about plane",
+              "digest23": "3d4d6a8147776f976be773651fa559384b8b1a6bfe3298a8d62721c8af50d56b"
+            },
+            {
+              "key": "existing",
+              "label": "Existing point",
+              "digest23": "5eea6659b8a5b60709a563a2ac7562c0e5073f08b696b99f4b55dbc1a9be602b"
+            },
+            {
+              "key": "between",
+              "label": "Between two points",
+              "digest23": "e6f7dbc1fcc4aa6f4deff0be9778c42db0f032ba2ef44420a56355393c73a811"
+            },
+            {
+              "key": "offset",
+              "label": "Rectangular offset",
+              "digest23": "c7f628ce3516298dacebf8392ea526fc2435be657408d99492cd10e8dfe28019"
+            },
+            {
+              "key": "vector",
+              "label": "Along direction",
+              "digest23": "4cc330336270cfd56eaa396aaa3e1260f4c97683dca2a460a8b866c9a8100a91"
+            },
+            {
+              "key": "cylindrical",
+              "label": "Cylindrical offset",
+              "digest23": "f19f744f2aaa5053f43d71d8972138e831eec84f0b22a277c6ce89278b02f886"
+            },
+            {
+              "key": "spherical",
+              "label": "Spherical offset",
+              "digest23": "767e42c1f1ac9da0b6fa7b7d278bc0e4e02100917ba4eb30d26f6416f5ba42b5"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis",
+              "digest23": "9415cf7a8735cb7f7fe6f218a2ee29ad0f26e2af7c0df29309170151fdc6d17e"
+            },
+            {
+              "key": "axis_plane",
+              "label": "Axis and plane intersection",
+              "digest23": "1dc83f40ae1a9d516cfa0d7312957f62c039aafaac2959634ce1576cf23b65d4"
+            },
+            {
+              "key": "axes",
+              "label": "Two axes intersection",
+              "digest23": "bf5c105627ebab8667aa336ab4e2637b3dba23907944d88b0b23a945ce381c06"
+            },
+            {
+              "key": "planes",
+              "label": "Three planes intersection",
+              "digest23": "de518b13c9507e8bc56d19458129518fad2658c04fe1060946323d6cb762366a"
+            },
+            {
+              "key": "project",
+              "label": "Project onto plane",
+              "digest23": "220942ede9918b346c2ebfd1eca2891eeb791b1797e26e17b2f964a57121c5b5"
+            },
+            {
+              "key": "closest",
+              "label": "Project onto axis",
+              "digest23": "eb8c955938d53c3001a57561594e5282b2d5adf100b4df7a0f21d638f11cec58"
+            },
+            {
+              "key": "on_axis",
+              "label": "Distance along axis",
+              "digest23": "1d2408388ab7808e8dc9636b23502f9fbf637eb7ee69982ba591fe064ddbe9f7"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement",
+              "digest23": "3503f9e7f0a77a4507d34b88c9dfdf70fbaca42bc97b1ddcb34a0835f8c71e53"
+            },
+            {
+              "key": "support/Endpoint",
+              "label": "Endpoint",
+              "digest23": "7d458a8dae18eee723376b68b101164c86f820dcb202bc113324f11201500e61"
+            },
+            {
+              "key": "support/Midpoint",
+              "label": "Midpoint",
+              "digest23": "18a6c97827977cc4946035629569cd2f12fe00f43469ac5731472ba553bbce31"
+            },
+            {
+              "key": "support/Arc center",
+              "label": "Arc center",
+              "digest23": "525a48dfa4680b77e7032f27ce8623da4e718f3b3072ad180aecbac87b93d9c4"
+            },
+            {
+              "key": "support/Along curve",
+              "label": "Along curve",
+              "digest23": "c9ace061c825c0782c1296dc22391556ba5be161c12eb7695f5482e98e994526"
+            },
+            {
+              "key": "support/Curve parameter",
+              "label": "Curve parameter",
+              "digest23": "904632bcdc43bacd9c7565ab5519805d06dae35176531503491e7011ecb593f3"
+            },
+            {
+              "key": "support/Intersection",
+              "label": "Intersection",
+              "digest23": "3237f56e3ff51301c9611d4d879d78c850b7960c5098803f4c0c71fb5350a709"
+            },
+            {
+              "key": "support/On face",
+              "label": "On face",
+              "digest23": "1f2e350dd0e885954743fe91ceb573516fe4d668a929953c77cc576488f8cb46"
+            },
+            {
+              "key": "support/Body centroid",
+              "label": "Body centroid",
+              "digest23": "72c4ab6f75d2dae67b85a2e9e0ba36bca0b1d9f824d647631dbfe5c50ad16e4e"
+            }
+          ],
+          "parent": "Absolute CSYS",
+          "edit_width": 127,
+          "text_width": 84
+        },
+        "csys": {
+          "width": 380,
+          "method_count": 18,
+          "items": [
+            {
+              "key": "offset",
+              "label": "Offset and angles",
+              "digest23": "50d90b14e8433c10f5e9889dc74ba83e963345b4207ae6591e870211fed913ab"
+            },
+            {
+              "key": "three",
+              "label": "Three points",
+              "digest23": "3aa964967369fb19d86d9703b422b3a9d712d6ae91c611b30e52c6d11b01ced5"
+            },
+            {
+              "key": "directions",
+              "label": "Two directions",
+              "digest23": "1371a2461de9ccc23b7feedfeef793421678177c4587551f9a925ea3fbbeb1fd"
+            },
+            {
+              "key": "snapshot",
+              "label": "Capture current WCS",
+              "digest23": "0e04056d762eba6d83eae3b322491912e6831c26e393a8c65d2d0701c509045e"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis",
+              "digest23": "d9a4269e6c39cbd30a496fac7fb8bf6a58d570e844e4a13ee20e0304c559a8d1"
+            },
+            {
+              "key": "origin_dirs",
+              "label": "Origin and two directions",
+              "digest23": "dee5fcd9160cf873e8b23799f52f8107895192e6a4e69f1988ab6321e647aff7"
+            },
+            {
+              "key": "plane_dir",
+              "label": "Plane, direction and point",
+              "digest23": "6d8464f41dbeaedc17283356926534c8bdc52f4ff220f539c236c5285257276a"
+            },
+            {
+              "key": "planes",
+              "label": "Three planes",
+              "digest23": "b261f8795b183e49dadba758ead486e74770dfa7861aeb0441f6f8b8f478f6de"
+            },
+            {
+              "key": "copy",
+              "label": "Existing coordinate system",
+              "digest23": "af92d93d0364f8f6afc4f2d6b957e5956510593fe2801256eae6fd081aac0ba6"
+            },
+            {
+              "key": "view",
+              "label": "Current view at WCS origin",
+              "digest23": "cc5aaa695b62e6a1609482313f512a6892dcd94c4024a9bc8058959004965705"
+            },
+            {
+              "key": "at_point",
+              "label": "Move origin to point",
+              "digest23": "2d18b50e14b6d84c4362cf0356fb8af9d2c2b1b3edee16e7cbbc7e401b773005"
+            },
+            {
+              "key": "vector",
+              "label": "Offset along direction",
+              "digest23": "92ee6e34c62b325b76391562fdf7f9fa902aa05361079f01dc6e7e6ab94a3b8e"
+            },
+            {
+              "key": "frozen",
+              "label": "Fixed placement",
+              "digest23": "00ad91dc0c76f9ba785c385816f25af0da1e6b8fa143fb93bcef3d42c0f27c00"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "Planar face",
+              "digest23": "35dcff9465afe68dd073a3e4b81080c351487630a48c4ecebbcf93d80d00186d"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "Tangent to face",
+              "digest23": "a27538a1fbcf9673a830efb9610d19371c1e580493b98e381ae58844905afb91"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "Normal to curve",
+              "digest23": "da586d8b481517a6e33e02f0a31ffa03137b168437bd730a05abcc063e180134"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "Face axis",
+              "digest23": "168a06806ad05ed18d91b4723f188e322be3fdd358ab463c8968a1b79051a5c6"
+            },
+            {
+              "key": "support/Plane and direction",
+              "label": "Plane and direction",
+              "digest23": "2e13d86439000342f114baba6cca95e6ab8a695f1c7db8f015a1466d2734bbe0"
+            }
+          ],
+          "parent": "Absolute CSYS",
+          "edit_width": 117,
+          "text_width": 84
+        },
+        "wcs": {
+          "width": 380,
+          "method_count": 12,
+          "items": [
+            {
+              "key": "move",
+              "label": "Move and rotate",
+              "digest23": "0c7d4fd416687b1e57b040d8e45b7746ee4be3278be82a544a628fa9bf7ec8fc"
+            },
+            {
+              "key": "align",
+              "label": "Align to CSYS",
+              "digest23": "6850859e02c2386aeed2cd7e7bbb437ed276d5be8bd0432cfa6bfe8dd6ff1c2e"
+            },
+            {
+              "key": "plane",
+              "label": "Align to plane",
+              "digest23": "68f186f6b377278d3bf77e9b3e405a92c2bf052d1ac9001c1b106987df322f30"
+            },
+            {
+              "key": "reset",
+              "label": "Reset to absolute",
+              "digest23": "768b193747e1c5fc0a0f7adebea6f138c19b6a3ea9db8a98f99331cd87786523"
+            },
+            {
+              "key": "rotate",
+              "label": "Rotate about axis",
+              "digest23": "37bcae6a0aee7e580006b9be9719aa63fcb12b8368bfcdd9a260e30b3dcecaf5"
+            },
+            {
+              "key": "origin",
+              "label": "Set origin from point",
+              "digest23": "133f0b1655b185b52dcc1e653ae6f1842d213ef42f15665cdbef9d64e2a5ec72"
+            },
+            {
+              "key": "direction",
+              "label": "Change one direction",
+              "digest23": "000c17ca225c483decab2c6c19cf5136fa01640a64ba3e22f95d04eac61261c5"
+            },
+            {
+              "key": "three",
+              "label": "Three points",
+              "digest23": "a0fbd8b5b8b97780e71994959f4691937357339ef241a1582f19c012c8ec288c"
+            },
+            {
+              "key": "orient",
+              "label": "Origin and two directions",
+              "digest23": "4899f46f416ab8ee47103044a8762a9e16be3df725e8d6a3e3c89b8b84d16687"
+            },
+            {
+              "key": "view",
+              "label": "Align to view",
+              "digest23": "045cdc9b156e58ba24b87ef1eedb1ab088967ba97885854f0e50eec7d6377b19"
+            },
+            {
+              "key": "local",
+              "label": "Rotate about local axis",
+              "digest23": "d1927d283565894a4d25ec56fa0bf28f4eccfcbcee44ffc33ab9abe38047f4c3"
+            },
+            {
+              "key": "vector",
+              "label": "Offset along direction",
+              "digest23": "2b1847ffbbaa65f7c88a7b87904f4e9ec6f9851308c446fb7ef493c3ad1a0312"
+            }
+          ]
+        }
+      },
+      "finder_labels": 1527,
+      "finder_routes": 658
+    },
+    "ja-light": {
+      "datum": {
+        "plane": {
+          "width": 356,
+          "method_count": 24,
+          "items": [
+            {
+              "key": "principal",
+              "label": "主平面",
+              "digest23": "838f59f3582db919618801f42ba805f42bb3b2cdca7ebc2cf44263dbf2b773e7"
+            },
+            {
+              "key": "offset",
+              "label": "平面からオフセット",
+              "digest23": "7acbf10ae0fa56970a500f563546435fe84261b0035d8442489c8eb2b74b4ca3"
+            },
+            {
+              "key": "mid",
+              "label": "中間平面",
+              "digest23": "22b338ba9184ec927f79888fb8aa4d0aaab9a325c472996e54b4ebeadd8c6c5f"
+            },
+            {
+              "key": "angle",
+              "label": "軸回りに回転",
+              "digest23": "29a96986d96096b88692377db65f5463a1420bb3e996d67ee48ff61024ed720c"
+            },
+            {
+              "key": "three",
+              "label": "3点",
+              "digest23": "f0a9a5391754b3c6eb4f4c3937c3f3e0a77cbc2460b5dc5b70efd401294d2436"
+            },
+            {
+              "key": "bisector",
+              "label": "2平面の二等分面",
+              "digest23": "45a1acecb3bc82b3ca1f3efcf148abfde91bb3d8bc0e549194be2de08ec55fc0"
+            },
+            {
+              "key": "parallel",
+              "label": "点を通り平行",
+              "digest23": "9723fe4c32d655d6033a4db7762c42d1773fda6671c5eb19c7af9644805f8c1e"
+            },
+            {
+              "key": "normal",
+              "label": "点と法線",
+              "digest23": "f1d6c14ec3639b80f0b66329534a32fb30731bfb8bda5024f67ee35d8c2de653"
+            },
+            {
+              "key": "two",
+              "label": "2点と線分に垂直",
+              "digest23": "43be2e3318d6ebcfe8c01cb77956929913d9bdc9fb3af3cc6bfc4bde5eccea27"
+            },
+            {
+              "key": "axis_point",
+              "label": "軸と点",
+              "digest23": "1f882c8c31ca6e002f758ce00e8adb3eef796aa606b25924e70517fece91b473"
+            },
+            {
+              "key": "axes",
+              "label": "2軸を通過",
+              "digest23": "ab93b6ebbcd843c7582853258e9df707097c17f6564dd205630ac84d2f5c0c29"
+            },
+            {
+              "key": "through",
+              "label": "軸上で平面に垂直",
+              "digest23": "3e2c728617cc96a9b65ce2d2426fb8db94d9a361c6a5167529297660d1295a3f"
+            },
+            {
+              "key": "perpendicular",
+              "label": "点を通り軸に垂直",
+              "digest23": "0ffc5fd9f420d90c95c91cfbc777947ebefe5a3c2a58c5aa81307a0a210c69ce"
+            },
+            {
+              "key": "coincident",
+              "label": "一致平面",
+              "digest23": "17ddac16662b2e5712f0edee0df537b57fe92996d017c3847024d27d2728a7fa"
+            },
+            {
+              "key": "coefficients",
+              "label": "方程式の係数",
+              "digest23": "d77bb2068d76f872b10f9d5af85e28f2f9ee04787c873130d6206f15b07c2b8c"
+            },
+            {
+              "key": "work",
+              "label": "固定WCS平面",
+              "digest23": "d650d43e7ee6272ca08928eb529c0afe55b7bea4961957cc1c4cbd2fbb288912"
+            },
+            {
+              "key": "view",
+              "label": "WCS原点のビュー平面",
+              "digest23": "0d947ab5741e32d2abad2bea6852515dc61896f39b1c5fdff8d00673c8ad6170"
+            },
+            {
+              "key": "series",
+              "label": "オフセットインスタンス",
+              "digest23": "59fad15e8612293884163fee7e7b15918060f85c1166f09817229c15bde0199d"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置",
+              "digest23": "6438de4e532520391d90d89363ec95ff7c3b279d4b3b7798613026a45f20f27d"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "平面フェース",
+              "digest23": "f64aeb241bea12653284053db94d1cade609c1fd8b0c4c7650e6aae0a6fc9e1b"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "面に接する",
+              "digest23": "4534dc0193b62d05a6e92892ab0c1bf8bfea7f9abd2b6c6e26ef611f15a9ba11"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "曲線に垂直",
+              "digest23": "7ece0a1bea18f3c577ab03807e60be2346bd32182979ac5e43fd346cd3c9f639"
+            },
+            {
+              "key": "support/At angle along edge",
+              "label": "エッジ回りの角度",
+              "digest23": "f3fb5562a2ae5124b82ec33a90971f139342720b45d795a42f8317480f269b85"
+            },
+            {
+              "key": "support/Two planes midway",
+              "label": "2平面の中間",
+              "digest23": "d3b3c3ae86988f93e3058cce9e0dd490a5e68e347bd8a24b98ec49747f29f5f8"
+            }
+          ],
+          "parent": "絶対座標系",
+          "edit_width": 130,
+          "text_width": 65
+        },
+        "axis": {
+          "width": 380,
+          "method_count": 18,
+          "items": [
+            {
+              "key": "two",
+              "label": "2点",
+              "digest23": "83cf13af1ed2d94a811f6e85be48a043af73f9d2e3afba2da2842c1417394d93"
+            },
+            {
+              "key": "direction",
+              "label": "点と方向",
+              "digest23": "c11015893968734f102f0f41d90b8262aa9bf2c05303329fc5d2a61a8033e750"
+            },
+            {
+              "key": "principal",
+              "label": "主軸",
+              "digest23": "adf41ea7cdf527c92ed527a43ac9c478bd15aca4b217045747883e4f70ada352"
+            },
+            {
+              "key": "work",
+              "label": "固定WCS軸",
+              "digest23": "cac1a7169eed643710c1908e45ad3b5431b71b2cb16627e177c521b64bf7c8b7"
+            },
+            {
+              "key": "intersection",
+              "label": "2平面の交線",
+              "digest23": "b7b9ace3a6c5c3d38393518c13e271bde699bac36d43a8694a2d34f47e3a311d"
+            },
+            {
+              "key": "normal",
+              "label": "点を通り平面に垂直",
+              "digest23": "cef3064f79265292cce0a010971eccedbc768843e3a8f6875d1260295bf2dacb"
+            },
+            {
+              "key": "parallel",
+              "label": "点を通り平行",
+              "digest23": "e3e6814f80ad9ceff2a0c12bc01647fb314695bec34538b62b290fa7e479f5da"
+            },
+            {
+              "key": "perpendicular",
+              "label": "2方向に垂直",
+              "digest23": "14d4ead9e4b565c23009cc69a073e06b8b103078f0f3534c3c1f21d4e6bccb66"
+            },
+            {
+              "key": "foot",
+              "label": "点から軸への垂線",
+              "digest23": "a5b3cbe74b096c69caffbaf2aea8c1e829cd624d7fd4818780ac7ff463dd451e"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転",
+              "digest23": "019e62581495e81eb82cc5484c7a745c3b6a2c49c2b94f8e6b9893ea0fedd149"
+            },
+            {
+              "key": "offset",
+              "label": "軸をオフセット",
+              "digest23": "5c73c80f5f1813c14d27f3d0a102a20ac98e49c54eb0074627674baa8d9462ab"
+            },
+            {
+              "key": "existing",
+              "label": "既存の軸",
+              "digest23": "814deccfc4de98ffa61ad0a8adc57c3a14dd615e2f3b08a53d0b4b54ce9ab356"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置",
+              "digest23": "4e3a3fee8b95c3d566dcf276fedbc9d061c65173aed7c0a09046cf9ed47c9f03"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "面の軸",
+              "digest23": "e48e13dc40ee3fa08010ad7550c04d44473f3d77c979c661d11b87cf407870ef"
+            },
+            {
+              "key": "support/Linear edge",
+              "label": "直線エッジ",
+              "digest23": "33df9e8817d13ae1472762c752a9a00431e0e5f07dcd73197e83dcfbc6f3419b"
+            },
+            {
+              "key": "support/Circle axis",
+              "label": "円の軸",
+              "digest23": "8645099dd7ad7584f29c3e6bde0df2b983630201b701bb77f7d9e9aa8d8aef1f"
+            },
+            {
+              "key": "support/Curve tangent",
+              "label": "曲線の接線",
+              "digest23": "b59f940f9f033c58aa8b637d2c4320903f4bc1889e8ee14bebb54bfe2a60e448"
+            },
+            {
+              "key": "support/Intersection of planes",
+              "label": "2平面の交線",
+              "digest23": "47a66a0e89d7db6f5edb431c610d4582a54c828bb4013c884a759f36cb2f6f48"
+            }
+          ]
+        },
+        "point": {
+          "width": 380,
+          "method_count": 25,
+          "items": [
+            {
+              "key": "xyz",
+              "label": "座標",
+              "digest23": "032434ae5f5505a1beb598be13390168d7ab765fffb670b2dfbbee32dcfb0159"
+            },
+            {
+              "key": "wcs",
+              "label": "固定WCS座標",
+              "digest23": "ed1b5ae11c802733f3c2ef7c9a3279ff1324f629b4be6d43dc26aec5accbf26a"
+            },
+            {
+              "key": "mirror",
+              "label": "平面に対してミラー",
+              "digest23": "0143cd4b27816d7c6371548911a4b9e41361f5228a69826acf9538fd558b03a2"
+            },
+            {
+              "key": "existing",
+              "label": "既存の点",
+              "digest23": "7e486faf18f59c14a8721af3a413b0ba51373ee52abf19f68e126fd29b13ebca"
+            },
+            {
+              "key": "between",
+              "label": "2点の間",
+              "digest23": "f0a1b23bc75e3b161e1b3f569ad6c50a93a1cf5888cdf6399f6112041d5cc3b9"
+            },
+            {
+              "key": "offset",
+              "label": "直交オフセット",
+              "digest23": "0bea7a7fb0c629374c67dca1d97ca7d2a608feab87e2b64f09bc639874bedc95"
+            },
+            {
+              "key": "vector",
+              "label": "指定方向",
+              "digest23": "1013a321a4ba001d5a4a5e34e356aeea1e41ef7d96c81a809d0c1e38ab9c4324"
+            },
+            {
+              "key": "cylindrical",
+              "label": "円柱座標オフセット",
+              "digest23": "f1e163015a4fc913fcd715f7b4b32e100268199d262aee4930f94bf4e06aaf8e"
+            },
+            {
+              "key": "spherical",
+              "label": "球面座標オフセット",
+              "digest23": "6a2bcd4a38ce8aa4a189f2751ac4e2aa635f839bd14559769700c5bb6ae65e67"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転",
+              "digest23": "3207d3e598a2ace1eb76f3479dcc4d79d299e375f7b90f2116ee9519b7eab86e"
+            },
+            {
+              "key": "axis_plane",
+              "label": "軸と平面の交点",
+              "digest23": "fa6c35891ffa35247812736ba23828512b014140f71f65547a4742607b3426f2"
+            },
+            {
+              "key": "axes",
+              "label": "2軸の交点",
+              "digest23": "cd8f27fa3d06df47858344f655e45c6194f5a9262913aee3621636e9cac21a20"
+            },
+            {
+              "key": "planes",
+              "label": "3平面の交点",
+              "digest23": "516f5e8a681ccaff780b49aa9c10a9ec6fe066f4776daff38c7b362349c32ce6"
+            },
+            {
+              "key": "project",
+              "label": "平面に投影",
+              "digest23": "dc8e4a56a95aae84633eb5017a89c29f9d7bed9eff6651b1571dc3552edac762"
+            },
+            {
+              "key": "closest",
+              "label": "軸に投影",
+              "digest23": "8d29c9a3f3a14e03fde03b0b48bb1a7ac9e8433f3b41177caecec5ee3708d4e1"
+            },
+            {
+              "key": "on_axis",
+              "label": "軸方向の距離",
+              "digest23": "2b1c66f1e0f34d1d3e3a337e600e1b9bba533068c31f1deec843ad2b6f021cf6"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置",
+              "digest23": "b994ecdbe16807c37e514cf820266d0f8ca975fd20a78d4eaddaa0122ed88315"
+            },
+            {
+              "key": "support/Endpoint",
+              "label": "端点",
+              "digest23": "0da866cd8c8510f8e8ff8b8ba8cb64a71cffc5041fec54f85708b22af952256d"
+            },
+            {
+              "key": "support/Midpoint",
+              "label": "中点",
+              "digest23": "679b89890a4cbada27ac1534178f2499fbb999f5b2e693afccd76795283fc41e"
+            },
+            {
+              "key": "support/Arc center",
+              "label": "円弧中心",
+              "digest23": "eb1dfe6852bdfdad8319b6e29670dba45a78588c5f04c3ddb2f4a7edf246ea0a"
+            },
+            {
+              "key": "support/Along curve",
+              "label": "曲線に沿って",
+              "digest23": "60a58d8ea55a49517c032830f7e89117c606675ad571eb68815fcc7e5a1346c0"
+            },
+            {
+              "key": "support/Curve parameter",
+              "label": "曲線パラメータ",
+              "digest23": "4be9de2118de337c9882f612bc95f8a910bf254fa6208a48bb4ca9189ee47b9b"
+            },
+            {
+              "key": "support/Intersection",
+              "label": "交点",
+              "digest23": "af42551508dce6a1ba760a37c18ab101fa115b976882075aeacfe9eea7b5b347"
+            },
+            {
+              "key": "support/On face",
+              "label": "面上",
+              "digest23": "c5070c4d89a0d8fffd63db2a63a19f016fc552b3e55d242674cf4e0fd409fcfd"
+            },
+            {
+              "key": "support/Body centroid",
+              "label": "ボディの重心",
+              "digest23": "7667bb3d6e37f8d7f7c9732f0dfe37fb5ad9434a614c5856ef8a09f7d04fbcfd"
+            }
+          ],
+          "parent": "絶対座標系",
+          "edit_width": 164,
+          "text_width": 65
+        },
+        "csys": {
+          "width": 380,
+          "method_count": 18,
+          "items": [
+            {
+              "key": "offset",
+              "label": "オフセットと角度",
+              "digest23": "b0e2ea849f5dbefb6081ce2c71c701e35ee8bcd3c9f860c8da98399254c08afa"
+            },
+            {
+              "key": "three",
+              "label": "3点",
+              "digest23": "a866c8c5786036f7fa3d083a1257ba2ff53d7d4bec1f0ca52b480ce546d72f85"
+            },
+            {
+              "key": "directions",
+              "label": "2方向",
+              "digest23": "dce3ecb833018d042b3295913ccf83c3bb26c66625dc4de527f0fb1ee5603a3e"
+            },
+            {
+              "key": "snapshot",
+              "label": "現在のWCSを取得",
+              "digest23": "7a2b31d78bfeb11c407edbfea49948732bfea57356ebeda489b786df3659b481"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転",
+              "digest23": "97974ba3ee567b983c4ba9b8ece6ffc21af11e662270838ab10b7b5bcb827190"
+            },
+            {
+              "key": "origin_dirs",
+              "label": "原点と2方向",
+              "digest23": "cfaf4055dec97ba965ae0a3885ea44700a488288550e677f2eb12ea2aedd3515"
+            },
+            {
+              "key": "plane_dir",
+              "label": "平面と方向と点",
+              "digest23": "2e0412638fe682e82d2700244c406bbf172d626b71ef034566bd0853b6cffaee"
+            },
+            {
+              "key": "planes",
+              "label": "3平面",
+              "digest23": "d3d1074028a20fdab98134f8cd9d24e7bb42a87840f1cc3918d5b847e5080d1f"
+            },
+            {
+              "key": "copy",
+              "label": "既存の座標系",
+              "digest23": "b0bc31560bd32d5d6f86fdda97dd17af97788b95093bc8edc4902af238bdbceb"
+            },
+            {
+              "key": "view",
+              "label": "WCS原点での現在のビュー",
+              "digest23": "d44f8d82c133e63791f532ed13a02ee9c956bcb8ee4444c838a21609e376a593"
+            },
+            {
+              "key": "at_point",
+              "label": "点に原点を移動",
+              "digest23": "932eac15f5061a8f17090bd164daec189584d095e6751ef6a971d40a757f16b9"
+            },
+            {
+              "key": "vector",
+              "label": "指定方向にオフセット",
+              "digest23": "1530fdbee35dd573cfbe833b121817dc7052c2e0987b9933259aff5b01b9f7e2"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置",
+              "digest23": "ff15b30d51489c3b8285d067a291856164424ee6f8bf539010057f641a07960b"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "平面フェース",
+              "digest23": "1be3334536cd9a5fec383cd8a7586ccc3332935e093f8a835b9753cfdd0ac425"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "面に接する",
+              "digest23": "37121ffcacae292732404a6815bd54774f3a864153f2a8ef3d07a761a5afc480"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "曲線に垂直",
+              "digest23": "44bb376b66a865b181508c05682389764a81d394fedcbbf43fb069293d93f134"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "面の軸",
+              "digest23": "6c9b8b875c78346443c7cd99af078f3842bd5bf06573d34d7a4cd02cc9bed8d4"
+            },
+            {
+              "key": "support/Plane and direction",
+              "label": "平面と方向",
+              "digest23": "582436afa695dbdb2beca7e79fdd2788a9af6d3215cfb1a39f85cc7dde626fc1"
+            }
+          ],
+          "parent": "絶対座標系",
+          "edit_width": 154,
+          "text_width": 65
+        },
+        "wcs": {
+          "width": 380,
+          "method_count": 12,
+          "items": [
+            {
+              "key": "move",
+              "label": "移動と回転",
+              "digest23": "d9ca6b9abde0f9d16cae9e5b944cf3f5863fc76d9dd8d6a62486b1a50e5f2612"
+            },
+            {
+              "key": "align",
+              "label": "座標系に合わせる",
+              "digest23": "893a3686eb0e5f75d956f0ad75a5b8d90f23b41e8848052727278f1f052b76bc"
+            },
+            {
+              "key": "plane",
+              "label": "平面に合わせる",
+              "digest23": "107ed452222f2d9dddc9de6b54769c795e4b29b1331d3e81405fd5982de43835"
+            },
+            {
+              "key": "reset",
+              "label": "絶対座標にリセット",
+              "digest23": "1d1c4738ee1c20cd528a8f2c098061d9a1607e471a89d74f103128cc23c5c506"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転",
+              "digest23": "6de83312f64f59a00f1d4d378ea64e22ef915b84cb674575c76524f3e783059b"
+            },
+            {
+              "key": "origin",
+              "label": "点を原点に設定",
+              "digest23": "62f749bbf9e6cb44d85b0c94a6a1051aeb7a60f432bfada98db0b330e6265c10"
+            },
+            {
+              "key": "direction",
+              "label": "1つの方向を変更",
+              "digest23": "f50e2ba3290bcce03631652ea183685098d78edc27ec9b02cb9c2fcd035df13b"
+            },
+            {
+              "key": "three",
+              "label": "3点",
+              "digest23": "fadc66661f742338e5a0c41194f0fa036e343080051d317ad83c9ede5133141d"
+            },
+            {
+              "key": "orient",
+              "label": "原点と2方向",
+              "digest23": "54704f391e96def5100e5631f900ce9c585d1f6ef16dd0b71f052bec886dea4a"
+            },
+            {
+              "key": "view",
+              "label": "ビューに合わせる",
+              "digest23": "a507ee252a9adc582c6d3b78aa0f2f263f27cb19e381d7fa4a1710ef5626a62f"
+            },
+            {
+              "key": "local",
+              "label": "ローカル軸回りに回転",
+              "digest23": "bc6709545fb1c32ec3f891cb165e4b0979ac5e707b789dcc6d6e2c62b077a8b7"
+            },
+            {
+              "key": "vector",
+              "label": "指定方向にオフセット",
+              "digest23": "1c4ff4bac8c9a7b13867328c97c88ccc9406b3c89344f5fd73297646468e4449"
+            }
+          ]
+        }
+      },
+      "finder_labels": 1527,
+      "finder_routes": 658
+    },
+    "ja-dark": {
+      "datum": {
+        "plane": {
+          "width": 356,
+          "method_count": 24,
+          "items": [
+            {
+              "key": "principal",
+              "label": "主平面",
+              "digest23": "2521fbbedf00150fabd1810c1210e37da74d3c7a013a61369dffd31e9a43cc2c"
+            },
+            {
+              "key": "offset",
+              "label": "平面からオフセット",
+              "digest23": "74cf331917ec6567c28feb43e5b443ed628c12393c083a9ddfde5d42fd92a205"
+            },
+            {
+              "key": "mid",
+              "label": "中間平面",
+              "digest23": "d5196915c064fe76c58f52d8e5451aa282ba902727471719cf2323415bdc97f8"
+            },
+            {
+              "key": "angle",
+              "label": "軸回りに回転",
+              "digest23": "29226cc417aa99cc4a9c6f38740826bad929fdb8efd8ac283a98811974781a76"
+            },
+            {
+              "key": "three",
+              "label": "3点",
+              "digest23": "4c540f765399cbf61499892129eb1e184532e3189fcd4cdb721297f5e2dafc5d"
+            },
+            {
+              "key": "bisector",
+              "label": "2平面の二等分面",
+              "digest23": "d4abbf0de7adb8158d8116c5c3d47c8bb6159b93491cf0de76d7badf70c78fb0"
+            },
+            {
+              "key": "parallel",
+              "label": "点を通り平行",
+              "digest23": "d2e2ac375c39dbe458810d29e0b0c9b421673160c9789cae5d5811723937c763"
+            },
+            {
+              "key": "normal",
+              "label": "点と法線",
+              "digest23": "2ed86847989c20331e31431e0648bc82ee4d855cb03163b74d0da11a6457aa97"
+            },
+            {
+              "key": "two",
+              "label": "2点と線分に垂直",
+              "digest23": "887036854688aac2e1f8e21babdf88413972d480cac9ad8c37620aeea3c05c06"
+            },
+            {
+              "key": "axis_point",
+              "label": "軸と点",
+              "digest23": "0618092790fd1b4ef6e3333d576ed293ee0556f14476fd18ef227d51dcafe8c9"
+            },
+            {
+              "key": "axes",
+              "label": "2軸を通過",
+              "digest23": "b59d85027cf2ef377b77cf0506b4fc15326187a9c8a9502818382b31b4f26a33"
+            },
+            {
+              "key": "through",
+              "label": "軸上で平面に垂直",
+              "digest23": "406f1fb8933234069541f870ac47427e3c079759e0501d0af51beed50ec0d925"
+            },
+            {
+              "key": "perpendicular",
+              "label": "点を通り軸に垂直",
+              "digest23": "1c6c3c38a8893c5c5b45b0ddcc86805d29c85b6bf750cbeb78a7c8abf1e93739"
+            },
+            {
+              "key": "coincident",
+              "label": "一致平面",
+              "digest23": "88a258f21250ea11695bad58f16ab896197bb2ecaa8a11ee132abea483356699"
+            },
+            {
+              "key": "coefficients",
+              "label": "方程式の係数",
+              "digest23": "52ee1470fade41d80757596b6201d96ef207fbd6207730c64290218e9f2df356"
+            },
+            {
+              "key": "work",
+              "label": "固定WCS平面",
+              "digest23": "8d74b193f291d93e47e77b18fc23dbea3390fe9411e7b5a8551d8497f50c4f99"
+            },
+            {
+              "key": "view",
+              "label": "WCS原点のビュー平面",
+              "digest23": "cd33765df951a63123e6ca6458281b6fab1090df5ccfb906f210ca9a9fdcc791"
+            },
+            {
+              "key": "series",
+              "label": "オフセットインスタンス",
+              "digest23": "da57e4314db83ba383ea7c6261af6e6c1509ff66f6d70184622e161b960de981"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置",
+              "digest23": "ed2555d96d815df3d36b5f618b59f204ff2c28575cd0a7de6da62bba2bce34b9"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "平面フェース",
+              "digest23": "67b5c2055752cae16ee0e2afee1865aa44b6278dcacaf0057a992874492db41d"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "面に接する",
+              "digest23": "b70c1c4b5a0ab7c79c35006baeb680b9d0d8f1ebb9b42b92912ed12a48e25057"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "曲線に垂直",
+              "digest23": "ffe6f23388c4eb0dfb25ec318859a42074580fbaf1331dbf2745bc986575a679"
+            },
+            {
+              "key": "support/At angle along edge",
+              "label": "エッジ回りの角度",
+              "digest23": "4167af9a55ccb7212d8190d7566c0f9d5b3e3eed4ebf9a7e406cfa51c21b3b1a"
+            },
+            {
+              "key": "support/Two planes midway",
+              "label": "2平面の中間",
+              "digest23": "91cf53fbc44f17502139bc288a35a6ace7c90de736511ff76e8cea2772f1e957"
+            }
+          ],
+          "parent": "絶対座標系",
+          "edit_width": 130,
+          "text_width": 65
+        },
+        "axis": {
+          "width": 380,
+          "method_count": 18,
+          "items": [
+            {
+              "key": "two",
+              "label": "2点",
+              "digest23": "de7d9ac1115c1c7892450d5b696caa8b1f005a70bc41de2eb5f96b1a8080ba45"
+            },
+            {
+              "key": "direction",
+              "label": "点と方向",
+              "digest23": "809027b8c2d99a8c6dd87fcdd3ce0ec9bd21d75febe55a9e6a315479989612e8"
+            },
+            {
+              "key": "principal",
+              "label": "主軸",
+              "digest23": "34be99097f68319c53e478b2958b9ca48cbd2c20dc03e4a5885a6b95a6b99b18"
+            },
+            {
+              "key": "work",
+              "label": "固定WCS軸",
+              "digest23": "b91a52fbb87fbc465ebf3d260d4384a0e63d42b165a657c1ceafc3ba9b9ff441"
+            },
+            {
+              "key": "intersection",
+              "label": "2平面の交線",
+              "digest23": "bbcbfc2247dbb89db47363258b2ee890248eae6ab6042b6ecf11decd56a07f34"
+            },
+            {
+              "key": "normal",
+              "label": "点を通り平面に垂直",
+              "digest23": "59cef57bf2d034db99c6282d792795cc3c5be8834580129ee0afca5839818cfb"
+            },
+            {
+              "key": "parallel",
+              "label": "点を通り平行",
+              "digest23": "2fdedf101c00706930f1d1150d3b3dea3e71660d598bf616580386f4919ae988"
+            },
+            {
+              "key": "perpendicular",
+              "label": "2方向に垂直",
+              "digest23": "ad241e55a8976015bc1387d9abf2c4d178e17db06e8bf034b0930c7e96bbb0fe"
+            },
+            {
+              "key": "foot",
+              "label": "点から軸への垂線",
+              "digest23": "4bd0898799ef9bcba12a0d78e74abe6c2522d6d6f698bab8437373d84c304531"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転",
+              "digest23": "6dc6895efee9838614c63df9d7cd7b6085c7078c7ac3da98a4d6fcaeeb554e11"
+            },
+            {
+              "key": "offset",
+              "label": "軸をオフセット",
+              "digest23": "67eda32a695ed75e394b068c4dfe7412cd7bd3828867c12c721a44a6595cc038"
+            },
+            {
+              "key": "existing",
+              "label": "既存の軸",
+              "digest23": "1df0d3ed30f001cc08f0c1d98d778c66c28c90895b6847db5a1734925d7953da"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置",
+              "digest23": "4d108eecd54e7febef443b6bdc4fb80786149827dd33f10028f2ae6643670fe4"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "面の軸",
+              "digest23": "59d5884dfd8812878f5a21347ec63d9fb84cf5b82649a556197b4397e6d8fde8"
+            },
+            {
+              "key": "support/Linear edge",
+              "label": "直線エッジ",
+              "digest23": "2bd534f41c85be868ea0bef9bc78da961d3630da7eee7ccb6e739f189c9698c8"
+            },
+            {
+              "key": "support/Circle axis",
+              "label": "円の軸",
+              "digest23": "c1f7f6b0a555ead780f855eebd6f4e2a75afa027c080167c89b21699a6c8ac4a"
+            },
+            {
+              "key": "support/Curve tangent",
+              "label": "曲線の接線",
+              "digest23": "181472bf03c48c9bc9f6f632b16b1e8122e0654f2aed34f0ac85a26df4e53da0"
+            },
+            {
+              "key": "support/Intersection of planes",
+              "label": "2平面の交線",
+              "digest23": "134350c25ce9aa7f5b93bbc66e03d41cce077f5ea6be88577514ef7a4f626615"
+            }
+          ]
+        },
+        "point": {
+          "width": 380,
+          "method_count": 25,
+          "items": [
+            {
+              "key": "xyz",
+              "label": "座標",
+              "digest23": "fca5eff5e3f83047c12675a87ad276d016f75da0360d492c35299ad3c25354dc"
+            },
+            {
+              "key": "wcs",
+              "label": "固定WCS座標",
+              "digest23": "57b0b4171741e3303507d4539483460531b2d21bf4aa0400f243e4af024be2aa"
+            },
+            {
+              "key": "mirror",
+              "label": "平面に対してミラー",
+              "digest23": "3d4d6a8147776f976be773651fa559384b8b1a6bfe3298a8d62721c8af50d56b"
+            },
+            {
+              "key": "existing",
+              "label": "既存の点",
+              "digest23": "5eea6659b8a5b60709a563a2ac7562c0e5073f08b696b99f4b55dbc1a9be602b"
+            },
+            {
+              "key": "between",
+              "label": "2点の間",
+              "digest23": "e6f7dbc1fcc4aa6f4deff0be9778c42db0f032ba2ef44420a56355393c73a811"
+            },
+            {
+              "key": "offset",
+              "label": "直交オフセット",
+              "digest23": "c7f628ce3516298dacebf8392ea526fc2435be657408d99492cd10e8dfe28019"
+            },
+            {
+              "key": "vector",
+              "label": "指定方向",
+              "digest23": "4cc330336270cfd56eaa396aaa3e1260f4c97683dca2a460a8b866c9a8100a91"
+            },
+            {
+              "key": "cylindrical",
+              "label": "円柱座標オフセット",
+              "digest23": "f19f744f2aaa5053f43d71d8972138e831eec84f0b22a277c6ce89278b02f886"
+            },
+            {
+              "key": "spherical",
+              "label": "球面座標オフセット",
+              "digest23": "767e42c1f1ac9da0b6fa7b7d278bc0e4e02100917ba4eb30d26f6416f5ba42b5"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転",
+              "digest23": "9415cf7a8735cb7f7fe6f218a2ee29ad0f26e2af7c0df29309170151fdc6d17e"
+            },
+            {
+              "key": "axis_plane",
+              "label": "軸と平面の交点",
+              "digest23": "1dc83f40ae1a9d516cfa0d7312957f62c039aafaac2959634ce1576cf23b65d4"
+            },
+            {
+              "key": "axes",
+              "label": "2軸の交点",
+              "digest23": "bf5c105627ebab8667aa336ab4e2637b3dba23907944d88b0b23a945ce381c06"
+            },
+            {
+              "key": "planes",
+              "label": "3平面の交点",
+              "digest23": "de518b13c9507e8bc56d19458129518fad2658c04fe1060946323d6cb762366a"
+            },
+            {
+              "key": "project",
+              "label": "平面に投影",
+              "digest23": "220942ede9918b346c2ebfd1eca2891eeb791b1797e26e17b2f964a57121c5b5"
+            },
+            {
+              "key": "closest",
+              "label": "軸に投影",
+              "digest23": "eb8c955938d53c3001a57561594e5282b2d5adf100b4df7a0f21d638f11cec58"
+            },
+            {
+              "key": "on_axis",
+              "label": "軸方向の距離",
+              "digest23": "1d2408388ab7808e8dc9636b23502f9fbf637eb7ee69982ba591fe064ddbe9f7"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置",
+              "digest23": "3503f9e7f0a77a4507d34b88c9dfdf70fbaca42bc97b1ddcb34a0835f8c71e53"
+            },
+            {
+              "key": "support/Endpoint",
+              "label": "端点",
+              "digest23": "7d458a8dae18eee723376b68b101164c86f820dcb202bc113324f11201500e61"
+            },
+            {
+              "key": "support/Midpoint",
+              "label": "中点",
+              "digest23": "18a6c97827977cc4946035629569cd2f12fe00f43469ac5731472ba553bbce31"
+            },
+            {
+              "key": "support/Arc center",
+              "label": "円弧中心",
+              "digest23": "525a48dfa4680b77e7032f27ce8623da4e718f3b3072ad180aecbac87b93d9c4"
+            },
+            {
+              "key": "support/Along curve",
+              "label": "曲線に沿って",
+              "digest23": "c9ace061c825c0782c1296dc22391556ba5be161c12eb7695f5482e98e994526"
+            },
+            {
+              "key": "support/Curve parameter",
+              "label": "曲線パラメータ",
+              "digest23": "904632bcdc43bacd9c7565ab5519805d06dae35176531503491e7011ecb593f3"
+            },
+            {
+              "key": "support/Intersection",
+              "label": "交点",
+              "digest23": "3237f56e3ff51301c9611d4d879d78c850b7960c5098803f4c0c71fb5350a709"
+            },
+            {
+              "key": "support/On face",
+              "label": "面上",
+              "digest23": "1f2e350dd0e885954743fe91ceb573516fe4d668a929953c77cc576488f8cb46"
+            },
+            {
+              "key": "support/Body centroid",
+              "label": "ボディの重心",
+              "digest23": "72c4ab6f75d2dae67b85a2e9e0ba36bca0b1d9f824d647631dbfe5c50ad16e4e"
+            }
+          ],
+          "parent": "絶対座標系",
+          "edit_width": 164,
+          "text_width": 65
+        },
+        "csys": {
+          "width": 380,
+          "method_count": 18,
+          "items": [
+            {
+              "key": "offset",
+              "label": "オフセットと角度",
+              "digest23": "50d90b14e8433c10f5e9889dc74ba83e963345b4207ae6591e870211fed913ab"
+            },
+            {
+              "key": "three",
+              "label": "3点",
+              "digest23": "3aa964967369fb19d86d9703b422b3a9d712d6ae91c611b30e52c6d11b01ced5"
+            },
+            {
+              "key": "directions",
+              "label": "2方向",
+              "digest23": "1371a2461de9ccc23b7feedfeef793421678177c4587551f9a925ea3fbbeb1fd"
+            },
+            {
+              "key": "snapshot",
+              "label": "現在のWCSを取得",
+              "digest23": "0e04056d762eba6d83eae3b322491912e6831c26e393a8c65d2d0701c509045e"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転",
+              "digest23": "d9a4269e6c39cbd30a496fac7fb8bf6a58d570e844e4a13ee20e0304c559a8d1"
+            },
+            {
+              "key": "origin_dirs",
+              "label": "原点と2方向",
+              "digest23": "dee5fcd9160cf873e8b23799f52f8107895192e6a4e69f1988ab6321e647aff7"
+            },
+            {
+              "key": "plane_dir",
+              "label": "平面と方向と点",
+              "digest23": "6d8464f41dbeaedc17283356926534c8bdc52f4ff220f539c236c5285257276a"
+            },
+            {
+              "key": "planes",
+              "label": "3平面",
+              "digest23": "b261f8795b183e49dadba758ead486e74770dfa7861aeb0441f6f8b8f478f6de"
+            },
+            {
+              "key": "copy",
+              "label": "既存の座標系",
+              "digest23": "af92d93d0364f8f6afc4f2d6b957e5956510593fe2801256eae6fd081aac0ba6"
+            },
+            {
+              "key": "view",
+              "label": "WCS原点での現在のビュー",
+              "digest23": "cc5aaa695b62e6a1609482313f512a6892dcd94c4024a9bc8058959004965705"
+            },
+            {
+              "key": "at_point",
+              "label": "点に原点を移動",
+              "digest23": "2d18b50e14b6d84c4362cf0356fb8af9d2c2b1b3edee16e7cbbc7e401b773005"
+            },
+            {
+              "key": "vector",
+              "label": "指定方向にオフセット",
+              "digest23": "92ee6e34c62b325b76391562fdf7f9fa902aa05361079f01dc6e7e6ab94a3b8e"
+            },
+            {
+              "key": "frozen",
+              "label": "固定配置",
+              "digest23": "00ad91dc0c76f9ba785c385816f25af0da1e6b8fa143fb93bcef3d42c0f27c00"
+            },
+            {
+              "key": "support/Planar face",
+              "label": "平面フェース",
+              "digest23": "35dcff9465afe68dd073a3e4b81080c351487630a48c4ecebbcf93d80d00186d"
+            },
+            {
+              "key": "support/Tangent to face",
+              "label": "面に接する",
+              "digest23": "a27538a1fbcf9673a830efb9610d19371c1e580493b98e381ae58844905afb91"
+            },
+            {
+              "key": "support/Normal to curve",
+              "label": "曲線に垂直",
+              "digest23": "da586d8b481517a6e33e02f0a31ffa03137b168437bd730a05abcc063e180134"
+            },
+            {
+              "key": "support/Face axis",
+              "label": "面の軸",
+              "digest23": "168a06806ad05ed18d91b4723f188e322be3fdd358ab463c8968a1b79051a5c6"
+            },
+            {
+              "key": "support/Plane and direction",
+              "label": "平面と方向",
+              "digest23": "2e13d86439000342f114baba6cca95e6ab8a695f1c7db8f015a1466d2734bbe0"
+            }
+          ],
+          "parent": "絶対座標系",
+          "edit_width": 154,
+          "text_width": 65
+        },
+        "wcs": {
+          "width": 380,
+          "method_count": 12,
+          "items": [
+            {
+              "key": "move",
+              "label": "移動と回転",
+              "digest23": "0c7d4fd416687b1e57b040d8e45b7746ee4be3278be82a544a628fa9bf7ec8fc"
+            },
+            {
+              "key": "align",
+              "label": "座標系に合わせる",
+              "digest23": "6850859e02c2386aeed2cd7e7bbb437ed276d5be8bd0432cfa6bfe8dd6ff1c2e"
+            },
+            {
+              "key": "plane",
+              "label": "平面に合わせる",
+              "digest23": "68f186f6b377278d3bf77e9b3e405a92c2bf052d1ac9001c1b106987df322f30"
+            },
+            {
+              "key": "reset",
+              "label": "絶対座標にリセット",
+              "digest23": "768b193747e1c5fc0a0f7adebea6f138c19b6a3ea9db8a98f99331cd87786523"
+            },
+            {
+              "key": "rotate",
+              "label": "軸回りに回転",
+              "digest23": "37bcae6a0aee7e580006b9be9719aa63fcb12b8368bfcdd9a260e30b3dcecaf5"
+            },
+            {
+              "key": "origin",
+              "label": "点を原点に設定",
+              "digest23": "133f0b1655b185b52dcc1e653ae6f1842d213ef42f15665cdbef9d64e2a5ec72"
+            },
+            {
+              "key": "direction",
+              "label": "1つの方向を変更",
+              "digest23": "000c17ca225c483decab2c6c19cf5136fa01640a64ba3e22f95d04eac61261c5"
+            },
+            {
+              "key": "three",
+              "label": "3点",
+              "digest23": "a0fbd8b5b8b97780e71994959f4691937357339ef241a1582f19c012c8ec288c"
+            },
+            {
+              "key": "orient",
+              "label": "原点と2方向",
+              "digest23": "4899f46f416ab8ee47103044a8762a9e16be3df725e8d6a3e3c89b8b84d16687"
+            },
+            {
+              "key": "view",
+              "label": "ビューに合わせる",
+              "digest23": "045cdc9b156e58ba24b87ef1eedb1ab088967ba97885854f0e50eec7d6377b19"
+            },
+            {
+              "key": "local",
+              "label": "ローカル軸回りに回転",
+              "digest23": "d1927d283565894a4d25ec56fa0bf28f4eccfcbcee44ffc33ab9abe38047f4c3"
+            },
+            {
+              "key": "vector",
+              "label": "指定方向にオフセット",
+              "digest23": "2b1847ffbbaa65f7c88a7b87904f4e9ec6f9851308c446fb7ef493c3ad1a0312"
+            }
+          ]
+        }
+      },
+      "finder_labels": 1527,
+      "finder_routes": 658
+    }
+  },
+  "checkboxes": {
+    "en": {
+      "measured": 393,
+      "panels": 190,
+      "missed": [],
+      "narrow": []
+    },
+    "ja": {
+      "measured": 393,
+      "panels": 190,
+      "missed": [],
+      "narrow": []
+    }
+  },
+  "hit_check": "Visible named checkboxes on the base fixture. Test the center against the Qt click rectangle and check that the caption fits the preferred width with 3 px tolerance. Confirm actual two-click toggles in the Windows subset.",
+  "tests": {
+    "state": "passed",
+    "tests": 39,
+    "seconds": 36.401,
+    "exit": 0,
+    "skipped": 0,
+    "started_utc": "2026-12-26T13:34:37+00:00",
+    "finished_utc": "2026-12-26T13:35:15+00:00",
+    "log_sha256": "bae07b56c7bba57f58a7050b0412cfec0bf6b407e028793ae97aa522ffa68a1d"
+  },
+  "covered_cases": [
+    "tests.tool_icons.test_tools.Inventory.test_legacy_and_missing",
+    "tests.tool_icons.test_tools.Inventory.test_no_copy_between_distinct_tools",
+    "tests.tool_icons.test_tools.Inventory.test_ribbon_and_gallery",
+    "tests.tool_icons.test_tools.Render.test_close_grayscale_pairs",
+    "tests.tool_icons.test_tools.Render.test_dpi_and_contrast",
+    "tests.tool_icons.test_tools.Render.test_finder_and_menu_artwork",
+    "tests.tool_icons.test_tools.Render.test_no_blank_or_identical_renderings",
+    "tests.tool_icons.test_tools.Render.test_robot_examples_and_tool_motion_are_distinct",
+    "tests.tool_icons.test_tools.Render.test_unknown_never_looks_like_a_datum",
+    "tests.tool_icons.test_selection_art.Artwork.test_decorating_makes_no_pick_and_preserves_item_data",
+    "tests.tool_icons.test_selection_art.Artwork.test_distinct_geometry_contrast_and_dpi",
+    "tests.tool_icons.test_selection_art.Artwork.test_named_routes_and_unknown_guards",
+    "tests.tool_icons.test_selection_art.Artwork.test_shortcuts_preserve_explicit_icons_and_unrelated_buttons",
+    "tests.tool_icons.test_selection_art.LiveArtwork.test_composite_picker_and_studio_spline_reuse_live_rule_shapes",
+    "tests.tool_icons.test_selection_art.LiveArtwork.test_legacy_selection_controls_and_active_task_header",
+    "tests.tool_icons.test_selection_art.LiveArtwork.test_pick_shortcuts_respond_to_theme_and_keep_the_original_action",
+    "tests.tool_icons.test_selection_art.LiveArtwork.test_point_xy_pick_survives_method_rebuild_and_recolor",
+    "tests.tool_icons.test_selection_art.LiveArtwork.test_search_aliases_and_all_display_actions_survive_palette_switch",
+    "tests.tool_icons.test_selection_art.LiveArtwork.test_timeline_and_ribbon_use_vectors_including_disabled_state",
+    "tests.tool_icons.test_selection_icons.SelectionIcons.test_gallery_contract",
+    "tests.tool_icons.test_selection_icons.SelectionIcons.test_toolbar_size_and_double_density",
+    "tests.tool_icons.test_selection_icons.SelectionIcons.test_window_relationships_at_the_toolbar_scale",
+    "tests.tool_icons.test_view_toolbar.ViewControls.test_direct_commands_and_tooltips",
+    "tests.tool_icons.test_view_toolbar.ViewControls.test_display_styles_and_material_routes",
+    "tests.tool_icons.test_view_toolbar.ViewControls.test_external_sync_and_rejected_change",
+    "tests.tool_icons.test_view_toolbar.ViewControls.test_keyboard_and_field_focus",
+    "tests.tool_icons.test_view_toolbar.ViewControls.test_narrow_and_restored_layout",
+    "tests.tool_icons.test_view_toolbar.ViewControls.test_orientation_reuses_owner_menu",
+    "tests.tool_icons.test_view_toolbar.ViewControls.test_ray_traced_window_preserves_interactive_studio",
+    "tests.tool_icons.test_view_toolbar.ViewControls.test_sampler_and_command_gallery_stay_separate",
+    "tests.tool_icons.test_view_toolbar.ViewControls.test_strip_render",
+    "tests.command_windows.test_datum_size.DatumSizing.test_default_and_long_reference_rows_in_both_palettes",
+    "tests.command_windows.test_datum_curve.CurvedDatum.test_curve_grip_drag_context_switch_reverses_without_jump_and_cancel",
+    "tests.command_windows.test_datum_curve.CurvedDatum.test_fixed_frame_is_disconnected_from_source_and_persists",
+    "tests.command_windows.test_datum_curve.CurvedDatum.test_methods_have_icons_and_switch_both_ways_without_commit",
+    "tests.command_windows.test_datum_curve.CurvedDatum.test_on_curve_orientation_reference_rejection_and_regeneration",
+    "tests.command_windows.test_datum_curve.CurvedDatum.test_pick_from_end_then_point_offset_edit_parent_save_reopen_and_undo",
+    "tests.command_windows.test_datum_curve.Stations.test_normal_frenet_and_ambiguous_center",
+    "tests.command_windows.test_datum_curve.Stations.test_trimmed_nonuniform_curve_uses_arc_length_not_parameter_or_chord"
+  ],
+  "grayscale_pairs": [
+    [
+      0.17817371937639198,
+      "emboss",
+      "sheet_form"
+    ],
+    [
+      0.18352941176470589,
+      "patch_openings",
+      "surface_fillet_curve"
+    ],
+    [
+      0.18691588785046728,
+      "insert_product",
+      "dependencies"
+    ],
+    [
+      0.1872791519434629,
+      "chamfer",
+      "recognize_chamfers"
+    ],
+    [
+      0.18853974121996303,
+      "replace_face",
+      "hole"
+    ],
+    [
+      0.19285714285714287,
+      "replace_feature",
+      "sheet_form"
+    ],
+    [
+      0.19324577861163228,
+      "replace_face",
+      "delete_face"
+    ],
+    [
+      0.1939799331103679,
+      "bend_table",
+      "ply_schedule"
+    ],
+    [
+      0.19463087248322147,
+      "wrap_curve",
+      "cylinder"
+    ],
+    [
+      0.1957547169811321,
+      "sew",
+      "face_continuity"
+    ],
+    [
+      0.19669117647058823,
+      "module_outputs",
+      "module_inputs"
+    ],
+    [
+      0.19725557461406518,
+      "move_face",
+      "move_edge"
+    ],
+    [
+      0.19750519750519752,
+      "pattern_face",
+      "model_check"
+    ],
+    [
+      0.2012072434607646,
+      "sheet_flange",
+      "sheet_multi_flange"
+    ],
+    [
+      0.2015065913370998,
+      "pattern_face",
+      "section_analysis"
+    ],
+    [
+      0.20224719101123595,
+      "trim_sheet",
+      "sew"
+    ]
+  ],
+  "limits": "Counts overlap. The 380 supplemental drawings are samples by family. Distinct 23 px method images within a given menu do not establish recognition by an operator. A blank caption or hidden control is outside the checkbox measurement.",
+  "source_sha256": "45a35a2acda509f212a487b7dfd03f7a28bfa3bf3f44c82d19d0eefd5fb8423c"
+}

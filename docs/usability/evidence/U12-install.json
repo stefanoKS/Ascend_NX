@@ -1,0 +1,135 @@
+{
+  "gate": "U12",
+  "code_commit": "c80d70ed77437058ec9ce374243dd3ef6f14e349",
+  "bootstrap_commit": "58166e30007d704c4547c1e3a84cf1457f2e5d03",
+  "installer_sha256": "d060d9a949693cc7f3cd871c64a7da02c114bf0fa7d457803fc80350682499ab",
+  "installer_bytes": 5276,
+  "application_manifest_sha256": "36e9073408d0273add62a0be96beef81d8b79dd40ce5d1e19fcd047ce478188d",
+  "runtime": "FreeCAD 26.3.0 Windows x64",
+  "runtime_sha256": "097f7bb05e43770583599ed9f079ae3a70649be23a776fa7c426cb33c3413a5a",
+  "runtime_bytes": 361281290,
+  "setup": {
+    "command": "powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File .\\verification\\check_installer.ps1 -Full",
+    "started_utc": "2026-12-26T13:34:53+00:00",
+    "finished_utc": "2026-12-26T13:37:02+00:00",
+    "log_sha256": "47c0f755f6990fbfdae15fac561f659dcf04ed90f9fe5af3d68945f81fda5422",
+    "assertions": [
+      "cancel before any files are written",
+      "Another shortcut",
+      "unrelated link unchanged",
+      "empty folder",
+      "unrelated destination preserved",
+      "No download was attempted",
+      "failed its checksum",
+      "bad archive leaves no launcher, extraction or partial file",
+      "onboarding opens with offline and shortcut choices",
+      "invalid path shows a recoverable message",
+      "back restores the choices",
+      "background failure reaches the welcome window",
+      "offline install in a fresh folder",
+      "console-free target, arguments, working folder and icon",
+      "Windows shortcut opens Model",
+      "Windows shortcut opens Guide",
+      "Windows shortcut opens Training arm",
+      "Windows shortcut opens STEP",
+      "launch checks isolate settings",
+      "repeat install reuses build and keeps profile",
+      "repair restores the installed icon without temporary files",
+      "only the installation-folder launcher remains when desktop creation is off",
+      "Windows shortcut opens Folder shortcut"
+    ],
+    "exit": 0
+  },
+  "windows_launchers": [
+    {
+      "path": "Ascend NX.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 4.659,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open example.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 4.306,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open Four Bar.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 8.188,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open Guide.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 6.418,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open Index Set.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 4.842,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open Linear Stage.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 6.373,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open STEP Guide.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 6.31,
+      "platform": "windows",
+      "workspace_ready": true
+    },
+    {
+      "path": "examples/Open UR10e.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 6.456,
+      "platform": "windows",
+      "workspace_ready": true
+    }
+  ],
+  "all_module_import": {
+    "libraries": {
+      "freecad": [
+        "26",
+        "3",
+        "0",
+        "20261203 (Git shallow)"
+      ],
+      "occt": "8.0.2",
+      "pyside6": "6.11.3",
+      "qt": "6.11.3",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "python": "3.13.18"
+    },
+    "modules": 605,
+    "files": 613,
+    "directory": "9009fad87195d27d",
+    "interpreter": "3.13.18",
+    "match": true
+  },
+  "installed": {
+    "steps": [
+      "Install offline to a new folder and create a temporary desktop shortcut",
+      "Compare every staged file and its hash with the frozen source manifest",
+      "Use the installed interpreter for five independent W0-W6 trials and import all source modules separately"
+    ],
+    "checked_files": 613,
+    "walkthrough_modules": 345,
+    "receipt": "U12-installed-walkthrough.json",
+    "exit": 0
+  },
+  "limits": "Local development PC and isolated profiles. No previous installation was upgraded or removed. Independent offline Windows qualification and distribution clearance remain open. The published download is checked after publication.",
+  "source_sha256": "45a35a2acda509f212a487b7dfd03f7a28bfa3bf3f44c82d19d0eefd5fb8423c"
+}

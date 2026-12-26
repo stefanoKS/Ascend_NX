@@ -4,7 +4,7 @@
 
 Ascend NX runs locally without a paid CAD seat or license server. Siemens NX 2406.1700 provided a workflow reference and a separate STEP translator for the interoperability checks. Only the optional reference trials use NX.
 
-**Project paused for the holiday · 26 December 2026 UTC.** The [one-page overview](docs/usability/HANDOVER.html) and [technical handover](HANDOVER.md) cover finished work, open issues and the next checkpoint. No operator decision or restart is due. This is a development build. Independent clean-machine and release acceptance are still open.
+**26 December 2026 · Selection and history update.** Start with the [one-page overview](docs/usability/HANDOVER.html), [inputs by command](docs/usability/SELECTION-REVIEW.html) or [technical handover](HANDOVER.md). This is a development build. Clean-machine and operator acceptance are open.
 
 ## Install on a new PC
 
@@ -36,20 +36,26 @@ Keep local settings and downloaded binaries in `.runtime`, private example geome
 
 ## Review the 26 December build
 
-Open the **[HTML review](docs/usability/index.html)** from a local checkout. Its 13 checkpoints describe what works on each build, what to test next and where operator feedback would help. The [command comparison](docs/usability/COMMAND-REVIEW.html) searches English and Japanese titles, command IDs, fields and known differences. Choose **Right-click menus** to inspect six captured contexts. Review pages work offline. Siemens references open online.
+Open the **[HTML review](docs/usability/index.html)** from a local checkout. Its 17 checkpoints describe what works on each build, what to test next and where operator feedback would help. The [command comparison](docs/usability/U12-COMMANDS.html) searches English and Japanese titles, command IDs, fields and known differences. Choose **Right-click menus** to inspect six captured contexts. Review pages work offline. Siemens references open online.
 
 | Task | What to try |
 | --- | --- |
+| [Move through history](docs/usability/U9.html) | Right-click the Part Navigator header and enable **Now**, **Time Stamp** and **Show Timeline** as needed. Click the bar or **Now**. Ctrl-click a **Time Stamp** cell to jump to that feature. Ctrl-click a feature name to add to the selection. |
+| [Recover a consumed sketch](docs/usability/NAVIGATOR-INTERACTION.md#show-a-section-after-extrude-or-revolve) | In Part Navigator, right-click the Extrude or Revolve row and choose **Show Sketch**. Alternatively, click the dash in the sketch’s **Show** column. Double-click the visible outline to edit. |
+| [Control a pick](docs/usability/SELECTION-REVIEW.html#extrude) | Activate the yellow input. Use the ellipsis to choose options or change the rule in the view. Try Single Curve, Connected Curves, Tangent Curves or Chain Between. **Cancel** discards pending changes. |
+| [Read the icons](docs/usability/U11.html) | Compare construction methods, pick rules, type filters and assembly relations. Use Command Finder for alternate names. |
 | [Navigation and themes](docs/usability/U5.html) | Resize the sidebar. Right-click a header to show columns or the timeline. Use Part Navigator for features, Assembly Navigator for occurrences and Constraint Navigator for relationships. Switch language or theme in the top bar. |
 | [Sketch editing](docs/usability/U6.html) | Double-click a saved sketch. Use Constraints on the sketch strip, try the arc choices and use Enter to apply a typed dimension. |
 | [Curves and datums](docs/usability/U7.html) | Pick points for Studio Spline, set the curve rule for Composite Curve or position a datum a measured distance from the end of a curve. |
 | [Command windows](docs/usability/U8.html) | Start Align. Use the three dots for detailed selection settings and the target to pick in the view. Inspect the QuickPick list over overlapping geometry. |
 
-The current [part trials](docs/usability/evidence/U8-base.json) cover 190 panels, 83 creations with undo, 189 native edit previews after reopen and one independent copy. These checks overlap. All 476 catalog commands have a Finder route. A route does not establish that every parameter or NX workflow is implemented. See the [current tests](docs/usability/U8-CHECKS.html), [open issues](STATUS.md#still-open) and [verification record](docs/VALIDATION.md).
+The current [part trials](docs/usability/evidence/U12-base.json) cover 190 panels, 83 creations with undo, 189 native edit previews after reopen and one independent copy. These checks overlap. All 476 catalog commands have a Finder route. A route does not establish that every parameter or NX workflow is implemented. See the [current tests](docs/usability/U12-CHECKS.html), [open issues](STATUS.md#still-open) and [verification record](docs/VALIDATION.md).
+
+[Selection review](docs/usability/SELECTION-REVIEW.html) covers the inputs for 190 part tools, 97 datum and WCS methods and 20 assembly constraints. On the test part, 441 rows opened immediately and another 197 appeared after changing options. Two internal rows stayed inactive. Search the [icon gallery](docs/usability/U11.html#tools) for command, method and rule illustrations. Compare [12 similar icon pairs](docs/usability/ICON-REVIEW.html) in both palettes. The [geometry notes](docs/usability/CURVE-INTERACTION.md) distinguish exact trimmed results from complete-edge picks and whole-feature inputs. Check the [comparison plan](docs/usability/PARITY-PLAN.md) for the next work.
 
 The earlier [five surface examples](docs/usability/BASE-COMMANDS.html#five), [detailed option notes](docs/usability/OPTIONS.html) and [robot review](docs/usability/B1.html) retain their own measurement dates. Use the robot as a second check after the part commands.
 
-[Holiday handover](HANDOVER.md) · [Technology and libraries](docs/TECHNOLOGY.md) · [All guides](docs/INDEX.md) · [December 23 archive](docs/reports/GPT_NX-holiday-handover-2026-12-23.pdf)
+[Project handover](HANDOVER.md) · [Technology and libraries](docs/TECHNOLOGY.md) · [All guides](docs/INDEX.md) · [December 23 archive](docs/reports/GPT_NX-holiday-handover-2026-12-23.pdf)
 
 ## Start from a project folder
 

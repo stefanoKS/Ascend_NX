@@ -1,3 +1,62 @@
+# U11 · Command artwork and selection options
+
+## What operators can use
+
+Open a command from the ribbon, Command Finder or a shortcut menu. The icon at the left of its title bar opens **Dialog Options**. The yellow row identifies the active input. Use the target on that row to pick geometry, the ellipsis for **Selection Options**, or the rule list in the graphics area to change how the next pick grows. The diagram follows the stable choice when the language changes.
+
+| Where to look | What should happen |
+| --- | --- |
+| Command Finder and the ribbon | An offset plane, an axis, a coordinate-system method and an assembly constraint have their own construction diagrams. Boolean Unite, Subtract and Intersect show different affected regions. The two sheet-output shortcuts show sheets. An unknown route receives no guessed command image. |
+| Resource Bar and graphics toolbar | Part, Assembly and Constraint Navigators have separate tree symbols. Fit View to Selection differs from Fit All. Rotation center, rotation axis, lock, visibility, See-Thru and orientation menus use action-specific drawings. Timeline arrows and the ribbon chevron work without special symbol fonts. |
+| Curves and edges | The same rule has the same diagram in the in-view list, command options and curve shortcut menu. Single marks a seed, Connected shows a chain through corners, Tangent shows a common tangent, and Chain Between marks two ends. Feature Curves and Feature Edges differ. Face Edges includes inner loops, Perimeter shows one outside loop, and Outer Edges of Faces outlines a collection. |
+| Faces, bodies and filters | When both rules appear, **Adjacent Faces** omits the seed and **Face and Adjacent Faces** includes it. In [Thicken](SELECTION-REVIEW.html#thicken/wall), **Adjacent faces** includes the seed. Connected, tangent, region, coaxial, coplanar, equal-radius and other choices are shown only by tools that support them. Body, sheet, solid, feature, point, direction, edge, curve and surface subtype filters use their own symbols. |
+| Sketch and Studio Spline | Arc construction by radius differs from a radius dimension. A tangent arc differs from a tangent relation. The sketch and model spline menus share endpoint symbols for Free, G0, G1, G2 and G3. Studio Spline also has Direction, separate through-point and pole choices, and spacing diagrams. |
+| Datum Plane, Axis, Point, CSYS and Work coordinates | Open each at its default size. **Absolute CSYS** fits beside the pick controls wherever it is the selected frame. The axis references and typed vector choices remain readable. Drag the title bar to move the window or its lower corner to resize it. |
+| Separate pick buttons | In **Pocket**, compare **Pick X plane** and **Pick Y plane**. Each arrow shows the relevant direction. **Draft Faces** distinguishes a whole wall from a local wall. **Bridge** marks opposite edges for the start and end. The artwork changes with the theme while the button retains its action. |
+
+The [selection artwork](../../src/ui/selection/selection_art.py) consists of original vector drawings. A blue boundary describes supporting geometry. Orange marks the picked object or affected region. Some rules share a diagram across tools because they perform the same selection. Having artwork for a rule does not enable that rule for every command.
+
+## Surface command checks
+
+1. Open **Thicken** on a solid. Use **Pick face** and the ellipsis. Choose Tangent faces and change the angle. **Cancel** discards the dialog edits. Reopen it, press **OK**, and pick the required face in the view. If front and rear faces overlap, choose the intended face in the list. The source row and in-view rule must agree.
+2. A face in Thicken carries its own growth rule. The options include a single face, the seed and its neighbors, tangent faces or connected faces. A whole sheet includes every face. Change a named angle expression in the main field. Selection Options rejects replacing it with a literal. During **Add chain**, the boundary methods replace the wall controls. Undoing a boundary pick removes all members added by that pick. Canceling the chain returns to the wall inputs.
+3. Open **Law Extension**, choose **Select Curve** or **Pick edges**, and change the rule. Single retains a named side when the input supports it. Tangent, Connected and Feature grow a pick into explicit edge rows. The tangent angle affects subsequent edge picks. Changing the base owner clears old edge rows. The reference face selector appears for the Faces method. Vector and law-station inputs leave the curve toolbar while they are active.
+4. The [specialized input adapter](../../src/ui/commands/surfaces/surface_picks.py) uses the existing feature forms and commit path. Its selection options leave geometry in the editable preview until the parent command is accepted. A coincident preview edge cannot replace an input edge. Use individual picks and ordered lists here. Bulk selection-set replacement and a new persistent Law selection-rule history are outside this change.
+
+## Evidence and reproduction
+
+Use the [local recognition trial](ICON-REVIEW.html) to compare twelve command pairs. Choose 16, 24 or 32 px and a palette. Make one choice, then check the label and location. The text download records the initial palette, size and language for each answer. It has no automatic submission. The vectors come from Ascend NX. A browser preview cannot establish the appearance on every monitor or whether an operator recognizes each symbol.
+
+The [searchable icon gallery](U11.html#tools) shows 671 entries across seven groups. A command can appear in both the View bar and Commands. Certain rules share a drawing. The count measures places where the artwork appears. It does not count unique designs. Try searching in English or Japanese, limiting the results to a location or entering the command ID.
+
+The offscreen inventory recorded 476 catalog commands, 463 ribbon command IDs and 658 distinct Command Finder routes. Seventeen finder routes previously reused a generic visibility symbol. All recorded routes now resolve to artwork. The extra comparison sheets cover 40 selection-rule drawings, 17 option drawings, 54 filter and scope drawings, 39 sketch diagrams, 93 datum and geometry diagrams, 21 assembly relation diagrams, and 98 other action, selection-bar and view symbols. These are counts by family, including options shared across commands.
+
+The follow-up added 18 drawings for independent pick buttons, bringing the inventory beyond the command catalog to 380 drawings. The [selection check](../../verification/selection_checks.py) fixture exposed 142 such buttons across 98 commands with 47 distinct captions. In a separate offscreen check, 121 buttons received artwork and 21 retained their existing icons. All 142 had an icon and sufficient width for the button size hint in each of four combinations of English, Japanese, light and dark. This covers visible controls at startup. Additional buttons that appear only after selecting other methods still need operator review.
+
+The [datum sizing test](../../tests/command_windows/test_datum_size.py) measures the space that remains after the combo arrow and frame. At the recorded English font size, **Absolute CSYS** required 84 pixels. Datum Plane provided 75 pixels before the change and 93 afterward. The new opening width is 356 logical pixels for Plane and 380 for Axis, Point, CSYS and Work coordinates. A separate offscreen pass checked the default values in 74 frame-based methods across both languages and both palettes. No horizontal scroll was needed. This check excludes methods that open a different editor for body geometry, manually narrowed windows and long custom object names.
+
+The [catalog tests](../../tests/tool_icons/test_tools.py) and [live artwork tests](../../tests/tool_icons/test_selection_art.py) check both palettes, unknown IDs, actual Finder labels, dropdowns, menu actions, stable item data, disabled timeline buttons and theme changes with an open command. They exercise 125%, 150%, 200% and 300% device scales. The 16-pixel screen checks ink coverage, a minimum number of pixels with 3:1 contrast and separation in grayscale within each family. This catches weak or identical symbols. Human recognition at workstation scale remains an operator check.
+
+The [surface interaction tests](../../tests/surface_options/test_surface_picks.py) exercise Qt mouse clicks, staged settings, a named angle, a transient chain, a changed base curve, Shift removal, cancellation, native save/reopen and undo. A 10 mm cube with one 2 mm wall produces a preview of 200 mm³. A 20 × 10 mm plane collects four connected edges. A single edge produces an extension with area 55 mm² that survives native reopen.
+
+Run the following with the pinned Windows launcher. The optional [comparison renderer](../../tests/tool_icons/render_u11.py) writes only synthetic examples and vector samples to the designated local evidence folder.
+
+~~~powershell
+.\run.cmd test tests.tool_icons.test_tools tests.tool_icons.test_selection_art tests.surface_options.test_surface_picks
+.\run.cmd test tests.command_windows.test_datum_size tests.command_windows.test_host.CommandWindows.test_datum_dock_move_resize_collapse_recover
+$env:ASCEND_ICON_EVIDENCE = Join-Path $PWD ".runtime\icons-u11"
+.\run.cmd test tests.tool_icons.render_u11
+Remove-Item Env:\ASCEND_ICON_EVIDENCE
+~~~
+
+Recorded environment was FreeCAD 26.3.0, Python 3.13.18 and PySide6 / Qt 6.11.3 with the offscreen platform. See [STATUS](../../STATUS.md) for integrated results. No live NX launch, workstation display comparison, vendor artwork or private model was used. English and Japanese switching was exercised on named workflows. This does not certify complete translation, exact Siemens styling or feature parity.
+
+## Reference topics
+
+The [Siemens new-user guide](https://www.siemens.com/en-us/products/designcenter/cad-software/new-user/) and [NX selection intent](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/selecting_objects/xid1852418/uiu_selection_intent_ov.html) describe contextual choices. The [Composite Curve dialog](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid863171/id651596/id651976/ext_cur_op.html), [Sketch Arc methods](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/xid1849545/xid1849716/xid1849553/xid1849734/xid1849970.html) and [Studio Spline options](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid863171/id651566/id653696/sspline_options_dialog.html) informed the construction and continuity diagrams. The [Thicken dialog](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id651701/id653776/fff_thick_sheet_op.html) and [Law Extension dialog](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid868388/id651686/id652861/fff_law_extens_dialog.html) describe the corresponding face, sheet and curve inputs. These sources establish intent and terminology. The diagrams and code are original.
+
+---
+
 # B0 · Thicken and command discovery
 
 **Earlier review.** The counts and examples here refer to the original usability pass. Use the [method and command artwork](COMMAND-REVIEW.html) and [U8 windows](U8.html) for later changes and remaining limits.

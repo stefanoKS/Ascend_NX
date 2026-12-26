@@ -1,4 +1,4 @@
-# U5 · Navigators and viewport shortcuts
+# U5 and U9 · Navigators and viewport shortcuts
 
 **26 December 2026 · Focused interaction checks passed.** The Assembly Navigator lists component occurrences. The Part Navigator lists features belonging to the Work Part. The Constraint Navigator lists relationships between components. All three share one graphics view. A part can contain geometry, component occurrences and constraints. An assembly can contain unconstrained components. Siemens describes the three navigators and assembly hierarchy in [NX 12 for Engineering Design, §6.3](https://www.plm.automation.siemens.com/media/global/zh/NX12%20For%20Engineering%20Design_tcm60-79256.pdf#page=131).
 
@@ -9,6 +9,40 @@
 3. In Part Navigator, **Show** changes visibility. **Now** makes a feature current. **Suppress** changes the model. Review affected children before accepting a parent suppression. Drag the timeline, then release to regenerate once. Use the final arrow to restore the end of history. Earlier suppression choices survive rollback, save and reopen. Siemens describes the original suppression behavior in [§2.3, Part Navigator](https://www.plm.automation.siemens.com/media/global/zh/NX12%20For%20Engineering%20Design_tcm60-79256.pdf#page=27) and the newer visibility behavior in [Show/Hide from Part Navigator](https://community.sw.siemens.com/s/article/design-show-hide-from-part-navigator).
 4. Click **Assembly Navigator** on the left. Expand the assembly, then select an occurrence. Repeated sibling names have an ordinal. Right-click **Show Constraints of Component**, or use the button below the tree. The same command is available from the graphics view, command search and Assembly ribbon. Siemens documents these entry points in [Designcenter NX assembly constraints](https://blogs.sw.siemens.com/designcenter/designcenter-nx-tips-tricks-assembly-constraints/).
 5. Select a relation to highlight its participants. Inspect the exact reference markers and the line joining them. Use **Show All Constraints** to return to the Work Part list. For nested occurrences, **Make Parent Work Part** is an explicit choice before editing. The displayed root stays in view. The Work Part's **Constraints** folder also contains its assembly relations.
+
+## U9 · Jump through history and bring a sketch back
+
+### Move the current feature
+
+1. Open **Part Navigator**. Right-click the header and enable **Now**, **Time Stamp** and **Show Timeline** as needed. **Time Stamp Order** restores the modeling sequence when the tree is grouped by result.
+2. Click a cell in **Now**, or right-click a feature and choose **Make Current Feature**. The arrow identifies the current feature. Later features remain in the tree as rolled back. Use **Roll Forward** to reach the end, retaining earlier suppression choices.
+3. Click the bar at the desired time stamp. Drag to preview a different number, then release for one regeneration and one undo step. **Escape** cancels a drag and returns the thumb to the current feature. The arrow keys step through features when the bar has focus.
+4. **Ctrl+click** also jumps on the bar, **Now** or **Time Stamp**. **Ctrl+click** on names still selects multiple features. Finish or cancel an open edit before moving the history position. A press made during an edit has no effect if released after the edit closes. Changing the Work Part or model revision during a drag also cancels the jump. The native project retains the last confirmed position.
+
+Siemens documents the clickable Current Feature column in [NX 2406 Part Navigator columns](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654296/id654261/partnav_stnd_col_names.html). Ascend labels it **Now**. The clickable slider and Ctrl shortcuts are Ascend choices requested for this workflow. These sources do not establish an identical NX key binding.
+
+### Show a section after Extrude or Revolve
+
+1. Find the sketch row. A dash in **Show** indicates hidden geometry. Click the dash to show the sketch, or right-click its name and choose **Show**. Click its eye or choose **Hide** to hide it again. The solid stays in place.
+2. Alternatively, right-click the consuming feature and choose **Show Sketch**. When more than one direct sketch supplies inputs, **Show Sketches** reveals them together in one undo step. The [NX 2406 feature menu](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654296/id654326/partnav_mb3_popup_selection.html) describes Show/Hide and Show Parents. Ascend's shortcut is narrower. It follows direct sketch references, without exposing unrelated parent bodies or distant ancestors.
+3. The Work Part's shown section is drawn over the result. Hover to highlight the outline. Double-click it to edit. Use **Curves** to limit a click to curves. Use **QuickPick** or a solid, edge or face filter to reach overlapping geometry. A section cut clips the overlay and its pick targets together.
+4. Undo and redo the eye change. Save and reopen the native project to retain it. A definition shared by several components shows the sketch in all eligible occurrences. Only the Work Part's sketch gets priority over its solid. A hidden layer, hidden parent, isolated view, suppression or rollback can still exclude it. Restore those conditions first. **Immediate Hide** remains temporary and **Show All** clears temporary masks.
+
+Older projects continue to omit consumed sections by default. An explicit Show stores the optional `show_consumed` switch on the native sketch. Earlier readers can ignore this display switch. The [display path](../../src/ui/viewport/section_display.py) reads retained geometry without modifying the feature's shape or its list of product outputs. Showing a sketch does not add it to normal STEP exports.
+
+### U9 evidence
+
+The initial three pointer cases exposed two failures. Clicking the center of a five-feature bar missed the third feature. A consumed sketch had a visible eye even though the scene omitted it. A later overlap check caught the nearer solid winning the double-click. The [original ten focused tests](../../tests/integration/test_history_pointer.py) passed in **8.972 seconds** after correction. They use real Qt mouse events and small synthetic parts, including a nested section, Revolve, Through Curves, a repeated component and an occluding body. The checks include pixel sampling, clipping, filters, editing and cancellation, reorder, invalid input, undo, redo and native reopen. The wider run passed **150 tests in 87.175 seconds**, including those ten.
+
+```powershell
+.\run.cmd test tests.integration.test_history_pointer tests.integration.test_navigator_interaction tests.integration.test_part_navigator tests.history_edits.test_history_ui tests.history_edits.test_history_edits tests.history_edits.test_groups tests.history_edits.test_group_panel tests.integration.test_view_shortcuts tests.integration.test_selection_filters tests.integration.test_quickpick_preferences tests.accept_assembly.test_display tests.display.test_display tests.accept_modeling.test_sections tests.extents.test_section_intent tests.integration.test_rotation_reference tests.integration.test_see_thru tests.sketch_workflow.test_interactions tests.command_windows.test_appearance
+```
+
+The check after widening the Time Stamp heading passed **30 tests in 29.624 seconds** using the four modules below. A further review found that releasing a held press after Escape could roll back the model. Three added regressions cover cancelling a drag, releasing a blocked press after an editor closes, and changing the model during a drag. The expanded run passed **33 tests in 31.803 seconds**, including all 13 history and sketch pointer cases. The runs overlap and use an isolated Windows offscreen session with FreeCAD 26.3. Live NX comparison and release acceptance remain separate. U5 results below refer to the earlier build.
+
+```powershell
+.\run.cmd test tests.integration.test_history_pointer tests.integration.test_navigator_interaction tests.integration.test_part_navigator tests.command_windows.test_appearance
+```
 
 ## Constraint Navigator
 

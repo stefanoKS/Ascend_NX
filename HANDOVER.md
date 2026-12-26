@@ -1,18 +1,18 @@
 # Ascend NX handover
 
-**26 December 2026 UTC · Holiday pause.** The owner asked to finish the current usability work and stop. No development, monitoring, operator review or scheduled restart is outstanding during the break. A later request determines what resumes. M0 remains accepted at G4. No M1–M4 sign-off, public distribution clearance or drafting work is implied.
+**26 December 2026 UTC · U12 handover.** The owner resumed development after the U8 break. U9–U12 address picking, command artwork, history and consumed sketches. M0 remains accepted at G4. Operator acceptance, M1–M4 and distribution review remain open. Drafting follows M4.
 
-[One-page overview](docs/usability/HANDOVER.html) · [Current status](STATUS.md) · [HTML review](docs/usability/index.html) · [Command comparison](docs/usability/COMMAND-REVIEW.html) · [Verification](docs/VALIDATION.md) · [Agent instructions](AGENTS.md) · [Technology](docs/TECHNOLOGY.md)
+[One-page overview](docs/usability/HANDOVER.html) · [Current status](STATUS.md) · [HTML review](docs/usability/index.html) · [Command comparison](docs/usability/U12-COMMANDS.html) · [Verification](docs/VALIDATION.md) · [Agent instructions](AGENTS.md) · [Technology](docs/TECHNOLOGY.md)
 
-## Holiday baseline
+## U12 baseline
 
 | Item | How to identify or recover it |
 | --- | --- |
 | Repository | [Ascend_NX](https://github.com/stefanoKS/Ascend_NX) on `main`. Start with the latest documentation on that branch. Treat the next two IDs as code history. |
-| Program | Git `ad38c555b14a24ed6148868280de6ac591a6c2e5`. The [Windows download](bat/Install.bat) uses this immutable tree. It includes the command interaction, artwork and fitted-view corrections. |
-| Program and bootstrap | Git `cfc386b7716cd19b54ffe919faf4d8e2cb15839f`. [Verification inputs](verification/snapshot.py) hash to `333f9100be3d7aa359e7447bcee27b0131640601dea9d993a23cfb4c7cd7bd79`. The later handover changes are outside those inputs. |
+| Program | Git `c80d70ed77437058ec9ce374243dd3ef6f14e349`. The [Windows download](bat/Install.bat) uses this immutable tree. It includes the selection, history, sketch visibility, artwork and checkbox corrections. |
+| Program and bootstrap | Git `58166e30007d704c4547c1e3a84cf1457f2e5d03`. [Verification inputs](verification/snapshot.py) hash to `45a35a2acda509f212a487b7dfd03f7a28bfa3bf3f44c82d19d0eefd5fb8423c`. The later handover changes are outside those inputs. |
 | Runtime | Windows x64, FreeCAD 26.3.0 build 20261203, OCCT 8.0.2, Python 3.13.18, Qt and PySide6 6.11.3, NumPy 2.5.3 and SciPy 1.18.1. See [versions and notices](docs/TECHNOLOGY.md). Ascend NX can run offline without a commercial CAD seat. |
-| Evidence | [U8 record](docs/usability/evidence/U8.json), [test browser](docs/usability/U8-CHECKS.html), [UI captures](docs/usability/evidence/U8-actions.json), [part trials](docs/usability/evidence/U8-base.json), [W0–W6](docs/usability/evidence/U8-walkthrough.json) and [installation checks](docs/usability/evidence/U8-install.json). The [installed Guide](docs/usability/evidence/U8-installed-walkthrough.json) uses the same application files as the tested source. Each record identifies its own input. |
+| Evidence | [U12 record](docs/usability/evidence/U12.json), [test browser](docs/usability/U12-CHECKS.html), [UI captures](docs/usability/evidence/U12-actions.json), [part trials](docs/usability/evidence/U12-base.json), [W0–W6](docs/usability/evidence/U12-walkthrough.json) and [installation checks](docs/usability/evidence/U12-install.json). The [installed Guide](docs/usability/evidence/U12-installed-walkthrough.json) uses the same application files as the tested source. Each record identifies its own input. |
 | Private data | Preserve `local-models`, settings, the offline runtime archive, the separate `.runtime/expand20` prototype and local evidence. A Git clone cannot recover these. Keep real vendor CAD and converted robot projects out of commits and public packages. |
 
 ### What was completed
@@ -22,14 +22,26 @@
 3. [U6](docs/usability/U6.html) added direct sketch reentry, a grid, constraint access, arc methods, spline end conditions and dimension updates on Enter. Esc discards the unaccepted dimension. Finish Sketch returns to the caller.
 4. [U7](docs/usability/U7.html) added empty spline input, eight Composite Curve rules and illustrated reference methods. A datum station can be measured from a curve end or tied to a point. The [curve guide](docs/usability/CURVE-INTERACTION.md) identifies the limits of each selection type.
 5. [U8](docs/usability/U8.html) covers the compact Align window, active row, ellipsis, target, advanced selection, QuickPick and per-relation artwork. Auto Align accepts a drag or two picks. Cylindrical Joint separates translation and rotation. Small-window placement protects the center while picking and supports snapping back to the default.
+6. [U9](docs/usability/U9.html) makes the timeline clickable and supports Ctrl jumps from the bar, Now and Time Stamp. Ctrl-click on a name retains multiple selection. Right-click the consuming feature and choose **Show Sketch**, or use the sketch's Show cell. Undo, native reopen and double-click editing preserve the selected model context. See [conditions that can still hide a sketch](docs/usability/NAVIGATOR-INTERACTION.md#show-a-section-after-extrude-or-revolve).
+7. [U10](docs/usability/U10.html) exposes section, chain, tangent and sub-selection controls on supported command inputs. Exact cut positions use the pick point. A station can retain ordered edges through editing. Incomplete chain and stale popup guards prevent unintended changes. [Per-tool details](docs/usability/SELECTION-REVIEW.html) show the observed startup controls and the [curve guide](docs/usability/CURVE-INTERACTION.md) covers geometric limits.
+8. [U11](docs/usability/U11.html) documents the original illustrations, command aliases, type filters, option icons, construction methods and popup sizing. Checkboxes adapt to the current caption when panels or languages change.
+9. [U12](docs/usability/U12.html) ties the new controls to native and STEP exercises, the [robot verification](docs/usability/evidence/U12-robot.json) and a private Windows installation. The [rule replay](docs/usability/evidence/U12-switches.json) covers 297 choices and 32 input changes. [Six direct edits](docs/usability/evidence/U12-direct.json) distinguish one selected bore from two. Preserve [U8](docs/usability/evidence/U8.json) as the previous baseline.
 
 ### How to read the results
 
-The [integrated regression](docs/usability/U8-CHECKS.html) passed 2,192 cases across 329 modules with no skips. At 150% and 200% simulated scaling, the same subset of 238 cases passed at both sizes. The [Guide workflow](docs/usability/evidence/U8-walkthrough.json) completed five times from source and [five times after installation](docs/usability/evidence/U8-installed-walkthrough.json), including STEP exchange, undo and reopen. The [setup checks](docs/usability/evidence/U8-install.json) passed all 23 assertions on the development machine.
+All [2,302 tests in 340 modules](docs/usability/U12-CHECKS.html) passed in 2,039.216 seconds with no skips. The [ordered test names](docs/usability/evidence/U12-tests.json) matched independent discovery and included 110 new cases. Display checks repeated 364 of these tests at both 150% and 200% simulated scaling. The [Guide workflow](docs/usability/evidence/U12-walkthrough.json) completed five times from source and [five times after installation](docs/usability/evidence/U12-installed-walkthrough.json), including STEP exchange, undo and reopen. All 23 [setup checks](docs/usability/evidence/U12-install.json) passed here. All 613 staged files matched the expected contents, and the installed interpreter imported all 605 application modules.
 
-The [command review](docs/usability/COMMAND-REVIEW.html) contains 476 catalog commands, 120 choices and 43 other controls. It includes 500 distinct Siemens references and the captured states of six shortcut menus. Each row pairs what works with a limitation or follow-up. Some Siemens topics are related references. The presence of a type in NXOpen cannot confirm its visual layout.
+The [command review](docs/usability/U12-COMMANDS.html) contains 476 catalog commands, 120 choices and 43 other controls. It includes 500 distinct Siemens references and the captured states of six shortcut menus. The route and command checks use U12. Per-command notes and the set of Siemens links come from U8. Open the [selection review](docs/usability/SELECTION-REVIEW.html) for U12 input labels, types and rules. At command start, 441 option dialogs opened. Of the 199 remaining rows, 197 became available after changing modes. The internal `extrude.plane` and `resize_blend.end_plane` fields remain inactive. Another 172 checks cover datum and WCS methods, and 77 cover assembly constraints. The [gallery](docs/usability/U11.html#tools) contains 671 examples across seven groups. Try the [12 icon pairs](docs/usability/ICON-REVIEW.html) with both palettes. Some Siemens topics are related references. The presence of a type in NXOpen cannot confirm its visual layout.
 
 The 190 part panels opened on the base fixture. Of these, 83 supported immediate creation and undo. Studio Spline now starts empty, accounting for the difference from B0’s 84. Separately, 189 saved examples reopened, restored the expected edit preview and cancelled without changing the model. The independent copy example retained no editable source. Counts overlap. Use an individual test to establish a changed parameter, preserved mate or invalid-input guarantee.
+
+### Why saved boundaries matter
+
+For a [bounded extrusion](docs/usability/evidence/U10-span.json), a 12 mm rail crosses three lines at X = 3, 8 and 10 mm. A click between 3 and 8 makes a 5 × 2 mm sheet. A preflight found that deleting the 8 mm line could silently use 10 mm. New selections store the cutting edges on each side. Removing the 8 mm line now rejects the parent edit and leaves the sheet at 10 mm². The separate spline regression checks ordered crossings and coordinates because adjacent spans can have identical lengths.
+
+U8 had no saved Stop at Intersection rows. Unpublished development files made with incomplete rows before `bc4a7df` can fail to regenerate. For those files, preserve the original and use the exact earlier build on a copy to remove the dependent feature. Recreate the span with the current software. Do not edit native references by hand. This change leaves ordinary U8 feature records alone.
+
+The development PC also has six local demonstration projects under `dist/U12/Examples`. Open the numbered files in Ascend NX. The first three exercise the plate. The fourth has a shared sketch with three cutters. In the fifth, use **Move Face** with a 2 mm X translation. Pick the wall of the left bore using **Coaxial Faces**, undo, then repeat using **Equal Radius**. Compare [both results](docs/usability/SELECTION-REVIEW.html?rule=Equal%20radius#move_face/face). The sixth example is an open three-segment sketch. Choose **Extrude → Sheet** with a 2 mm depth. Compare [Single](docs/usability/SELECTION-REVIEW.html?rule=Single#extrude/section), [Tangent](docs/usability/SELECTION-REVIEW.html?rule=Tangent#extrude/section) and [Connected](docs/usability/SELECTION-REVIEW.html?rule=Connected#extrude/section) at the same point. Expected areas are 32, 64 and 88 mm². The projects and the local `Ascend_NX-U12-examples.zip` under `dist/U12` stay outside the repository and installer.
 
 ### Outstanding work
 
@@ -40,9 +52,9 @@ The 190 part panels opened on the base fixture. Of these, 83 supported immediate
 
 ## Next checkpoint
 
-**Wait for a new instruction.** No review or decision is needed during the break. If the next request is to resume usability, start with one named part command, the first unexpected action and a small reproducible example. Run the robot check second. A different explicit priority supersedes this order.
+Use the [per-command plan](docs/usability/PARITY-PLAN.md). Begin with a reproducible part, the active input, the first unexpected action and a measured result. Keep the robot check second. A different explicit priority supersedes this order.
 
-1. Inspect `git status --short --branch`, `git log -1` and local work before edits. Compare the [source record](docs/usability/evidence/U8.json) and the pinned runtime. Read [AGENTS.md](AGENTS.md), [the plan](PLAN.md) and [orchestration](docs/ORCHESTRATION.md).
+1. Inspect `git status --short --branch`, `git log -1` and local work before edits. Compare the [source record](docs/usability/evidence/U12.json) and the pinned runtime. Read [AGENTS.md](AGENTS.md), [the plan](PLAN.md) and [orchestration](docs/ORCHESTRATION.md).
 2. Start an authorized implementation session with `.\run.cmd test` using an isolated profile. Preserve M0 and dated reports. Reproduce the requested issue against the [operator checks](docs/ACCEPTANCE.md#operator-review-checks). Record the NX version, role, starting selection, keys and visible result. Use official help first.
 3. Retest the original failing case, an invalid input, cancel, undo, save and reopen. Then repeat the [verification procedure](verification/README.md) on the integrated candidate, including the uninterrupted Guide session. Only affected external transfers require a new authorized reference session.
 4. Record verified scope, remaining questions and owner input in a new HTML review. Keep the current records available for comparison. No additional milestone follows automatically.
@@ -65,7 +77,7 @@ Before publication, run `.\run.cmd test` and the [offline installer checks](veri
 
 ### Local offline handover
 
-On the development PC, look in `dist` for `Ascend_NX-Windows-x64-offline.zip`, its `.zip.sha256` checksum and the separate `Ascend_NX-U8-verification.json` receipt. They are local artifacts. A clone omits them. The receipt associates the archive and published installer checks with a Git revision. It is separate so verification can run against the exact archive after it is sealed.
+On the development PC, look in `dist/U12` for `Ascend_NX-Windows-x64-offline.zip`, its `.zip.sha256` checksum and the separate `Ascend_NX-U12-verification.json` receipt. They are local artifacts. A clone omits them. The receipt associates the archive and published installer checks with a Git revision. It is separate so verification can run against the exact archive after it is sealed.
 
 Compare the ZIP with its checksum before extracting to a new directory. Use **bat → Install Offline.bat** in the extracted `Ascend_NX` folder. Retain the earlier GPT_NX ZIP separately. The package contains the pinned runtime archive and synthetic examples. Keep it private pending the distribution review.
 
@@ -79,11 +91,11 @@ Compare the ZIP with its checksum before extracting to a new directory. Use **ba
 
 ## Team and next work
 
-The lead and three specialists returned their work. No active packet or escalation remains. The [role guide](docs/ORCHESTRATION.md#closeout-and-staffing) records the handoff and the front-end, geometry and visual responsibilities for a future team. A single lead can handle a small correction. A specialist must give the lead the exact proposed action before raising any permission request. Only the lead coordinates Git publication. No additional agents are needed for the pause.
+The lead and three specialists returned their work. No active packet or escalation remains. The [role guide](docs/ORCHESTRATION.md#u12-assignments-and-follow-up) records the handoff and the front-end, geometry and visual responsibilities for a future team. A single lead can handle a small correction. A specialist must give the lead the exact proposed action before raising any permission request. Only the lead coordinates Git publication. The lead and three specialists were sufficient for U12. Always check availability before assigning the next packet.
 
 ## Historical holiday record
 
-Everything below records the 23 December snapshot and its former recovery plan. The [26 December baseline](#holiday-baseline) and [next checkpoint](#next-checkpoint) above supersede its working paths, priority and counts. Historical measurements remain intact.
+Everything below records the 23 December snapshot and its former recovery plan. The [26 December baseline](#u12-baseline) and [next checkpoint](#next-checkpoint) above supersede its working paths, priority and counts. Historical measurements remain intact.
 
 **Paused on 23 December 2026 at 20:15 UTC · Windows x64**
 

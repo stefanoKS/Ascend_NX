@@ -1,10 +1,22 @@
 # Ascend NX status
 
-**Holiday pause · 26 December 2026 UTC.** This cycle closed after the repository move and interaction review. M0 remains the only accepted milestone. M1–M4 still need release evidence. There is no ongoing assignment, scheduled restart or review due from the owner. Resume only when asked.
+**26 December 2026 UTC.** The owner resumed development after U8. [U9–U12](docs/usability/GATES.md) focus on model history, sketch visibility, selection and icons. M0 remains the only accepted milestone. M1–M4 still need release evidence.
 
-[Holiday overview](docs/usability/HANDOVER.html) · [Technical handover](HANDOVER.md) · [HTML design review](docs/usability/index.html) · [Command comparison](docs/usability/COMMAND-REVIEW.html) · [Verification](docs/VALIDATION.md) · [Technology](docs/TECHNOLOGY.md) · [Guides](docs/INDEX.md)
+[Build overview](docs/usability/HANDOVER.html) · [Technical handover](HANDOVER.md) · [HTML design review](docs/usability/index.html) · [Command comparison](docs/usability/U12-COMMANDS.html) · [Verification](docs/VALIDATION.md) · [Technology](docs/TECHNOLOGY.md) · [Guides](docs/INDEX.md)
 
-## Finished in this cycle
+## U12 · Start here
+
+| Change | Verified action | Review |
+| --- | --- | --- |
+| History and visibility | Move to a feature by clicking the timeline, the Now column or Ctrl-clicking its Time Stamp cell. Select several names with Ctrl. Recover sketches under solids. Show, hide, edit, undo and reopen. | [U9](docs/usability/U9.html) · [steps and limits](docs/usability/NAVIGATOR-INTERACTION.md) |
+| Curve inputs | Configure the active collector in the command or graphics view. Use section rules, ordered chains and positional trims on supported consumers. Compare [five rules on one path](docs/usability/CURVE-INTERACTION.md#compare-six-commands-on-one-path) in six commands. Incomplete chains block submission. | [U10](docs/usability/U10.html) · [input guide](docs/usability/SELECTION-REVIEW.html#extrude) |
+| Direct face selection | Move Face, Pull Face and Offset Region now wait for a real face when you choose a growth rule. Incompatible picks preserve the previous rule and selection. Click inside one bore and compare Coaxial Faces with Equal Radius. | [Six measured edits](docs/usability/evidence/U12-direct.json) · [interactive example](docs/usability/SELECTION-REVIEW.html?rule=Equal%20radius#move_face/face) |
+| Artwork | Original diagrams for datum methods and command variants, rules, filters, shortcut actions and pick options. English and Japanese hit-area checks on resized panels. | [U11](docs/usability/U11.html) · [671 examples](docs/usability/U11.html#tools) · [artwork scope](docs/usability/ICONS-OPTIONS.md) |
+| Integrated checks | 190 part commands. 441 selection rows opened on the starting fixture. Changing modes exposed 197 of the 199 remaining inputs. Two inactive rows remain. All [297 rule choices](docs/usability/evidence/U12-switches.json) survived OK and reopening the active options. Separate trials opened 172 construction and 77 constraint inputs. 83 immediate creations with undo, 189 native edit previews after reopen and one independent copy. Five complete Guide runs from source and five from an isolated installation. | [U12](docs/usability/U12.html) · [named tests](docs/usability/U12-CHECKS.html) · [comparison plan](docs/usability/PARITY-PLAN.md) |
+
+All [2,302 tests in 340 modules](docs/usability/U12-CHECKS.html) passed with no skips. The same 364 tests passed again at each of two simulated scales, 150% and 200%. See [the source record](docs/usability/evidence/U12.json) for the run details. These counts overlap. A switch can be present before its effect on geometry has been tested.
+
+## Previously verified through U8
 
 | Area | What works on the reviewed examples | Evidence |
 | --- | --- | --- |
@@ -14,20 +26,21 @@
 | Curves and datums | Studio Spline starts without points. Composite Curve offers eight selection rules. Curve-relative datums support points and measured stations, including distance from the end and tangent orientation. | [U7](docs/usability/U7.html) · [examples and limits](docs/usability/CURVE-INTERACTION.md) |
 | Selection and assembly | Compact paired inputs, ellipsis options, targets and a searchable QuickPick list. Initial panel and section label placement protect the central pick area on narrow windows. Auto Align supports a drag or two picks. Cylindrical Joint has independent distance and angle drives and limits. | [U8](docs/usability/U8.html) · [assembly comparison](docs/usability/ASSEMBLY-OPTIONS.md) · [joint](docs/usability/CYLINDRICAL-JOINT.md) |
 
-**Verification scope.** [2,192 tests](docs/usability/U8-CHECKS.html) passed with no skips. The 238 display cases passed again at each of 150% and 200% simulated scaling. The Guide ran five times from source and five times after installation. The [639 comparison entries](docs/usability/COMMAND-REVIEW.html) cover 476 catalog commands, 120 choices and 43 additional controls. The 476 Finder routes, 190 part panels, 83 immediate creates with undo, 189 native reopen previews and one independent copy measure different actions. These sets overlap. The [earlier B0 review](docs/usability/B0.html) counted 84 immediate creations because Studio Spline then supplied points on launch.
+**Earlier U8 scope.** [2,192 tests](docs/usability/U8-CHECKS.html) passed with no skips. The 238 display cases passed again at each of 150% and 200% simulated scaling. The Guide ran five times from source and five times after installation. The [639 comparison entries](docs/usability/COMMAND-REVIEW.html) cover 476 catalog commands, 120 choices and 43 additional controls. The 476 Finder routes, 190 part panels, 83 immediate creates with undo, 189 native reopen previews and one independent copy measure different actions. These sets overlap. The [earlier B0 review](docs/usability/B0.html) counted 84 immediate creations because Studio Spline then supplied points on launch.
 
 ## Still open
 
 - Check the operator’s NX role, mouse timing, selection feedback, dialog placement and physical display scaling. Japanese command titles and selected workflows work, with some English prompts and annotations remaining. Layer selection, rendering and some geometry filters still differ.
-- Exercise remaining command options individually, including the [five surface tools](docs/usability/BASE-COMMANDS.html#five), multi-piece section selection, free-form contacts and the limits in the [comparison](docs/usability/COMMAND-REVIEW.html). No percentage of NX equivalence is established.
-- Keep the [UR10e](docs/usability/B1.html) as the second benchmark. Seven components and six driven hinges were tested earlier. The [NX return](docs/guides/UR10E.md#independent-nx-import-and-return) has differences in volume estimates, labels and face partitioning and one reported storage correction. No new independent NX session is claimed for U8.
+- Exercise remaining command options individually, including the [five surface tools](docs/usability/BASE-COMMANDS.html#five), multi-piece section selection, free-form contacts and the limits in the [comparison](docs/usability/U12-COMMANDS.html). No percentage of NX equivalence is established.
+- Keep the [UR10e](docs/usability/B1.html) as the second benchmark. Seven components and six driven hinges were tested earlier. The [NX return](docs/guides/UR10E.md#independent-nx-import-and-return) has differences in volume estimates, labels and face partitioning and one reported storage correction. The [current robot check](docs/usability/evidence/U12-robot.json) uses the local solver. No new NX session ran for U9–U12.
 - T14 still requires an independent clean offline Windows environment. Operator acceptance, distribution and dependency review, the isolated cross-part prototype and M1–M4 sign-off remain open. Drafting waits for M4.
 
 ## Which copy to use
 
 | Copy | Evidence | Limit |
 | --- | --- | --- |
-| U8 holiday baseline | [Regression](docs/usability/U8-CHECKS.html), [five Guide runs](docs/usability/evidence/U8-walkthrough.json), [five installed runs](docs/usability/evidence/U8-installed-walkthrough.json), [interaction checks](docs/usability/evidence/U8-actions.json), [part checks](docs/usability/evidence/U8-base.json) and [installation](docs/usability/evidence/U8-install.json) | Use `main` with the [U8 source record](docs/usability/evidence/U8.json), prefix `333f9100be3d`. Independent qualification remains open. |
+| U12 integrated build | [Overview](docs/usability/evidence/U12.json), [selection](docs/usability/evidence/U12-picks.json), [Guide](docs/usability/evidence/U12-walkthrough.json), [installed Guide](docs/usability/evidence/U12-installed-walkthrough.json), [surface comparison](docs/usability/evidence/U12-surface.json) and [installation](docs/usability/evidence/U12-install.json) | Use `main`. Source prefix `45a35a2acda5`. Operator and independent offline qualification remain open. |
+| U8 holiday baseline | [Regression](docs/usability/U8-CHECKS.html), [five Guide runs](docs/usability/evidence/U8-walkthrough.json), [five installed runs](docs/usability/evidence/U8-installed-walkthrough.json), [interaction checks](docs/usability/evidence/U8-actions.json), [part checks](docs/usability/evidence/U8-base.json) and [installation](docs/usability/evidence/U8-install.json) | See the [U8 source record](docs/usability/evidence/U8.json), prefix `333f9100be3d`. Independent qualification remains open. |
 | C0 reorganization | [2,038 tests on the reorganized source](docs/usability/evidence/C0.json), full module import and eight launchers | Predates U5–U8. |
 | I0 regression | [2,038 distinct tests](docs/usability/evidence/I0-tests.json) passed in 1,544.023 s on source `40940a363306`. | 309 modules. No skips. |
 | I0 installation | [Verified online and offline setup](docs/usability/evidence/I0.json), including the desktop shortcut and [five W0–W6 workflows on the installed build](docs/usability/evidence/I0-walkthrough.json). | Isolated installation on this PC. Clean Windows qualification is still open. |
@@ -94,4 +107,4 @@ The earlier inspection identified NX 2406.1700 from metadata. The 329 command ma
 
 ## Next checkpoint
 
-Wait for a new request. The proposed sequence is in [the handover](HANDOVER.md#next-checkpoint). Compare the first unexpected part command, then the relevant assembly behavior. Use one reproducible example and the [operator checks](docs/ACCEPTANCE.md#operator-review-checks). Keep any changes separate from the unmerged [cross-part experiment](HANDOVER.md#cross-part-extraction).
+The proposed sequence is in [the handover](HANDOVER.md#next-checkpoint). Compare the first unexpected part command, then the relevant assembly behavior. Use one reproducible example and the [operator checks](docs/ACCEPTANCE.md#operator-review-checks). Keep any changes separate from the unmerged [cross-part experiment](HANDOVER.md#cross-part-extraction).

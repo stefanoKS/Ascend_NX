@@ -1,6 +1,17 @@
 # Automated checks
 
-**Holiday baseline · 26 December 2026.** The project is paused. The [U8 browser](../docs/usability/U8-CHECKS.html) and [test list](../docs/usability/evidence/U8-tests.json) belong to source `333f9100be3d`. The [U4 browser](../docs/usability/CHECKS.html) keeps its original case names and counts. The implementation moved under `src`. Its tests still use the `tests.` prefix.
+**U12 · 26 December 2026.** The [case browser](../docs/usability/U12-CHECKS.html) and [named test list](../docs/usability/evidence/U12-tests.json) refer to `883bf0a48ae7`. Keep [U8](../docs/usability/U8-CHECKS.html) and [U4](../docs/usability/CHECKS.html) with their original case names and counts. Source packages live under `src`. Tests retain the `tests.` prefix.
+
+For the selection and history fixes, use the [U12 verification notes](../verification/README.md), [input browser](../docs/usability/SELECTION-REVIEW.html) and these focused checks.
+
+```powershell
+.\run.cmd test tests.integration.test_history_pointer tests.extents.test_section_interaction tests.extents.test_section_intent
+.\run.cmd test tests.curve_inputs.test_path_chains tests.curve_inputs.test_sweep_chain tests.surface_options.test_surface_picks
+.\run.cmd test tests.command_windows.test_assembly_picks tests.command_windows.test_datum_size tests.tool_icons.test_selection_art
+.\run.cmd test tests.command_windows.test_appearance tests.hole_options.test_nx_window
+```
+
+Include the three-line cutter and the repeated Bézier crossings in [section intent](extents/test_section_intent.py). When a parent edit is rejected, compare the exact extents of the shape, retained document state and undo depth. An equal length or area can conceal an unintended change to a different interval. Test the command after native reopen and verify the same protection for [sweep and loft stations](curve_inputs/test_path_chains.py).
 
 From the repository root, run `.\run.cmd test` for full discovery with the pinned Windows runtime in an isolated profile. For a shorter check, pass the affected Python test modules.
 

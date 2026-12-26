@@ -1,6 +1,10 @@
 # Ribbon guide for one Ascend NX session
 
-**26 December 2026 · Holiday handover.** [Modeling workflow](WORKFLOWS.md) · [U5 navigation review](usability/U5.html) · [U8 review](usability/U8.html) · [Command review](usability/COMMAND-REVIEW.html)
+**26 December 2026 · U12 handover.** [Modeling workflow](WORKFLOWS.md) · [U5 navigation review](usability/U5.html) · [U12 review](usability/U12.html) · [Command review](usability/U12-COMMANDS.html)
+
+[History and Show Sketch](usability/U9.html) · [Input browser](usability/SELECTION-REVIEW.html) · [Per-tool selection](usability/U10.html) · [Method icons](usability/U11.html) · [NX comparison plan](usability/PARITY-PLAN.md)
+
+Open the command and activate a yellow input. From the ellipsis, choose the supported type and rule. The graphics-area strip follows the current input. Selecting a new row changes the target of the next pick. Cancel a partially selected chain before committing a different result. **Ctrl+click** on the history bar or Time Stamp jumps to a position. Ctrl-click names for multiple selection. The sketch Show cell and the consuming feature’s **Show Sketch** command restore the outline over the result.
 
 ## Current controls
 

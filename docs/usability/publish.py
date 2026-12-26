@@ -78,6 +78,11 @@ def boilerplate(g, page):
         else:
             pager+=('<div></div>' if direction<0 else '<a class="linkbtn" href="U0.html">Return to baseline</a>')
     gallery=(ROOT/'gallery.inc').read_text(encoding='utf-8') if key=='U3' and (ROOT/'gallery.inc').exists() else ''
+    if key == 'U11':
+        library = json.loads((ROOT/'evidence'/'U11-gallery.json').read_text(encoding='utf-8'))
+        if library['source_sha256'][:12] != g["rev"]:
+            raise ValueError("Regenerate the U11 library on the measured build")
+        gallery=library['html']
     rev=g.get('rev',spec['revision'])
     date=g.get('date',spec['date'])
     return f"""<!doctype html>

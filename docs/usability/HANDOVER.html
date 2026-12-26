@@ -28,7 +28,7 @@ p,li,figcaption{color:var(--mute)}
 .hero p{font-size:18px;max-width:45ch}
 .state,.number{color:var(--teal);font-size:13px;font-weight:700;letter-spacing:.07em}
 .state{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.state i{display:inline-block;border-left:4px solid #b05c00;border-right:4px solid #b05c00;width:11px;height:14px}
+.state i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#007369}
 .primary{display:inline-block;margin-top:20px;background:var(--teal);color:white;border-radius:4px;padding:11px 18px;text-decoration:none;font-weight:650}
 .primary:hover{background:#004657;color:white}
 figure a,figure img{display:block;width:100%;height:auto}
@@ -73,59 +73,60 @@ section{margin-bottom:9pt}.resume{margin-top:8pt}section,article,footer{break-in
 <body>
 <header><div class="container">
 <strong class="brand"><img width="32" height="32" src="ascend.svg" alt="">Ascend NX</strong>
-<nav aria-label="Review"><a href="index.html">Design reviews</a><a href="COMMAND-REVIEW.html">Command comparison</a><a href="U8-CHECKS.html">Test results</a></nav>
+<nav aria-label="Review"><a href="index.html">Design reviews</a><a href="U12-COMMANDS.html">All commands</a><a href="SELECTION-REVIEW.html">Selection guide</a></nav>
 </div></header>
 <main class="container">
 <div class="hero">
 <div>
-<div class="state"><i aria-hidden="true"></i> PAUSED &nbsp; / &nbsp; 26 DEC 2026 &nbsp; / &nbsp; U8</div>
+<div class="state"><i aria-hidden="true"></i> ENGINEERING REVIEW &nbsp; / &nbsp; 26 DEC 2026 &nbsp; / &nbsp; U12</div>
 <h1>Project handover</h1>
-<p>The latest changes to navigation, sketches and selection are integrated. No action is needed during the break. Development will resume only when you request it.</p>
-<a class="primary" href="U8.html">Review the latest changes &nbsp; →</a>
+<p>Try a plate with two holes. Move back one feature, restore the sketch used by Extrude and select its curves. The four reviews below show what changed and how to test each step.</p>
+<a class="primary" href="U9.html">Start with the plate &nbsp; →</a>
 </div>
 <figure>
-<a href="evidence/U5-assembly.png" aria-label="Open the Constraint Navigator capture at full size"><img src="evidence/U5-assembly.png" width="1450" height="820" alt="The Constraint Navigator highlights top-face alignment between two components in Ascend NX"></a>
-<figcaption>Constraint Navigator · Two linked components in the U5 example.</figcaption>
+<a href="evidence/U9-visible.png" aria-label="Open the restored sketch at full size"><img src="evidence/U9-visible.png" width="1450" height="900" alt="A plate with two bores and the outline of its source sketch visible in Ascend NX"></a>
+<figcaption>Part Navigator · The sketch is visible again after Extrude.</figcaption>
 </figure>
 </div>
+<section aria-labelledby="changes">
+<h2 id="changes">What to try</h2>
+<div class="reviews">
+<a href="U9.html"><b class="number">U9</b><strong>History and sketches</strong><span>Ctrl-click a timeline position or Time Stamp. Right-click the Extrude row and choose Show Sketch. Double-click the sketch to edit.</span></a>
+<a href="U10.html"><b class="number">U10</b><strong>Curve selection</strong><span>Activate the section row and open the three dots. Try a connected chain, a region or a tangent rule. Check the highlighted set.</span></a>
+<a href="U11.html"><b class="number">U11</b><strong>Icons and labels</strong><span>Compare symbols for construction methods and selection rules. Check the tooltips, language, theme and small controls.</span></a>
+<a href="U12.html"><b class="number">U12</b><strong>Command options</strong><span>Review the next active row. Compare Coaxial Faces and Equal Radius, then try the two inputs in Align and Align/Lock.</span></a>
+</div>
+<p class="scope">Explore <a href="SELECTION-REVIEW.html">307 tools and methods</a>, <a href="U11.html#tools">671 gallery entries</a>, <a href="ICON-REVIEW.html">12 icon pairs</a> and <a href="U12-COMMANDS.html">639 comparison entries</a>. Compare the <a href="SELECTION-REVIEW.html?rule=Tangent#extrude/section">three segments</a> or the <a href="SELECTION-REVIEW.html?rule=Equal%20radius#move_face/face">two bores</a>.</p>
+</section>
 <section aria-labelledby="testing">
 <h2 id="testing">What passed on this Windows PC</h2>
 <div class="metrics">
-<a href="U8-CHECKS.html"><strong>2,192</strong><span>Tests passed, none skipped</span></a>
-<a href="evidence/U8.json"><strong>238</strong><span>Checks at each of 150% and 200% scaling</span></a>
-<a href="evidence/U8-installed-walkthrough.json"><strong>5 + 5</strong><span>Guide runs from source and after installation</span></a>
-<a href="evidence/U8-install.json"><strong>23</strong><span>Windows setup checks</span></a>
+<a href="U12-CHECKS.html"><strong>2,302</strong><span>Tests passed, none skipped</span></a>
+<a href="evidence/U12.json"><strong>364</strong><span>Checks at each of 150% and 200% scaling</span></a>
+<a href="evidence/U12-installed-walkthrough.json"><strong>5 + 5</strong><span>Guide runs from source and after installation</span></a>
+<a href="evidence/U12-install.json"><strong>23</strong><span>Windows setup checks</span></a>
 </div>
-<p class="scope">These checks overlap. Scale tests used simulated displays. The <a href="../VALIDATION.md">verification notes</a> explain the limits and the earlier failures.</p>
-</section>
-<section aria-labelledby="changes">
-<h2 id="changes">What changed</h2>
-<div class="reviews">
-<a href="U5.html"><b class="number">U5</b><strong>Navigation</strong><span>Resize the sidebar, inspect constraints, manage history and switch language or theme.</span></a>
-<a href="U6.html"><b class="number">U6</b><strong>Sketch editing</strong><span>Double-click to edit on the grid. Set constraints, choose an arc method and press Enter to apply a dimension.</span></a>
-<a href="U7.html"><b class="number">U7</b><strong>Curves and datums</strong><span>Start an empty spline, select connected curves or locate a tangent datum by distance from an end.</span></a>
-<a href="U8.html"><b class="number">U8</b><strong>Selection and mates</strong><span>Use the three dots for more pick options. Align components or set independent travel and rotation limits.</span></a>
-</div>
-<p class="scope">The <a href="COMMAND-REVIEW.html">639 comparison entries</a> include 476 catalog commands, 120 choices and 43 other controls. Each entry distinguishes discovery from tested behavior.</p>
+<p class="scope">These checks overlap. Display scaling was simulated. The <a href="../VALIDATION.md">verification notes</a> explain the fixtures, failures and limits.</p>
 </section>
 <section aria-labelledby="open">
 <h2 id="open">What remains open</h2>
 <div class="next">
-<article><h3>Start with a part command</h3><ul>
-<li>Compare one command with the operator’s NX role on a real monitor. Check pointer timing, the first selection, preview and cancellation.</li>
-<li>Review <a href="NX-SURFACE-AUDIT.md">the five surface tools</a>, multi-piece selection and remaining English text. Some NX options are missing.</li>
+<article><h3>First, compare the part</h3><ul>
+<li>Follow the <a href="PARITY-PLAN.md">next trials</a> in the operator’s NX role. Compare the first pick, tangent propagation, partial curves, a multi-piece section and edits.</li>
+<li>Check <a href="NX-SURFACE-AUDIT.md">five surface commands</a>, remaining English text, pointer timing and the monitor. Two internal pick rows are still inaccessible.</li>
 </ul></article>
-<article><h3>Then check the assembly</h3><ul>
-<li>Revisit the <a href="B1.html">UR10e return</a>. Structure and pose survived the earlier STEP trial. Volume estimates, face splits and names differed. NX reported a storage correction.</li>
-<li>Operator approval, an independent clean Windows test and distribution review remain open. Drafting follows M4.</li>
+<article><h3>Then compare the assembly</h3><ul>
+<li>The private <a href="evidence/U12-robot.json">UR10e test</a> passed here. The earlier <a href="B1.html">NX return</a> still has differences in volume, face splits, names and a storage correction.</li>
+<li>Live NX comparison, clean Windows qualification, operator approval and distribution review remain open. Drafting follows M4.</li>
 </ul></article>
 </div>
-<div class="resume"><h3>What to send when you return</h3>
-<p>Name the command and the first action that felt different in NX. A screenshot or a small reproducible example will help. You can choose a different priority.</p></div>
+<div class="resume"><h3>What feedback helps most</h3>
+<p>In the <a href="U12.html#feedback-title">review form</a>, name the tool, active row and first click that differed. Include the expected highlight or rule, NX role and monitor scale if available.</p></div>
 </section>
 </main>
 <footer class="container">
 <div class="flex"><nav aria-label="Project"><a href="../../HANDOVER.md">Technical handover</a><a href="../../AGENTS.md">Agent instructions</a><a href="../TECHNOLOGY.md">Libraries</a><a href="../../bat/GettingStarted.html">Windows setup</a></nav>
-<a href="evidence/U8.json">Tested source <code>333f9100be3d</code></a></div>
+<a href="evidence/U12.json">Tested source <code>45a35a2acda5</code></a></div>
 </footer>
+
 </body></html>

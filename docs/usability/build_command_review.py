@@ -8,7 +8,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 DATA = HERE/"evidence"
 sys.path.insert(0,str(HERE.parents[1]/"src"))
-from ui.tool_icons import svg_for, svg_layers
+from ui.tool_icons import registered, svg_for, svg_layers
 from ui.viewport.glyphs import ART, _layers
 from ui.parameters import method_art, relation_art
 
@@ -17,7 +17,9 @@ def load(name):
     return json.loads((DATA/name).read_text(encoding="utf-8"))
 
 
-def symbol(key):
+def symbol(key, current=True):
+    if current and registered(key):
+        return svg_for(key)
     base, sep, detail = key.partition("/")
     if base == "constraint" and detail in relation_art.ART:
         return svg_layers(_layers(relation_art.ART[detail]), False)
@@ -112,9 +114,20 @@ def locations(key, actions):
 
 
 def build():
-    actions = load("U8-actions.json")
+    current = "--u12" in sys.argv[1:]
+    gate = "U12" if current else "U8"
+    actions = load(gate+"-actions.json")
     links = load("U8-links.json")
-    base = load("U8-base.json")
+    base = load(gate+"-base.json")
+    picks = load("U12-picks.json") if current else {}
+    optional = load("U12-optional.json") if current else {}
+    datums = load("U12-datums.json") if current else {}
+    assemblies = load("U12-assembly.json") if current else {}
+    method_labels = load("U12-rules.json") if current else {}
+    if current and not (optional["source_sha256"] == picks["source_sha256"] == actions["source_sha256"]
+                        == datums["source_sha256"] == assemblies["source_sha256"]
+                        == method_labels["source_sha256"]):
+        raise ValueError("The selection check must use the same command build.")
     if base["source_sha256"] != actions["source_sha256"]:
         raise ValueError("Use matching source snapshots for both trials")
     all_rows = defaultdict(list)
@@ -140,6 +153,8 @@ def build():
             raise ValueError("Review source "+url)
         verified = base["commands"].get(key,{})
         title, ja, finder = titles(key, item, actions)
+        if current:
+            ja = method_labels["method_titles_ja"].get(key, ja)
         proof = []
         if "reopened" in verified:
             proof.append("Reopen and preview")
@@ -172,17 +187,55 @@ def build():
         if check and not (HERE.parents[1]/source_file).is_file():
             raise ValueError("Missing example for "+key+" in "+source_file)
         output.append(dict(case=check, check_file="../../"+source_file, result=case.get("measure",{}), key=key,title=title,ja=ja,finder=finder,paths=paths,
-                           symbol=symbol(key),proof=proof,family=family,
+                           symbol=symbol(key,current),proof=proof,family=family,
                            controls=controls,ref=url,source=item["source"],
                            cls=list(dict.fromkeys(r["nx_class"] for r in group)),
                            notes=[[r["observed"],r["gap"]] for r in group]))
+        if current and key in picks["commands"]:
+            fields = picks["commands"][key]["inputs"]
+            visible = [x for x in fields if x["opened"]]
+            later = optional["commands"].get(key, {}).get("inputs", [])
+            menus = sum(bool(x["rules"]) for x in visible + later)
+            output[-1]["select"] = (f'{len(visible)} on launch • {len(later)} in alternate modes • '
+                                    f'{menus} rule menus • {len(fields)-len(visible)-len(later)} untested')
+            output[-1]["proof"].append("Selection options")
+        elif current and key in datums["methods"]:
+            feature = datums["methods"][key]
+            later = sum(len(b["inputs"]) for b in feature.get("branches", []))
+            output[-1]["select"] = (f'{len(feature["inputs"])} reference rows on launch • '
+                                    f'{later} after option changes • Command cancellation checked')
+            output[-1]["proof"].append("Method inputs")
+        elif current and key in assemblies["commands"]:
+            relation = assemblies["commands"][key]
+            output[-1]["select"] = (f'{len(relation["inputs"])} selection windows • Preview and cancellation checked')
+            output[-1]["proof"].append("Constraint inputs")
     output.sort(key=lambda v:(v["family"]!="Command",v["title"].casefold()))
     model = dict(rows=output,menus=actions["context"],id=actions["source_sha256"][:12],
                  actions=actions["summary"],base=base["summary"],urls=len(set(links.values())))
     template = TEMPLATE
+    if current:
+        template = template.replace("U8.html", "U12.html").replace("Back to U8", "Back to U12")
+        template = template.replace("U8-base.json", "U12-base.json").replace("U8-actions.json", "U12-actions.json")
+        template = template.replace("Holiday handover", "U12 · Selection and feedback")
+        template = template.replace('<nav aria-label="Comparison views">',
+            '<p class="info"><a href="SELECTION-REVIEW.html">Explore selection by input</a>'
+            ' · <a href="U9.html">History and visibility</a> · <a href="U10.html">Curves</a>'
+            ' · <a href="U11.html">Artwork</a>. The routes and checks use U12. '
+            'The original U8 comparison notes remain dated for reference.</p><nav aria-label="Comparison views">')
+        template = template.replace("for(const [now,gap] of x.notes)", """if(x.select){
+   const box=cell('U12 selection checks',x.select,'full');
+   const jump=make('a','See inputs, filters and rule settings');
+   jump.href='SELECTION-REVIEW.html#'+x.key;
+   box.append(jump);
+ }
+ for(const [now,gap] of x.notes)""")
+        template = template.replace("onchange=draw;draw();",
+            "onchange=draw;$('query').value=new URLSearchParams(location.search).get('find')||'';draw();")
+        template = template.replace("cell('In Ascend NX',now)", "cell('U8 comparison',now)")
+        template = template.replace("cell('Limit or follow-up',gap", "cell('U8 follow-up',gap")
     data = json.dumps(model,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     html = template.replace("<!-- RECORDS -->",data)
-    (HERE/"COMMAND-REVIEW.html").write_text(html,encoding="utf8",newline="\n")
+    (HERE/("U12-COMMANDS.html" if current else "COMMAND-REVIEW.html")).write_text(html,encoding="utf8",newline="\n")
     print(len(core),"commands,",len(output),"entries,",model["urls"],"source pages")
 
 

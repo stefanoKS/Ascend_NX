@@ -1,19 +1,21 @@
 # Ascend NX delivery plan
 
-**26 December 2026 UTC · Holiday pause.** M0 passed G4. F4 selected the integrated desktop runtime. The owner asked to finish the current task and leave the next cycle on hold. The [13 HTML reviews](docs/usability/index.html) are engineering records. Open items below are proposals for a future request.
+**26 December 2026 UTC · Resumed at the owner's request.** M0 passed G4. F4 selected the integrated desktop runtime. The [selection and feedback gates](docs/usability/GATES.md) cover navigation, sketch display, curve and tool selection, icons and the integrated review. Track differences per command and per option. User acceptance and exact NX equivalence require separate evidence.
 
 ## Current checkpoint
 
-| Completed work | Next decision after resumption |
+| Completed work | Next decision |
 | --- | --- |
 | [U0–U4](docs/usability/U4.html) introduced command windows, selection, artwork and the shared modeling sequence. [B0](docs/usability/B0.html) and [B1](docs/usability/B1.html) established the part-first and robot-second benchmarks. | Keep their measurements with the original builds. Recheck an affected example when a change touches that workflow. |
 | [I0](docs/usability/I0.html) delivered Windows setup. [C0](docs/usability/C0.html) grouped application packages, tools, guides and examples. | Use an independent Windows x64 system for T14, under a standard account with no previous CAD software. Work offline, run W0–W5 and reopen the model. |
 | [U5](docs/usability/U5.html) covers navigation, mouse menus and themes. [U6](docs/usability/U6.html) covers sketch entry, relations, arcs and dimension acceptance. | Record one repeatable difference from the intended NX role on the actual display. Preserve the caller, undo history and Work Part. |
 | [U7](docs/usability/U7.html) covers path rules, spline input and datum stations. [U8](docs/usability/U8.html) covers pick windows, constraints and the [command comparison](docs/usability/COMMAND-REVIEW.html). | Check remaining settings for the chosen part command, including ambiguous and invalid input. Review assembly effects second. A menu entry alone does not close any requirement. |
+| [U9](docs/usability/U9.html) and [U10](docs/usability/U10.html) add clickable model history, sketch redisplay, section rules and per-station curve selection. | Check the same gesture and its effect in the intended role. Keep command-specific limitations visible. |
+| [U11](docs/usability/U11.html) and [U12](docs/usability/U12.html) document the artwork, input options and integrated results. | Run the [next comparison](docs/usability/PARITY-PLAN.md) on a real part with a branched profile, reused sketch and adjacent faces. Keep geometry, interaction and visual checks separate. |
 
-### Proposed restart order
+### Verification order
 
-1. Wait for explicit direction. Reconcile the [holiday baseline](HANDOVER.md), local changes and [U8 evidence](docs/usability/evidence/U8.json). Preserve the owner’s files, prior reports and the unmerged prototype.
+1. Reconcile the [current handover](HANDOVER.md), local changes and [U12 evidence](docs/usability/evidence/U12.json). Preserve the owner’s files, prior reports and the unmerged prototype.
 2. Reproduce the first user-visible discrepancy against official Siemens documentation and the intended role. Verify the actual mouse sequence and measured output. Use the [operator checks](docs/ACCEPTANCE.md#operator-review-checks).
 3. On an authorized candidate, exercise valid and invalid picks, cancellation, undo, native reopen and the continuous session. Recheck affected STEP transfers independently. Avoid substituting a local export and import for external acceptance.
 4. Record the first unresolved difference, update the HTML gate, and leave distribution and M1–M4 open until the [release criteria](docs/VALIDATION.md#acceptance-still-open) are met. Drafting is last.

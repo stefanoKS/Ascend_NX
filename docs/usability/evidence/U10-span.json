@@ -1,0 +1,122 @@
+{
+  "FreeCAD": [
+    "26",
+    "3",
+    "0"
+  ],
+  "Qt": "6.11.3",
+  "OCCT": "8.0.2",
+  "source_sha256": "45a35a2acda509f212a487b7dfd03f7a28bfa3bf3f44c82d19d0eefd5fb8423c",
+  "cases": [
+    {
+      "case": "shared_cutters",
+      "shape": {
+        "area_mm2": 10.0,
+        "extent_mm": [
+          3.0,
+          8.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      },
+      "clicked_mm": [
+        5.5,
+        0,
+        0
+      ],
+      "stop_x_mm": [
+        3,
+        8,
+        10
+      ],
+      "preview_unchanged": true,
+      "undo_before": 2,
+      "undo_after": 3,
+      "undo_redo": true,
+      "live_rejection_preserved_depth": 3,
+      "exact_references_reopened": true,
+      "removed_x_mm": 8,
+      "rejection": "Untitled · Extrude 1 · An intersection boundary has moved away. Reselect this span",
+      "reopened_undo_before": 0,
+      "reopened_undo_after": 0,
+      "state_and_shape_unchanged": true
+    },
+    {
+      "case": "one_sketch",
+      "shape": {
+        "area_mm2": 10.0,
+        "extent_mm": [
+          3.0,
+          8.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      },
+      "clicked_mm": [
+        5.5,
+        0,
+        0
+      ],
+      "stop_x_mm": [
+        3,
+        8,
+        10
+      ],
+      "preview_unchanged": true,
+      "undo_before": 1,
+      "undo_after": 2,
+      "undo_redo": true,
+      "live_rejection_preserved_depth": 2,
+      "exact_references_reopened": true,
+      "removed_x_mm": 8,
+      "rejection": "Untitled · Extrude 1 · An intersection boundary has moved away. Reselect this span",
+      "reopened_undo_before": 0,
+      "reopened_undo_after": 0,
+      "state_and_shape_unchanged": true
+    },
+    {
+      "case": "separate_sketches",
+      "shape": {
+        "area_mm2": 10.0,
+        "extent_mm": [
+          3.0,
+          8.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      },
+      "clicked_mm": [
+        5.5,
+        0,
+        0
+      ],
+      "stop_x_mm": [
+        3,
+        8,
+        10
+      ],
+      "preview_unchanged": true,
+      "undo_before": 4,
+      "undo_after": 5,
+      "undo_redo": true,
+      "live_rejection_preserved_depth": 5,
+      "exact_references_reopened": true,
+      "removed_x_mm": 8,
+      "rejection": "Untitled · Extrude 1 · An intersection boundary has moved away. Reselect this span",
+      "reopened_undo_before": 0,
+      "reopened_undo_after": 0,
+      "state_and_shape_unchanged": true
+    }
+  ],
+  "method": "Draw a rail on X from 0 to 12 mm. Select between the 3 and 8 mm cuts in the Extrude section using Connected Curves, Stop at Intersection and a viewport click. Confirm a 2 mm sheet and try to remove the 8 mm line while keeping the 10 mm cutter. The panel sets the output and depth. Parent edits use the model API.",
+  "limits": "Three synthetic layouts on an offscreen Qt display. For several contacts on one spline see the separate test_a_spline_crossing_cannot_swap_for_an_equal_length_interval regression.",
+  "tests": "tests.extents.test_section_intent",
+  "replay_log_sha256": "1d6b2dbec5ec67c452d0d5f518585b0091c8b84641e98a402ea71a056fcb10a0",
+  "image": "U10-cut-selection.png"
+}

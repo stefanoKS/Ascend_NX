@@ -1,0 +1,34 @@
+{
+  "scenario": "40 x 25 x 9 mm plate and two through bores of diameter 6 mm. Qt 6.11.3 offscreen input. Native save and reopen use the application API.",
+  "diagram": "Sketch, Extrude, left bore, right bore",
+  "actions": {
+    "2": "Ctrl + timeline",
+    "3": "Ctrl + Now",
+    "4": "Ctrl + Time Stamp"
+  },
+  "output_volume_mm3_by_position": {
+    "4": 8491.062,
+    "2": 9000.0,
+    "3": 8745.531
+  },
+  "volume_tol_mm3": 0.0001,
+  "sketch": [
+    "Show Sketch from Extrude",
+    "Undo and redo",
+    "Hide and Show from sketch",
+    "Click Show twice",
+    "Select outline with curve filter",
+    "Double-click to edit and cancel"
+  ],
+  "history": [
+    "Drag, Escape, release without a history entry",
+    "Undo and redo jumps",
+    "Reopen with sketch shown",
+    "Reopen with sketch hidden",
+    "Reopen at 3/4 and roll to 4/4"
+  ],
+  "related": "tests.integration.test_history_pointer",
+  "log_sha256": "b122ac6c302d5c1de955eff67620dfe490e3c4bac95f9d2add3c14d01f0c6f82",
+  "limitations": "Synthetic assembly-free plate. No live Siemens NX comparison, physical display check or interactive Windows file dialog.",
+  "source_sha256": "45a35a2acda509f212a487b7dfd03f7a28bfa3bf3f44c82d19d0eefd5fb8423c"
+}
