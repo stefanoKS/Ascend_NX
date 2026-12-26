@@ -207,9 +207,20 @@ def _pick_label(p, key, title, callback):
 
 def _arm_origin(p):
     p.active = "wrap_origin"
+    # Detach the station menu and restore consumed parents on an edit.
+    # A result edge is never a reference to the original crossing rail.
+    p.collector.preview(False)
     p.window.set_filter("edge")
-    p.window.display()
     p.window.prompt.setText("Pick an open crossing rail already in this network")
+
+
+def _choose_origin(p):
+    # A choice from the list can complete a viewport pick, even if the
+    # selected item is unchanged and the combo does not emit an index change.
+    if p.window.editor is p and p.active == "wrap_origin" and not p.applied:
+        if p.change and not p.collector.show_result:
+            p.collector.preview(True)
+        p.window.prompt.setText(p.feedback.text())
 
 
 def _face_choice(p, key, ref):
@@ -222,18 +233,30 @@ def _face_choice(p, key, ref):
 
 def _origins(p, args):
     """Preserve the chosen rail through reorders, and expose stale choices."""
+    from modeling.curve.station_path import station
+    from ui.selection.collectors import PICK_ERRORS
+
     box = p.fields["wrap_origin"]
     value = box.currentData()
     items = [("", "First crossing rail")]
+    p.origin_rails = {}
     for family in ("section", "guide"):
         keys = rail_keys(args, family)
         if not keys:
             continue
         choices = p.fields[family+"s"]
         for uid, key in zip(p.value(family+"s"), keys):
-            owner = key.partition(":")[0]
-            shape = p.d.active.shapes.get(owner)
-            if ":" in key or (shape is not None and not shape.isClosed()):
+            owner, _, token = key.partition(":")
+            try:
+                path = station(p.d.active.shapes, owner, token, station_sources=p.station_sources)
+            except PICK_ERRORS:
+                # Let the normal feature evaluation report a missing support.
+                continue
+            # Wrapped meshes accept only open, single-edge rails. A station
+            # token can also describe a closed ring or a multi-edge chain.
+            edges = path.Edges
+            if len(edges) == 1 and not edges[0].isClosed():
+                p.origin_rails[key] = edges[0]
                 items.append((key, choices.options.get(uid, uid)))
     if value and value not in dict(items):
         items.append((value, "Missing rail - reselect"))
@@ -243,6 +266,39 @@ def _origins(p, args):
             for key, title in items:
                 box.addItem(title, key)
             box.setCurrentIndex(max(0, box.findData(value)))
+
+
+def _origin_key(p, uid):
+    """Return the existing rail key, including its original rule and stops."""
+    from modeling.curve.path_token import read
+    from modeling.curve.station_path import members
+
+    p.collector.fresh()
+    owner, _, sub = uid.partition(":")
+    if owner not in p.eligible or owner not in p.d.active.shapes:
+        raise ValueError("Choose a crossing rail in the Work Part")
+    if not sub and len(p.d.active.shapes[owner].Edges) != 1:
+        raise ValueError("Pick one edge of the crossing rail")
+    matches = []
+    for key, rail in p.origin_rails.items():
+        source, _, token = key.partition(":")
+        if source != owner:
+            continue
+        if sub and uid not in members(p.d.active.shapes, owner, token, station_sources=p.station_sources):
+            continue
+        record = read(token)
+        if record and record["row"].get("stop_at_intersection"):
+            import Part
+            from modeling.sections import TOL
+            from ui.commands.extents.section_bar import edge_point
+
+            point = edge_point(p, uid, getattr(p.window.selection, "active_point", None))
+            if point is None or rail.distToShape(Part.Vertex(*point))[0] > TOL:
+                continue
+        matches.append(key)
+    if len(matches) != 1:
+        raise ValueError("Pick one open crossing rail on its selected span")
+    return matches[0]
 
 
 def mount(p):
@@ -272,6 +328,7 @@ def mount(p):
         add("wrap_origin", "Origin rail", [(values["wrap_origin"], "First crossing rail")])
         p.pick_origin = _pick_label(p, "wrap_origin", "Origin rail", lambda: _arm_origin(p))
         p.pick_origin.setAccessibleName("Select origin rail")
+        p.fields["wrap_origin"].activated.connect(lambda: _choose_origin(p))
         add("mesh_spine", "Cross spine", [("", "None"), *p.options("sections")]).setToolTip(
             "Choose a curve crossing every primary once, normal to the first and last.")
         _move_before(p, f["mesh_spine"], p.mesh_hint)
@@ -422,12 +479,9 @@ def take(p, uid):
         return False
     try:
         ref = uid
-        if key == "wrap_origin" and ":Edge" in uid:
-            from ui.commands.curves.curve_inputs import _pick_key
-            owner, witness = _pick_key(p, uid)
-            ref = owner + ":" + witness
-            if p.fields[key].findData(ref) < 0 and len(p.d.active.shapes[owner].Edges) == 1:
-                ref = owner
+        if key == "wrap_origin":
+            ref = _origin_key(p, uid)
+            p.collector.show_result = True
         if key.endswith("_plane") and ":Face" in uid:
             owner, _, sub = uid.partition(":")
             shape = p.d.active.shapes.get(owner)

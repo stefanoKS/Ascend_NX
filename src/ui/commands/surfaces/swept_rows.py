@@ -156,6 +156,8 @@ def mount(p):
                     saved = f"@{family}{i}"
                     if saved in origins:
                         origins[token] = origins.pop(saved)
+                    if family == "section" and saved in order.seams:
+                        order.seams[token] = order.seams.pop(saved)
                 p.swept_inputs[family + "_origins"] = origins
                 p.set_value(family + "s", tokens)
     elif p.swept_keys:
@@ -402,11 +404,16 @@ def arguments(p, args):
     for family in ("section", "guide"):
         key = family + "s"
         ids = args[key]
+        # The editor follows a pick through row moves. The builder resolves
+        # keyed paths by their current position and whole features by owner.
+        names = {uid: f"@{family}{i}" if uid in p.network_edges else uid
+                 for i, uid in enumerate(ids, 1)}
         values = p.swept_origins[family].selected
-        origins = {(f"@{family}{i}" if uid in p.network_edges else uid): values[uid]
-                   for i, uid in enumerate(ids, 1) if values.get(uid)}
+        origins = {name: values[uid] for uid, name in names.items() if values.get(uid)}
         if origins:
             args[family + "_origins"] = origins
+        if family == "section" and "seams" in args:
+            args["seams"] = {names[uid]: value for uid, value in args["seams"].items()}
         pairs = [p.network_edges.get(uid, (uid, "")) for uid in ids]
         if any(token for _, token in pairs):
             args[key] = [owner for owner, _ in pairs]
