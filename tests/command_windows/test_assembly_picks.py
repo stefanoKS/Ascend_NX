@@ -2,8 +2,9 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication, QDialogButtonBox
 
 from assembly.actions import add_component
 from core.frames import ABS,Frame
@@ -42,6 +43,71 @@ class AssemblyPicks(WindowCase):
     def pick(self,point):
         QTest.mouseClick(self.v,Qt.LeftButton,pos=point.toPoint())
         self.pump()
+
+    def check_point_choices(self,p,allowed):
+        for key,cid in (("moving",self.a),("reference",self.b)):
+            step = p.steps[key]
+            self.click(step.more)
+            dlg = step.options_dialog
+            uid = cid+"@ABS.O"
+            self.assertEqual(dlg.type.findData("point")>=0,allowed)
+            self.assertEqual(step.box.findData(uid)>=0,allowed)
+            self.assertEqual(p.accepts_pick(uid),allowed)
+            self.assertGreaterEqual(dlg.type.findData("axis"),0)
+            self.assertGreaterEqual(dlg.type.findData("plane"),0)
+            self.click(dlg.actions.button(QDialogButtonBox.Cancel))
+            self.assertIs(self.w.editor,p)
+            self.assertFalse(p.selected)
+
+    def test_fixed_align_lock_removes_points_and_restores_starting_filter(self):
+        self.w.set_filter("point")
+        p = self.open("constraint/Align/Lock")
+        self.assertEqual(self.w.filter.currentData(),"all")
+        self.assertFalse(p.lock.isVisible())
+        self.check_point_choices(p,False)
+        self.click(p.steps["moving"].target)
+        self.pick(self.left)
+        self.pick(self.right)
+        self.assertTrue(p.ok.isEnabled(),p.feedback.text())
+        self.click(p.cancel)
+        self.assertEqual(self.w.filter.currentData(),"point")
+        self.assertIsNone(self.w.intent.pointer.source)
+        self.assertEqual((self.d.state(),self.d.depth),self.before)
+
+    def test_align_lock_toggle_refreshes_named_and_viewport_options(self):
+        p = self.open("constraint/Align")
+        self.click(p.fold)
+        self.check_point_choices(p,True)
+        self.w.set_filter("point")
+        QTest.mouseClick(p.lock,Qt.LeftButton,pos=QPoint(8,p.lock.height()//2))
+        self.pump()
+        self.assertTrue(p.lock.isChecked())
+        self.assertEqual(self.w.filter.currentData(),"all")
+        self.assertLess(p.fields["moving"].findData(self.a+"@ABS.O"),0)
+        self.check_point_choices(p,False)
+        QTest.mouseClick(p.lock,Qt.LeftButton,pos=QPoint(8,p.lock.height()//2))
+        self.pump()
+        self.assertGreaterEqual(p.fields["moving"].findData(self.a+"@ABS.O"),0)
+        self.check_point_choices(p,True)
+        self.click(p.cancel)
+        self.assertEqual((self.d.state(),self.d.depth),self.before)
+
+    def test_open_align_options_cannot_apply_an_outdated_point_filter(self):
+        p = self.open("constraint/Align")
+        self.click(p.fold)
+        row = p.steps["moving"]
+        self.click(row.more)
+        dlg = row.options_dialog
+        dlg.type.setCurrentIndex(dlg.type.findData("point"))
+        # Simulate a lock-state update while the modal draft is still open.
+        p.lock.setChecked(True)
+        self.pump()
+        self.assertIsNone(QApplication.activeModalWidget())
+        self.assertEqual(self.w.filter.currentData(),"all")
+        self.check_point_choices(p,False)
+        self.click(p.cancel)
+        self.assertIsNone(self.w.intent.pointer.source)
+        self.assertEqual((self.d.state(),self.d.depth),self.before)
 
     def test_align_restricts_current_side_and_family_then_cancel(self):
         p = self.open("constraint/Align")

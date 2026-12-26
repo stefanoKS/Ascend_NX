@@ -269,6 +269,29 @@ class LiveArtwork(WindowCase):
                 self.click(w.appearance.theme_button)
             self.click(p.cancel)
 
+    def test_point_xy_pick_survives_method_rebuild_and_recolor(self):
+        before = self.d.state(), self.d.depth
+        p = self.open("point")
+        for method, lang, theme in (("wcs", "en", "light"), ("xyz", "ja", "dark"),
+                                    ("wcs", "ja", "light"), ("xyz", "en", "dark")):
+            with self.subTest(method=method, language=lang, theme=theme):
+                self.w.appearance.apply(lang, theme)
+                self.pump()
+                index = p.mode.findData(method)
+                self.assertGreaterEqual(index, 0)
+                p.mode.setCurrentIndex(index)
+                self.pump()
+                button = p.cursor_pick
+                self.assertFalse(button.icon().isNull())
+                expected = art.filter_icon("point", dark=theme == "dark")
+                self.assertEqual(button.icon().cacheKey(), expected.cacheKey())
+                self.click(button)
+                self.assertTrue(button.isChecked())
+                self.click(button)
+                self.assertFalse(button.isChecked())
+        self.click(p.cancel)
+        self.assertEqual(before, (self.d.state(), self.d.depth))
+
     def test_pick_shortcuts_respond_to_theme_and_keep_the_original_action(self):
         before = self.d.state(), self.d.depth
         p = self.open("pocket")

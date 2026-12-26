@@ -1,7 +1,7 @@
 """Two-pick Align. Preview and storage use the existing exact assembly solver."""
 from PySide6.QtCore import Qt, QSignalBlocker
 from PySide6.QtWidgets import (
-    QCheckBox, QComboBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QToolButton, QVBoxLayout, QWidget,
+    QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QToolButton, QVBoxLayout, QWidget,
 )
 
 from assembly import actions
@@ -91,7 +91,7 @@ class Align(AssemblyReferences, Task):
         self.lock = QCheckBox("Lock rotation")
         self.lock.setChecked(lock)
         self.lock.setVisible(not lock)
-        self.lock.toggled.connect(self.input_changed)
+        self.lock.toggled.connect(self.lock_changed)
         extra.addRow(self.lock)
         self.delay = QCheckBox("Delay Position Update")
         self.delay.setToolTip("Keep the committed position on screen until OK or Apply.")
@@ -167,7 +167,21 @@ class Align(AssemblyReferences, Task):
         return False
 
     def selection_types(self, key):
-        return ("face","edge","axis","plane","point") if self.prefer.isChecked() else ("face","axis","plane","point")
+        kinds = ("face","edge","axis","plane") if self.prefer.isChecked() else ("face","axis","plane")
+        return kinds if self.lock.isChecked() else (*kinds,"point")
+
+    def lock_changed(self, locked):
+        # A point pair has no direction to lock. Discard any options drafted
+        # for the previous mode before refreshing the named choices.
+        for dialog in self.findChildren(QDialog,"selectionOptions"):
+            if dialog.isVisible():
+                dialog.reject()
+        if locked and self.window.filter.currentData()=="point":
+            self.window.set_filter("all")
+        if self.advanced.isVisible():
+            for key in self.steps:
+                self.load_references(key)
+        self.input_changed()
 
     def graphics_candidates(self, candidates, pos):
         view = self.window.view

@@ -486,6 +486,9 @@ class Editor(QFrame):
             self.form.addWidget(self.motion_buttons)
         self.form.addStretch()
         self.scroll.setWidget(block)
+        # Switching methods replaces the pick buttons after the host opens.
+        from .selection.selection_art import decorate_shortcuts
+        decorate_shortcuts(block, self.window.tabs.dark)
         if self.kind in MODES:
             for field,control in self.fields.items():
                 dtype=datum_kind(field)
