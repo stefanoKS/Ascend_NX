@@ -81,8 +81,6 @@ if /i "%~1"=="benchmark-base" (
     "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.ur10e %2 %3 %4
 ) else if /i "%~1"=="verify" (
     "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.snapshot
-) else if "%~2"=="" (
-    "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" unittest discover -v
 ) else (
     "%FC%\bin\python.exe" -IB "%CD%\runtime\entry.py" verification.testing %*
 )

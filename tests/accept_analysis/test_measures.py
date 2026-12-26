@@ -3,8 +3,9 @@
 from math import dist, pi
 import unittest
 
-import Part
+# FreeCAD registers the Part extension in a fresh interpreter.
 from FreeCAD import Vector
+import Part
 
 from analysis_tools import evaluate
 from analysis_tools.results import PINK
