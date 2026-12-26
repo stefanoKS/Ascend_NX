@@ -216,6 +216,9 @@ def begin(p):
         p.input_changed()
     else:
         p.edge_hover.awaiting = ""
+        # Rearming an already valid row restores the source scene below.
+        # Retain its values but remove the preview's hit targets as well.
+        p.toggle_dimensions(False)
     w = p.window
     w.display()
     w.view.handle = None

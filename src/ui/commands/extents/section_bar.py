@@ -269,6 +269,12 @@ class SectionCollector:
         elif p.region_picker.running:
             p.edge_hover.pending = ""
             extent_rows.update_steps(p)
+        if self.pending_chain:
+            # The previous preview is gone. Its editable callouts would still
+            # intercept hover and clicks over short edges, especially at high DPI.
+            # Keep the checkbox and values so the next preview restores them.
+            p.toggle_dimensions(False)
+            self.w.view.handle = None
         if self.another_input():
             if bar.target is self:
                 bar.detach(p)
