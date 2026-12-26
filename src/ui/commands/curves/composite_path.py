@@ -5,6 +5,7 @@ from PySide6.QtCore import Qt
 
 from core.cad_values import point
 from modeling.curve.composite_path import JOIN
+from modeling.curve.path_token import indices
 from .curve_inputs import _pick_key
 from ui.editor import label
 from ui.selection.intent_bar import SelectRow
@@ -18,11 +19,13 @@ def _option(p, owner, key):
     existing = next((k for k, pair in p.edge_options.items() if pair == (owner, key)), None)
     if existing:
         return existing
+    # The order of first use in this dialog is independent of the source edge.
+    index, = indices(p.d.active.shapes[owner], key)
+    title = p.window.title_for(f"{owner}:Edge{index}")
     n = len(p.edge_options) + 1
     token = f"selection{n}"
     p.edge_options[token] = owner, key
     box = p.fields["sections"]
-    title = f"{p.entries[owner]['name']} · edge pick {n}"
     box.options[token] = title
     box.menu.addItem(title, token)
     return token

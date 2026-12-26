@@ -56,18 +56,22 @@ def rule_menu(collector, menu, choices):
 
 
 def composite(collector, menu, pos):
+    from . import composite_edit
     from .composite_selection import RULES
 
     p = collector.panel
-    rule_menu(collector, menu, RULES)
-    if collector.bounded:
-        _item(p, menu, "chain_reverse", "Reverse Chain Direction", collector.flip,
-              checked=collector.reversed)
-    has_picks = bool(collector.first or p.value("sections"))
-    _item(p, menu, "curve_undo", "Remove Last Pick", collector.remove_last, active=has_picks)
-    _item(p, menu, "curve_clear", "Clear Path", collector.clear, active=has_picks)
+    if not collector.show_result:
+        if not composite_edit.context(collector, menu, pos, RULES):
+            rule_menu(collector, menu, RULES)
+        if collector.bounded:
+            _item(p, menu, "chain_reverse", "Reverse Chain Direction", collector.flip,
+                  checked=collector.reversed)
+        has_picks = bool(collector.first or p.value("sections"))
+        _item(p, menu, "curve_undo", "Remove Last Pick", collector.remove_last, active=has_picks)
+        _item(p, menu, "curve_clear", "Clear Path", collector.clear, active=has_picks)
     _item(p, menu, "curve_preview", "Select Input" if collector.show_result else "Show Result",
-          lambda: collector.preview(not collector.show_result), active=bool(p.change))
+          lambda: collector.preview(not collector.show_result),
+          active=bool(p.change) and not collector.pending_chain)
     menu.addSeparator()
 
 

@@ -1,8 +1,18 @@
 """Command-local intent, source review and ordered picks for Composite Curve."""
 
-from core.geometry_datums import edge_by_token
+from typing import NamedTuple
+
+from PySide6.QtCore import Qt
+
+from core.geometry_datums import edge_by_token, edge_token
+from modeling.curve.composite_path import build
 from modeling.curve.path_selection import ordered_picks
+from modeling.curve.path_token import indices
+from modeling.curves import wire
+from modeling.sections import Inputs
 from ui.selection.collectors import Collector, PICK_ERRORS
+from ui.selection.curve_filters import active_rule, candidates
+from . import composite_edit
 from .composite_path import _option
 from .curve_context import composite
 from .curve_inputs import _pick_key
@@ -14,6 +24,17 @@ RULES = (
     ("Feature", "Feature Curves"), ("Group", "Curves in Group"),
     ("Face edges", "Face Edges"), ("Perimeter", "Outer Loop of Face"),
 )
+
+
+class Pick(NamedTuple):
+    """Keep each gesture together in the dialog. Only its ordered references are saved."""
+    rule: str
+    refs: tuple
+    support: str = ""
+
+
+def _flatten(groups):
+    return tuple(ref for group in groups for ref in group.refs)
 
 
 class CompositeCollector(Collector):
@@ -29,8 +50,64 @@ class CompositeCollector(Collector):
         self.supports_review = True
         self.rule = "Single"
         self.last_batch = None
+        self.groups = self.memberships = ()
+        self.shift_hit = None
         self.names = {}
         panel.curve_context = lambda menu, pos: composite(self, menu, pos)
+        panel.accepts_pick = lambda uid: not self.show_result and not panel.applied
+        panel.graphics_candidates = self.graphics_candidates
+
+    @property
+    def quick_delay(self):
+        return self.panel.active == self.field and not self.show_result and not self.panel.applied
+
+    @property
+    def pick_generation(self):
+        return (self.groups, self.rule, self.first, self.reversed, self.show_result,
+                tuple(sorted(self.modifiers.items())), id(self.panel.change))
+
+    def quick_remove(self, choices):
+        hit, self.shift_hit = self.shift_hit, None
+        if hit and hit[0] in choices:
+            composite_edit.quick_remove(self, (hit[1],), support=hit[0])
+        else:
+            composite_edit.quick_remove(self, choices)
+
+    def graphics_candidates(self, ids, pos):
+        # A Feature pick normally collapses a sketch to its owner. For Shift
+        # keep the actual hit, even while the rule still reads Feature Curves.
+        w = self.w
+        v = w.view
+        if self.quick_delay and v.pick_modifiers & Qt.ShiftModifier:
+            self.shift_hit = None
+            hits = [uid for uid in v.scene.hits(v, pos, "edge")
+                    if any(uid in members for members in self.memberships)]
+            if v.pick_filter == "face":
+                # The projected face can end a fraction of a pixel before its
+                # edge. Pass the original support back through the face and
+                # scope filters only for one exact selected edge at this hit.
+                pairs = [(group.support, uid) for group, members in zip(self.groups, self.memberships)
+                         for uid in hits if uid in members and group.support]
+                if len(pairs) != 1:
+                    w.prompt.setText("Point to one selected edge of the face")
+                    return []
+                self.shift_hit = pairs[0]
+                return [self.shift_hit[0]]
+            return hits
+        ranked = candidates(w, ids, pos, v.pick_filter, active_rule(w))
+        # The shared picker delegates priority hits to custom candidate lists.
+        preferred = w.selection.priority.currentData()
+        if preferred in ("edge", "face") and v.pick_filter == "all":
+            return list(dict.fromkeys(v.scene.hits(v, pos, preferred) + ranked))
+        return ranked
+
+    def _input(self):
+        self.fresh()
+        if self.show_result or self.panel.applied:
+            raise ValueError("Choose Select Input before changing the path")
+
+    def preview(self, enabled):
+        super().preview(enabled and not self.pending_chain)
 
     def edit_sources(self, entries):
         """Reveal consumed inputs in the editing occurrence only."""
@@ -94,11 +171,11 @@ class CompositeCollector(Collector):
             raise ValueError("Choose a group containing earlier curve features")
         return curves
 
-    def _references(self, uid, end=""):
+    def collect(self, uid, rule, end=""):
         p = self.panel
         owner = uid.partition(":")[0]
         group = ()
-        if self.rule == "Group":
+        if rule == "Group":
             group = self._group(owner)
             if owner in self.w.view.feature_groups:
                 owner = uid = group[0]
@@ -106,9 +183,9 @@ class CompositeCollector(Collector):
             raise ValueError("Choose an earlier curve or edge in the Work Part")
         visible = (key for key in p.eligible if key in self.w.scene_ids)
         ordered = ordered_picks(
-            p.d.active.shapes, uid, self.rule, visible=visible, group=group,
-            end=end, reverse=self.reversed,
-            **{key: value for key, _, value in self.selection_options() if key != "chain_between"},
+            p.d.active.shapes, uid, rule, visible=visible, group=group,
+            end=end, reverse=bool(end and self.reversed),
+            **{key: value for key, _, value in self.selection_options(rule) if key != "chain_between"},
         )
         refs = []
         for item, reverse in ordered:
@@ -119,28 +196,127 @@ class CompositeCollector(Collector):
             else:
                 raise ValueError("This feature has no usable curve")
             refs.append((body, token, reverse))
-        return refs
+        return Pick(rule, tuple(refs), uid if rule in ("Face edges", "Perimeter") else "")
 
-    def _rows(self, ids):
+    def _sync_rows(self, rows):
+        """Retain intact picks through row edits. Reopened rows are explicit."""
         p = self.panel
-        refs = []
-        for uid in ids:
-            if self.bounded:
-                if not self.first or len(ids) != 1:
-                    raise ValueError("Choose a start curve and an end curve")
-                refs.extend(self._references(self.first, uid))
-            else:
-                refs.extend(self._references(uid))
-        # Validate the whole batch before introducing any temporary row keys.
-        return [(_option(p, owner, token), reverse) for owner, token, reverse in refs]
+        refs = tuple((*p.edge_options.get(row, (row, "")), row in p.reversed_keys)
+                     for row in rows)
+        if refs == _flatten(self.groups):
+            return
+        prior = {group.refs[0][:2]: group for group in self.groups}
+        groups = []
+        i = 0
+        while i < len(refs):
+            ref = refs[i]
+            group = prior.get(ref[:2])
+            if group:
+                chunk = refs[i:i + len(group.refs)]
+                if tuple(r[:2] for r in chunk) == tuple(r[:2] for r in group.refs):
+                    groups.append(group._replace(refs=chunk))
+                    i += len(chunk)
+                    continue
+            rule = "Feature" if len(self._edges(ref)) > 1 else "Single"
+            groups.append(Pick(rule, (ref,)))
+            i += 1
+        self.groups = tuple(groups)
+        self.last_batch = None
+
+    def _edges(self, ref):
+        owner, key, _ = ref
+        if (owner, key) not in self.names:
+            shape = self.panel.d.active.shapes[owner]
+            self.names[owner, key] = tuple(f"{owner}:Edge{i}" for i in indices(shape, key))
+        return self.names[owner, key]
+
+    def members(self, group):
+        return tuple(uid for ref in group.refs for uid in self._edges(ref))
+
+    def _assign(self, groups, *, rule=None, remember=False, validate=False):
+        p = self.panel
+        refs = _flatten(groups)
+        members = [uid for group in groups for uid in self.members(group)]
+        if len(members) != len(set(members)):
+            raise ValueError("A curve is already selected in this path")
+        if validate and p.change:
+            # Test replacements against the current join, gap and direction
+            # choices before introducing any temporary menu or selection keys.
+            args = dict(p.proposed, sections=[r[0] for r in refs], section_keys=[r[1] for r in refs])
+            args["reversed_rows"] = ([] if p.value("auto_orient") else
+                                     [i for i, r in enumerate(refs, 1) if r[2]])
+            build(Inputs(args, p.d.result.quantities), p.d.active.shapes)
+        rows = [_option(p, owner, key) for owner, key, _ in refs]
+        self.last_batch = self.groups if remember else None
+        self.groups = groups
+        self.first = None
+        p.reversed_keys = {row for row, ref in zip(rows, refs, strict=True) if ref[2]}
+        p.set_value(self.field, rows)
+        if rule and rule != self.rule:
+            self.choose_rule(rule)
+
+    def _split(self, ref):
+        """Expand a whole feature in the same wire order and direction as the builder."""
+        if len(self._edges(ref)) == 1:
+            yield ref
+            return
+        owner, _, flip = ref
+        source = self.panel.d.active.shapes[owner]
+        path = wire(source)
+        if flip:
+            path.reverse()
+        # wire() copies the source. Resolve each exact reference back on the
+        # original shape and reject any ambiguous witness before editing.
+        edges = path.Edges
+        for edge in path.OrderedEdges:
+            index = next((i for i, item in enumerate(edges, 1) if edge.isSame(item)), None)
+            if not index:
+                raise ValueError("Choose an unambiguous segment of the curve")
+            token = edge_token(path, f"Edge{index}")
+            original = edge_by_token(source, token)
+            yield owner, token, original.Orientation != edge.Orientation
+
+    def _subtract(self, removed):
+        groups = []
+        split = 0
+        for group, members in zip(self.groups, self.memberships):
+            if removed.isdisjoint(members):
+                groups.append(group)
+            elif not removed.issuperset(members):
+                for ref in group.refs:
+                    for item in self._split(ref):
+                        if removed.isdisjoint(self._edges(item)):
+                            groups.append(Pick("Single", (item,)))
+                        else:
+                            split = len(groups)
+        # On a closed contour the old row boundary is merely a seam. Continue
+        # from the cut in the original direction to keep the rest connected.
+        p = self.panel
+        if split and len(self.groups) == 1 and len(removed) == 1 and p.change:
+            path = p.change.model.parts[p.d.target].shapes[p.change.uid]
+            if path.isClosed():
+                groups = groups[split:] + groups[:split]
+        return tuple(groups)
+
+    def edit_group(self, index, uid, action):
+        self._input()
+        if self.first or uid not in self.memberships[index]:
+            raise ValueError("Choose a selected segment in the active path")
+        if action == "remove_member":
+            if sum(uid in members for members in self.memberships) != 1:
+                raise ValueError("Choose one selected segment or remove its row")
+            self._assign(self._subtract({uid}), rule="Single")
+        else:
+            discard = action == "remove_intent"
+            replacement = () if discard else (self.collect(uid, action),)
+            groups = self.groups[:index] + replacement + self.groups[index + 1:]
+            self._assign(groups, rule=None if discard else action, validate=not discard)
 
     def take(self, uid):
         if not uid:
             return True
         try:
-            self.fresh()
-            if self.show_result:
-                raise ValueError("Choose Select Input before adding geometry")
+            self._input()
             if self.bounded and not self.first:
                 _pick_key(self.panel, uid)
                 self.first = uid
@@ -152,29 +328,23 @@ class CompositeCollector(Collector):
         return True
 
     def pick_group(self, ids, *, append, remove):
-        self.fresh()
-        p = self.panel
-        old = tuple(p.value(self.field))
-        pairs = self._rows(ids)
-        incoming = dict(pairs)
+        self._input()
         if remove:
-            values = [key for key in old if key not in incoming]
+            if self.first:
+                raise ValueError("Finish or remove the start curve first")
+            removed = {uid for members in self.memberships for uid in members
+                       if uid in ids or uid.partition(":")[0] in ids}
+            groups = self._subtract(removed)
+        elif self.bounded:
+            if not self.first or len(ids) != 1:
+                raise ValueError("Choose a start curve and an end curve")
+            groups = (*(self.groups if append else ()), self.collect(self.first, self.rule, ids[0]))
         else:
-            values = list(dict.fromkeys((*(old if append else ()), *incoming)))
-        if tuple(values) == old:
+            incoming = dict.fromkeys(self.collect(uid, self.rule) for uid in ids)
+            groups = (*(self.groups if append else ()), *incoming)
+        if groups == self.groups:
             raise ValueError("The selection already matches this path")
-        self.first = None
-        self.last_batch = (old, set(p.reversed_keys), tuple(values))
-        p.reversed_keys.intersection_update(values)
-        if not remove:
-            for row, flip in pairs:
-                if row not in old or not append:
-                    if flip:
-                        p.reversed_keys.add(row)
-                    else:
-                        p.reversed_keys.discard(row)
-        self.show_result = False
-        p.set_value(self.field, values)
+        self._assign(groups, remember=True)
 
     def clear(self, key=None):
         self.first = self.last_batch = None
@@ -185,69 +355,49 @@ class CompositeCollector(Collector):
         self.activate()
 
     def remove_last(self):
-        p = self.panel
-        rows = p.value(self.field)
         self.show_result = False
         if self.first:
             self.first = None
             self.update()
             return
-        if self.last_batch and tuple(rows) == self.last_batch[2]:
-            rows, p.reversed_keys, _ = self.last_batch
-        elif rows:
-            p.reversed_keys.discard(rows.pop())
-        self.last_batch = None
-        p.set_value(self.field, list(rows))
+        self._assign(self.last_batch if self.last_batch is not None else self.groups[:-1])
 
     def remove(self, uid):
-        p = self.panel
         try:
-            self.fresh()
-            body, _, sub = uid.partition(":")
-            rows = p.value(self.field)
-            matches = []
-            for row in rows:
-                owner, indices = self._edges(row)
-                if owner == body and (not sub or any(sub == f"Edge{i}" for i in indices)):
-                    matches.append(row)
+            self._input()
+            hit, self.shift_hit = self.shift_hit, None
+            if hit and uid == hit[0] and self.w.view.pick_modifiers & Qt.ShiftModifier:
+                uid = hit[1]
+            matches = [(i, hit) for i, members in enumerate(self.memberships)
+                       for hit in members if uid in (hit, hit.partition(":")[0])]
             if len(matches) != 1:
                 raise ValueError("Choose one selected segment or remove its row")
-            rows.remove(matches[0])
-            p.reversed_keys.discard(matches[0])
-            self.first = self.last_batch = None
-            self.show_result = False
-            p.set_value(self.field, rows)
+            self.edit_group(*matches[0], "remove_member")
         except PICK_ERRORS as exc:
             self.w.prompt.setText(str(exc))
-
-    def _edges(self, row):
-        if row not in self.names:
-            p = self.panel
-            owner, key = p.edge_options.get(row, (row, ""))
-            shape = p.d.active.shapes[owner]
-            chosen = edge_by_token(shape, key) if key else None
-            numbers = tuple(i for i, edge in enumerate(shape.Edges, 1)
-                            if chosen is None or edge.isSame(chosen))
-            self.names[row] = owner, numbers
-        return self.names[row]
 
     def _mark_rows(self, rows):
         marks = {}
         self.member_ids = ()
+        self.memberships = ()
+        self._sync_rows(rows)
+        self.memberships = tuple(self.members(group) for group in self.groups)
         picked = []
-        for row in rows:
-            owner, indices = self._edges(row)
-            marks.setdefault(owner, []).extend(indices)
-            if owner == row and self.rule == "Feature":
+        for ref in _flatten(self.groups):
+            owner, key, _ = ref
+            edges = self._edges(ref)
+            marks.setdefault(owner, []).extend(int(uid.partition(":Edge")[2]) for uid in edges)
+            if not key and self.rule == "Feature":
                 picked.append(owner)
             else:
-                picked.extend(f"{owner}:Edge{i}" for i in indices)
-        self.member_ids = tuple(dict.fromkeys(picked))
+                picked.extend(edges)
+        self.member_ids = () if self.show_result else tuple(dict.fromkeys(picked))
         result = [(uid, "seed", (), tuple(indices)) for uid, indices in marks.items()]
         if self.first:
             body, _, sub = self.first.partition(":")
             result.append((body, "candidate", (), (int(sub[4:]) if sub else 1,)))
-        self.w.view.selection_marks = () if self.show_result else tuple(result)
+        self.marks = () if self.show_result else tuple(result)
+        self.w.view.selection_marks = self.marks
         self.w.view.update()
 
     def update(self):
@@ -283,13 +433,14 @@ class CompositeCollector(Collector):
             try:
                 self._mark_rows(rows)
             except PICK_ERRORS as exc:
-                self.w.view.selection_marks = ()
+                self.marks = self.w.view.selection_marks = ()
                 hint = str(exc)
             for button in (p.ok, p.apply):
                 button.setEnabled(bool(p.change) and not self.first)
             self.w.intent.bind(self, "Curve Rule", RULES, self.rule,
                                f"{len(rows)} input" + ("" if len(rows) == 1 else "s"),
                                bool(self.first or rows), hint)
+            self.w.intent.result.setEnabled(bool(p.change) and not self.first)
             self.w.prompt.setText(hint)
         finally:
             self.frozen = False
