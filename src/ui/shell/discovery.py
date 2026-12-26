@@ -22,6 +22,9 @@ class CommandNames(QStringListModel):
         if key == "see_thru":
             key = "visibility"
         if role == Qt.DecorationRole:
+            if route.startswith("constraint/"):
+                from ..parameters.relation_art import artwork
+                return artwork(route.partition("/")[2], False)
             try:
                 return _render_icon(key, False)
             except KeyError:

@@ -179,7 +179,7 @@ SHORT = {"boolean": "Unite", "point": "Point", "curve_line": "Line", "curve_arc"
 
 def command_action(menu, owner, name, key):
     kind,sep,option = key.partition("/")
-    dark = getattr(owner.tabs,"dark",False)
+    dark = getattr(getattr(owner, "tabs", None), "dark", False)
     if kind=="constraint" and sep:
         from ..parameters.relation_art import artwork
         plate=artwork(option,dark)

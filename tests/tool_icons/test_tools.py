@@ -123,8 +123,19 @@ class Render(unittest.TestCase):
                     seen[digest] = key
 
     def test_finder_and_menu_artwork(self):
+        from ui.parameters.relation_art import ART, artwork
         from ui.shell.discovery import CommandNames
         from ui.shell.ribbon import build_menu, command_action, paths, sections
+
+        def expected(route):
+            key, _, method = route.partition("/")
+            if key == "constraint" and method:
+                self.assertIn(method, ART)
+                result = artwork(method, False)
+                self.assertFalse(result.isNull())
+                self.assertNotEqual(result.cacheKey(), icon(key).cacheKey())
+                return result
+            return icon(key)
 
         # Only check decoration, never invoke any of the model commands.
         def compare(action):
@@ -133,7 +144,7 @@ class Render(unittest.TestCase):
                     compare(child)
             else:
                 key = action.data().partition("/")[0]
-                self.assertEqual(action.icon().cacheKey(), icon(key).cacheKey(), key)
+                self.assertEqual(action.icon().cacheKey(), expected(action.data()).cacheKey(), action.data())
                 seen.add(key)
 
         seen = set()
@@ -154,7 +165,7 @@ class Render(unittest.TestCase):
             route = lookup[index.data()]
             key = route.partition("/")[0]
             if key in NAMES:
-                self.assertEqual(index.data(Qt.DecorationRole).cacheKey(), icon(key).cacheKey(), route)
+                self.assertEqual(index.data(Qt.DecorationRole).cacheKey(), expected(route).cacheKey(), route)
         compare(command_action(menu, self, "Extract region", ALIASES["extract region"]))
         self.assertEqual(ALIASES["extract region"].partition("/")[0], "extract_geometry")
 
