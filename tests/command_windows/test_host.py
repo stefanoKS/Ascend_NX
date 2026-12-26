@@ -71,6 +71,24 @@ class WindowCase(TestCase):
 
 
 class CommandWindows(WindowCase):
+    def test_small_window_leaves_the_model_center_available_for_picking(self):
+        self.w.resize(810, 740)
+        self.pump()
+        view = self.w.view
+        host = self.host
+        panel = self.open("extrude")
+        center = view.mapToGlobal(view.rect().center())
+        self.assertLess(host.frameGeometry().right(), center.x() - 70)
+        self.assertTrue(host.screen().availableGeometry().contains(host.frameGeometry()))
+        chosen = host.pos() + QPoint(36, 0)
+        host.move(chosen)
+        self.click(panel.cancel)
+        self.open("extrude")
+        self.assertEqual(host.pos(), chosen)
+        host.recover()
+        self.pump()
+        self.assertLess(host.frameGeometry().right(), center.x() - 70)
+
     def test_start_from_ribbon_edit_by_search_and_recover(self):
         self.assertFalse(self.host.isVisible())
         self.click(self.w.ribbon_buttons["extrude"])

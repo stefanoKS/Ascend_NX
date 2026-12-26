@@ -214,7 +214,15 @@ class CommandWindowHost(QDockWidget):
 
     def _anchor(self):
         view = getattr(self._owner, "view", self._owner)
-        return view.mapToGlobal(QPoint(6, 6))
+        inset, pick_radius = 6, 96
+        top = view.mapToGlobal(QPoint(inset, inset))
+        # A narrow graphics area can be almost entirely covered by a collector.
+        # Let it overlap the navigator before covering the central pick area.
+        # Explicitly moved windows keep their position until Restore Position.
+        if view.width() // 2 < self.width() + inset + pick_radius:
+            left = self._owner.mapToGlobal(QPoint(inset, 0)).x()
+            top.setX(max(left, top.x() - self.width() - 2 * inset))
+        return top
 
     def _place(self, pos):
         bounds = self._owner.screen().availableGeometry()
@@ -224,9 +232,9 @@ class CommandWindowHost(QDockWidget):
                 bounds = screen.availableGeometry()
             else:
                 pos = None
+        self.resize(self.size().boundedTo(bounds.size()))
         if pos is None:
             pos = self._anchor()
-        self.resize(self.size().boundedTo(bounds.size()))
         self.move(max(bounds.left(), min(pos.x(), bounds.right() + 1 - self.width())),
                   max(bounds.top(), min(pos.y(), bounds.bottom() + 1 - self.height())))
 

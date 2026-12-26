@@ -174,6 +174,10 @@ class Dimensions:
             # dragged label is always allowed to stay where the user put it.
             triad = getattr(self.view, "triad", None)
             anchor = self.view.project(triad.frame.o) if triad and triad.frame else None
+            # A short preselected wire can be entirely behind Start and End.
+            # Keep the center pickable while the section edge collector is active.
+            if anchor is None and getattr(self.panel, "active", None) == "section_keys":
+                anchor = self.view.rect().center()
             if anchor is not None:
                 cx = max(122, min(self.view.width() - 122, anchor.x()))
                 cy = max(122, min(self.view.height() - 122, anchor.y()))
