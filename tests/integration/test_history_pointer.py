@@ -189,6 +189,34 @@ class HistoryPointer(WindowCase):
         self.pump()
         self.assertEqual(nav.current,ids[0])
 
+    def test_held_ctrl_timestamp_cannot_jump_when_a_curve_pick_is_cancelled(self):
+        ids = self.stations()
+        w = self.w
+        tree = w.tree
+        self.header(tree, "Time Stamp")
+        w.set_filter("solid")
+        before = self.d.state(), self.d.depth
+        panel = self.open("through_curves")
+        self.click(panel.input_rows.rows["sections"].pick)
+        self.assertNotEqual(w.filter.currentData(), "solid")
+        index = tree.indexFromItem(w.items[ids[0]], 4)
+        tree.scrollTo(index)
+        self.pump()
+        at = tree.visualRect(index).center()
+        self.assertIs(tree.itemAt(at), w.items[ids[0]])
+        QTest.mousePress(tree.viewport(), Qt.LeftButton, Qt.ControlModifier, at)
+        self.pump()
+        QTest.keyClick(tree.viewport(), Qt.Key_Escape)
+        self.pump()
+        QTest.mouseRelease(tree.viewport(), Qt.LeftButton, pos=at)
+        self.pump()
+        self.assertIsNone(w.editor)
+        self.assertEqual(w.filter.currentData(), "solid")
+        self.assertEqual(w.part_nav.timeline.counter.text(), "5/5")
+        self.assertEqual((self.d.state(), self.d.depth), before)
+        self.ctrl(ids[0], 4)
+        self.assertEqual(w.part_nav.timeline.counter.text(), "1/5")
+
     def test_control_name_keeps_extended_selection_and_active_edit_owns_history(self):
         ids = self.stations()
         w = self.w

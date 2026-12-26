@@ -46,6 +46,17 @@ class PathTokens(TestCase):
             path_token({"p": main, "b": cutter}, "p", "Connected", visible=["b"],
                        stop_at_intersection=True, pick=(6, 0, 0))
 
+    def test_station_stop_rejects_another_cut_from_the_same_sketch(self):
+        def rail(*cuts):
+            return Part.makeCompound([Part.makeLine(Vector(0, 0), Vector(12, 0)),
+                                      *(Part.makeLine(Vector(x, -2), Vector(x, 2)) for x in cuts)])
+        shape = rail(3, 8, 10)
+        _, token = path_token({"p": shape}, "p:Edge1", "Connected",
+                              stop_at_intersection=True, pick=(5, 0, 0))
+        self.assertAlmostEqual(station(rail(8, 3), token).Length, 5)
+        with self.assertRaisesRegex(ValueError, "intersection boundary"):
+            station(rail(3, 10), token)
+
 
 class PathChainUI(TestCase):
     @classmethod

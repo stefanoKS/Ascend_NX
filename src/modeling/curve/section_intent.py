@@ -130,7 +130,7 @@ def _ordered(shapes, owner, name, rule, scope, flags, angle, end, position):
     for left, right in zip(edges, edges[1:]):
         if (left.lastVertex(True).Point - right.firstVertex(True).Point).Length > TOL:
             raise ValueError("The chain contains a gap. Reselect connected edges")
-    return pairs, edges, stops.sources if stops else ()
+    return pairs, edges, stops.boundaries if stops else ()
 
 
 def _options(rule, flags, end):
@@ -234,14 +234,19 @@ def resolve_intent(shapes, selection, rule, *, visible=(), group=(), end="", rev
             row["station"] = fraction(shape.getElement(name), pick)
     pairs, result, guards = _evaluate(shapes, row, scope, tangent_angle)
     # Keep the relevant owners only. New visible neighbors must not become parents.
-    touched = {item.partition(":")[0] for item, _ in pairs}.union(*guards)
+    touched = {item.partition(":")[0] for item, _ in pairs}
+    touched.update(source for side in guards for source, _ in side)
     required = [key for key in scope if key in touched]
     if len(required) > 101:
         raise ValueError("Choose up to 101 section sources")
     if "end" in row:
         row["end_owner"] = required.index(other)
     if stop_at_intersection:
-        row["stops"] = [sorted(required.index(key) for key in side) for side in guards]
+        row["stops"] = _stop_owners(required, guards)
+        row["stop_edges"] = [
+            sorted([required.index(key), _token(shapes[key], edge)] for key, edge in side)
+            for side in guards
+        ]
     row["owners"] = list(range(len(required)))
     args = dict(section=owner, section_intents=[row])
     if len(required) > 1:
@@ -257,6 +262,41 @@ def _slot(value, size):
     if type(value) is not int or not 0 <= value < size:
         raise ValueError("Invalid section source reference")
     return value
+
+
+def _stop_owners(scope, boundaries):
+    return [sorted({scope.index(source) for source, _ in side}) for side in boundaries]
+
+
+def _same_stops(row, shapes, scope, boundaries):
+    """A different edge in the same sketch cannot take over a saved cut."""
+    refs = row.get("stops")
+    if (not isinstance(refs, (list, tuple)) or len(refs) != 2
+            or any(not isinstance(side, (list, tuple)) for side in refs)
+            or [[_slot(i, len(scope)) for i in side] for side in refs]
+            != _stop_owners(scope, boundaries)):
+        return False
+    if "stop_edges" not in row:
+        # An older, owner-only record is safe only for a single candidate edge.
+        return all(len(shapes[key].Edges) == 1 for side in boundaries for key, _ in side)
+    saved = row["stop_edges"]
+    if not isinstance(saved, (list, tuple)) or len(saved) != 2:
+        return False
+    for entries, actual in zip(saved, boundaries):
+        if not isinstance(entries, (list, tuple)) or len(entries) != len(actual):
+            return False
+        restored = set()
+        for pair in entries:
+            if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+                return False
+            source = scope[_slot(pair[0], len(scope))]
+            try:
+                restored.add((source, _name(shapes[source], pair[1])))
+            except ValueError:
+                return False
+        if restored != actual:
+            return False
+    return True
 
 
 def _row(row, count):
@@ -280,7 +320,7 @@ def _row(row, count):
     if rule in GROW:
         allowed.update(FLAGS)
     if row.get("stop_at_intersection"):
-        allowed.update(("station", "stops"))
+        allowed.update(("station", "stops", "stop_edges"))
     if set(row) - allowed:
         raise ValueError("Unexpected section selection settings")
     ids = row.get("owners")
@@ -360,13 +400,8 @@ def replay_intent(data, shapes, angle=0.5):
     row, = data["section_intents"]
     scope = [data["section"], *data.get("sections", ())]
     pairs, result, guards = _evaluate(shapes, row, scope, angle)
-    if row.get("stop_at_intersection"):
-        refs = row.get("stops")
-        if (not isinstance(refs, (list, tuple)) or len(refs) != 2
-                or any(not isinstance(side, (list, tuple)) for side in refs)
-                or [[_slot(i, len(scope)) for i in side] for side in refs]
-                != [sorted(scope.index(o) for o in side) for side in guards]):
-            raise ValueError("An intersection boundary has moved away. Reselect this span")
+    if row.get("stop_at_intersection") and not _same_stops(row, shapes, scope, guards):
+        raise ValueError("An intersection boundary has moved away. Reselect this span")
     return SectionIntent(pairs, result, data)
 
 

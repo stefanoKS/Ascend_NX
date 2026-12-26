@@ -40,21 +40,23 @@ class Intersections:
     def __init__(self, shapes, scope, position):
         self.position = position
         self.limits = {}
-        self.sources = [set(), set()]
+        # Transient owner and edge pairs. The saved selection uses support
+        # tokens, never these edge numbers, to identify the stopping curves.
+        self.boundaries = [set(), set()]
         self.hits = {}
         self.candidates = []
         self.closed = None
         for owner in scope:
             shape = shapes[owner]
-            for edge in shape.Edges:
+            for index, edge in enumerate(shape.Edges, 1):
                 if not edge.Degenerated and edge.Length > TOL:
-                    self.candidates.append((owner, edge, edge.BoundBox))
+                    self.candidates.append(((owner, f"Edge{index}"), edge, edge.BoundBox))
 
     def _contacts(self, edge):
         box = edge.BoundBox
         points = []
         tips = defaultdict(list)
-        for owner, other, bounds in self.candidates:
+        for ref, other, bounds in self.candidates:
             if not _overlap(box, bounds) or edge.isSame(other):
                 continue
             hit = edge.section(other)
@@ -63,16 +65,16 @@ class Intersections:
             for vertex in hit.Vertexes:
                 s = _station(edge, vertex.Point)
                 if TOL < s < edge.Length - TOL:
-                    points.append((s, owner))
+                    points.append((s, ref))
                     continue
                 # A joint between exactly two endpoints is not a crossing.
                 at_tip = not other.isClosed() and any(
                     (v.Point - vertex.Point).Length <= TOL for v in other.Vertexes
                 )
-                tips[int(s > edge.Length / 2)].append((owner, at_tip))
+                tips[int(s > edge.Length / 2)].append((ref, at_tip))
         for side, paths in tips.items():
             if edge.isClosed() or len(paths) > 1 or any(not joint for _, joint in paths):
-                points.extend((side * edge.Length, owner) for owner, _ in paths)
+                points.extend((side * edge.Length, ref) for ref, _ in paths)
         return sorted(points)
 
     def start(self, graph, seed):
@@ -86,7 +88,7 @@ class Intersections:
             return
         # A full circle or periodic spline has no physical cut at the parameter seam.
         period = edge.Length
-        around = sorted((s + delta, owner) for s, owner in contacts
+        around = sorted((s + delta, ref) for s, ref in contacts
                         for delta in (-period, 0, period))
         if any(abs(s - self.station) <= TOL for s, _ in around):
             raise ValueError("Pick a span between intersections, away from a boundary")
@@ -95,7 +97,7 @@ class Intersections:
         if finish - start >= period - TOL:
             raise ValueError("A closed curve needs two distinct intersection stops")
         for side, stop in enumerate((start, finish)):
-            self.sources[side].update(owner for s, owner in around if abs(s - stop) <= TOL)
+            self.boundaries[side].update(ref for s, ref in around if abs(s - stop) <= TOL)
         if start < 0:
             start, finish = start + period, finish + period
         self.closed = (start, finish)
@@ -121,7 +123,7 @@ class Intersections:
                 raise ValueError("Multiple tangent fillets meet this intersection")
             if arcs:
                 return False
-        self.sources[departure].update(owner for s, owner in contacts if abs(s - stop) <= TOL)
+        self.boundaries[departure].update(ref for s, ref in contacts if abs(s - stop) <= TOL)
         self.limits[key, side] = stop
         return True
 

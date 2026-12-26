@@ -139,6 +139,41 @@ class SectionRules(TestCase):
         with self.assertRaisesRegex(ValueError, "intersection boundary"):
             profile_source(pick.args, shapes)
 
+    def test_stop_rejects_substitution_even_when_cutter_count_and_owner_match(self):
+        def cutters(*positions):
+            return Part.makeCompound([line((x, -2), (x, 2)) for x in positions])
+
+        shapes = {"rail": line((0, 0), (12, 0)), "cuts": cutters(3, 8, 10)}
+        pick = resolve_intent(shapes, "rail", "Tangent", visible=shapes, pick=(5, 0, 0),
+                              reverse=True, stop_at_intersection=True)
+        shapes["cuts"] = cutters(10, 8, 3, 11)
+        self.assertAlmostEqual(profile_source(pick.args, shapes).Length, 5)
+        for positions in ((3, 10, 11), (3, 7, 8, 10), (2, 8, 10), (3, 8, 4)):
+            with self.subTest(positions=positions), self.assertRaisesRegex(ValueError, "intersection boundary"):
+                shapes["cuts"] = cutters(*positions)
+                profile_source(pick.args, shapes)
+        # Multi-edge sources in older records cannot prove which cutter was picked.
+        del pick.args["section_intents"][0]["stop_edges"]
+        with self.assertRaisesRegex(ValueError, "intersection boundary"):
+            profile_source(pick.args, shapes)
+
+    def test_boundary_witnesses_survive_batch_remap_and_reject_invalid_references(self):
+        shapes = {"rail": line((0, 0), (12, 0)), "cuts": line((8, -2), (8, 2)),
+                  "other": line((0, 5), (12, 5))}
+        pick = resolve_intent(shapes, "rail", "Connected", visible=shapes, pick=(5, 0, 0),
+                              stop_at_intersection=True)
+        combined = combine_intents([resolve_intent(shapes, "other", "Single").args, pick.args])
+        self.assertAlmostEqual(profile_source(combined, shapes).Length, 20)
+        row = combined["section_intents"][1]
+        for bad in ([], None, [[], []], [[], [True]], [[], [[2, "bad"]]],
+                    [[], [[True, "bad"]]], [[], [[1, "bad"]]]):
+            row["stop_edges"] = bad
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                profile_source(combined, shapes)
+        del row["stop_edges"]
+        # Owner-only records are unambiguous on a single-edge cutter.
+        self.assertAlmostEqual(profile_source(combined, shapes).Length, 20)
+
     def test_same_sketch_midpoint_crossing_and_missing_return_portion(self):
         shape = Part.makeCompound([line((0, 0), (12, 0)), line((6, -3), (6, 3))])
         pick = resolve_intent({"p": shape}, "p:Edge1", "Connected", pick=(8, 0, 0),
@@ -215,6 +250,29 @@ class History(TestCase):
         with self.assertRaises(ValueError):
             d.revise(b, plane_dz=1)
         self.assertEqual(before, (d.state(), d.depth))
+
+    def test_stop_rejects_deleted_sketch_segment_on_native_reopen(self):
+        d = self.d
+        a = sketch(d, "Rail", (0, 0, 12, 0))
+        b = sketch(d, "Cuts", (3, -2, 3, 2), (8, -2, 8, 2), (10, -2, 10, 2))
+        choice = resolve_intent(d.active.shapes, a, "Connected", visible=(a, b),
+                                pick=(5, 0, 0), stop_at_intersection=True)
+        uid = d.create("extrude", "Five by two", output="Sheet", end=2, **choice.args)
+        d = reopen(self, d)
+        self.assertAlmostEqual(d.active.shapes[uid].Area, 10)
+
+        def cutters(*xs):
+            return [dict(type="line", x=x, y=-2, x2=x, y2=2) for x in xs]
+
+        before = d.state(), d.depth
+        with self.assertRaisesRegex(ValueError, "intersection boundary"):
+            d.revise(b, elements=cutters(3, 10))
+        self.assertEqual(before, (d.state(), d.depth))
+        self.assertAlmostEqual(d.active.shapes[uid].Area, 10)
+        d.revise(b, elements=cutters(8, 3))
+        self.assertAlmostEqual(d.active.shapes[uid].Area, 10)
+        d.undo()
+        self.assertEqual(d.state(), before[0])
 
     def test_group_subset_revolves_without_unrelated_curves(self):
         d = self.d
