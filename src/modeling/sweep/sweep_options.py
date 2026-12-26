@@ -222,6 +222,10 @@ def _surface(op, v, frames, shapes):
 def build(op, args, q, frames, shapes):
     try:
         raw = {**EXTRAS, **DEFAULTS[op], **args}
+        if "station_sources" in raw or raw.get("section_keys") or raw.get("guide_keys"):
+            from modeling.curve.station_path import validate_sources
+
+            validate_sources(op, raw, shapes)
         if op == "curve_mesh":
             # Older mesh features have no body-type field and always made a sheet.
             raw["output"] = args.get("output",args.get("mesh_body","Sheet"))

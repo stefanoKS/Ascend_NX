@@ -43,6 +43,9 @@ def _arm(p, key):
 
 
 def _clear(p, key):
+    if getattr(getattr(p, "station_edit", None), "replacing", None):
+        p.window.prompt.setText("Finish or cancel the current replacement.")
+        return
     if key == "section":
         p.swept_keys.clear()
     if key == "guide":
@@ -57,6 +60,9 @@ def _clear(p, key):
 
 def _row(p, key, title, original=None, show=True):
     row = SelectRow(p, key, title, lambda: _arm(p, key), button=original)
+    if key in ("guide", "guides"):
+        from ui.selection.selection_art import decorate_station
+        decorate_station(row.select, "guide", p.window.tabs.dark)
     if original:
         original.clicked.connect(lambda: _arm(p, key))
     row.clear.clicked.disconnect()
@@ -92,11 +98,12 @@ class Origins:
         self.ref = item.data(Qt.UserRole) if item else None
         shape = self.p.d.active.shapes.get(self.ref)
         if self.ref in self.p.network_edges:
-            from modeling.curve.path_token import station
+            from modeling.curve.station_path import station
 
             owner, key = self.p.network_edges[self.ref]
             try:
-                shape = station(self.p.d.active.shapes[owner], key)
+                shape = station(self.p.d.active.shapes, owner, key,
+                                station_sources=getattr(self.p, "station_sources", ()))
             except (KeyError, ValueError, RuntimeError):
                 # The ordinary feature evaluation reports an invalid support.
                 shape = None
@@ -194,9 +201,17 @@ def mount(p):
         key = family + "s" if swept else family
         heading = "Guides (3 maximum)" if key == "guides" else key.capitalize()
         step = _row(p, key, "Pick " + key, singles.get(key))
+        if swept:
+            # The step already labels this list. Span both columns so the
+            # station controls fit even beside a wide sketch support label.
+            label = labels.pop(f[key], None)
+            if label is not None:
+                f[key].setAccessibleName(label.text())
+                label.hide()
+                label.deleteLater()
         group(heading, [step, key])
         if swept:
-            f[key].list.setFixedHeight(58)
+            f[key].list.setFixedHeight(68)
             append(getattr(p, family + "_order").control)
             origins = Origins(p, family)
             p.swept_origins[family] = origins
@@ -273,6 +288,9 @@ def _chain_mode(p, key):
 
 
 def sync(p):
+    from ui.selection.selection_art import refresh_artwork
+    from ui.selection.station_art import decorate_controls
+
     for key, row in p.swept_rows.items():
         visible = p.swept_enabled.get(key, True)
         value = p.value(key)
@@ -284,11 +302,23 @@ def sync(p):
         if key in p.swept_chains and p.swept_chains[key].isChecked():
             count += len(p.value("chain_" + key))
         row.update_step(key == p.active, count)
+        if key in ("guide", "guides"):
+            refresh_artwork(row.select, p.window.tabs.dark)
         row.details.setText("−" if row.details.isChecked() else "+")
         p.form.setRowVisible(row, visible)
         p.show_field(key, visible and row.details.isChecked())
         if key in p.swept_chains:
-            p.show_field("chain_" + key, p.swept_chains[key].isChecked())
+            toggle = p.swept_chains[key]
+            chain = p.fields["chain_" + key]
+            if not chain.add_button.property("selectionArtwork"):
+                decorate_controls(chain, p.window.tabs.dark, continuation=True)
+            active = key == p.active
+            if toggle.property("keepContrast") != active:
+                toggle.setProperty("keepContrast", active)
+                toggle.setStyleSheet("QToolButton {color:#162933;}"
+                                     "QToolButton:checked {background:#ffeb9b; border:1px solid #947200;}"
+                                     if active else "")
+            p.show_field("chain_" + key, toggle.isChecked())
         if key in ("sections", "guides"):
             order = getattr(p, key[:-1] + "_order")
             if not row.details.isChecked():

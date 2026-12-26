@@ -167,6 +167,10 @@ class PartTask(Task):
                 if ref.get("op")=="hole":
                     self.args["base"]=ref["args"].get("target","")
         self.args.update(self.original.get("args",{}))
+        if kind in ("through_curves", "swept", "sweep", "curve_mesh"):
+            # Slots in the editable lists need stable indices throughout a
+            # command, even when the user temporarily removes an earlier row.
+            self.station_sources = tuple(self.args.pop("station_sources", ()))
         self.options_panel=_option_panel(kind)
         if self.options_panel:
             self.options_panel.split(self)
@@ -349,6 +353,9 @@ class PartTask(Task):
         dimension_inputs.setup(self)
         from .selection.collectors import mount
         self.collector = mount(self)
+        if kind in ("through_curves", "swept", "curve_mesh"):
+            from .commands.surfaces.station_edit import StationEdit
+            self.station_edit = StationEdit(self)
         if "edges" in self.args and self.kind not in ("fillet","chamfer","law_extension","extract_geometry"):
             from .selection.explicit_edges import ExplicitEdges
             self.face_inputs = self.collector
@@ -814,7 +821,12 @@ class PartTask(Task):
             return edge_tasks.arguments(self,args)
         if self.kind in sweep_tasks.OPERATIONS:
             args=sweep_tasks.arguments(self,args)
-            return self.options_panel.arguments(self,args) if self.options_panel else args
+            if self.options_panel:
+                args = self.options_panel.arguments(self, args)
+            if getattr(self, "station_sources", ()):
+                from modeling.curve.station_path import pack_stations
+                return pack_stations(args, self.station_sources)
+            return args
         if self.options_panel:
             return self.options_panel.arguments(self,args)
         if self.kind in face_tasks.OPERATIONS:
@@ -924,10 +936,14 @@ class PartTask(Task):
         super().refresh()
         if getattr(self,"collector",None):
             self.collector.update()
+        if hasattr(self, "station_edit"):
+            self.station_edit.update()
         if getattr(self, "input_rows", None):
             self.input_rows.update()
 
     def advance_selection(self):
+        if hasattr(self, "station_edit") and self.station_edit.advance():
+            return True
         if self.kind in ("sweep","swept"):
             from .commands.surfaces.swept_tasks import advance
             return advance(self)

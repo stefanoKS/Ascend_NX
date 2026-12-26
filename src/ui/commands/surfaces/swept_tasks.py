@@ -78,9 +78,16 @@ def dimension_guide(model, args, q):
                           v.positive("distance_tolerance"))
         return path_input(path, v)
     if args.get("guide_keys") and args["guide_keys"][0]:
-        from modeling.curve.path_token import station
+        from modeling.curve.path_token import JOINED_PREFIX
+        from modeling.curve.station_path import station
 
-        return path_input(station(model.shapes[ref], args["guide_keys"][0]), v)
+        key = args["guide_keys"][0]
+        path = station(model.shapes, ref, key, station_sources=args.get("station_sources", ()))
+        if key.startswith(JOINED_PREFIX) and 1 in args.get("guide_reverse_rows", ()):
+            # Match the row's traversal *before* applying the global reversal
+            # and percentage interval. The displayed origin must follow both.
+            path = path.reversed()
+        return path_input(path, v)
     return _guide(model, dict(args, guide=ref), q)
 
 

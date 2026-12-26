@@ -13,7 +13,7 @@ class ObjectList(QWidget):
         outer.setContentsMargins(0,0,0,0)
         outer.setSpacing(3)
         self.menu=combo(options)
-        add = button("+", lambda: self.add(self.menu.currentData()))
+        add = self.add_button = button("+", lambda: self.add(self.menu.currentData()))
         add.setAccessibleName("Add selected reference")
         add.setFixedWidth(29)
         self.menu.setMinimumWidth(108)
@@ -26,7 +26,9 @@ class ObjectList(QWidget):
         for control, title in ((up, "Move earlier"), (down, "Move later")):
             control.setFixedWidth(30)
             control.setAccessibleName(title)
-        outer.addWidget(row(up, down, button("Remove", self.remove)))
+        self.order_buttons = (up, down, button("Remove", self.remove))
+        self.actions = row(*self.order_buttons)
+        outer.addWidget(self.actions)
         self.set_value(value)
 
     def replace_options(self,options):

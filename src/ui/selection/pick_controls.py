@@ -158,6 +158,8 @@ def _seed_filter(panel, key, rule):
     if not target or bar.rule.currentData() == rule:
         return panel.window.filter.currentData()
     if target.family == "surface":
+        if key == "wall" and rule != "Faces":
+            return "face"
         # Law Extension accepts an entire curve or a sheet edge. Its rule
         # expands a picked edge without forcing a change of seed type.
         if key == "chain":
@@ -201,7 +203,8 @@ def _choice(menu, text, key, checked, apply, artwork=None):
 def _context(panel):
     bar = panel.window.intent
     return (bar.target, getattr(bar.target, "field", None), bar.pointer.source,
-            getattr(panel, "active", None), bar.rule.currentData(), getattr(panel, "epoch", None))
+            getattr(panel, "active", None), bar.rule.currentData(), getattr(panel, "epoch", None),
+            getattr(bar.target, "pick_generation", None))
 
 
 def fill_menu(menu, panel, key, source):
@@ -558,7 +561,9 @@ class Options(QDialog):
                     or any(uid not in self.ordered.options for uid in self.order)):
                 self.reject()
                 return
-            if self.initial_order != self.order and self.rule and self.rule.currentData() != "Feature":
+            if (self.initial_order != self.order and self.rule
+                    and getattr(self.target, "family", None) == "path_input"
+                    and self.rule.currentData() != "Feature"):
                 self.problem.setText("Use Feature Curves for named paths. Pick individual edges in the view.")
                 self.problem.show()
                 return
@@ -587,6 +592,18 @@ class Options(QDialog):
             except (ValueError, RuntimeError, KeyError) as exc:
                 self.notice(str(exc))
                 return
+        if named and hasattr(self.ordered, "validate_order"):
+            # Some ordered sets combine whole sheets with individual faces.
+            # Check the staged result before applying any rule or filter.
+            rule = self.rule.currentData() if self.rule is not None else None
+            if (self.order != self.initial_order or self.edited
+                    or self.rule is not None and rule != w.intent.rule.currentData()):
+                angle = self.edited.get("tangent_angle") if "tangent_angle" in self.modifiers else None
+                try:
+                    self.ordered.validate_order(self.order, rule, angle)
+                except (ValueError, RuntimeError, KeyError) as exc:
+                    self.notice(str(exc))
+                    return
         if self.rule is not None:
             previous_rule = w.intent.rule.currentData()
             _apply_rule(panel, key, self.rule.currentData())

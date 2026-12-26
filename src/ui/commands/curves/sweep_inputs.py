@@ -1,7 +1,7 @@
 """Primary Sweep Along Guide paths share the ordered curve rules with Swept."""
 
 from modeling.curve import path_token
-from ui.selection.collectors import Collector, PICK_ERRORS
+from ui.selection.collectors import PICK_ERRORS
 from ui.commands.surfaces import swept_rows
 from .curve_context import path_input
 from .source_rules import PathInputs
@@ -14,7 +14,7 @@ class SweepInputs(PathInputs):
     choices = PathInputs.station_choices
 
     def __init__(self, panel):
-        Collector.__init__(self, panel, "path_input")
+        self._init_paths(panel)
         self.rows = {key: panel.swept_rows[key] for key in self.fields}
         self.supports_review = self.show_result = True
         self.rules = {}
@@ -53,9 +53,9 @@ class SweepInputs(PathInputs):
                 yield owner, owner, ()
             else:
                 for token in self._keys(key) or [""]:
-                    yield token or owner, owner, self._indices(owner, token)
+                    yield token or owner, owner, self._members(owner, token)
         for uid in self._extras(key):
-            yield uid, uid, self._indices(uid, "")
+            yield uid, uid, self._members(uid, "")
 
     def take(self, uid):
         p, key = self.panel, self.field
@@ -65,13 +65,19 @@ class SweepInputs(PathInputs):
         if (p.swept_chains[key].isChecked() and p.value(key) and owner != p.value(key)
                 and not self.first and owner in p.d.active.shapes and not p.d.active.shapes[owner].Faces):
             # Chain appends complete curves in the existing ordered continuation list.
+            if self._joined(key):
+                self.w.prompt.setText("Turn off Chain before replacing a joined station")
+                return True
             return False
-        if key not in self.manual and not self._keys(key):
+        if key not in self.manual and not self._keys(key) and not self.bounded:
             # Preserve preselection, body edge points and ordinary curve picks.
             return False
         return super().take(uid)
 
-    def _write(self, owner, tokens):
+    def _joined(self, key):
+        return any(token.startswith(path_token.JOINED_PREFIX) for token in self._keys(key))
+
+    def _set_primary(self, owner, tokens, sources):
         p, key = self.panel, self.field
         old = p.building
         p.building = True
@@ -86,11 +92,31 @@ class SweepInputs(PathInputs):
                 p.set_value("guide_edges", [])
                 p.sweep_opts.pop("guide_refs", None)
             self._keys(key)[:] = tokens
-            self.first = None
-            self.show_result = True
+            if sources is not None:
+                p.station_sources = sources
         finally:
             p.building = old
+
+    def _write(self, owner, tokens, sources=None):
+        p, key = self.panel, self.field
+        # A connected replacement path can still fail the sweep itself. Preserve the
+        # previous valid chain and let the operator retry the end of the new path.
+        prior = None
+        if self.first and self._keys(key) and p.change:
+            prior = p.value(key), tuple(self._keys(key)), self.sources, self.first
+        self._set_primary(owner, tokens, sources)
+        self.first = None
+        self.pick_generation += 1
+        self.show_result = True
         p.input_changed()
+        if prior and not p.change:
+            error = p.feedback.text()
+            old_owner, old_keys, old_sources, start = prior
+            self._set_primary(old_owner, old_keys, old_sources)
+            self.first = start
+            self.show_result = False
+            p.input_changed()
+            raise ValueError(error)
 
     def pick_group(self, ids, *, append, remove):
         self.fresh()
@@ -98,11 +124,12 @@ class SweepInputs(PathInputs):
         if not key or not ids:
             raise ValueError("Select a primary section or guide")
         if remove:
+            if self.first:
+                raise ValueError("Finish the station or remove the first pick")
             self._remove(ids)
             return
-        if self.bounded and (not self.first or len(ids) != 1):
-            raise ValueError("Select a start and end on one source")
-        pairs = list(dict.fromkeys(self._reference(uid) for uid in ids))
+        pairs, sources = self._candidates(ids)
+        pairs = list(dict.fromkeys(pairs))
         owner = pairs[0][0]
         if any(uid != owner for uid, _ in pairs):
             raise ValueError("Choose one source. Use Chain to add other whole curves")
@@ -113,30 +140,34 @@ class SweepInputs(PathInputs):
             tokens = list(dict.fromkeys((*current, *tokens)))
         used = set()
         for token in tokens:
-            edges = self._indices(owner, token)
+            if token.startswith(path_token.JOINED_PREFIX) and (self._extras(key)
+                    or (key == "guide" and self.panel.value("guide_edges"))):
+                raise ValueError("Clear the continuation or body guide points before joining curves")
+            edges = self._members(owner, token, sources)
             if used.intersection(edges):
                 raise ValueError("Two paths share an edge. Select one connected path")
             used.update(edges)
-        self._write(owner, tokens)
+        self._write(owner, tokens, sources)
 
     def clear(self, key=None):
         key = key or self.field
         if key not in self.fields:
             return
-        self.first = None
+        self._discard(key)
         self.show_result = False
         self.w.view.selected = ""
         swept_rows._clear(self.panel, key)
 
     def remove_last(self):
         if self.first:
-            self.first = None
-            self.update()
+            self._discard(self.field)
+            self._prompt()
             return
         p, key = self.panel, self.field
         if not key:
             return
         if extra := self._extras(key):
+            self.pick_generation += 1
             p.set_value("chain_" + key, extra[:-1])
         elif len(self._keys(key)) > 1:
             self._write(p.value(key), self._keys(key)[:-1])
@@ -154,12 +185,10 @@ class SweepInputs(PathInputs):
             if source in extra:
                 discard.add(source)
                 continue
-            if source != owner:
-                raise ValueError("Choose an existing guide or section pick")
-            if not sub or not tokens:
+            if source == owner and (not sub or not tokens):
                 discard.add(owner)
                 continue
-            hits = [token for token in tokens if any(sub == f"Edge{i}" for i in self._indices(owner, token))]
+            hits = [token for token in tokens if self._matches(uid, owner, self._members(owner, token))]
             if len(hits) != 1:
                 raise ValueError("Choose an edge on one selected path")
             discard.add(hits[0])
@@ -168,13 +197,15 @@ class SweepInputs(PathInputs):
             return
         kept = [uid for uid in extra if uid not in discard]
         if len(kept) != len(extra):
+            self.pick_generation += 1
             p.set_value("chain_" + key, kept)
         if discard.intersection(tokens):
             self._write(owner, [token for token in tokens if token not in discard])
 
     def remove(self, uid):
         try:
-            if self.first == uid:
+            self.fresh()
+            if self._is_start(uid):
                 self.remove_last()
             else:
                 self.pick_group((uid,), append=False, remove=True)

@@ -466,6 +466,11 @@ class Workspace:
         if selecting and self.editor.uid and getattr(collector,"family",None)=="composite":
             entries = collector.edit_sources(entries)
             self.scene_ids = {item["id"]:item for item in entries}
+        if (selecting and self.editor.uid and getattr(collector, "family", None) == "path_input"
+                and self.editor.kind in ("through_curves", "curve_mesh", "swept", "sweep")):
+            from .selection.input_geometry import restore_paths
+            restore_paths(self.editor, self.scene_ids)
+            entries = list(self.scene_ids.values())
         if section:
             entries = collector.input_scene(self.scene_ids, section_preview)
         if boolean:

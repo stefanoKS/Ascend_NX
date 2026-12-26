@@ -33,16 +33,22 @@ CONTROLS = (
 
 def resolve_edges(raw, shapes):
     """Resolve each owner/witness pair in a private map without touching the bodies."""
-    from modeling.curve.path_token import PREFIX, indices, station
+    from modeling.curve.path_token import JOINED_PREFIX, PREFIX, indices, station
+    from modeling.curve.station_path import resolve_joined
 
     data = raw.copy()
     local = shapes.copy()
+    entries = raw.get("_entries", {})
+    supports = {}
     seen = set()
-    chained = {owner for family in ("section", "guide")
-               if isinstance(raw[family + "_keys"], (list, tuple))
-               for owner, key in zip(raw[family + "s"], raw[family + "_keys"])
-               if isinstance(key, str) and key.startswith(PREFIX)}
-    consumed = {}
+    sources = raw.get("station_sources", ())
+    chained = set(sources) | {
+        owner for family in ("section", "guide")
+        if isinstance(raw[family + "_keys"], (list, tuple))
+        for owner, key in zip(raw[family + "s"], raw[family + "_keys"])
+        if isinstance(key, str) and key.startswith((PREFIX, JOINED_PREFIX))
+    }
+    consumed = set()
     for family in ("section", "guide"):
         ids = raw[family + "s"]
         keys = raw[family + "_keys"]
@@ -69,16 +75,23 @@ def resolve_edges(raw, shapes):
             if (uid, key) in seen:
                 raise ValueError("Select each network curve or edge only once")
             seen.add((uid, key))
+            path = None
             if uid in chained:
-                members = set(indices(shapes[uid], key))
-                selected = consumed.setdefault(uid, set())
-                if selected.intersection(members):
+                if key.startswith(JOINED_PREFIX):
+                    path, members = resolve_joined(shapes, uid, key, sources)
+                else:
+                    members = tuple(f"{uid}:Edge{n}" for n in indices(shapes[uid], key))
+                if consumed.intersection(members):
                     raise ValueError("Two station rows share an edge. Choose distinct paths")
-                selected.update(members)
+                consumed.update(members)
             if key:
                 name = f"@{family}{i}"
+                if path is not None and family == "section" and uid in entries:
+                    # A joined section inherits its primary sketch frame for
+                    # placement and Sketch origin even under the temporary ID.
+                    supports[name] = entries[uid]
                 try:
-                    local[name] = station(shapes[uid], key)
+                    local[name] = path if path is not None else station(shapes[uid], key)
                 except (
                     KeyError,
                     ValueError,
@@ -95,6 +108,8 @@ def resolve_edges(raw, shapes):
                 tokens.append(uid)
         data[family + "s"] = tokens
         data[family + "_flips"] = [tokens[i - 1] for i in reversed_rows]
+    if supports:
+        data["_entries"] = {**entries, **supports}
     return data, local
 
 

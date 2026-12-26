@@ -46,6 +46,15 @@ def build(op, v, frames, shapes):
         from .sweep_network import resolve_edges
 
         raw, shapes = resolve_edges(raw, shapes)
+        # In-place networks apply guide_flips when orienting the full rails.
+        # A segmented sweep reads the wire directly, before applying percentages.
+        if (raw.get("station_sources") and raw["guide_flips"]
+                and (len(raw["guides"]) == 1 or raw["placement"] == "On guide")):
+            from modeling.curve.path_token import JOINED_PREFIX
+
+            for ref, key in zip(raw["guides"], raw["guide_keys"]):
+                if ref in raw["guide_flips"] and key.startswith(JOINED_PREFIX):
+                    shapes[ref] = shapes[ref].reversed()
     along = False
     if op == "sweep":
         along = any(raw.get(k) for k in ("section_keys", "guide_keys", "sections", "guides")) or any(

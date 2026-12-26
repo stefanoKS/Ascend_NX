@@ -98,17 +98,14 @@ def _network_key(p, family, uid, key):
     p.network_edges[token] = (uid, key)
     menu = p.fields[family + "s"]
     if token not in menu.options:
-        from modeling.curve.path_token import read
-
-        info = read(key)
-        kind = info["row"]["rule"] if info else "edge"
-        title = f"{p.entries[uid]['name']} · {kind} {token[4:]}"
-        menu.options[token] = title
-        menu.menu.addItem(title, token)
+        from ui.selection.station_art import add_reference
+        add_reference(p, menu, token, uid, key)
     return token
 
 
 def _network_mount(p):
+    from ui.selection.selection_art import decorate_station
+
     p.edge_collectors = {}
     for family, caption in (("section", "Primary"), ("guide", "Cross")):
         choices = p.fields[family + "s"]
@@ -116,7 +113,7 @@ def _network_mount(p):
         pick = button(
             "Pick " + caption.lower() + " edges", lambda family=family: _arm_network(p, family)
         )
-        decorate_rule_button(pick, "Single", p.window.tabs.dark)
+        decorate_station(pick, caption.lower(), p.window.tabs.dark)
         p.edge_collectors[family] = pick
         p.form.insertRow(p.form.getWidgetPosition(choices)[0] + 2, pick)
         if family in p.network_rows:
@@ -150,9 +147,12 @@ class AlignmentRow:
     """Bind changes to the selected feature, independent of list index."""
 
     def __init__(self, p, key):
+        from ui.selection.station_art import StationArt
+
         self.panel = p
         self.collector = p.fields[key]
         self.list = self.collector.list
+        self.art = StationArt(p, self.collector)
         self.flip_key = "section_flips" if key == "sections" else "guide_flips"
         self.flips = set(p.sweep_opts.get(self.flip_key, []))
         self.seams = dict(p.sweep_opts.get("seams", {}))
@@ -182,6 +182,7 @@ class AlignmentRow:
         self.start.setText(str(self.seams.get(self.uid, 0)))
         self.flip.blockSignals(False)
         self.start.blockSignals(False)
+        self.art.update(self.flips)
 
     def modify(self, *_):
         if not self.uid:
@@ -191,9 +192,11 @@ class AlignmentRow:
         else:
             self.flips.discard(self.uid)
         self.seams[self.uid] = self.start.text().strip()
+        self.art.update(self.flips)
         self.panel.input_changed()
 
     def emit(self, args, on, seam=False):
+        self.art.update(self.flips, on)
         self.panel.form.setRowVisible(self.control, on)
         self.start.setVisible(on and seam)
         self.label.setVisible(on and seam)

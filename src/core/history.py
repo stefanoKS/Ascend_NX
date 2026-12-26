@@ -86,6 +86,15 @@ def referenced(args):
             yield args[key].split(".")[0]
     for key in ("sections","tools","guides","targets"):
         yield from args.get(key,[])
+    if "station_sources" in args:
+        sources = args["station_sources"]
+        if (not isinstance(sources, (list, tuple))
+                or not all(isinstance(uid, str) and uid for uid in sources)
+                or len(set(sources)) != len(sources)):
+            raise ValueError("Choose distinct source features for the joined stations")
+        # Versioned path tokens contain owner slots. Parent identifiers stay
+        # in the feature arguments for repair, copy and rebuild invalidation.
+        yield from sources
     for ref in args.get("point_refs",[]):
         if not isinstance(ref,str) or not ref:
             raise ValueError("Select a valid point reference")
@@ -146,6 +155,9 @@ def consumed(op,args):
         if op!="point_set":
             hidden.update(args.get(k) for k in ("section","guide","path","profile"))
         hidden.update(args.get("sections",[]))
+        if op in ("sweep", "swept", "through_curves"):
+            # Curve Mesh retains selected edge owners, including joined rows.
+            hidden.update(args.get("station_sources", ()))
         if op=="composite":
             keyed=zip(args.get("sections",[]),args.get("section_keys",[]))
             hidden.difference_update(owner for owner,token in keyed if token)

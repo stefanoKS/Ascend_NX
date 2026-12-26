@@ -318,8 +318,16 @@ SHORTCUTS = {
     "end_edge": (glass(_OUTER), _trace("M29 5V27"),points((29,16),r=3)),
     "guide": (wire("M3 25 11 12M13 21 21 8M21 19 29 6"),_trace("M3 25Q14 18 21 19"),
               points((3,25),(21,19),r=2.6)),
-    "primary": (wire("M9 2V30M23 2V30"),active("M2 9H30M2 23H30")),
-    "cross": (wire("M2 9H30M2 23H30"),active("M9 2V30M23 2V30")),
+    # Keep the construction lines subordinate even in monochrome.
+    "primary": (wire("M10 4V28M22 4V28"), _trace("M2 10H30M2 22H30"),
+                points((3,10),(3,22),r=2.5)),
+    "cross": (wire("M4 10H28M4 22H28"), _trace("M10 2V30M22 2V30"),
+              points((10,29),(22,29),r=2.5)),
+    # Insert the current menu choice. The adjacent new-station command uses +.
+    "station_add": (wire("M3 6H16M3 14H12M3 23H8"),
+                    _trace("M28 5V23H14M20 17L14 23L20 29")),
+    "station_new": (_band("M2 24L8 4H15C25 4 21 16 13 21Q9 24 2 24Z"),
+                    line("M23 15V29M16 22H30","rim",3.8)),
 }
 
 # Legacy shortcuts have no command ID. Match only exact source captions, never
@@ -480,6 +488,13 @@ def decorate_rule_button(button, key, dark=False, *, family="curve"):
     button.setIcon(rule_icon(key,dark,family=family))
 
 
+def decorate_station(button, key, dark=False):
+    """Assign a station role directly, independent of the current growth rule."""
+    button.setProperty("selectionArtwork", "stationButton")
+    button.setProperty("artKey", key)
+    refresh_artwork(button, dark)
+
+
 def decorate_actions(box, keys, dark=False):
     """Add art to fixed-order menus whose currentIndex() carries the choice."""
     box.setProperty("selectionArtwork","actions")
@@ -499,6 +514,13 @@ def refresh_artwork(widget, dark):
     mode = widget.property("selectionArtwork")
     if mode == "panel":
         widget.refresh_artwork(dark)
+    elif mode == "stationList":
+        widget.station_art.refresh(dark)
+    elif mode == "stationButton":
+        light_ink = bool(dark and not widget.property("keepContrast"))
+        plate = _art("shortcut", widget.property("artKey"), light_ink)
+        if widget.icon().cacheKey() != plate.cacheKey():
+            widget.setIcon(QIcon(plate))
     elif mode == "shortcut":
         plate = _art(widget.property("selectionFamily"),widget.property("artKey"),bool(dark))
         if widget.icon().cacheKey() != plate.cacheKey():

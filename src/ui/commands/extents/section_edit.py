@@ -2,8 +2,7 @@
 
 from PySide6.QtCore import QSignalBlocker
 
-from core.design import DEFAULT_COLOR
-from core.frames import ABS
+from ui.selection.input_geometry import restore_inputs
 from modeling.curve.section_intent import replay_intent, resolve_intent
 from ui.selection.quick_gestures import pick_context
 from ui.selection.selection_art import option_icon, rule_icon
@@ -12,30 +11,15 @@ from . import extent_sections as sections
 
 def input_scene(p, sources, preview):
     """Keep the original edges under a non-pickable, translucent result."""
-    work = p.d.work
     if p.uid:
         sources.pop(p.uid, None)
         owners = {p.extent_owner or p.value("section"), *p.value("sections")}
         for data in sections._records(p):
             owners.update((data["section"], *data.get("sections", ())))
-        v = p.window.view
-        for owner in sorted(o for o in owners if o):
-            if (owner not in p.d.active.shapes or owner in sources or owner in v.hidden
-                    or work + "@" + owner in v.hidden or owner not in p.eligible
-                    or owner in p.d.active.outputs):
-                continue
-            data = p.entries[owner]
-            if (data.get("hidden") or set(data.get("layers", (1,))).intersection(v.hidden_layers)
-                    or v.isolation and v.isolation not in (owner, work, p.uid)
-                    and owner not in v.feature_groups.get(v.isolation, ())):
-                continue
-            sources[owner] = dict(id=owner, feature=owner, path=work, shape=p.d.active.shapes[owner],
-                                  color=data.get("color", DEFAULT_COLOR), frame=ABS,
-                                  layers=data.get("layers", (1,)), preview=False,
-                                  context=False, pickable=True)
+        restore_inputs(p, sources, owners)
     items = list(sources.values())
     if preview and preview.uid:
-        for item in preview.model.scene(work, preview.uid):
+        for item in preview.model.scene(p.d.work, preview.uid):
             if item["feature"] == preview.uid and item.get("pickable", True):
                 # A preview may have its own Edge1, Face1, etc. It participates
                 # only in painting. Multi-pick must always use the input shape.

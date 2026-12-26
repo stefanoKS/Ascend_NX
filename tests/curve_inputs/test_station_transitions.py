@@ -1,0 +1,510 @@
+"""Station picks in the live dialogs, including suspended and delayed inputs."""
+
+from PySide6.QtCore import Qt
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QPushButton
+
+from core.frames import ABS
+from tests.selection_rules import test_sweep_regions as base
+
+
+class StationTransitions(base.Panel):
+    open_project = base.RegionPicks.open_project
+    pick = base.RegionPicks.pick
+    preview = base.RegionPicks.preview
+
+    def setUp(self):
+        self.open_project()
+        self.w.resize(1450, 880)
+        self.v = self.w.view
+        self.bar = self.w.intent
+
+    def ready(self):
+        self.w.sync()
+        self.v.orient(ABS.offset((0, 0, 0), (0.82, 0, 0)))
+        self.v.fit()
+        self.app.processEvents()
+        self.before = self.d.state(), self.d.depth
+
+    def elbow(self, z):
+        return self.d.create("sketch", f"Station {z}", plane="ABS.XY", plane_dz=z, elements=[
+            dict(type="line", x=0, y=0, x2=12, y2=0),
+            dict(type="line", x=12, y=0, x2=12, y2=6)])
+
+    def line(self, name, a, b):
+        return self.d.create("curve_line", name, x=a[0], y=a[1], z=a[2],
+                             x2=b[0], y2=b[1], z2=b[2])
+
+    def rule(self, name):
+        box = self.bar.rule
+        index = box.findData(name)
+        self.assertGreaterEqual(index, 0)
+        box.showPopup()
+        self.app.processEvents()
+        view, row = box.view(), box.model().index(index, 0)
+        view.scrollTo(row)
+        self.app.processEvents()
+        QTest.mouseClick(view.viewport(), Qt.LeftButton, pos=view.visualRect(row).center())
+        self.app.processEvents()
+        self.assertEqual(box.currentData(), name)
+
+    def shift(self, xyz):
+        QTest.mouseClick(self.v, Qt.LeftButton, Qt.ShiftModifier, self.v.project(xyz).toPoint())
+        self.app.processEvents()
+
+    def blocked(self, p):
+        self.assertTrue(p.collector.pending_chain, self.w.prompt.text())
+        self.assertFalse(p.ok.isEnabled() or p.apply.isEnabled())
+        p.apply_now(True)
+        self.assertIs(self.w.editor, p)
+        self.assertEqual((self.d.state(), self.d.depth), self.before)
+
+    def saved(self, p, area):
+        self.assertAlmostEqual(self.preview(p).Area, area, places=4)
+        uid = p.change.uid
+        self.click(p.ok)
+        self.assertEqual(self.d.depth, self.before[1] + 1)
+        self.d.undo()
+        self.assertEqual((self.d.state(), self.d.depth), self.before)
+        self.d.redo()
+        copy = base.reopen(self, self.d)
+        self.assertAlmostEqual(copy.active.shapes[uid].Area, area, places=4)
+        return uid, base.args(copy, uid)
+
+    def test_bands_focus_cannot_submit_previous_two_rows(self):
+        low, high, third = (self.elbow(z) for z in (0, 20, 40))
+        self.ready()
+        p = self.panel("through_curves", section_match="Arc length", count=6)
+        self.pick((6, 0, 0))
+        self.pick((6, 0, 20))
+        self.assertAlmostEqual(self.preview(p).Area, 360)
+        self.rule("Chain")
+        self.pick((6, 0, 40))
+        self.assertIn("last edge", self.w.prompt.text())
+        box = p.fields["count"]
+        p.scroll.ensureWidgetVisible(box)
+        box.window().activateWindow()
+        self.app.processEvents()
+        self.click(box)
+        QTest.keyClick(box, Qt.Key_A, Qt.ControlModifier)
+        QTest.keyClicks(box, "9")
+        self.app.processEvents()
+        self.assertTrue(box.hasFocus())
+        self.assertEqual(p.collector.first, third + ":Edge1")
+        self.assertEqual(p.value("sections"), [low, high])
+        self.blocked(p)
+        self.w.confirm()
+        self.assertIs(self.w.editor, p)
+        self.pick((12, 3, 40))
+        self.assertFalse(p.collector.pending_chain, self.w.prompt.text())
+        _, args = self.saved(p, 720)
+        self.assertEqual(args["sections"], [low, high, third])
+        self.assertEqual(int(args["count"]), 9)
+        self.assertNotIn("station_sources", args)
+
+    def test_quickpick_cannot_restart_removed_seed_or_complete_rearmed_row(self):
+        low = self.elbow(0)
+        self.elbow(20)
+        self.ready()
+        p = self.panel("through_curves")
+        self.rule("Chain")
+        self.pick((6, 0, 0))
+        self.v.orient(ABS)
+        self.v.fit()
+        for remove in (False, True):
+            generation = p.collector.pick_generation
+            self.pick((12, 3, 0))
+            menu = self.w.popup
+            action = next(a for a, _ in menu.candidates if a.data() == low + ":Edge2")
+            QTest.keyClick(menu, Qt.Key_Escape)
+            self.app.processEvents()
+            self.click(self.bar.back if remove else p.pick_sections)
+            self.assertGreater(p.collector.pick_generation, generation)
+            if remove:
+                self.assertIn("first edge", self.w.prompt.text())
+            action.trigger()
+            self.app.processEvents()
+            self.assertEqual(p.collector.first, None if remove else low + ":Edge1")
+            self.assertFalse(p.value("sections"))
+        self.assertIn("changed", self.w.prompt.text())
+        self.click(p.cancel)
+        self.assertEqual((self.d.state(), self.d.depth), self.before)
+
+    def test_swept_role_switch_resumes_start_then_shift_cancels_just_seed(self):
+        low, high = self.elbow(0), self.elbow(20)
+        guide = self.line("Spine", (0, 0, 0), (0, 0, 20))
+        self.ready()
+        p = self.panel("swept", sections=[], guides=[], placement="On guide", output="Sheet")
+        sections = p.swept_rows["sections"].select
+        guides = p.swept_rows["guides"].select
+        self.click(sections)
+        self.pick((6, 0, 0))
+        self.click(guides)
+        self.pick((0, 0, 9))
+        self.assertAlmostEqual(self.preview(p).Area, 360)
+        self.click(sections)
+        self.rule("Chain")
+        self.pick((6, 0, 20))
+        self.click(guides)
+        self.assertEqual(p.collector.field, "guides")
+        self.assertIsNone(p.collector.first)
+        self.blocked(p)
+        self.click(sections)
+        self.assertEqual(p.collector.first, high + ":Edge1")
+        self.shift((6, 0, 20))
+        self.assertFalse(p.collector.pending_chain)
+        self.assertEqual(p.value("sections"), [low])
+        self.assertEqual(p.value("guides"), [guide])
+        self.assertTrue(p.ok.isEnabled())
+        self.pick((6, 0, 20))
+        self.blocked(p)
+        self.click(p.cancel)
+        self.assertEqual((self.d.state(), self.d.depth), self.before)
+
+    def split(self, z, straight=False):
+        end = (18, 0, z) if straight else (12, 6, z)
+        return (self.line(f"Leg {z}", (0, 0, z), (12, 0, z)),
+                self.line(f"Return {z}", end, (12, 0, z)))
+
+    def join(self, p, z, straight=False):
+        self.pick((6, 0, z))
+        self.blocked(p)
+        self.pick((15, 0, z) if straight else (12, 3, z))
+        self.assertFalse(p.collector.pending_chain, self.w.prompt.text())
+
+    def test_through_join_marks_remove_reorder_and_edit(self):
+        a, b = self.split(0)
+        c, d = self.split(20)
+        self.ready()
+        p = self.panel("through_curves", section_match="Segments")
+        self.rule("Chain")
+        self.join(p, 0)
+        self.assertEqual(p.collector.member_ids, (a + ":Edge1", b + ":Edge1"))
+        for owner in a, b:
+            self.assertIn((owner, "seed", (), (1,)), self.v.selection_marks)
+        self.join(p, 20)
+        self.assertAlmostEqual(self.preview(p).Area, 360)
+        if p.collector.show_result:
+            self.click(self.bar.result)
+        self.shift((12, 3, 0))
+        self.assertEqual(len(p.value("sections")), 1)
+        self.assertEqual(p.collector.member_ids, (c + ":Edge1", d + ":Edge1"))
+        self.join(p, 0)
+        self.assertEqual(p.proposed["sections"], [c, a])
+        self.assertTrue(all(k.startswith("section-path/2:") for k in p.proposed["section_keys"]))
+        uid, args = self.saved(p, 360)
+        self.assertEqual(args["sections"], [c, a])
+        self.assertEqual(set(args["station_sources"]), {d, b})
+        self.w.sync()
+        before = self.d.state(), self.d.depth
+        p = self.panel("edit", uid)
+        self.assertEqual(p.collector.rule, "Chain")
+        self.assertEqual(p.collector.member_ids, tuple(k + ":Edge1" for k in (c, d, a, b)))
+        self.w.selection.choose(d + ":Edge1", remove=True)
+        self.assertEqual(len(p.value("sections")), 1)
+        self.click(p.cancel)
+        self.assertEqual((self.d.state(), self.d.depth), before)
+
+    def test_mesh_join_preserves_other_role_and_rejects_shared_member(self):
+        a, b = self.split(0, True)
+        c, d = self.split(20, True)
+        left = self.line("Left rail", (0, 0, 0), (0, 0, 20))
+        right = self.line("Right rail", (18, 0, 0), (18, 0, 20))
+        self.ready()
+        p = self.panel("curve_mesh", mesh_method="Fitted network", auto_orient=True)
+        self.click(p.edge_collectors["section"])
+        self.rule("Chain")
+        self.join(p, 0, True)
+        self.pick((6, 0, 20))
+        self.click(p.edge_collectors["guide"])
+        self.blocked(p)
+        self.pick((15, 0, 0))
+        self.assertFalse(p.value("guides"))
+        self.assertIn("share an edge", self.w.prompt.text())
+        self.pick((0, 0, 9))
+        self.pick((18, 0, 9))
+        self.click(p.edge_collectors["section"])
+        self.assertEqual(p.collector.first, c + ":Edge1")
+        self.pick((15, 0, 20))
+        _, args = self.saved(p, 360)
+        self.assertEqual(args["sections"], [a, c])
+        self.assertEqual(args["guides"], [left, right])
+        self.assertEqual(set(args["station_sources"]), {b, d})
+
+    def test_visible_fork_blocks_join_without_replacing_rows_or_pool(self):
+        self.split(0)
+        start, middle = self.split(20, True)
+        self.line("Fork", (12, 0, 20), (12, 6, 20))
+        self.line("Far", (18, 0, 20), (24, 0, 20))
+        self.ready()
+        p = self.panel("through_curves")
+        self.rule("Chain")
+        self.join(p, 0)
+        old = p.value("sections"), p.collector.sources
+        self.pick((6, 0, 20))
+        self.pick((21, 0, 20))
+        self.assertIn("branch", self.w.prompt.text().lower())
+        self.blocked(p)
+        self.assertEqual(old, (p.value("sections"), p.collector.sources))
+        self.assertEqual(p.collector.first, start + ":Edge1")
+        self.assertNotIn(middle, p.collector.sources)
+        # Shift on the single-edge feature name removes its pending viewport edge.
+        self.w.selection.choose(start, remove=True)
+        self.assertFalse(p.collector.pending_chain)
+        self.assertEqual(old, (p.value("sections"), p.collector.sources))
+        self.click(p.cancel)
+        self.assertEqual(self.before, (self.d.state(), self.d.depth))
+
+    def test_intermediate_owner_reorder_and_both_row_flips_survive_reopen(self):
+        owners = []
+        for z in (0, 20):
+            start = self.line(f"Start {z}", (0, 0, z), (6, 0, z))
+            middle = self.line(f"Middle {z}", (12, 0, z), (6, 0, z))
+            end = self.line(f"End {z}", (12, 0, z), (12, 6, z))
+            owners.append((start, middle, end))
+        self.ready()
+        p = self.panel("through_curves", section_match="Segments")
+        self.rule("Chain")
+        for z in (0, 20):
+            self.pick((3, 0, z))
+            self.pick((12, 3, z))
+            self.assertFalse(p.collector.pending_chain, self.w.prompt.text())
+        box = p.fields["sections"]
+        self.click(p.section_order.flip)
+        QTest.mouseClick(box.list.viewport(), Qt.LeftButton,
+                         pos=box.list.visualItemRect(box.list.item(0)).center())
+        self.app.processEvents()
+        self.click(p.section_order.flip)
+        generation = p.collector.pick_generation
+        self.click(next(b for b in box.findChildren(QPushButton)
+                        if b.accessibleName() == "Move later"))
+        self.assertGreater(p.collector.pick_generation, generation)
+        self.assertEqual(p.collector.member_ids, tuple(
+            k + ":Edge1" for station in reversed(owners) for k in station))
+        _, args = self.saved(p, 360)
+        self.assertEqual(args["sections"], [owners[1][0], owners[0][0]])
+        self.assertEqual(args["section_reverse_rows"], [1, 2])
+        self.assertEqual(set(args["station_sources"]), {k for row in owners for k in row[1:]})
+
+    def test_swept_joined_guide_and_rejected_disconnected_endpoint(self):
+        a = self.line("Section", (0, 0, 0), (12, 0, 0))
+        g = self.line("Guide start", (0, 0, 0), (0, 0, 12))
+        h = self.line("Guide end", (0, 0, 20), (0, 0, 12))
+        self.line("Gap", (8, 0, 20), (10, 0, 20))
+        self.ready()
+        p = self.panel("swept", sections=[], guides=[], placement="On guide", output="Sheet")
+        self.click(p.swept_rows["sections"].select)
+        self.pick((6, 0, 0))
+        self.click(p.swept_rows["guides"].select)
+        self.rule("Chain")
+        self.pick((0, 0, 6))
+        self.pick((9, 0, 20))
+        self.blocked(p)
+        self.assertEqual(p.collector.first, g + ":Edge1")
+        self.assertFalse(p.value("guides") or p.collector.sources)
+        self.pick((0, 0, 16))
+        self.assertEqual(p.collector.member_ids, (g + ":Edge1", h + ":Edge1"))
+        _, args = self.saved(p, 240)
+        self.assertEqual(args["sections"], [a])
+        self.assertEqual(args["guides"], [g])
+        self.assertEqual(args["station_sources"], [h])
+
+    def test_replace_joined_row_preserves_original_on_shift_invalid_and_cancel(self):
+        a, b = self.split(0)
+        c, d = self.split(20)
+        e, f = self.split(40)
+        self.ready()
+        p = self.panel("through_curves", section_match="Segments")
+        new, replace = p.station_edit.buttons["sections"]
+        self.rule("Chain")
+        self.join(p, 0)
+        self.click(new)
+        self.join(p, 20)
+        old = p.value("sections")
+        self.assertEqual(p.fields["sections"].list.currentRow(), 1)
+        self.click(replace)
+        self.blocked(p)
+        self.shift((12, 3, 20))
+        self.assertEqual(p.value("sections"), old)
+        self.pick((6, 0, 40))
+        self.pick((12, 3, 0))
+        self.blocked(p)
+        self.assertEqual(p.collector.first, e + ":Edge1")
+        self.assertEqual(p.value("sections"), old)
+        self.assertEqual(p.collector.sources, (b, d))
+        self.click(self.bar.back)
+        self.assertIsNone(p.collector.first)
+        self.blocked(p)
+        self.click(replace)
+        self.assertFalse(p.collector.pending_chain)
+        self.assertEqual(p.value("sections"), old)
+        self.assertEqual(p.proposed["sections"], [a, c])
+        self.assertAlmostEqual(self.preview(p).Area, 360)
+        self.click(replace)
+        self.join(p, 40)
+        self.assertEqual(p.value("sections")[0], old[0])
+        self.assertEqual(p.collector.member_ids, tuple(k + ":Edge1" for k in (a, b, e, f)))
+        _, args = self.saved(p, 720)
+        self.assertEqual(args["sections"], [a, e])
+        self.assertEqual(set(args["station_sources"]), {b, f})
+
+    def test_sweep_joined_guide_rejects_section_member_and_keeps_previous_path(self):
+        a, b = self.split(0)
+        g = self.line("Guide start", (0, 0, 0), (0, 0, 10))
+        h = self.line("Guide end", (0, 0, 20), (0, 0, 10))
+        self.ready()
+        p = self.panel("sweep", section=a, guide=g, placement="On guide", output="Sheet")
+        self.click(p.swept_rows["guide"].select)
+        self.rule("Chain")
+        self.pick((0, 0, 5))
+        self.pick((0, 0, 15))
+        self.assertEqual(p.collector.member_ids, (g + ":Edge1", h + ":Edge1"))
+        self.assertAlmostEqual(self.preview(p).Area, 240)
+        old = list(p.swept_guide_keys)
+        self.click(p.swept_rows["guide"].select)
+        self.pick((6, 0, 0))
+        self.pick((12, 3, 0))
+        self.blocked(p)
+        self.assertEqual(p.swept_guide_keys, old)
+        self.assertEqual(p.value("guide"), g)
+        self.assertNotIn(b, p.collector.sources)
+        self.click(self.bar.back)
+        _, args = self.saved(p, 240)
+        self.assertEqual(args["guide_keys"], old)
+        self.assertEqual(args["station_sources"], [h])
+
+    def test_mesh_failed_replacement_restores_owner_table_rows_and_preview(self):
+        self.split(0, True)
+        self.split(20, True)
+        self.line("Off rail", (0, 6, 40), (12, 6, 40))
+        self.line("Off rail return", (18, 6, 40), (12, 6, 40))
+        self.line("Left rail", (0, 0, 0), (0, 0, 20))
+        self.line("Right rail", (18, 0, 0), (18, 0, 20))
+        self.ready()
+        p = self.panel("curve_mesh", mesh_method="Fitted network", auto_orient=True)
+        self.click(p.edge_collectors["section"])
+        self.rule("Chain")
+        self.join(p, 0, True)
+        self.join(p, 20, True)
+        self.click(p.edge_collectors["guide"])
+        self.pick((0, 0, 9))
+        self.pick((18, 0, 9))
+        self.assertAlmostEqual(self.preview(p).Area, 360)
+        rows = p.value("sections"), p.value("guides")
+        handles, pool = dict(p.network_edges), p.collector.sources
+        replace = p.station_edit.buttons["sections"][1]
+        self.click(replace)
+        self.rule("Chain")
+        self.pick((6, 6, 40))
+        self.assertTrue(p.collector.first)
+        self.pick((15, 6, 40))
+        self.blocked(p)
+        self.assertIsNone(p.collector.first, self.w.prompt.text())
+        self.assertEqual((p.value("sections"), p.value("guides")), rows)
+        self.assertEqual(p.network_edges, handles)
+        self.assertEqual(p.collector.sources, pool)
+        self.click(replace)
+        self.assertAlmostEqual(self.preview(p).Area, 360)
+        self.click(p.cancel)
+        self.assertEqual((self.d.state(), self.d.depth), self.before)
+
+    def test_sweep_legacy_bounded_guide_keeps_whole_curve_continuation(self):
+        section = self.line("Profile", (0, 0, 0), (12, 0, 0))
+        guide = self.d.create("sketch", "Guide", plane="ABS.ZX", elements=[
+            dict(type="line", x=0, y=0, x2=10, y2=0),
+            dict(type="line", x=10, y=0, x2=20, y2=0)])
+        tail = self.line("Whole extension", (0, 0, 20), (0, 0, 30))
+        self.ready()
+        p = self.panel("sweep", section=section, guide=guide, placement="On guide", output="Sheet")
+        self.click(p.swept_rows["guide"].select)
+        self.rule("Chain")
+        self.pick((0, 0, 5))
+        self.pick((0, 0, 15))
+        self.assertAlmostEqual(self.preview(p).Area, 240)
+        self.assertTrue(p.swept_guide_keys[0].startswith("section-path/1:"))
+        self.click(p.swept_chains["guide"])
+        self.pick((0, 0, 25))
+        self.assertFalse(p.collector.pending_chain)
+        self.assertEqual(p.value("chain_guide"), [tail])
+        _, args = self.saved(p, 360)
+        self.assertEqual(args["guide"], guide)
+        self.assertEqual(args["guides"], [tail])
+        self.assertNotIn("station_sources", args)
+
+    def test_group_removal_requires_unambiguous_members_and_reindexes_remaining_owner(self):
+        a, b = self.split(0)
+        c, d = self.split(20)
+        e, f = self.split(40)
+        self.ready()
+        p = self.panel("through_curves", section_match="Segments")
+        self.rule("Chain")
+        for z in (0, 20, 40):
+            self.join(p, z)
+        rows = p.value("sections")
+        with self.assertRaises(ValueError):
+            p.collector.pick_group([b + ":Edge1", d + ":Edge9"], append=False, remove=True)
+        self.assertEqual(p.value("sections"), rows)
+        p.collector.pick_group([b + ":Edge1", a + ":Edge1"], append=False, remove=True)
+        self.assertEqual(p.value("sections"), rows[1:])
+        self.assertEqual(p.collector.sources, (b, d, f))
+        _, args = self.saved(p, 360)
+        self.assertEqual(args["sections"], [c, e])
+        self.assertEqual(args["station_sources"], [d, f])
+
+    def test_swept_replace_guide_with_joined_chain_keeps_section(self):
+        a = self.line("Profile", (0, 0, 0), (12, 0, 0))
+        g = self.line("Guide start", (0, 0, 0), (0, 0, 10))
+        h = self.line("Guide end", (0, 0, 20), (0, 0, 10))
+        self.ready()
+        p = self.panel("swept", sections=[a], guides=[g], placement="On guide", output="Sheet")
+        self.assertAlmostEqual(self.preview(p).Area, 120)
+        p.fields["guides"].list.setCurrentRow(0)
+        self.click(p.station_edit.buttons["guides"][1])
+        self.assertFalse(p.swept_rows["guides"].clear.isEnabled())
+        self.rule("Chain")
+        self.pick((0, 0, 5))
+        self.blocked(p)
+        self.assertEqual(p.value("guides"), [g])
+        self.pick((0, 0, 15))
+        self.assertEqual(p.collector.member_ids, (g + ":Edge1", h + ":Edge1"))
+        self.assertFalse(p.collector.pending_chain, self.w.prompt.text())
+        _, args = self.saved(p, 240)
+        self.assertEqual(args["sections"], [a])
+        self.assertEqual(args["guides"], [g])
+        self.assertEqual(args["station_sources"], [h])
+
+    def test_sweep_primary_replacement_stays_staged_until_complete(self):
+        a, b = self.split(0)
+        self.split(20)
+        g = self.line("Guide", (0, 0, 0), (0, 0, 20))
+        self.ready()
+        p = self.panel("sweep", section=a, guide=g, placement="On guide", output="Sheet")
+        self.click(p.swept_rows["section"].select)
+        self.rule("Chain")
+        self.join(p, 0)
+        self.assertAlmostEqual(self.preview(p).Area, 360)
+        old = tuple(p.swept_keys)
+        if p.collector.show_result:
+            self.click(self.bar.result)
+        self.pick((6, 0, 0))
+        self.pick((12, 3, 20))
+        self.blocked(p)
+        self.assertEqual(tuple(p.swept_keys), old)
+        self.click(p.swept_rows["guide"].select)
+        self.blocked(p)
+        self.click(p.swept_rows["section"].select)
+        self.click(self.bar.back)
+        self.assertEqual(tuple(p.swept_keys), old)
+        self.assertEqual(p.collector.sources, (b,))
+        uid, args = self.saved(p, 360)
+        self.assertEqual(args["section"], a)
+        self.assertEqual(args["station_sources"], [b])
+        self.w.sync()
+        before = self.d.state(), self.d.depth
+        p = self.panel("edit", uid)
+        self.click(p.swept_rows["section"].select)
+        self.assertEqual(p.collector.rule, "Chain")
+        self.shift((12, 3, 0))
+        self.assertFalse(p.value("section") or p.swept_keys)
+        self.click(p.cancel)
+        self.assertEqual((self.d.state(), self.d.depth), before)

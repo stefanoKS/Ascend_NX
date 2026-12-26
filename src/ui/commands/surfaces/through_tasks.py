@@ -127,6 +127,15 @@ class AlignmentPoints:
         p = self.panel
         match = p.value("section_match")
         section = p.d.active.shapes.get(self.uid)
+        if self.uid in p.network_edges:
+            from modeling.curve.station_path import station
+
+            owner, token = p.network_edges[self.uid]
+            try:
+                section = station(p.d.active.shapes, owner, token,
+                                  station_sources=p.station_sources)
+            except (KeyError, ValueError, RuntimeError):
+                section = None
         enabled = (match in ("Segments", "Arc length", "By points")
                    and p.value("construction") == "Normal" and section is not None
                    and len(section.Edges) > 1 and section.isClosed())

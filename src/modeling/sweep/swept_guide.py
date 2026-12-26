@@ -3,7 +3,8 @@
 import Part
 
 from core.feature_inputs import section_source
-from modeling.curve.path_token import indices, station
+from modeling.curve.path_token import JOINED_PREFIX, indices, station
+from modeling.curve.station_path import resolve_joined
 from modeling.curves import endpoint
 from modeling.extents.limits_profile import offset_wire
 from modeling.sections import Inputs, TOL
@@ -39,15 +40,49 @@ def _selected(shape, keys, role):
     return Part.makeCompound([station(shape, token) for token in keys])
 
 
-def guide_path(raw, shapes, gap, distance):
+def _reserve(used, picks):
+    if used.intersection(picks):
+        raise ValueError("Section and guide paths share an edge")
+    used.update(picks)
+
+
+def _input(raw, shapes, role, used):
+    """Resolve a singular Sweep Along Guide role without sorting a bounded chain."""
+    ref = raw[role]
+    keys = raw.get(role + "_keys") or ()
+    more = raw.get(role + "s")
+    if any(isinstance(k, str) and k.startswith(JOINED_PREFIX) for k in keys):
+        if more or len(keys) != 1:
+            raise ValueError("Choose a joined station or whole-curve continuations")
+        path, picks = resolve_joined(shapes, ref, keys[0], raw.get("station_sources", ()))
+        if used is not None:
+            _reserve(used, picks)
+        rows = raw.get(role + "_reverse_rows")
+        if rows:
+            if (not isinstance(rows, (tuple, list)) or len(rows) != 1
+                    or type(rows[0]) is not int or rows[0] != 1 or raw.get(role + "_flips")):
+                raise ValueError("Choose just the joined row to reverse")
+            path.reverse()
+        return path
+    if used is not None:
+        rows = [(ref, key) for key in keys or [""]]
+        rows.extend((uid, "") for uid in more or ())
+        for uid, key in rows:
+            if uid not in shapes or shapes[uid].Faces:
+                continue  # Whole face or body-edge input cannot be a joined free curve.
+            _reserve(used, tuple(f"{uid}:Edge{i}" for i in indices(shapes[uid], key)))
+    source = section_source(ref, shapes) if role == "section" else shapes[ref]
+    return chain_shape(_selected(source, keys, role), more, shapes, ref)
+
+
+def guide_path(raw, shapes, gap, distance, *, used=None):
     """The callouts and sweep use the same primary guide and whole-curve continuations."""
     ref = raw.get("guide")
     if not ref or ref not in shapes:
         raise ValueError("Choose an existing guide")
     if raw.get("guide_edges") or raw.get("guide_refs"):
         raise ValueError("Use either the body edge picker or a guide chain")
-    guide = _selected(shapes[ref], raw.get("guide_keys"), "guide")
-    guide = chain_shape(guide, raw.get("guides"), shapes, ref)
+    guide = _input(raw, shapes, "guide", used)
     paths = _chains(guide, gap, distance)
     if len(paths) != 1:
         raise ValueError("Use a single connected guide within chaining tolerance")
@@ -125,8 +160,8 @@ def build(v, frames, shapes):
     if gap < 0:
         raise ValueError("Enter a nonnegative chaining tolerance")
     ref = raw["section"]
-    shape = _selected(section_source(ref, data), raw["section_keys"], "section")
-    shape = chain_shape(shape, raw.get("sections"), data, ref)
+    used = set() if raw.get("station_sources") else None
+    shape = _input(raw, data, "section", used)
     if raw["section_keys"]:
         entries = raw.get("_entries", {})
         if ref in entries:
@@ -136,7 +171,7 @@ def build(v, frames, shapes):
     if (raw.get("guides") or raw.get("guide_keys")) and raw["guide_edges"]:
         raise ValueError("Use a guide edge chain or curve chain")
     if not raw["guide_edges"]:
-        path = guide_path(raw, data, gap, distance)
+        path = guide_path(raw, data, gap, distance, used=used)
         if raw.get("guide_keys"):
             raw["guide"] = "@sweep_guide"
         data[raw["guide"]] = path
