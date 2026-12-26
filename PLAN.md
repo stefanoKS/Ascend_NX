@@ -1,8 +1,10 @@
 # Ascend NX delivery plan
 
-**26 December 2026 UTC · Resumed at the owner's request.** M0 passed G4. F4 selected the integrated desktop runtime. The [selection and feedback gates](docs/usability/GATES.md) cover navigation, sketch display, curve and tool selection, icons and the integrated review. Track differences per command and per option. User acceptance and exact NX equivalence require separate evidence.
+**26 December 2026 UTC · U20 complete, development paused for the holiday.** M0 passed G4. F4 selected the integrated desktop runtime. The [selection and feedback gates](docs/usability/GATES.md) cover navigation, sketch display, curve and tool selection, icons and the integrated review. Track differences per command and per option. User acceptance and exact NX equivalence require separate evidence.
 
 ## Current checkpoint
+
+The next job is [U21 · Seven owner reports](HANDOVER.md#next-checkpoint). After the owner resumes work, follow the datum → sketch → finish → Studio Spline → sheet extrusion sequence on one part. Record inferred defaults throughout. The prior checks below remain the baseline.
 
 | Completed work | Next decision |
 | --- | --- |
@@ -15,7 +17,7 @@
 | [U13](docs/usability/U13.html) and [U14](docs/usability/U14.html) verify a selected cell, individual collection changes, joined sections and station replacement. | Compare branches, periodic seams and imported split edges. Keep a reproducer for the first wrong highlight. |
 | [U15](docs/usability/U15.html) covers faces, rims, mixed selections and regeneration. [U16](docs/usability/U16.html) covers control visibility, rule changes, history and display scale. | Compare operator recognition and placement in the target role. Check a physical display move in addition to simulated scaling. |
 | [U17](docs/usability/U17.html) covers mirrored pins, current Work Part, the robot and independent NX returns. | Preserve the six STEP combinations and five surface examples. Track structure, appearance and metadata independently. |
-| [U18](docs/usability/U18.html) covers sub-selection, QuickPick filters and exact Composite Curve edits. | U21 starts with a trimmed imported edge and a branching spline. Compare immediate, delayed and Shift picks in the target role. |
+| [U18](docs/usability/U18.html) covers sub-selection, QuickPick filters and exact Composite Curve edits. | After the seven reports, compare a trimmed imported edge and a branching spline. Compare immediate, delayed and Shift picks in the target role. |
 | [U19](docs/usability/U19.html) covers origin rails and sweep seams. | Compare closed spline alignment, a split guide and more than one possible intersection. Keep unsupported wrapped rails explicit. |
 | [U20](docs/usability/U20.html) covers floating controls, edge access and the combined checks. | Inspect real mixed-scale monitors, navigator occlusion and language switching while an input is active. Preserve the nine [replay comparisons](docs/usability/replay_selection.py). |
 

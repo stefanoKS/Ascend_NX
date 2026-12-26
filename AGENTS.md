@@ -24,7 +24,7 @@ The lead runs ordinary verification in the approved environment where possible a
 
 ## Current handoff
 
-**26 December 2026 UTC.** The owner resumed work after U8. Follow the [U13–U20 checklists](docs/usability/GATES.md) for navigation, curve and tool selection, icons and integration. The lead coordinates ownership, reviews shared interfaces and verifies the whole application. Specialists work on assigned files and return results to the lead. Only the lead publishes the verified changes.
+**Holiday pause after U20.** This handoff records issues only. Wait for the owner to resume implementation. Then start with the [seven U21 reports](HANDOVER.md#next-checkpoint) before the imported-boundary comparison. Follow the [U13–U20 checklists](docs/usability/GATES.md) for navigation, curve and tool selection, icons and integration. The lead coordinates ownership, reviews shared interfaces and verifies the whole application. Specialists work on assigned files and return results to the lead. Only the lead publishes the verified changes.
 
 1. Read the [current handover](HANDOVER.md), [status](STATUS.md), [plan](PLAN.md), [evidence limits](docs/VALIDATION.md) and [checkpoints](docs/usability/GATES.md). The [23 December comparison](docs/HANDOVER-FILES.md) is a historical record of different paths. Keep the ignored cross-part prototype separate.
 2. Reconcile `main`, upstream and working changes with the [U20 record](docs/usability/evidence/U20.json). Check source fingerprint `a3ec0e67a385` and the [named tests](docs/usability/U20-CHECKS.html). Distinguish program `0ace87790f5c`, installer pin `6504ccc4e33d` and the later documentation commit. Never copy stale files out of a trial directory over a working checkout.

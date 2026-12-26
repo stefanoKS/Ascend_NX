@@ -1,8 +1,67 @@
 # Ascend NX handover
 
-**26 December 2026 UTC · U18–U20 integrated build.** Work resumed after U8. Check `main` and the measured program below before continuing. M0 remains the only accepted milestone. U21 is the next comparison.
+**Holiday pause · U21 queued.** U20 is the last verified build. The owner requested a handover only. Resume implementation when the owner asks after the break. M0 remains the only accepted milestone.
 
 [One-page overview](docs/usability/HANDOVER.html) · [Current status](STATUS.md) · [HTML review](docs/usability/index.html) · [Command comparison](docs/usability/U20-COMMANDS.html) · [Verification](docs/VALIDATION.md) · [Agent instructions](AGENTS.md) · [Technology](docs/TECHNOLOGY.md)
+
+## Next checkpoint
+
+### U21 · From a datum plane to an open sheet
+
+**Seven owner reports, all open.** The five images document the reported behavior in Ascend NX. Reproduction, comparison with Siemens NX and fixes are pending. The U20 results below do not verify these cases.
+
+After the break, use one part to follow the sequence below. Start with the visible Datum CSYS. Record item 7 at each command entry, before changing a rule or filter. Check official NX 2406 help first, then compare with the intended role in the installed NX 2406.1700 if needed. Record the actual default and any remembered setting separately.
+
+#### U21.1 · Pick the datum in the viewport · Image 1
+
+Start Datum Plane with nothing selected. The screenshot shows Principal plane, Relative to → Absolute CSYS, YZ orientation and a separate Infer button. The owner could not use the displayed datum directly during creation.
+
+**Acceptance check** — Compare the initial method and the location of Inferred in NX. With the appropriate reference input active, hover and click an existing datum plane or a plane of the displayed CSYS. The intended plane should highlight, fill the input and drive the preview. Check both selection orders and distinguish the reference from the new plane’s preview.
+
+#### U21.2 · Close placement when sketching starts
+
+Start Sketch, choose its attachment plane or planar face and press OK. The placement window should only be needed to set up the sketch.
+
+**Acceptance check** — Close the placement window and enter sketch mode on the chosen support. Keep sketch geometry, dimensions, constraints and Finish Sketch available. Double-click an existing sketch to edit directly. When launched by a feature, Finish Sketch should return to that feature with its inputs intact.
+
+#### U21.3 · Snap a line to the intended circle tangent · Image 2
+
+Draw a circle. Start a line outside it and approach the circle from each side. Repeat with the circle as the start of the line. The tangent should follow the pointer’s intended side.
+
+**Acceptance check** — Show the proposed point and relation before the click. Check both tangent solutions, deliberate non-tangent contact and free placement away from the circle. With automatic constraints enabled, verify the accepted tangent survives a radius edit. A visual snap alone does not prove a saved relation.
+
+#### U21.4 · Keep visible geometry after Finish Sketch · Image 3
+
+Finish a sketch containing a circle, lines and a small closed profile on a visible datum. The owner reported that geometry disappeared. The screenshot still shows faint curves and visible-state icons in the Part Navigator.
+
+**Acceptance check** — Capture the view and visibility states immediately before and after Finish Sketch, before using Fit. Compare model contents, camera, scale, clipping and display contrast. Previously shown objects should remain visible and selectable. Respect intentionally hidden items. Check standalone Finish separately from later consumption by Extrude.
+
+#### U21.5 · Acquire points from curves in Studio Spline · Image 4
+
+Open Studio Spline → Through points over the finished sketch. Try the circle center, a point on its circumference, an endpoint, a midpoint and a point on another curve. The owner could not pick the center or circle.
+
+**Acceptance check** — Check the first and subsequent clicks in an oblique view. Show the snap type and location. Each click should add exactly one intended XYZ row. For the center, compare with the circle’s actual center. For a point on a curve, verify that it lies on the curve in the active frame.
+
+#### U21.6 · Extrude open curves as sheets · Image 5
+
+Try a single line, a connected open polyline and an open Studio Spline. The screenshot shows Studio Spline 1 selected, a solid-closure warning and disabled OK. It also offers Sheet as an alternative.
+
+**Acceptance check** — Compare NX’s automatic body choice and explicit Sheet. With valid limits and direction, an open section should preview and commit a sheet without artificial closure. A 20 mm line extruded 5 mm perpendicular to it gives 100 mm². Check a closed loop as a solid and preserve explicit Solid validation on an open chain.
+
+#### U21.7 · Verify the default inferred selection
+
+The owner expects automatic selection on entry. Compare Datum Plane, Sketch placement, Line, Studio Spline and Extrude in the intended NX role, first with no selection and then with a valid preselection.
+
+**Acceptance check** — Record the initial method, active input, menu position, hover cue, first accepted object and next input for each command. Separate inference of a method, point snapping, section selection and body output. Preserve an explicit choice. If several objects qualify, let the user choose.
+
+### Evidence and handoff
+
+- On the owner's PC, `dist/handovers/U21.html` contains the five original screenshots in the order supplied. It is a local, self-contained reference. The written cases above travel with the repository. Items 2 and 7 came from the written request.
+- After resumption, record the first differing click and the expected and actual result. Retest Cancel, undo and native save/reopen where applicable. Include the before and after views, affected references and remaining gaps in the next HTML review.
+- The command-dialog specialist follows the active input and the Sketch transition. Geometry selection checks tangent choice, spline points and sheet output. Visual consistency compares the position of Inferred, hover cues and sketch visibility. The lead follows the complete sequence and checks the defaults in item 7.
+- Then return to the [imported-boundary comparison](docs/usability/PARITY-PLAN.md#order-for-the-next-comparisons). Keep the existing surface, monitor, assembly and exchange follow-ups in the queue. Drafting stays last.
+
+[Team procedure](docs/ORCHESTRATION.md) · [Acceptance checks](docs/ACCEPTANCE.md) · [Full validation and replay](docs/VALIDATION.md) · [Previous review](docs/usability/U17.html)
 
 ## U20 baseline
 
@@ -17,7 +76,7 @@ All [2,501 tests in 364 modules](docs/usability/U20-CHECKS.html) passed without 
 
 The documentation commit follows the program and installer commits. The installer targets program `0ace87790f5c`. Compare the complete [installation receipt](docs/usability/evidence/U20-install.json) before replacing an existing installation. The [U16 archive](docs/usability/evidence/U16.json) remains available for a controlled comparison.
 
-### Where to start
+### How to repeat the earlier U20 checks
 
 1. Read the [selection guide](docs/usability/SELECTION-GUIDE.md) and [open the current review](docs/usability/index.html). On a two-bore plate, verify the timeline changes the solid, restore the sketch and enter sketch editing. Check the [four-feature trial at positions 2–4](docs/usability/evidence/U20-history.json).
 2. Check [region and member edits](docs/usability/U13.html), [feature-spanning stations](docs/usability/U14.html), [face and edge intent](docs/usability/U15.html) and [small controls](docs/usability/U16.html). The click target must agree with the saved source. Use a valid edit, an invalid edit, cancellation or undo, and a native reopen.
@@ -26,12 +85,6 @@ The documentation commit follows the program and installer commits. The installe
    - [U20](docs/usability/U20.html) checks the selection controls and the Distance editor at the actual click positions. Repeat with `python -IB -X utf8 docs/usability/replay_selection.py --display`. The standard library runner starts the pinned CAD interpreter.
 3. Check the [assembly trial](docs/usability/U17.html) after the part. Repeating one definition across two occurrences retains four mates. Change the plate’s HalfSpacing and inspect both pins. Read [what the STEP files proved](docs/EXCHANGE.md) before interpreting any round trip.
 4. Keep private models and all vendor installation data outside Git. [U20 robot measurements](docs/usability/evidence/U20-robot.json) contain numerical results only. Do not overwrite the local start pose. Use a fresh destination for a new benchmark.
-
-## Next checkpoint
-
-Start [U21](docs/usability/PARITY-PLAN.md) with a trimmed spline at a split imported edge. The synthetic three-way overlap is now covered. Compare the first differing click, rule, highlighted members and accepted curve with the target NX role. For surfaces, distinguish the chosen origin visually when all rails are blue. Wrapped networks still require single-edge rails. Test on real displays, including a dialog moved over the navigator. Production exchange, clean-PC qualification, T14 and the release gates remain open. Drafting stays last.
-
-[Team procedure](docs/ORCHESTRATION.md) · [Acceptance checks](docs/ACCEPTANCE.md) · [Full validation and replay](docs/VALIDATION.md) · [Previous review](docs/usability/U17.html)
 
 ## Where the code moved
 

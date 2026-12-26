@@ -68,6 +68,8 @@ header .container{padding:0 0 5pt}.hero{grid-template-columns:1fr 1fr;gap:16pt;p
 .metrics,.reviews{grid-template-columns:repeat(4,1fr)}.metrics a strong{font-size:16pt}
 .next{grid-template-columns:1fr 1fr}.metrics a,.reviews a,.next article,.resume{padding:8pt}
 section{margin-bottom:9pt}.resume{margin-top:8pt}section,article,footer{break-inside:avoid}footer{padding:5pt 0;margin-top:4pt}}
+ol{padding-left:1.4em;margin:8px 0 0}ol li+li{margin-top:4px}small{white-space:nowrap;color:#436478}.resume code{overflow-wrap:anywhere}
+@media print{ol{font-size:9pt;line-height:1.3}ol li+li{margin-top:2pt}}
 </style>
 </head>
 <body>
@@ -78,10 +80,10 @@ section{margin-bottom:9pt}.resume{margin-top:8pt}section,article,footer{break-in
 <main class="container">
 <div class="hero">
 <div>
-<div class="state"><i aria-hidden="true"></i> ENGINEERING REVIEW &nbsp; / &nbsp; 26 DEC 2026 &nbsp; / &nbsp; U18–U20</div>
+<div class="state"><i aria-hidden="true"></i> HOLIDAY PAUSE &nbsp; / &nbsp; U20 VERIFIED &nbsp; / &nbsp; U21 QUEUED</div>
 <h1>Project handover</h1>
-<p>Pause over overlapping geometry and click. In QuickPick, filter by Circle to isolate the two bore rims. Next, try changing one picked curve without losing the rest of the path.</p>
-<a class="primary" href="U20.html">Open the review &nbsp; →</a>
+<p>After the break, follow one part from a datum plane to an open sheet. Seven reported issues await reproduction. The results below belong to the previous build.</p>
+<a class="primary" href="#open">See the seven reports &nbsp; →</a>
 </div>
 <figure>
 <a href="evidence/U18-rims-en.png" aria-label="Enlarge the QuickPick example"><img src="evidence/U18-rims-en.png" width="1264" height="834" alt="QuickPick lists two circular edges of the plate and excludes eleven other candidates"></a>
@@ -89,7 +91,7 @@ section{margin-bottom:9pt}.resume{margin-top:8pt}section,article,footer{break-in
 </figure>
 </div>
 <section aria-labelledby="changes">
-<h2 id="changes">What to try</h2>
+<h2 id="changes">Earlier checks to preserve</h2>
 <div class="reviews">
 <a href="U16.html"><b class="number">U16</b><strong>Restore a sketch</strong><span>Ctrl-click the timeline. Return to Now. On the extrusion choose Show Sketch, then double-click its outline.</span></a>
 <a href="U18.html"><b class="number">U18</b><strong>Edit a path</strong><span>Right-click a picked segment to change its rule. Shift-click the last edge to keep 14 mm of a 20 mm path.</span></a>
@@ -99,7 +101,7 @@ section{margin-bottom:9pt}.resume{margin-top:8pt}section,article,footer{break-in
 <p class="scope">Explore <a href="SELECTION-REVIEW.html">307 tools and methods</a>, <a href="U20.html#tools">671 gallery entries</a>, <a href="ICON-REVIEW.html">12 icon pairs</a> and <a href="U20-COMMANDS.html">639 comparison entries</a>. Compare the <a href="SELECTION-REVIEW.html?rule=Tangent#extrude/section">three segments</a> or the <a href="SELECTION-REVIEW.html?rule=Equal%20radius#move_face/face">two bores</a>.</p>
 </section>
 <section aria-labelledby="testing">
-<h2 id="testing">What passed on this Windows PC</h2>
+<h2 id="testing">What passed on this Windows PC through U20</h2>
 <div class="metrics">
 <a href="U20-CHECKS.html"><strong>2,501</strong><span>Tests passed, none skipped</span></a>
 <a href="evidence/U20.json"><strong>538</strong><span>Checks at each of 150% and 200% scaling</span></a>
@@ -109,19 +111,22 @@ section{margin-bottom:9pt}.resume{margin-top:8pt}section,article,footer{break-in
 <p class="scope">Display checks repeat a subset of the tests on simulated screens. The <a href="../VALIDATION.md">verification notes</a> explain the fixtures, failures and limits.</p>
 </section>
 <section aria-labelledby="open">
-<h2 id="open">What remains open</h2>
+<h2 id="open">U21 · First job after the break</h2>
 <div class="next">
-<article><h3>Compare one part in NX</h3><ul>
-<li>Use the <a href="SELECTION-GUIDE.md">selection guide</a> on a trimmed spline near a split edge. Record the first difference in the highlight, options or accepted geometry.</li>
-<li>Check Japanese labels, mouse timing and the move between physical displays. Independent clean-PC qualification and distribution review remain open.</li>
-</ul></article>
-<article><h3><a href="U17.html">U17 · Check the assembly</a></h3><ul>
-<li>Change the plate’s spacing. Both pins should move with it. Verify the four mates after a native reopen.</li>
-<li>In U17, NX returned <a href="evidence/U17-exchange.json">six assemblies</a> and <a href="evidence/U17-surfaces.json">five features</a>. Names and colors can differ. The <a href="evidence/U20-robot.json">U20 robot test</a> used the CAD solver.</li>
-</ul></article>
+<article><h3>Datum and Sketch</h3><ol>
+<li>Pick a visible datum in Inferred mode. Check the control location. <small>Image 1</small></li>
+<li>Choose a sketch support. OK closes placement and starts sketching.</li>
+<li>Snap a line to the intended side of a circle and retain tangency. <small>Image 2</small></li>
+<li>Check the view and visible objects after Finish Sketch. <small>Image 3</small></li>
+</ol></article>
+<article><h3>Curves, sheets and defaults</h3><ol start="5">
+<li>Snap Studio Spline points to the circle center, rim and other curves. <small>Image 4</small></li>
+<li>Extrude a line, open polyline or spline as a sheet. Verify the default body choice. <small>Image 5</small></li>
+<li>Compare the initial selection mode and hover cue with NX at every step.</li>
+</ol></article>
 </div>
-<div class="resume"><h3>What feedback helps most</h3>
-<p>In the <a href="U20.html#feedback-title">review form</a>, name the tool, active row and first click that differed. Include the expected highlight or rule, NX role and monitor scale if available.</p></div>
+<div class="resume"><h3>All seven reports remain open</h3>
+<p>See the <a href="../../HANDOVER.md#next-checkpoint">reproduction steps and acceptance checks</a>. The five original images are in <code>dist/handovers/U21.html</code> on the owner’s PC. Compare the imported boundary after these reports.</p></div>
 </section>
 </main>
 <footer class="container">

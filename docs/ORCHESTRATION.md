@@ -1,6 +1,6 @@
 # Orchestrating implementation
 
-**26 December 2026 UTC · Resumed after U8.** The lead coordinated three specialist assignments for [U13–U20](usability/GATES.md). [Handover](../HANDOVER.md#next-checkpoint) and the [next comparison](usability/PARITY-PLAN.md) set the review order. The [input inventory](usability/SELECTION-REVIEW.html), [command comparison](usability/U20-COMMANDS.html) and [verification record](VALIDATION.md) distinguish behavior from menu presence.
+**26 December 2026 UTC · Paused after U20.** The lead coordinated three specialist assignments for [U13–U20](usability/GATES.md). [Handover](../HANDOVER.md#next-checkpoint) and the [next comparison](usability/PARITY-PLAN.md) set the review order. The [input inventory](usability/SELECTION-REVIEW.html), [command comparison](usability/U20-COMMANDS.html) and [verification record](VALIDATION.md) distinguish behavior from menu presence.
 
 ## Running a shared review
 
@@ -20,7 +20,7 @@ Each handoff gives the revision, fixture, first different action, expected and m
 
 Three Codex subagents and the lead completed the shared selection review. All three returned their changes before integration. No dependency, file format or drafting work was added. The previous task names do not reserve future agents. Confirm live assignments at the start of each cycle.
 
-| Owner | Returned work | Check to repeat in U21 |
+| Owner | Returned work | Follow-up after the seven U21 reports |
 | --- | --- | --- |
 | Command dialogs | [U18](usability/U18.html) member menus, pointed replacement, Shift removal and order. 72 focused tests passed. | Compare a delayed pick beside an imported trim. Verify membership and direction after removing a member or editing its rule. |
 | Geometry selection | [U19](usability/U19.html) original rail references, reversed rows and section seam identity. 87 focused tests passed. | Distinguish an unsupported multi-edge wrap from an ambiguous hit. Check seam identity on periodic profiles. |
@@ -40,7 +40,7 @@ This table combines results by discipline across U13–U17. Three native Codex s
 | Icons and visual consistency | Method and rule artwork, highlighting, labels, narrow controls, keyboard traversal and both palettes. | Read the exact Art and Windows reports before selecting a pair. Check at 16 px and both simulated scales. Keep visual assertions separate from operator recognition. |
 | Lead and integration | Combined source, pick lifecycle, surface and edge integration, dimension interception fix, regression runs, synthetic NX returns, installer, benchmark and publication. | Own shared contracts, executable fingerprint, release evidence and the final push. Verify the installed modules come from the actual installed directory. |
 
-These responsibilities describe the checks to cover. The lead can reassign a completed specialist to another discipline. Avoid concurrent writers in the same file. Apply the [escalation agreement](../AGENTS.md#escalation-review) before any approval request. The [next comparison](usability/PARITY-PLAN.md) starts with U18. No new assignment is running by virtue of this document.
+These responsibilities describe the checks to cover. The lead can reassign a completed specialist to another discipline. Avoid concurrent writers in the same file. Apply the [escalation agreement](../AGENTS.md#escalation-review) before any approval request. U18–U20 are recorded above. The [U21 owner reports](../HANDOVER.md#next-checkpoint) come first after resumption. No new assignment is running by virtue of this document.
 
 ## U12 assignments and follow-up
 

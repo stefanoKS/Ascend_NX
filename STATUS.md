@@ -4,7 +4,11 @@
 
 [One-page handover](docs/usability/HANDOVER.html) · [Engineering handover](HANDOVER.md) · [Command index](docs/usability/U20-COMMANDS.html) · [Inputs](docs/usability/SELECTION-REVIEW.html) · [Tests](docs/usability/U20-CHECKS.html) · [Validation](docs/VALIDATION.md) · [Libraries](docs/TECHNOLOGY.md)
 
-## Start here
+## Holiday pause
+
+[U21 · Seven owner reports](HANDOVER.md#next-checkpoint) take priority after the break. They cover datum inference, entry into sketch mode, tangency and snaps, visibility after Finish Sketch, Studio Spline point acquisition, open-section Extrude and per-command defaults. All seven await reproduction. The latest request covers documentation only.
+
+## Verified through U20
 
 | Review | Verified action |
 | --- | --- |
