@@ -12,7 +12,9 @@ def snap_position(host, pos, modifiers=Qt.NoModifier):
     top = view.mapToGlobal(QPoint(0,0))
     left = top.x()
     right = left+view.width()-host.width()
-    xs = [left+6,right-6]
+    # Restore Position can place the panel over the navigator on small displays.
+    # Keep that position reachable by dragging as well as both viewport edges.
+    xs = [host._anchor().x(),left+6,right-6]
     if resources.isVisible():
         xs.append(resources.mapToGlobal(QPoint(resources.width(),0)).x())
     near = min(xs,key=lambda x: abs(x-pos.x()))
