@@ -41,12 +41,18 @@ class Appearance(WindowCase):
 
     def test_preserve_preview_camera_route_and_name_when_switching_and_browsing(self):
         w=self.w
+        # Fit must be limited by height even on a small offscreen test screen.
+        w.resize(1420,890)
+        self.pump()
+        w.view.fit()
+        size=w.view.size()
         p=self.open("plane")
         p.name.setText("Home")
         before=p.change
         current = p.mode.currentData()
         state = self.d.state(),self.d.depth,w.view.camera,w.view.focus,w.view.scale,w.view.selected
         self.click(self.a.language_button)
+        self.assertEqual(w.view.size(),size)
         self.assertEqual(w.tabs.tabText(0),"ホーム")
         self.assertEqual(self.a.language_button.text(),"English")
         self.assertEqual(self.a.language,"ja")
@@ -65,6 +71,8 @@ class Appearance(WindowCase):
         self.click(self.a.language_button)
         self.click(self.a.theme_button)
         self.assertEqual(p.mode.currentText(),"Principal plane")
+        self.assertEqual(w.view.size(),size)
+        self.assertEqual(w.view.scale,state[4])
         self.assertEqual((self.a.language,self.a.theme),("en","light"))
         self.click(p.cancel)
         self.assertEqual(self.d.state(),state[0])

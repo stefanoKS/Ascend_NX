@@ -292,6 +292,9 @@ class Window(Workspace,QMainWindow):
         discovery.attach(self, NAMES, ALIASES, methods, TABS)
         layout.addWidget(top)
         tabline, tabs = bar("tabline", (0, 0, 4, 0))
+        # Reserve the taller Japanese font metrics in both languages. A change
+        # in viewport height would otherwise reapply Fit during a preview.
+        tabline.setMinimumHeight(33)
         tabs.setSpacing(0)
         tabs.addWidget(file_button)
         from .shell.appearance import WorkTabs
@@ -330,6 +333,7 @@ class Window(Workspace,QMainWindow):
         layout.addWidget(self.ribbon)
         self.render_tab()
         stripe, h = bar("stripe", (5, 3, 10, 3))
+        stripe.setMinimumHeight(33)
         self.selection_bar = h
         self.menu_button = tool("☰  Menu  ▾")
         self.menu_button.setAccessibleName("Menu")
@@ -433,6 +437,7 @@ class Window(Workspace,QMainWindow):
         self.view.confirm.connect(self.confirm)
         self.view.hovered.connect(self.hovered)
         status, h = bar("status", (10, 3, 10, 3))
+        status.setMinimumHeight(25)
         layout.addWidget(status)
         self.prompt.setSizePolicy(QSizePolicy.Ignored,QSizePolicy.Preferred)
         self.prompt.setObjectName("cue")
