@@ -889,7 +889,11 @@ class Window(Workspace,QMainWindow):
         self.inspect()
 
     def pick(self, hits, pos):
-        remove = bool(self.view.pick_modifiers & Qt.ShiftModifier)
+        # A sketch stroke can use Shift for the same axis lock as its hover.
+        # Selection collectors retain Shift-click to remove a member.
+        remove = bool(self.view.pick_modifiers & Qt.ShiftModifier) and not getattr(
+            self.editor, "shift_places_point", False
+        )
         self.selection.cursor_point = None
         if not remove and self.editor and self.editor.place_from_view(self.view.mapFromGlobal(pos)):
             return

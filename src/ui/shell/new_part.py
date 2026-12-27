@@ -92,4 +92,6 @@ def show_origin(owner):
         owner.items["ABS"].setExpanded(False)
         owner.items[origin].setExpanded(True)
         owner.visibility("refresh")
-        owner.prompt.setText("Select a datum plane for a sketch or start a modeling command")
+        cue = "Select a datum plane for a sketch or start a modeling command"
+        owner.prompt.setProperty("sourceCaption", cue)
+        owner.prompt.setText(owner.tabs.caption(cue))

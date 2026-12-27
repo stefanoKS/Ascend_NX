@@ -289,6 +289,8 @@ LABELS.update({
     "Objects to Define Plane": "平面を定義するオブジェクト",
     "Select Object": "オブジェクトを選択",
     "Select a reference in the view or navigator.": "ビューまたはナビゲータで参照を選択してください。",
+    "Select a datum plane for a sketch or start a modeling command":
+        "スケッチ用のデータム平面を選ぶか、モデリングコマンドを開始します。",
     "Plane Type": "平面タイプ",
     "At Distance": "距離",
     "Select a second object.": "2 つ目のオブジェクトを選択してください。",
@@ -323,8 +325,10 @@ LABELS.update({
     "Select a point for the sketch origin.": "スケッチの原点となる点を選択してください。",
     "Corner captured as fixed offsets.": "コーナーの位置を固定オフセットとして取得しました。",
     "Reset origin": "原点をリセット",
-    "Snap to points, curves and directions. Pick just outside a circle for a tangent. Hold Alt to bypass.":
-        "点、曲線、方向にスナップします。円のすぐ外側で接線を指定できます。Alt を押すと一時的に無効になります。",
+    "Snap to points, curves and directions. Pick just outside a circle for a tangent.":
+        "点、曲線、方向にスナップします。円のすぐ外側で接線を指定できます。",
+    "Hold Shift to draw horizontally or vertically. Hold Alt for free placement.":
+        "Shift を押しながら水平線または垂直線を描きます。Alt を押すと自由に配置できます。",
     "Quadrant": "四分点",
     "Select a curve feature, an edge or a planar face to sketch on.":
         "曲線フィーチャ、エッジ、またはスケッチを作成する平面フェースを選択します。",
@@ -369,6 +373,9 @@ _FOLDED = {text.casefold(): value for text,value in LABELS.items()}
 def japanese(text):
     if not text:
         return text
+    # Match the three numeric components of vector_text, preserving their spacing and precision.
+    if text.startswith("Normal   ") and re.fullmatch(r"Normal(?:   -?\d+(?:\.\d+)?(?:e[+-]\d+)?){3}", text):
+        return LABELS["Normal"] + text[len("Normal"):]
     if count := re.fullmatch(r"(\d+) section edges?", text):
         return f"断面エッジ {count[1]} 個"
     if count := re.fullmatch(r"(All )?(\d+) free edges?", text):

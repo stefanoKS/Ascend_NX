@@ -184,6 +184,8 @@ class LiveInput(CanvasBar):
         self.place.setToolTip("Press Enter to place this point")
         self.place.clicked.connect(self.accept)
         self.row.addWidget(self.place)
+        t.snap.toggled.connect(self.refresh_pick)
+        t.infer.toggled.connect(self.refresh_pick)
 
     def groups(self):
         return ((self.placement_method, self.mode), self.orders, *self.controls, (self.repeat, self.place))
@@ -238,7 +240,7 @@ class LiveInput(CanvasBar):
         t = self.task
         del t.overlay.accepted[len(t.clicks):]
         if not switching:
-            t.overlay.pending = None
+            t.overlay.pending = t.overlay.pointer = None
         self.raw = None
         self.invalid_message = ""
         if not switching:
@@ -456,6 +458,20 @@ class LiveInput(CanvasBar):
             labels.append(("● " if key in locked else "") + f"{name} {value:.5g}{suffix}")
         return "   ".join(labels)
 
+    def refresh_pick(self, *_, modifiers=None):
+        """Re-evaluate the last view position without moving or accepting the point."""
+        t = self.task
+        if not t.drawing or self.isHidden() or self.raw is None or t.overlay.pointer is None:
+            return
+        try:
+            self.raw = t.overlay.point(self.view, t.overlay.pointer, modifiers)
+        except (KeyError, IndexError, ValueError) as exc:
+            self.raw = t.overlay.cursor = None
+            t.report(exc)
+            self.view.update()
+            return
+        self.update_cursor()
+
     def update_cursor(self):
         if not self.raw and not self.keys:
             return
@@ -504,6 +520,12 @@ class LiveInput(CanvasBar):
             obj.setFocus()
             obj.selectAll()
             return True
+        if event.type() in (QEvent.Type.KeyPress, QEvent.Type.KeyRelease):
+            if event.key() in (Qt.Key_Shift, Qt.Key_Alt) and not event.isAutoRepeat():
+                flag = Qt.ShiftModifier if event.key() == Qt.Key_Shift else Qt.AltModifier
+                mods = event.modifiers()
+                held = event.type() == QEvent.Type.KeyPress
+                self.refresh_pick(modifiers=mods | flag if held else mods & ~flag)
         if event.type() not in (QEvent.Type.ShortcutOverride, QEvent.Type.KeyPress):
             return super().eventFilter(obj, event)
         key = event.key()

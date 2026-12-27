@@ -9,7 +9,9 @@ from PySide6.QtWidgets import QWidget
 
 from core.design import index
 from core.frames import ABS, dot
+from tests.command_windows.test_host import WindowCase
 from tests.curve_inputs import test_panels
+from tests.sketch_workflow import test_sketch_session
 from verification.actions import roundtrip
 
 
@@ -432,6 +434,124 @@ class SplineSnaps(unittest.TestCase):
         self.press(p, (0, -20, 5), "mid")
         self.assertEqual(len(p.grips.xyz), 2)
         self.assertTrue(p.change, p.feedback.text())
+
+
+class SnapFocus(WindowCase):
+    """A temporary reference filter must not follow the user back to point placement."""
+    press = test_sketch_session.SketchSession.press
+    ribbon = test_sketch_session.SketchSession.ribbon
+
+    def setUp(self):
+        super().setUp()
+        from ui.view import ISO
+
+        w, d = self.w, self.d
+        screen = w.screen().availableGeometry()
+        w.move(screen.topLeft())
+        w.resize(min(1560, screen.width()-12), min(920, screen.height()-60))
+        w.activateWindow()
+        plane = d.add("plane", "Raised", mode="offset", plane="ABS.XY", distance=5)
+        self.frame = d.add("csys", "Offset", offset=(14, 4, 5))
+        self.pin = d.add("point", "Pin", xyz=(0, 0, 5))
+        self.wheel = d.create("sketch", "Wheel", plane=plane, elements=[
+            dict(type="circle", x=0, y=0, diameter=20),
+            dict(type="line", x=-10, y=-20, x2=10, y2=-20)])
+        w.sync()
+        w.select("")
+        w.tabs.setCurrentIndex(next(i for i in range(w.tabs.count()) if w.tabs.key(i) == "Curve"))
+        self.pump()
+        v = w.view
+        v.camera, v.focus, v.scale = ISO, (0, 0, 5), 8
+        v.pan = QPointF(64 + v.width()%2/2, v.height()%2/2)
+        v.update()
+        self.pump()
+        self.before = d.state(), d.depth
+        self.p = self.ribbon("studio_spline")
+        self.bar = self.p.grips.bar
+        self.table = self.p.fields["points"]
+
+    def control(self, widget):
+        self.host.activateWindow()
+        self.p.scroll.ensureWidgetVisible(widget, 8, 8)
+        self.pump()
+        self.press(widget)
+
+    def pick(self, x, y):
+        view = self.w.view
+        self.press(view, view.project((x, y, 5)).toPoint())
+
+    def test_frame_to_degree_focus_after_quickpick_cancel_restores_snaps(self):
+        w, p = self.w, self.p
+        self.pick(0, 0)
+        menu = w.popup
+        choices = {action.data(): action for action, _ in menu.candidates}
+        self.assertEqual(set(choices), {self.wheel+":Edge1", self.pin})
+        QTest.keyClick(menu, Qt.Key_Escape)
+        self.pump()
+        self.control(p.input_rows.rows["frame"].pick)
+        self.assertEqual(w.view.pick_filter, "csys")
+        degree = p.fields["degree"]
+        self.control(degree)
+        self.assertIs(self.app.focusWidget(), degree)
+        QTest.keyClick(degree, Qt.Key_A, Qt.ControlModifier)
+        QTest.keyClick(degree, Qt.Key_3)
+        self.pump()
+        self.assertTrue(p.point_step.property("collecting"))
+        self.assertEqual(w.view.pick_filter, "all")
+        self.press(self.bar.buttons["center"])
+        choices[self.pin].trigger()
+        self.pump()
+        self.assertFalse(self.table.refs)
+        for mode, point in (("center", (0, 0)), ("curve", (6, -8)), ("mid", (0, -20))):
+            self.press(self.bar.buttons[mode])
+            self.pick(*point)
+        self.assertEqual([r["kind"] for r in self.table.refs], ["center", "curve", "mid"])
+        self.assertEqual(p.grips.xyz[0], (0, 0, 5))
+        self.assertEqual(p.grips.xyz[2], (0, -20, 5))
+        self.assertTrue(p.change, p.feedback.text())
+        self.press(p.cancel)
+        self.assertEqual((self.d.state(), self.d.depth), self.before)
+        self.assertFalse(w.filters.rules or self.bar.isVisible())
+
+    def test_frame_target_label_reentry_and_accept_keep_deliberate_filter(self):
+        w, p = self.w, self.p
+        circles = {"curve": {"Circle"}}
+        w.filters.restore(circles)
+        frame = p.input_rows.rows["frame"]
+        for control in (p.point_step.select, p.point_step.target):
+            self.control(frame.pick)
+            self.control(frame.target)
+            self.assertFalse(self.bar.isVisible())
+            self.control(control)
+            self.assertTrue(self.bar.isVisible() and p.point_step.property("collecting"))
+            self.assertEqual(w.filters.rules, circles)
+            self.pick(0, -20)
+            self.assertFalse(self.table.refs)
+        self.control(frame.pick)
+        self.pick(14, 4)
+        self.assertEqual(p.value("frame"), self.frame)
+        self.assertTrue(self.bar.isVisible())
+        self.assertEqual(w.filters.rules, circles)
+        self.pick(0, 0)
+        self.assertEqual(self.table.refs[0]["owner"], self.wheel)
+        self.press(p.cancel)
+        self.assertFalse(w.filters.rules)
+        self.assertEqual((self.d.state(), self.d.depth), self.before)
+
+    def test_focus_only_returns_to_points_and_manual_filter_override_survives(self):
+        w, p = self.w, self.p
+        frame = p.input_rows.rows["frame"]
+        self.control(frame.pick)
+        self.control(p.fields["degree"])
+        self.pick(0, -20)
+        self.assertEqual(self.table.refs[0]["kind"], "mid")
+        self.assertFalse(frame.pick.isChecked())
+        self.control(frame.pick)
+        w.filters.restore({"curve": {"Line"}})
+        self.control(p.point_step.target)
+        self.assertEqual(w.filters.rules, {"curve": {"Line"}})
+        self.press(p.cancel)
+        self.assertEqual((self.d.state(), self.d.depth), self.before)
 
 
 class LocalLinks(unittest.TestCase):

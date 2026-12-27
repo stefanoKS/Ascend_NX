@@ -319,6 +319,11 @@ class Grips(QWidget):
             self.bar.place()
         if obj is not self.view or self.panel.window.editor is not self.panel:
             return False
+        if kind in (QEvent.Type.MouseMove, QEvent.Type.MouseButtonPress):
+            # Moving focus into a number field does not always emit an edit.
+            rows = getattr(self.panel, "input_rows", None)
+            if rows and rows.armed and not rows.current():
+                rows.update()
         if kind == QEvent.Type.Leave:
             self.clear_hint()
         elif kind == QEvent.Type.MouseMove and not event.buttons():

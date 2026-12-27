@@ -959,7 +959,8 @@ class Editor(QFrame):
             ok = False
             msg = str(err)
         self.feedback.setStyleSheet("color: #00716d" if ok else "color: #ac390c")
-        self.feedback.setText(msg)
+        self.feedback.setProperty("sourceCaption", msg)
+        self.feedback.setText(w.tabs.caption(msg))
         self.ok.setEnabled(ok)
         self.apply.setEnabled(ok)
         if self.plane_inputs:

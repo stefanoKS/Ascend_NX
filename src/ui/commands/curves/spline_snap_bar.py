@@ -47,7 +47,7 @@ def point_step(p, table):
     def activate():
         if not current(p):
             return
-        continuing = drawing(p)
+        continuing = drawing(p) or p.grips.bar.reference_filter is not None
         p.spline_pick = ""
         p.active = "points"
         if getattr(p, "input_rows", None):
@@ -79,6 +79,7 @@ class SnapBar(QFrame):
         super().__init__(p.window.view)
         self.panel = p
         self.mode = "infer"
+        self.reference_filter = None
         self.theme = None
         self.setObjectName("splineSnapBar")
         layout = QHBoxLayout(self)
@@ -102,13 +103,28 @@ class SnapBar(QFrame):
         self.buttons["infer"].setChecked(True)
         self.hide()
 
-    def sync(self):
+    def sync(self, *, temporary=None):
         p = self.panel
         if not current(p):
             self.hide()
             return
+        filters = p.window.filters
+        if temporary is not None:
+            # A reference row borrows the filter. Save the user's point types
+            # once, even if they arm Frame twice or switch to another row.
+            saved = self.reference_filter
+            prior = saved[0] if saved and filters.rules == saved[1] else filters.snapshot()
+            self.reference_filter = prior, temporary
+            return
         caption = p.window.tabs.caption
         active = drawing(p)
+        if self.reference_filter and not p.input_rows.current():
+            prior, borrowed = self.reference_filter
+            self.reference_filter = None
+            if filters.rules == borrowed:
+                filters.restore(prior)
+            if active:
+                p.window.prompt.setText(caption(MODES[self.mode]))
         poles = p.value("method") == "By poles"
         title = caption("Specify Poles" if poles else "Specify Points")
         step = p.point_step

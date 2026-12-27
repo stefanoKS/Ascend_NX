@@ -105,13 +105,8 @@ def _link(p, ref):
 
 
 def _toggle(p):
-    if p.add_points.isChecked():
-        p.spline_pick = ""
-        p.active = "points"
-        if getattr(p, "input_rows", None):
-            p.input_rows.update()
-        p.window.filters.restore(getattr(p, "starting_types", None))
-        p.grips.bar.sync()
+    if p.add_points.isChecked() or p.grips.bar.reference_filter is not None:
+        p.point_step.activate()
         p.window.prompt.setText(
             "Click to append points. Click the selection row again to finish placing."
         )

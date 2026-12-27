@@ -28,7 +28,7 @@ class Pick:
 class Overlay:
     def __init__(self, task):
         self.task = task
-        self.cursor = None
+        self.cursor = self.pointer = None
         self.pending = self.local = None
         self.accepted = []
         self.points = []
@@ -171,13 +171,13 @@ class Overlay:
             self.pending = Pick(xy, "point", rim)
             return xy, label
 
-    def point(self, view, pos):
+    def point(self, view, pos, modifiers=None):
         self.pending = None
-        pos = QPointF(pos)
+        self.pointer = pos = QPointF(pos)
         t = self.task
         frame = t.frame()
         point = intersect(view, frame, pos)
-        mods = QApplication.keyboardModifiers()
+        mods = QApplication.keyboardModifiers() if modifiers is None else modifiers
         if not t.snap.isChecked() or mods & Qt.KeyboardModifier.AltModifier:
             return point, ""
 

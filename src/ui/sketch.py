@@ -158,7 +158,8 @@ class SketchTask(Task):
         self.snap = QCheckBox("Snap")
         self.snap.setChecked(True)
         self.snap.setToolTip(
-            "Snap to points, curves and directions. Pick just outside a circle for a tangent. Hold Alt to bypass."
+            "Snap to points, curves and directions. Pick just outside a circle for a tangent.\n"
+            "Hold Shift to draw horizontally or vertically. Hold Alt for free placement."
         )
         self.use_values = button("Use values", self.accept_fields)
         self.back = button("Back", self.back_point)
@@ -1051,6 +1052,14 @@ class SketchTask(Task):
                     raise ValueError("Overlapping elements. Choose the element by number in the panel.")
                 hit = i
         return hit
+
+    @property
+    def shift_places_point(self):
+        """While drawing, Shift constrains the cursor to a sketch axis."""
+        return (
+            self.drawing and not self.pick_role and self.rules.target is None
+            and not self.quick.mode and not self.rapid.active
+        )
 
     def place_from_view(self, pos):
         if self.pick_role:

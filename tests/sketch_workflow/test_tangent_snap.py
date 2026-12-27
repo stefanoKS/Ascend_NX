@@ -4,6 +4,7 @@ from math import dist, pi, sqrt
 import unittest
 
 from PySide6.QtCore import QCoreApplication, QEvent, QPointF, Qt
+from PySide6.QtGui import QMouseEvent
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
@@ -268,6 +269,54 @@ class CircleGesture(unittest.TestCase):
         self.assertFalse(self.d.active.sketches[uid]["redundant"])
         roundtrip(self.d)
 
+    def test_shift_click_commits_the_horizontal_preview_instead_of_removing(self):
+        t, v = self.t, self.v
+        self.pick((20, 0))
+        at = self.hover(UPPER)
+        self.assertEqual(t.overlay.cursor[1], "Tangent 1")
+        QTest.keyPress(v, Qt.Key_Shift, Qt.ShiftModifier)
+        try:
+            for dx in (2, 0):
+                here = QPointF(at) + QPointF(dx, 0)
+                move = QMouseEvent(QEvent.Type.MouseMove, here, v.mapToGlobal(here),
+                                   Qt.NoButton, Qt.NoButton, Qt.ShiftModifier)
+                QApplication.sendEvent(v, move)
+                self.pump()
+            point, hint = t.overlay.cursor
+            self.assertEqual(hint, "Horizontal")
+            self.assertLess(dist(point, (5, 0)), 1e-8)
+            self.assertEqual(len(t.elements), 1)
+            QTest.mousePress(v, LEFT, Qt.ShiftModifier, pos=at)
+            QTest.mouseRelease(v, LEFT, Qt.ShiftModifier, pos=at)
+            self.pump()
+        finally:
+            QTest.keyRelease(v, Qt.Key_Shift)
+        self.assertEqual(len(t.elements), 2)
+        self.assertEqual([r["type"] for r in t.relations], ["coincident", "horizontal"])
+        self.assertEqual((t.solved[-1]["x2"], t.solved[-1]["y2"]), point)
+        self.assertEqual(self.state(), self.before)
+        uid = t.change.uid
+        self.button(t.mode_bar.finish)
+        self.assertEqual(self.d.depth, self.before[1] + 1)
+        self.assertAlmostEqual(self.d.active.shapes[uid].Length, 20 * pi + 15, places=6)
+        undo_redo(self.d, self.before[0])
+        roundtrip(self.d)
+
+    def test_shift_line_vertical_then_regular_rim_and_cancel(self):
+        t = self.t
+        self.pick((20, 0))
+        self.pick((17, 14), Qt.ShiftModifier)
+        self.assertEqual(len(t.elements), 2)
+        self.assertEqual(t.relations[-1]["type"], "vertical")
+        self.assertEqual((t.solved[-1]["x2"], t.solved[-1]["y2"]), (20, 14))
+        self.tool("line")
+        self.pick((20, 0))
+        self.pick(LOWER)
+        self.assertEqual(t.relations[-1]["type"], "tangent")
+        self.assertLess(t.solved[-1]["y2"], 0)
+        self.button(t.mode_bar.cancel)
+        self.assertEqual(self.state(), self.before)
+
     def test_inside_rim_alt_and_free_pick_do_not_force_tangency(self):
         t = self.t
         self.pick((20, 0))
@@ -491,3 +540,78 @@ class CircleGesture(unittest.TestCase):
         self.assertEqual(len(t.relations), count)
         self.button(t.mode_bar.cancel)
         self.assertEqual(self.state(), self.before)
+
+    def test_turning_snap_off_from_mode_bar_or_menu_refreshes_enter(self):
+        t = self.t
+        self.pick((20, 0))
+        pos = self.hover((5.3, 8.8))
+        self.assertEqual(t.overlay.cursor[1], "Tangent 1")
+        self.button(t.mode_bar.snap)
+        free, hint = t.overlay.cursor
+        self.assertFalse(hint)
+        self.assertLess(dist(free, (5.3, 8.8)) * self.v.scale, 1)
+        self.assertIsNone(t.overlay.tangent)
+        self.button(t.mode_bar.snap)
+        self.assertLess(dist(t.overlay.cursor[0], UPPER), 1e-8)
+        QTest.mouseClick(self.v, Qt.RightButton, pos=pos)
+        self.pump()
+        menu = self.w.popup
+        item = next(a for a in menu.actions() if a.text() == t.snap.text())
+        QTest.mouseClick(menu, LEFT, pos=menu.actionGeometry(item).center())
+        self.pump()
+        self.assertFalse(t.snap.isChecked())
+        self.assertEqual(t.overlay.cursor, (free, ""))
+        self.assertEqual(self.state(), self.before)
+        QTest.keyClick(self.v, Qt.Key_Return)
+        self.pump()
+        line = t.elements[-1]
+        self.assertLess(dist((line["x2"], line["y2"]), free), 1e-8)
+        self.assertEqual([r["type"] for r in t.relations], ["coincident"])
+
+    def test_shift_enter_and_alt_refresh_stationary_line_end(self):
+        t = self.t
+        self.pick((20, 0))
+        self.hover((5.3, 8.8))
+        for key, label, y in ((Qt.Key_Shift, "Horizontal", 0), (Qt.Key_Alt, "", 8.8)):
+            QTest.keyPress(self.v, key)
+            self.pump()
+            try:
+                xy, hint = t.overlay.cursor
+                self.assertEqual(hint, label)
+                self.assertLess(dist(xy, (5.3, y)) * self.v.scale, 1)
+                self.assertIsNone(t.overlay.tangent)
+            finally:
+                QTest.keyRelease(self.v, key)
+                self.pump()
+            self.assertEqual(t.overlay.cursor[1], "Tangent 1")
+            self.assertLess(dist(t.overlay.cursor[0], UPPER), 1e-8)
+        QTest.keyClick(self.v, Qt.Key_Return, Qt.ShiftModifier)
+        self.pump()
+        self.assertEqual([r["type"] for r in t.relations], ["coincident", "horizontal"])
+        self.assertAlmostEqual(t.elements[-1]["y2"], 0)
+        self.assertEqual(self.state(), self.before)
+
+    def test_snap_changes_preserve_locked_values_and_manual_inference(self):
+        t = self.t
+        self.pick((20, 0))
+        self.hover(LOWER)
+        self.button(t.mode_bar.infer)
+        self.assertEqual(t.overlay.cursor[1], "Tangent 1")
+        QTest.keyClick(self.v, Qt.Key_Return)
+        self.pump()
+        self.assertEqual([r["type"] for r in t.relations], ["coincident"])
+        self.assertEqual({t.suggestions.itemData(i)["type"] for i in range(t.suggestions.count())},
+                         {"point_on_curve", "tangent"})
+        self.tool("line")
+        self.pick((20, 0))
+        self.hover(UPPER)
+        QTest.keyClicks(self.v, "14")
+        self.pump()
+        self.button(t.mode_bar.snap)
+        self.button(t.mode_bar.infer)
+        self.assertEqual(t.live.locked(), {"length": "14"})
+        QTest.keyClick(self.app.focusWidget(), Qt.Key_Return)
+        self.pump()
+        line = t.solved[-1]
+        self.assertAlmostEqual(dist((line["x"], line["y"]), (line["x2"], line["y2"])), 14)
+        self.assertFalse(any(r["type"] == "tangent" for r in t.relations))

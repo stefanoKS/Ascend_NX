@@ -246,6 +246,55 @@ class InferredPlane(WindowCase):
                 self.press(p.cancel)
                 self.assertEqual(self.before(), before)
 
+    def test_new_model_prompt_switches_without_changing_the_view(self):
+        from ui.shell.new_part import show_origin
+
+        w = self.w
+        before = self.before()
+        w.appearance.apply("ja", "dark")
+        show_origin(w)
+        en = "Select a datum plane for a sketch or start a modeling command"
+        ja = "スケッチ用のデータム平面を選ぶか、モデリングコマンドを開始します。"
+        self.assertEqual(w.prompt.text(), ja)
+        for language, theme in (("en", "dark"), ("ja", "light"), ("en", "light")):
+            w.appearance.apply(language, theme)
+            self.pump()
+            self.assertEqual(w.prompt.text(), ja if language == "ja" else en)
+            self.assertFalse(self.v.visible("ABS"))
+            self.assertTrue(self.v.displayed(self.xy, "plane"))
+            self.assertEqual(self.before(), before)
+
+    def test_live_plane_normal_switches_without_reformatting_coordinates(self):
+        w = self.w
+        before = self.before()
+        w.appearance.apply("ja", "dark")
+        self.pump()
+        p = self.start()
+        self.press(self.v, self.v.project((20, 13, 0)).toPoint())
+        self.type_distance(p, "5 mm")
+        self.assertEqual(p.feedback.text(), "ABS   0   0   5 mm\n法線   0   0   1")
+        p.fields["distance"].setText("6 mm")
+        self.assertEqual(p.feedback.text(), "ABS   0   0   6 mm\n法線   0   0   1")
+        reverse = p.fields["reverse"]
+        p.scroll.ensureWidgetVisible(reverse)
+        self.pump()
+        self.press(reverse)
+        self.type_distance(p, "12.5 mm")
+        change = p.change
+        self.assertEqual(change.result.frames[change.uid].z, (0, 0, -1))
+        vector = "   1.74533e-06   -0.707107   0.707107"
+        self.assertEqual(japanese("Normal" + vector), "法線" + vector)
+        self.assertEqual(japanese("Normal   Plane"), "Normal   Plane")
+        for language, theme in (("ja", "dark"), ("en", "light"), ("ja", "light"), ("en", "dark")):
+            w.appearance.apply(language, theme)
+            self.pump()
+            label = "法線" if language == "ja" else "Normal"
+            self.assertEqual(p.feedback.text(), f"ABS   0   0   12.5 mm\n{label}   0   0   -1")
+            self.assertIs(p.change, change)
+            self.assertEqual(p.fields["distance"].text(), "12.5 mm")
+        self.press(p.cancel)
+        self.assertEqual(self.before(), before)
+
     def test_narrow_inferred_row_localizes_without_changing_the_preview(self):
         p = self.start()
         self.w.select(self.xy)

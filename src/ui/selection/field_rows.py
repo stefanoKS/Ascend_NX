@@ -265,7 +265,10 @@ class FieldRows:
                 p.arm_face()
             else:
                 kinds = set(step.kinds) - {"body", "feature"}
-                w.filters.restore({kind: set() for kind in kinds})
+                temporary = {kind: set() for kind in kinds}
+                if points := getattr(p, "point_row_changed", None):
+                    points(temporary=temporary)
+                w.filters.restore(temporary)
                 w.prompt.setText(step.pick.accessibleName() + " in the graphics window or navigator")
         self.update()
         step.active(True)
@@ -327,7 +330,8 @@ class FieldRows:
         self.armed = ""
         p.set_value(row.key, value)
         self.update()
-        p.window.filters.restore(getattr(p, "starting_types", None))
+        if not getattr(p, "point_row_changed", None):
+            p.window.filters.restore(getattr(p, "starting_types", None))
         return True
 
 
