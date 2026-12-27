@@ -74,6 +74,17 @@ class DialogArtwork(WindowCase):
         for cmd in ("extrude", "revolve"):
             p = self.open(cmd)
             rows = p.extent_rows
+            if cmd == "extrude":
+                # New Extrude keeps extra collectors behind Section Options.
+                # Exercise the opening layout before comparing the revealed rows.
+                self.assertFalse(p.section_options.isChecked())
+                self.assertFalse(rows["sections"].isVisible())
+                self.assertFalse(rows["section_keys"].isVisible())
+                self.check_row(rows["section"])
+                self.click(p.section_options)
+                self.assertTrue(p.section_options.isChecked())
+                self.assertTrue(rows["sections"].isVisible())
+                self.assertTrue(rows["section_keys"].isVisible())
             for _ in self.layouts():
                 for key in ("section", "sections", "section_keys",
                             "direction" if cmd == "extrude" else "axis"):
