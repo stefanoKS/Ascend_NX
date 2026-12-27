@@ -284,7 +284,6 @@ LABELS.update({
     "Choose one of the matching references":"一致する参照の中から 1 つを選択してください",
     "Choose an ordered list of sections":"断面を順番に選択してください",
     "Pick a curve or edge":"曲線またはエッジを選択してください",
-    "Close every section loop for a solid or choose Sheet":"ソリッドの断面はすべて閉じるか、シートを選択してください",
     "Complete or clear the pending edge selection":"エッジの選択を完了するかクリアしてください",
     "Complete or clear the pending selection":"選択を完了するかクリアしてください",
     "Primary curves":"主曲線", "Cross curves":"交差曲線", "Choose one of the matching references.":"一致する参照を 1 つ選択してください。",
@@ -373,6 +372,83 @@ LABELS.update({
     "Turn the view to identify one position on this curve.": "ビューを回転し、この曲線の位置を一意に指定してください。",
     "Zoom in to separate the snap points.": "ズームしてスナップ点を区別してください。",
 })
+# Feature messages can carry part and feature names before the final separator.
+_FEATURE_ERRORS = {
+    **SHEET_ERRORS,
+    "Close every section loop for a solid or choose Sheet": "ソリッドの断面はすべて閉じるか、シートを選択してください",
+    "Enter a positive thickness": "肉厚には 0 より大きい値を入力してください。",
+    "Enter a positive second_offset": "終了オフセットには 0 より大きい値を入力してください。",
+    "The wall offsets must be different": "開始と終了に異なるオフセットを指定してください。",
+    "The second wall offset must exceed the first": "終了オフセットには開始オフセットより大きい値を指定してください。",
+    "The two offsets intersect": "2 つのオフセットが交差しています。",
+    "Thin walls overlap or touch. Reduce offsets or choose one region":
+        "薄壁が重なるか接しています。オフセットを小さくするか、領域を 1 つ選択してください。",
+}
+
+
+LABELS.update({
+    **_FEATURE_ERRORS,
+    "Closed": "閉じた状態",
+    "Kernel default": "カーネルの既定値",
+    "Pick a section or create one here. The inner sketch and feature share one undo step.":
+        "断面を選択するか、ここで作成します。内部スケッチとフィーチャは 1 回の操作でまとめて元に戻せます。",
+    "None / Profile shift": "なし / プロファイル移動",
+    "Single-Sided": "片側",
+    "Two-Sided": "両側",
+    "Total thickness": "全厚",
+    "Two offsets (legacy)": "2 つのオフセット（旧方式）",
+    "Profile offset": "プロファイルのオフセット",
+    "Start offset": "開始オフセット",
+    "End offset": "終了オフセット",
+    "Thickness": "肉厚",
+    "Half of the total thickness lies on each side of every profile.":
+        "各プロファイルの両側に全厚の半分ずつを割り当てます。",
+    "End offset is the distance on each side of the section.":
+        "終了オフセットは断面の片側あたりの距離です。",
+    "Positive distances go inward on loops and right along open paths.":
+        "正の距離は閉じた断面では内側、開いた断面では進行方向の右側に適用されます。",
+    "Positive distances go outward on closed profiles and left along open paths.":
+        "正の距離は閉じた断面では外側、開いた断面では進行方向の左側に適用されます。",
+    "A positive offset expands a closed profile.": "正のオフセットで閉じた断面が広がります。",
+    "Drag to move this label · double-click to reset": "ドラッグでラベルを移動し、ダブルクリックで元の位置に戻します。",
+    "Enter a value or formula. Type Width = 25 mm to create a named expression. Right-click to insert a name.":
+        "値または式を入力します。Width = 25 mm と入力すると名前付きの式を作成できます。右クリックで名前を挿入します。",
+    "Enter keeps this field. Esc restores it. Tab cycles. Up and Down step by 1, Shift ×10, Ctrl ×0.1.":
+        "Enter でこの欄に留まり、Esc で値を戻します。Tab で欄を切り替えます。上下キーで 1 ずつ増減し、Shift で 10 倍、Ctrl で 0.1 倍になります。",
+    "Draft method": "抜き勾配の方法",
+    "From Section": "断面から",
+    "From Start Limit": "開始制限から",
+    "From End Limit": "終了制限から",
+    "Asymmetric Angle": "非対称角度",
+    "Symmetric Angle": "対称角度",
+    "Matched Ends": "両端を一致",
+    "Positive angle": "正の角度の向き",
+    "Inward": "内向き",
+    "Outward": "外向き",
+    "Driving limit": "基準となる制限",
+    "Angle option": "角度オプション",
+    "Draft angle (°)": "抜き勾配角度 (°)",
+    "Back angle (°)": "裏側の角度 (°)",
+    "Side angles (°)": "側面の角度 (°)",
+    "One row per side": "側面ごとに 1 行",
+    "Front, back for asymmetric": "非対称の場合は表側、裏側の順",
+    "Enter one row per side, starting at the first outward normal counterclockwise "
+    "from local +X. For asymmetric draft enter front, back.":
+        "ローカル +X 軸から反時計回りに外向き法線の順で、側面ごとに 1 行ずつ入力します。"
+        "非対称の場合は表側、裏側の順に入力します。",
+    "Positive angles taper the outer wall inward. Negative angles expand it.":
+        "正の角度で外壁が内側に傾き、負の角度で外側に広がります。",
+    "Set limits on opposite sides of the section.": "断面の両側に制限を設定してください。",
+    "Set limits on opposite sides. The driving limit determines both end sizes.":
+        "両側に制限を設定します。基準となる制限で両端のサイズが決まります。",
+    "Use limits on opposite sides. Positive angles add material away from the section.":
+        "両側に制限を設定します。正の角度で断面から離れるほど外側に広がります。",
+    "Positive angles add material away from the selected limit.":
+        "正の角度で選択した制限から離れるほど外側に広がります。",
+    "Positive draft adds material in the extrusion direction from the section.":
+        "正の抜き勾配で断面から押し出し方向に向かって外側に広がります。",
+})
+
 _FOLDED = {text.casefold(): value for text,value in LABELS.items()}
 
 
@@ -390,8 +466,8 @@ def japanese(text):
         return f"断面エッジ {count[1]} 個"
     if count := re.fullmatch(r"(All )?(\d+) free edges?", text):
         return f"自由エッジ {'全' if count[1] else ''}{count[2]}個"
-    if count := re.fullmatch(r"(\d+) (edges?|faces?|inputs?)", text):
-        unit = {"edge": "エッジ", "face": "面", "input": "入力"}[count[2].rstrip("s")]
+    if count := re.fullmatch(r"(\d+) (edges?|faces?|inputs?|solids?)", text):
+        unit = {"edge": "エッジ", "face": "面", "input": "入力", "solid": "ソリッド"}[count[2].rstrip("s")]
         return f"{unit} {count[1]} 個"
     if text in LABELS:
         return LABELS[text]
@@ -407,8 +483,8 @@ def japanese(text):
         return caption
     # A feature error can start with user-defined part and feature names.
     prefix, sep, message = text.rpartition(" · ")
-    if sep and message in SHEET_ERRORS:
-        return prefix + sep + SHEET_ERRORS[message]
+    if sep and message in _FEATURE_ERRORS:
+        return prefix + sep + _FEATURE_ERRORS[message]
     for split in ("\n", " · ", " / ", "\t"):
         if split in text:
             return split.join(japanese(item) for item in text.split(split))

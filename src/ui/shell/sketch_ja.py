@@ -334,13 +334,13 @@ _PICKS = {
 }
 _PICK = ". Pick or type a value. Tab advances, Enter places the point."
 _PICK_JA = "を指定するか、値を入力します。Tab で次の欄に移り、Enter で点を配置します。"
-_F6 = " F6 changes input mode."
+_INPUT_HINTS = {"": "", " F6 changes input mode.": " F6 で入力モードを変更します。"}
 _MARK = " Cross a circular marker to switch the third pick."
 for _name, _ja in _PICKS.items():
-    for _mode in ("", _F6):
+    for _mode, _hint in _INPUT_HINTS.items():
         for _marker in ("", _MARK):
             SKETCH[_name + _PICK + _mode + _marker] = (
-                _ja + _PICK_JA + (" F6 で入力モードを変更します。" if _mode else "")
+                _ja + _PICK_JA + _hint
                 + (" 丸いマーカーを横切ると3点目の指定方法が変わります。" if _marker else "")
             )
 
@@ -354,9 +354,13 @@ _NUMBERS = {"edge": "エッジ", "pole": "制御点", "input": "入力", "DOF": 
 
 def sketch_phrase(text):
     """Translate complete UI prompts with numbers, never arbitrary point names."""
-    if text.startswith(("Point ", "Pole ")) and text.endswith(_PICK):
-        if match := re.fullmatch(r"(Point|Pole) ([1-9][0-9]*)", text.removesuffix(_PICK)):
-            return ("点 " if match[1] == "Point" else "制御点 ") + match[2] + _PICK_JA
+    if text.startswith(("Point ", "Pole ")):
+        label, prompt, mode = text.partition(_PICK)
+        if not prompt or mode not in _INPUT_HINTS:
+            return None
+        if match := re.fullmatch(r"(Point|Pole) ([1-9][0-9]*)", label):
+            name = "点" if match[1] == "Point" else "制御点"
+            return f"{name} {match[2]}{_PICK_JA}{_INPUT_HINTS[mode]}"
     elif text.startswith(("Edit ", "Remove ", "Release ")):
         if match := re.fullmatch(r"(Edit|Remove|Release) Point ([1-9][0-9]*)", text):
             verb = {"Edit": "編集", "Remove": "削除", "Release": "リンク解除"}[match[1]]

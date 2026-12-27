@@ -207,6 +207,30 @@ def _automatic_vector(p, args):
             args["direction"] = ref
 
 
+def _wall_body_type(p, args, mode, side_offsets):
+    """Require caps for an extrusion wall, keeping saved offset sheets editable."""
+    original = p.original.get("args", {})
+    legacy_sheet = (original.get("offset_mode") == "Symmetric"
+                    and original.get("output") == "Sheet")
+    total = p.kind == "extrude" and mode == "Symmetric" and not legacy_sheet
+    capped = side_offsets or total
+    combo = p.fields["output"]
+    if capped:
+        if args["output"] == "Sheet":
+            # Removing an uncommitted offset must bring back the previous sheet.
+            p.restore_offset_sheet = True
+            with QSignalBlocker(combo):
+                p.set_value("output", "Solid")
+        args["output"] = "Solid"
+    elif getattr(p, "restore_offset_sheet", False):
+        p.restore_offset_sheet = False
+        if args["output"] == "Solid":
+            with QSignalBlocker(combo):
+                p.set_value("output", "Sheet")
+            args["output"] = "Sheet"
+    combo.setEnabled(not capped)
+
+
 def arguments(p, args):
     p.region_picker.check_inputs()
     if p.extent_owner and p.extent_owner != args["section"]:
@@ -227,12 +251,7 @@ def arguments(p, args):
     mode = p.value("offset_mode")
     points = linear and p.value("vector_method") == "Two Points"
     wall = mode in ("Single-Sided", "Two-Sided", "Symmetric per side")
-    if wall and args["output"] != "Solid":
-        if args["output"] != "Inferred":
-            with QSignalBlocker(p.fields["output"]):
-                p.set_value("output", "Solid")
-        args["output"] = "Solid"
-    p.fields["output"].setEnabled(not wall)
+    _wall_body_type(p, args, mode, wall)
     visibility = dict(
         point_refs=points,
         direction=linear and not points,
