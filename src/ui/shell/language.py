@@ -377,6 +377,8 @@ _FEATURE_ERRORS = {
     **SHEET_ERRORS,
     "Close every section loop for a solid or choose Sheet": "ソリッドの断面はすべて閉じるか、シートを選択してください",
     "Enter a positive thickness": "肉厚には 0 より大きい値を入力してください。",
+    "Choose an extrusion direction that leaves the open wall's section plane":
+        "開いた薄壁の断面平面と平行にならない押し出し方向を選択してください。",
     "Enter a positive second_offset": "終了オフセットには 0 より大きい値を入力してください。",
     "The wall offsets must be different": "開始と終了に異なるオフセットを指定してください。",
     "The second wall offset must exceed the first": "終了オフセットには開始オフセットより大きい値を指定してください。",
@@ -398,6 +400,7 @@ LABELS.update({
     "Total thickness": "全厚",
     "Two offsets (legacy)": "2 つのオフセット（旧方式）",
     "Profile offset": "プロファイルのオフセット",
+    "Reverse offset direction": "オフセット方向を反転",
     "Start offset": "開始オフセット",
     "End offset": "終了オフセット",
     "Thickness": "肉厚",
@@ -405,6 +408,10 @@ LABELS.update({
         "各プロファイルの両側に全厚の半分ずつを割り当てます。",
     "End offset is the distance on each side of the section.":
         "終了オフセットは断面の片側あたりの距離です。",
+    "Viewed from the extrusion arrow tip, positive offsets go right on open paths and outward on loops.":
+        "押し出し矢印の先端から見ると、正のオフセットは開いた断面では進行方向の右側、閉じた断面では外側に適用されます。",
+    "Viewed from the extrusion arrow tip, positive offsets go left on open paths and inward on loops.":
+        "押し出し矢印の先端から見ると、正のオフセットは開いた断面では進行方向の左側、閉じた断面では内側に適用されます。",
     "Positive distances go inward on loops and right along open paths.":
         "正の距離は閉じた断面では内側、開いた断面では進行方向の右側に適用されます。",
     "Positive distances go outward on closed profiles and left along open paths.":

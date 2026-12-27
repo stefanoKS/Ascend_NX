@@ -39,6 +39,11 @@ def notes(args):
         yield "Half of the total thickness lies on each side of every profile."
     elif mode == "Symmetric per side":
         yield "End offset is the distance on each side of the section."
+    elif args.get("offset_follows_vector"):
+        if args.get("reverse_section"):
+            yield "Viewed from the extrusion arrow tip, positive offsets go left on open paths and inward on loops."
+        else:
+            yield "Viewed from the extrusion arrow tip, positive offsets go right on open paths and outward on loops."
     elif args.get("reverse_section"):
         yield "Positive distances go inward on loops and right along open paths."
     elif mode in ("Two offsets", "Two-Sided", "Single-Sided"):
@@ -576,7 +581,7 @@ def dimensions(p, args, model, q, dims):
 
         source = profile_source(args, model.shapes, q)
         plane = section_plane(args, _records(p), model.frames, q)
-        guide = offset_guide(source, plane)
+        guide = offset_guide(source, plane, args=args, frames=model.frames)
         if guide:
             a, n = guide
             if args.get("reverse_section"):

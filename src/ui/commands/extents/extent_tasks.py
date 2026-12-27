@@ -252,6 +252,13 @@ def arguments(p, args):
     points = linear and p.value("vector_method") == "Two Points"
     wall = mode in ("Single-Sided", "Two-Sided", "Symmetric per side")
     _wall_body_type(p, args, mode, wall)
+    if linear and mode in ("Single-Sided", "Two-Sided"):
+        # Do not swap sides on an existing signed wall when opening its editor.
+        # New signed offsets follow the picked path and the extrusion arrow.
+        saved = p.original.get("args", {})
+        legacy = saved.get("offset_mode") in ("Single-Sided", "Two-Sided", "Two offsets")
+        if saved.get("offset_follows_vector", not legacy):
+            args["offset_follows_vector"] = True
     visibility = dict(
         point_refs=points,
         direction=linear and not points,

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, QObject, QIODevice, QSaveFile, QEvent, QSignalBlocker
 from PySide6.QtWidgets import (QApplication, QTabBar, QToolButton, QAbstractButton, QComboBox, QDialog,
-                                QLabel, QLineEdit, QListWidget, QMenu, QTreeWidget, QTabWidget, QWidget)
+                                QLabel, QLineEdit, QListWidget, QMenu, QTreeWidget, QTabWidget, QWidget, QWidgetItem)
 
 from core.locations import ROOT
 from .language import japanese
@@ -123,6 +123,19 @@ class Appearance(QObject):
             if refresh := getattr(owner.editor, "point_row_changed", None):
                 refresh()
             owner.fit_ribbon()
+            if language_changed and (note := getattr(owner.editor, "extent_note", None)) is not None:
+                # A regrouped form can cache the previous language's line count
+                # at this width. Keep the label in its row with an uncached item.
+                form = owner.editor.form
+                row, role = form.getWidgetPosition(note)
+                width = note.width()
+                if row >= 0 and form.itemAt(row, role).heightForWidth(width) != note.heightForWidth(width):
+                    form.takeAt(form.indexOf(note))
+                    form.setItem(row, role, QWidgetItem(note))
+            # Viewport callouts are positioned outside the form layout. Measure
+            # the new captions now, without recreating the focused value editor.
+            if owner.view.dimensions is not None:
+                owner.view.dimensions.position()
         finally:
             self._changing = False
         if save:

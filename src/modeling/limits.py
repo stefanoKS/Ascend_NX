@@ -33,6 +33,7 @@ EXTENSIONS = dict(
     tools=[],
     reverse=False,
     reverse_section=False,
+    offset_follows_vector=False,
     origin="",
     bounded_limits=False,
     tolerance="",
@@ -219,7 +220,7 @@ def _section(op, args, q, frames, shapes, support, axis=None):
             raise ValueError("Choose As drawn to form a thin wall around a line")
         if support is None:
             raise ValueError("Choose a planar section for the wall")
-        section = thin_section(section, v, support)
+        section = thin_section(section, v, support, frames=frames if op == "extrude" else None)
         if axis is not None:
             from .extents.revolution_limits import _radial
 

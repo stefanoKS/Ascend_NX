@@ -7,7 +7,7 @@ from FreeCAD import Vector
 
 from core.cad_values import point, location
 from .limits_profile import offset_wire
-from modeling.sections import TOL
+from modeling.sections import Inputs, TOL
 
 
 def _loops(section):
@@ -118,7 +118,30 @@ def _lines(wire, normal, offset):
     return Part.makePolygon(rail)
 
 
-def offset_guide(section, support):
+def _open_wall_normal(support, args, frames):
+    """Plane normal for signed open extrusions. None preserves the original side."""
+    if args is None or frames is None:
+        return None
+    if args.get("offset_mode") not in ("Single-Sided", "Two-Sided") or args.get("axis"):
+        return None
+    from modeling.limits import vector_frame
+
+    values = Inputs(args, None)
+    if not values.flag("offset_follows_vector"):
+        return None
+    axis = vector_frame(args, support, frames)
+    if values.flag("reverse"):
+        axis = axis.reversed()
+    # The in-plane projection of tangent × extrusion determines the side.
+    # Use the support normal to keep the true offset even on an oblique sweep.
+    normal = Vector(*support.z)
+    projection = normal.dot(Vector(*axis.z))
+    if abs(projection) <= 1e-12:
+        raise ValueError("Choose an extrusion direction that leaves the open wall's section plane")
+    return -normal if projection > 0 else normal
+
+
+def offset_guide(section, support, *, args=None, frames=None):
     """Dimension an ordinary profile at its circle radius or a straight edge midpoint."""
     wire = section.copy().makeWires("Wall guide").Wires[0]
     edges = wire.OrderedEdges
@@ -126,12 +149,21 @@ def offset_guide(section, support):
         edge = edges[0]
         a = edge.valueAt(edge.FirstParameter)
         return a, (a - location(edge.Curve)) / edge.Curve.Radius
-    if not all(isinstance(e.Curve, Part.Line) for e in edges):
-        return None
-    pts = [point(v) for v in wire.OrderedVertexes]
-    a, b = max(zip(pts, pts[1:]), key=lambda pair: (pair[1] - pair[0]).Length)
-    center = (a + b) / 2
-    n = Vector(*support.z).cross(b - a)
+    side = None if wire.isClosed() else _open_wall_normal(support, args, frames)
+    if side is not None and len(edges) == 1 and isinstance(edges[0].Curve, Part.Circle):
+        edge = edges[0]
+        t = sum(edge.ParameterRange) / 2
+        tangent = edge.tangentAt(t)
+        if edge.Orientation == "Reversed":
+            tangent = -tangent
+        center, n = edge.valueAt(t), side.cross(tangent)
+    else:
+        if not all(isinstance(e.Curve, Part.Line) for e in edges):
+            return None
+        pts = [point(v) for v in wire.OrderedVertexes]
+        a, b = max(zip(pts, pts[1:]), key=lambda pair: (pair[1] - pair[0]).Length)
+        center = (a + b) / 2
+        n = (side if side is not None else Vector(*support.z)).cross(b - a)
     if n.Length <= TOL:
         return None
     n.normalize()
@@ -192,7 +224,7 @@ def _band(wire, normal, low, high):
     return band, [inner, outer]
 
 
-def thin_section(section, v, support):
+def thin_section(section, v, support, *, frames=None):
     mode = v.raw["offset_mode"]
     if mode == "Symmetric":
         high = v.positive("thickness") / 2
@@ -214,9 +246,12 @@ def thin_section(section, v, support):
     if v.flag("reverse_section"):
         low, high = -high, -low
     normal = Vector(*support.z)
+    wires = _loops(section)
+    open_normal = None if all(w.isClosed() for w in wires) else _open_wall_normal(support, v.raw, frames)
     bands, rails = [], []
-    for wire in _loops(section):
-        band, paths = _band(wire, normal, low, high)
+    for wire in wires:
+        side = normal if wire.isClosed() or open_normal is None else open_normal
+        band, paths = _band(wire, side, low, high)
         bands.append(band)
         rails.extend(paths)
     if any(first.distToShape(second)[0] <= TOL for first, second in combinations(bands, 2)):

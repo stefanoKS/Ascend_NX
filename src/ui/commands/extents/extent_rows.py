@@ -463,8 +463,7 @@ def mount(p, linear):
         *selections, "extent_rule", "angle",
         p.pick_boundary, p.pick_region, "region", "position",
         p.region_cells.actions, p.region_cells.list, "region_x", "region_y", p.region_cells.xy,
-        "reverse_section",
-        *(["vector_method", "direction", "point_refs"] if linear else ["axis"]),
+        *(["vector_method", "direction", "point_refs"] if linear else ["reverse_section", "axis"]),
         "reverse", *([] if linear else ["origin"]),
         *limits, shortcuts,
         *(["tools", p.all_limits] if linear else ["bounded_limits"]), "closure",
@@ -472,6 +471,7 @@ def mount(p, linear):
         *(["draft_from", "draft_sense", "match_reference", "angle_option", "draft_angle", "back_angle",
            "chain_angles"] if linear else []),
         "offset_mode", "section_offset", "thickness", "first_offset", "second_offset",
+        *(["reverse_section"] if linear else []),
         "output", "tolerance",
     ]
     row = 1

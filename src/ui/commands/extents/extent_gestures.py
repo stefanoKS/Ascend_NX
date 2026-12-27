@@ -95,7 +95,7 @@ class Gestures(QObject):
             if p.nested:
                 records[p.nested["id"]] = p.nested
             plane = section_plane(args, records, model.frames, q)
-            guide = offset_guide(profile_source(args, model.shapes, q), plane)
+            guide = offset_guide(profile_source(args, model.shapes, q), plane, args=args, frames=model.frames)
             if not guide:
                 return
             a, normal = guide
