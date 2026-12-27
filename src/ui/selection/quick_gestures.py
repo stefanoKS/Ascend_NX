@@ -129,7 +129,7 @@ class DelayedPick:
                 else:
                     self.selection.quick_pick(choices)
         else:
-            self.view.picked.emit(hits,screen)
+            self.view.picked.emit(hits, screen, pos)
 
 
 class Title(QLabel):

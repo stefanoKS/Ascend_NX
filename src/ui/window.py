@@ -907,16 +907,21 @@ class Window(Workspace,QMainWindow):
         self.view.update()
         self.inspect()
 
-    def pick(self, hits, pos):
+    def pick(self, hits, pos, local=None):
         # A sketch stroke can use Shift for the same axis lock as its hover.
         # Selection collectors retain Shift-click to remove a member.
         remove = bool(self.view.pick_modifiers & Qt.ShiftModifier) and not getattr(
             self.editor, "shift_places_point", False
         )
         self.selection.cursor_point = None
-        if not remove and self.editor and self.editor.place_from_view(self.view.mapFromGlobal(pos)):
-            return
-        self.selection.cursor_point = self.view.mapFromGlobal(pos)
+        cursor = self.view.mapFromGlobal(pos)
+        if not remove and self.editor:
+            # A fractional display can shift the pick across a snap threshold
+            # if a viewport position is reconstructed from an integer menu pixel.
+            precise = local is not None and getattr(self.editor, "kind", None) in ("sketch", "studio_spline")
+            if self.editor.place_from_view(local if precise else cursor):
+                return
+        self.selection.cursor_point = cursor
         hits=[h for h in hits if self.selection.accepts(h) and (
             h in self.items or h in self.doc.model.annotations or h.partition(":")[0] in self.scene_ids)]
         if len(hits) <= 1:

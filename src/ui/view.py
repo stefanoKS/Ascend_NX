@@ -47,7 +47,8 @@ def distance(p, a, b):
 
 
 class View(QWidget):
-    picked = Signal(object, object)
+    # Hits, desktop menu position, and the unrounded position used for geometry.
+    picked = Signal(object, object, QPointF)
     hovered = Signal(str)
     confirm = Signal()
     options = Signal(object)
@@ -367,7 +368,7 @@ class View(QWidget):
                 hits=self.candidates(event.position())
                 if self.quick_delay and self.quick_delay.press(event,hits):
                     return
-                self.picked.emit(hits, event.globalPosition().toPoint())
+                self.picked.emit(hits, event.globalPosition().toPoint(), event.position())
             finally:
                 self.pick_modifiers = Qt.NoModifier
 
