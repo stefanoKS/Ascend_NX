@@ -61,6 +61,28 @@ class PartWorkflows(unittest.TestCase):
     def add(self,op,**args):
         return self.accept(self.task(op,**args))
 
+    def extrude_face(self, face, **args):
+        """Infer on a planar face opens Sketch. Deliberately choose its boundary instead."""
+        w = self.w
+        before = self.d.state(), self.d.depth
+        w.select(face)
+        placement = self.task("extrude")
+        self.assertEqual(placement.kind, "sketch")
+        self.assertEqual(placement.value("plane"), w.face_support(face))
+        QTest.mouseClick(placement.cancel, Qt.LeftButton)
+        self.pump()
+        self.assertEqual((self.d.state(), self.d.depth), before)
+        p = w.editor
+        self.assertEqual(p.kind, "extrude")
+        self.assertFalse(p.change)
+        p.collector.choose_rule("section_face")
+        w.select(face)
+        self.pump()
+        self.assertEqual(p.value("section"), w.face_support(face))
+        for name, value in args.items():
+            self.assertTrue(p.set_value(name, value), name)
+        return p
+
     def test_limits_faces_selection_and_dependent_regeneration(self):
         w=self.window()
         d=self.d
@@ -72,8 +94,8 @@ class PartWorkflows(unittest.TestCase):
         self.assertEqual(len(edges(shape,"Edge1","Single")),1)
         self.assertEqual(len(edges(shape,"Edge1","Tangent")),1)
         i=next(i for i,f in enumerate(shape.Faces,1) if f.normalAt(0,0).z>.999)
-        w.select(block+":Face"+str(i))
-        e=self.task("extrude",limit="Until Selected",end_plane=top,boolean="Unite",target=block)
+        e = self.extrude_face(f"{block}:Face{i}", limit="Until Selected", end_plane=top,
+                              boolean="Unite", target=block)
         self.assertEqual(e.value("section"),block+".Top")
         up=self.accept(e)
         self.assertAlmostEqual(d.active.shapes[up].Volume,14400)
@@ -288,8 +310,7 @@ class PartWorkflows(unittest.TestCase):
         moved=self.add("move_body",target=block,rx=30)
         face=next(i for i,f in enumerate(d.active.shapes[moved].Faces,1) if f.normalAt(0,0).z>.8)
         key=face_reference(moved,d.active.shapes[moved],"Face"+str(face))
-        w.select(moved+":Face"+str(face))
-        body=self.add("extrude",end=6)
+        body = self.accept(self.extrude_face(f"{moved}:Face{face}", end=6))
         self.assertIn(".Plane ",key)
         self.assertAlmostEqual(d.active.shapes[body].Volume,1200)
         grid=[[10*i,10*j,i*i+j] for i in range(3) for j in range(4)]

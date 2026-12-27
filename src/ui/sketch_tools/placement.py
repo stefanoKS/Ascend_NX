@@ -61,3 +61,47 @@ def committed(t, args):
     for k in SIZES:
         with QSignalBlocker(t.fields[k]):
             t.set_value(k, args.get(k, 0))
+
+
+def orient_to_support(t):
+    """Face the chosen support. A distant component should not set the drawing scale."""
+    from itertools import product
+    from core.frames import Frame, ZERO
+    from core.topology import all_planes
+
+    view = t.window.view
+    frame = t.frame()
+    ref = t.value("plane")
+    owner, _, tag = ref.partition(".")
+    positions = view.patch(ref, frame)
+    if owner in t.d.active.shapes:
+        for key, _, face in all_planes(t.d.active.shapes[owner]):
+            if key == tag:
+                box = face.optimalBoundingBox(False)
+                positions = list(product((box.XMin, box.XMax), (box.YMin, box.YMax),
+                                         (box.ZMin, box.ZMax)))
+                break
+    # Retain an existing, usable normal view, including its calibrated zoom.
+    if view.camera.x == frame.x and view.camera.y == frame.y:
+        pixels = [view.project(p) for p in positions]
+        if any(view.rect().contains(p.toPoint()) for p in pixels) and any(
+            (p - pixels[0]).manhattanLength() >= 48 for p in pixels
+        ):
+            return
+    view.camera = Frame(ZERO, frame.x, frame.y, frame.z)
+    view.fit(positions=positions)
+
+
+def reveal_if_outside(window, uid):
+    """A remote support chosen by name can be entirely outside the previous 3D view."""
+    view = window.view
+    if view.clip:
+        return
+    item = next((entry for entry in view.scene.items if entry.uid == uid), None)
+    if item is None:
+        return  # Keep layer and isolation settings intact.
+    pixels = [view.project(p) for p in item.mesh.bounds.tolist()]
+    xs, ys = [p.x() for p in pixels], [p.y() for p in pixels]
+    if max(xs) < 0 or max(ys) < 0 or min(xs) >= view.width() or min(ys) >= view.height():
+        window.navigation.remember()
+        view.fit()

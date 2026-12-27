@@ -88,6 +88,9 @@ class Appearance(WindowCase):
         w.view.fit()
         size=w.view.size()
         p=self.open("plane")
+        self.assertEqual(p.mode.currentText(),"Inferred")
+        p.mode.setCurrentIndex(p.mode.findData("principal"))
+        self.pump()
         p.name.setText("Home")
         before=p.change
         current = p.mode.currentData()

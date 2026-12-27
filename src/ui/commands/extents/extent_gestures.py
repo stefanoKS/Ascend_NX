@@ -70,7 +70,7 @@ class Gestures(QObject):
                 menu.addAction("Snap " + key.title() + " to Object",
                                lambda checked=False, k=key: arm(p, "snap_" + k))
         menu.addAction("Symmetric Value", p.symmetric)
-        if p.value("output") == "Solid":
+        if p.proposed["output"] == "Solid":
             menu.addSeparator()
             for mode in ("New", "Unite", "Subtract", "Intersect"):
                 menu.addAction(mode, lambda checked=False, m=mode: p.set_value("boolean", m))

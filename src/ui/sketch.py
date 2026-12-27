@@ -62,7 +62,7 @@ DIMENSIONS = {
 
 
 class SketchTask(Task):
-    def __init__(self, window, uid=None, plane=None, caller=None):
+    def __init__(self, window, uid=None, plane=None, caller=None, *, direct=False):
         super().__init__(window, "sketch", uid, apply=caller is None)
         self.caller = caller
         self.preview_q = self.d.result.quantities
@@ -97,12 +97,16 @@ class SketchTask(Task):
         self.clicks = []
         self.drawing = False
         self.ok.setText("Finish Sketch")
+        self.setup = None
         self.name = self.field(
             "name",
             record["name"] if record else f"Sketch {1 + sum(r['op'] == 'sketch' for r in history)}",
         )
         planes = window.frame_options("plane", exclude=uid)
-        chosen = args.get("plane", plane or "ABS.XY")
+        placing = not record and not direct
+        if placing:
+            planes = [("", "Select plane or face"), *planes]
+        chosen = args.get("plane", plane or ("" if placing else "ABS.XY"))
         if ":Face" in chosen:
             chosen = window.face_support(chosen)
         if chosen not in dict(planes):
@@ -154,11 +158,12 @@ class SketchTask(Task):
         self.snap = QCheckBox("Snap")
         self.snap.setChecked(True)
         self.snap.setToolTip(
-            "Snap to the origin, endpoints, centers and horizontal or vertical directions. Hold Alt to bypass."
+            "Snap to points, curves and directions. Pick just outside a circle for a tangent. Hold Alt to bypass."
         )
         self.use_values = button("Use values", self.accept_fields)
         self.back = button("Back", self.back_point)
         self.infer = QCheckBox("Infer")
+        self.infer.setChecked(True)
         self.infer.setToolTip(
             "Keep unambiguous snaps as relations. Turn off to review each suggestion before keeping it."
         )
@@ -220,8 +225,22 @@ class SketchTask(Task):
             attach(widget, dimension(key), self.quantities)
         self.field("construction", False, text="Construction only")
         self._load(0 if self.elements else None, "rectangle")
+        if placing:
+            from .sketch_tools.setup import CreateSketch
+            self.setup = CreateSketch(self)
 
     def start(self):
+        if self.setup or self.window.view.perspective:
+            self.remember_camera()
+            self.window.view.set_perspective(False)
+        if self.setup:
+            return self.setup.start()
+        self.start_editing()
+        if self.caller and self.elements:
+            self.enter_sketch()
+
+    def start_editing(self):
+        self.window.show_sketch_tab()
         self.window.view.overlay = self.overlay
         self.rapid = Rapid(self)
         self.live = LiveInput(self)
@@ -232,14 +251,18 @@ class SketchTask(Task):
         super().start()
         self.focus_canvas()
 
-    def enter_sketch(self):
-        """Direct activation edits in the view. Explicit Edit still offers the setup panel."""
+    def remember_camera(self):
         view = self.window.view
         if self.return_camera is None:
             self.return_camera = (
                 view.camera, view.focus, QPointF(view.pan), view.scale, view.perspective,
                 getattr(view, "_fitted", None), getattr(view, "_fit_extents", None),
             )
+
+    def enter_sketch(self):
+        """Direct activation edits in the view. Explicit Edit still offers the setup panel."""
+        self.remember_camera()
+        view = self.window.view
         self.window.command_host.hide()
         view.set_perspective(False)
         if self.overlay.paths:
@@ -263,7 +286,7 @@ class SketchTask(Task):
                     frame.point((x, y, 0)) for x in bounds[0] for y in bounds[1]
                 ])
         else:
-            self.orient()
+            placement.orient_to_support(self)
         self.focus_canvas()
         self.prompt()
 
@@ -299,6 +322,8 @@ class SketchTask(Task):
         self.window.prompt.setText(str(message))
 
     def advance_selection(self):
+        if self.setup:
+            return False
         if self.quick.mode:
             self.quick.advance()
             return True
@@ -374,7 +399,7 @@ class SketchTask(Task):
         if self.dims:
             self.dims.close()
             self.dims = None
-        if self.window.view.overlay is self.overlay:
+        if self.window.view.overlay in (self.overlay, self.setup):
             self.window.view.overlay = None
         if self.return_camera:
             view = self.window.view
@@ -392,7 +417,8 @@ class SketchTask(Task):
             ) from exc
 
     def placement(self):
-        return placement.values(self)
+        args = placement.values(self)
+        return self.setup.arguments(args) if self.setup else args
 
     def orient(self):
         try:
@@ -423,10 +449,15 @@ class SketchTask(Task):
         self.origin_pick.setChecked(self.pick_role == "origin")
         self.references.edge.setChecked(self.pick_role == "edge")
         self.references.pick.setChecked(self.pick_role == "source")
+        if hasattr(self, "input_rows"):
+            self.input_rows.update()
         self.overlay.cursor = None
         if self.live:
             self.live.visible_stage()
         self.prompt()
+
+    def graphics_candidates(self, ids, pos):
+        return self.setup.candidates(ids, pos) if self.setup else ids
 
     def take(self, uid):
         if self.pick_role == "source":
@@ -449,6 +480,8 @@ class SketchTask(Task):
         try:
             ref = self.window.face_support(uid) if ":Face" in uid else uid
             if not self.set_value(role, ref):
+                if role == "plane" and self.setup and self.setup.method.currentData() == "infer":
+                    raise ValueError("Select a work-part CSYS, plane or planar face")
                 raise ValueError(
                     "Select a work-part plane or planar face"
                     if role == "plane"
@@ -456,10 +489,18 @@ class SketchTask(Task):
                     if role == "origin"
                     else "Select a work-part axis"
                 )
-            self.arm("")
+            if self.setup:
+                if role == "plane":
+                    point = getattr(self.window.selection, "active_point", None)
+                    self.setup.corner = self.setup.corner_at(uid, point)
+            else:
+                self.arm("")
             self.refresh()
         except ValueError as exc:
-            self.invalid(exc)
+            if self.setup:
+                self.report(exc)
+            else:
+                self.invalid(exc)
 
     def method_changed(self, *_):
         if not self.building:
@@ -484,6 +525,8 @@ class SketchTask(Task):
 
     def tool(self, key):
         if not key or self.building:
+            return
+        if self.setup and not self.setup.accept():
             return
         if key == "sketch_constraints":
             control = self.mode_bar.constraints
@@ -710,6 +753,12 @@ class SketchTask(Task):
         self.form.setRowVisible(self.suggestion_row, bool(records))
 
     def set_element(self, type, **values):
+        # A scripted element is already defined in its local frame.
+        if self.setup:
+            if not self.value("plane"):
+                self.set_value("plane", "ABS.XY")
+            if not self.setup.accept():
+                raise ValueError(self.feedback.text())
         self._insert(type, values, [])
 
     def _insert(self, type, values, drivers, joins=()):
@@ -729,10 +778,8 @@ class SketchTask(Task):
                 local = self.rules.local()[: self.current]
                 normalized, params = self.candidate(self.inputs())
                 q = Quantities(self.d.units, params)
-                proposals = infer(
-                    local + [dict(type=type, **resolved(normalized["elements"][self.current], q))],
-                    self.current,
-                )
+                local.append(dict(type=type, **resolved(normalized["elements"][self.current], q)))
+                proposals = infer(local, self.current)
                 from sketching.driving import compatible_inferences
 
                 for joint in joint_rules:
@@ -741,7 +788,9 @@ class SketchTask(Task):
                 explicit = [*joins, *(r["refs"] for r in spline_joins)]
                 proposals = compatible_inferences(proposals, drivers, explicit)
                 if self.infer.isChecked():
-                    self.relations.extend(proposals)
+                    self.relations.extend(
+                        dict(r, automatic=True) for r in self.overlay.proposed(proposals, local)
+                    )
             except ValueError:
                 pass
         self.relations.extend(joint_rules)
@@ -795,6 +844,8 @@ class SketchTask(Task):
     def input_changed(self, *_):
         if self.building:
             return
+        if self.setup:
+            return self.setup.changed(self.sender())
         if self.dims and self.dims.events.editing is self.sender() and self.sender() is not None:
             return
         if (self.sender() is self.fields["points"]
@@ -822,6 +873,8 @@ class SketchTask(Task):
             self.accept_fields()
 
     def prompt(self):
+        if self.setup:
+            return
         kind = self.element_type
         self.chain.show()
         path = kind in ("polyline", "spline", "pole_spline")
@@ -865,6 +918,8 @@ class SketchTask(Task):
                 msg += " F6 changes input mode."
             if method in ("three", "ends") and len(self.clicks) == 2:
                 msg += " Cross a circular marker to switch the third pick."
+        elif not self.elements:
+            msg = "Choose a sketch tool to draw on the selected plane."
         elif kind == "pattern":
             msg = "Edit the seed or change the pattern under Modify geometry."
         elif kind == "corner":
@@ -1019,14 +1074,15 @@ class SketchTask(Task):
                     self.select(hit)
                     self.navigator.highlight(f"E{hit + 1}")
                 return True
-            point, _ = self.live.cursor(*self.overlay.point(self.window.view, pos))
-            self.place_point(point)
+            point, hint = self.live.cursor(*self.overlay.point(self.window.view, pos))
+            self.place_point(point, hint)
         except ValueError as exc:
             self.report(exc)
         return True
 
-    def place_point(self, point):
+    def place_point(self, point, hint=""):
         try:
+            self.overlay.remember(point, hint)
             if (self.chain.profile and self.chain.first is not None and self.clicks
                     and point == self.clicks[-1]):
                 self.chain.switch_segment()
@@ -1067,7 +1123,7 @@ class SketchTask(Task):
                     else:
                         self.chain.continue_line(first)
                 return True
-            pts = self.clicks + [point]
+            pts = self.overlay.clicks(point) + [point]
             if self.element_type == "arc" and len(pts) == 2 and pts[0] == pts[1]:
                 raise ValueError("Choose two distinct arc points.")
             if self.method.currentData() == "circle_three" and point in self.clicks:
@@ -1090,7 +1146,7 @@ class SketchTask(Task):
             ):
                 self.chain.place(pts)
                 return True
-            self.clicks.append(point)
+            self.clicks[:] = pts
             self.live.history.append(self.live.locked())
             self.live.stage()
             self.overlay.cursor = None
@@ -1179,6 +1235,8 @@ class SketchTask(Task):
     def refresh(self):
         if self.building:
             return
+        if self.setup:
+            return self.setup.refresh()
         self.quick.reset()
         self.sync_drivers()
         self.findings.clear()
@@ -1279,6 +1337,8 @@ class SketchTask(Task):
                 "Pick the next point or click Back."
                 if self.clicks
                 else "Draw the first element or enter dimensions and choose Use values."
+                if self.drawing
+                else "Choose a sketch tool to draw on the selected plane."
             )
             return
         if self.clicks:
@@ -1289,6 +1349,8 @@ class SketchTask(Task):
         self.sync_actions()
 
     def pending_pick(self):
+        if self.setup:
+            return True
         return bool(self.points_pending or self.clicks or self.rapid.active or (self.drawing and self.live.locked())
                     or self.chain.profile and self.chain.first is not None)
 
@@ -1314,6 +1376,10 @@ class SketchTask(Task):
         return msg
 
     def apply_now(self, close=False):
+        if self.setup:
+            if close:
+                self.setup.accept()
+            return
         if self.pending_pick():
             return
         if self.caller is None:
@@ -1333,6 +1399,7 @@ class SketchTask(Task):
             )
 
     def after_commit(self, uid, close):
+        newly_placed = self.uid is None and self.return_camera is not None
         if self.quick.mode:
             self.quick.end()
         self.uid = uid
@@ -1347,3 +1414,5 @@ class SketchTask(Task):
             self.attach_dimensions()
             self._load(self.current, self.element_type)
         super().after_commit(uid, close)
+        if newly_placed and close:
+            placement.reveal_if_outside(self.window, uid)

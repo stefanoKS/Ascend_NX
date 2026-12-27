@@ -97,6 +97,70 @@ def profile_source(args, shapes, q=None):
     return section
 
 
+def transversal_axis(section, plane, frames):
+    """Use a principal direction only when the default would make a zero-area wall."""
+    from core.cad_values import axis
+    from core.frames import dot
+
+    default = frames[plane].z
+    surface = section.findPlane()
+    if surface is not None:
+        normal = tuple(axis(surface))
+        if abs(dot(normal, default)) > 1.e-9:
+            return ""
+        return max(("ABS.X", "ABS.Y", "ABS.Z"), key=lambda k: abs(dot(normal, frames[k].z)))
+    tangents = [tuple(e.tangentAt(e.FirstParameter)) for e in section.Edges if isinstance(e.Curve, Part.Line)]
+    # Separate closed loops can have their own planes. A direction along
+    # one of those planes would fold the sheet back over itself.
+    normals = []
+    for wire in section.copy().makeWires("Direction").Wires:
+        if wire.isClosed() and (support := wire.findPlane()) is not None:
+            normals.append(tuple(axis(support)))
+
+    def valid(direction):
+        return (all(abs(dot(t, direction)) < 1 - 1.e-12 for t in tangents)
+                and all(abs(dot(n, direction)) > 1.e-9 for n in normals))
+
+    if valid(default):
+        return ""
+    choices = [k for k in ("ABS.X", "ABS.Y", "ABS.Z") if valid(frames[k].z)]
+    if not choices:
+        if normals:
+            raise ValueError("Choose an oblique vector across each closed profile and away from the section edges")
+        raise ValueError("Select a direction that is not parallel to a section edge")
+
+    def clearance(key):
+        direction = frames[key].z
+        return min([1 - dot(t, direction)**2 for t in tangents]
+                   + [dot(n, direction)**2 for n in normals])
+
+    return max(choices, key=clearance)
+
+
+def inferred_body(args, shapes, q):
+    """Choose once from the actual section, after resolving its saved edge rules.
+
+    Regions and wall/closure tools supply their own closed outlines. Never turn
+    a failed solid operation into a sheet by swallowing its construction error.
+    """
+    values = Inputs({**DEFAULTS["extrude"], **EXTENSIONS, **args}, q)
+    data = values.raw
+    if (data["boolean"] != "New" or data["region"] != "All"
+            or data["offset_mode"] != "Single" or data["closure"] != "As drawn"
+            or values.number("section_offset")):
+        return "Solid"
+    section = profile_source(args, shapes, q)
+    if data["tolerance"] != "":
+        from .extents.limits_tolerance import prepare
+
+        # Only an explicitly dimensioned, resolvable return may close a gap.
+        section = prepare(section, Inputs({**data, "output": "Solid"}, q))
+    wires = section.copy().makeWires("Section").Wires
+    if not wires or not all(wire.isClosed() for wire in wires):
+        return "Sheet"
+    return "Solid" if section.findPlane() is not None else "Sheet"
+
+
 def _section_shapes(args, shapes, section):
     # An edge's owner can also be the Boolean target. Never replace it with wires.
     key = "__extent_profile" if args.get("section_keys") or args.get("section_intents") else args["section"]

@@ -43,6 +43,16 @@ def has_icon(item):
     return not item.icon().pixmap(24, 24).isNull()
 
 
+def accept_sketch_support(w):
+    task = w.editor
+    if not task or task.kind != "sketch" or not task.set_value("plane", "ABS.XY"):
+        raise AssertionError("The sketch attachment is missing")
+    QTest.mouseClick(task.ok, Qt.LeftButton)
+    pump()
+    if w.command_host.isVisible() or w.tabs.key(w.tabs.currentIndex()) != "Sketch":
+        raise AssertionError("The contextual Sketch tab is missing")
+
+
 def record_routes(w):
     """Activate every entry in Menu (including the contextual Sketch tab)."""
     where = paths(TABS, NAMES)
@@ -54,8 +64,7 @@ def record_routes(w):
                          finder=next((s for s in labels if w.lookup.get(s.lower()) == key), ""))
     w.command("sketch")
     pump()
-    if not w.editor or w.editor.kind != "sketch":
-        raise AssertionError("The contextual Sketch tab is missing")
+    accept_sketch_support(w)
     menu = w.menu_button.menu()
     menu.aboutToShow.emit()
     trials = []
@@ -155,6 +164,9 @@ def capture_menus(w):
         w.select("")
         w.command(route)
         pump()
+        if route == "sketch":
+            context("Create Sketch")
+            accept_sketch_support(w)
         context(title)
         w.cancel()
         pump()
@@ -189,7 +201,9 @@ def trials(w):
         pump()
         assert w.editor is None and (d.state(), d.depth) == before, key
 
-    options = {**MODES, "wcs": WCS_MODES}
+    from ui.parameters.datum_methods import frame_modes
+    opening = {method: (title, "") for method, title in frame_modes("plane")}
+    options = {**MODES, "plane": opening, "wcs": WCS_MODES}
     for family, modes in options.items():
         for mode, (name, _) in modes.items():
             key = family + "/" + mode

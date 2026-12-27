@@ -204,6 +204,7 @@ class LiveInput(CanvasBar):
 
     def reset(self):
         self.history = []
+        self.task.overlay.accepted.clear()
         for box in self.orders:
             box.setCurrentIndex(0)
         self.stage()
@@ -235,6 +236,9 @@ class LiveInput(CanvasBar):
 
     def stage(self, restore=None, *, switching=False):
         t = self.task
+        del t.overlay.accepted[len(t.clicks):]
+        if not switching:
+            t.overlay.pending = None
         self.raw = None
         self.invalid_message = ""
         if not switching:
@@ -385,7 +389,7 @@ class LiveInput(CanvasBar):
         t = self.task
         self.raw = (point, hint)
         values = driving.values(
-            t.element_type, t.method.currentData(), t.clicks, point, self.input_mode
+            t.element_type, t.method.currentData(), t.overlay.clicks(point), point, self.input_mode
         )
         for key, (button, field) in zip(self.keys, self.controls):
             if not button.isChecked():
@@ -435,7 +439,7 @@ class LiveInput(CanvasBar):
         """Show evaluated sizes near the actual pick, even when the bar contains formulas."""
         t = self.task
         measured = driving.values(
-            t.element_type, t.method.currentData(), t.clicks, point, self.input_mode
+            t.element_type, t.method.currentData(), t.overlay.clicks(point), point, self.input_mode
         )
         locked = self.locked()
         labels = []
@@ -444,6 +448,10 @@ class LiveInput(CanvasBar):
             unit = "deg" if angle else t.d.units
             value /= UNITS[unit][0]
             name = driving.LABELS[key].removesuffix(" °")
+            if t.window.tabs.language == "ja":
+                from ui.shell.language import japanese
+
+                name = japanese(name)
             suffix = "°" if angle else " " + unit
             labels.append(("● " if key in locked else "") + f"{name} {value:.5g}{suffix}")
         return "   ".join(labels)
@@ -479,9 +487,9 @@ class LiveInput(CanvasBar):
             )
             return
         try:
-            point, _ = self.cursor(*(self.raw or self.seed()))
+            point, hint = self.cursor(*(self.raw or self.seed()))
             self.view.setFocus()
-            self.task.place_point(point)
+            self.task.place_point(point, hint)
         except ValueError as exc:
             self.task.report(exc)
 

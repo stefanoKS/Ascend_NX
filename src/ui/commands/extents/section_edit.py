@@ -9,6 +9,49 @@ from ui.selection.selection_art import option_icon, rule_icon
 from . import extent_sections as sections
 
 
+def _internal_input(p):
+    """Resolve the same normalized sketch as Finish, even if the full extrusion fails."""
+    owner = sections.internal_id(p)
+    if not owner or (p.value("extent_rule") != "Single" and p.extent_owner != owner):
+        return None
+    hover = p.edge_hover
+    try:
+        sections._fresh(p)
+        params = p.dimension_parameters(for_sketch=True)
+        stamp = (p.nested, params.copy())
+        if hover.internal and hover.internal[0] == stamp:
+            return hover.internal[1]
+        from sketching.declarations import normalize
+
+        values = normalize(p.nested["args"], params)
+        plan = p.d.plan_feature("sketch", p.nested["name"], values, parameters=params)
+        item = next((row for row in plan.model.scene(p.d.work)
+                     if row["id"] == plan.uid and row.get("pickable", True)), None)
+    except sections.ERRORS:
+        item = None
+    # Edits can replace Edge1 with a different curve in the same command.
+    # Discard all cached hits and invalidate pending QuickPick actions.
+    hover.generation += 1
+    hover.cache.clear()
+    hover.internal = None
+    if item is not None:
+        item.update(id=owner, feature=owner, color=(.025, .38, .51), section_sketch=True)
+        item["filter_color"] = item["color"]
+        hover.internal = stamp, item
+    hover.sync()
+    if item is not None and p.extent_owner == owner and hover.count:
+        # A retained witness can have a different display number after re-edit.
+        # Refresh labels without changing the ordered tokens or firing a pick.
+        box = p.fields["section_keys"]
+        keys = box.value()
+        labels = sections._labels(p, sections._records(p), legacy=not keys[0].startswith("@"))
+        for i, (_, label) in enumerate(labels):
+            box.options[keys[i]] = label
+            box.list.item(i).setText(label)
+            box.menu.setItemText(box.menu.findData(keys[i]), label)
+    return item
+
+
 def input_scene(p, sources, preview):
     """Keep the original edges under a non-pickable, translucent result."""
     if p.uid:
@@ -17,6 +60,12 @@ def input_scene(p, sources, preview):
         for data in sections._records(p):
             owners.update((data["section"], *data.get("sections", ())))
         restore_inputs(p, sources, owners)
+    internal = _internal_input(p)
+    if internal is not None:
+        view = p.window.view
+        if not set(internal.get("layers", ())).intersection(view.hidden_layers):
+            sources[internal["id"]] = internal
+            p.window.names[internal["id"]] = p.nested["name"]
     items = list(sources.values())
     if preview and preview.uid:
         for item in preview.model.scene(p.d.work, preview.uid):
@@ -40,7 +89,7 @@ def _matches(p, hits):
     for index, record in enumerate(sections._records(p)):
         row = sections._row(record)
         angle = sections._angle(p) if row["rule"] == "Tangent" else .5
-        selected = replay_intent(record, p.d.active.shapes, angle)
+        selected = replay_intent(record, sections.source_shapes(p), angle)
         for uid in hits:
             if uid in selected.members:
                 yield index, uid, selected.members, row
@@ -86,7 +135,7 @@ def _drop(p, match):
         return
     if row.get("stop_at_intersection"):
         raise ValueError("Remove the trimmed collection or select its spans again.")
-    keep = [resolve_intent(p.d.active.shapes, key, "Single").args
+    keep = [resolve_intent(sections.source_shapes(p), key, "Single").args
             for key in dict.fromkeys(members) if key != uid]
     _replace(p, index, keep, "Single")
 
@@ -156,7 +205,7 @@ def quick_remove(p, choices):
 
 def _resolve(p, uid, rule):
     owner = uid.partition(":")[0]
-    return resolve_intent(p.d.active.shapes, uid, rule, visible=sections._visible(p),
+    return resolve_intent(sections.source_shapes(p), uid, rule, visible=sections._visible(p),
                           group=sections._group(p, owner) if rule == "Group" else (),
                           tangent_angle=sections._angle(p) if rule == "Tangent" else .5)
 
@@ -171,10 +220,10 @@ def _member_actions(p, menu, match, valid):
     icon = rule_icon(row["rule"], dark, family="section")
     menu.setProperty("memberRules", True)
     title = w.tabs.caption("Edit Selection")
-    branch = menu.addMenu(icon, f"{title} · {p.entries[owner]['name']} · {edge} ({index+1})")
+    branch = menu.addMenu(icon, f"{title} · {sections.entry(p, owner)['name']} · {edge} ({index+1})")
     branch.setObjectName("section_member")
     branch.addSection(f"{w.tabs.caption(dict(SECTIONS)[row['rule']])} ({len(members)})")
-    shape = p.d.active.shapes[owner]
+    shape = sections.source_shapes(p)[owner]
     choices = {"Single", "Tangent", "Connected", "Loop"}
     if shape.Faces:
         choices.add("Body edges" if shape.Solids else "Sheet edges")

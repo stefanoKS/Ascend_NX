@@ -1,6 +1,6 @@
 """Nonmodal, selection-aware task panel. A tab change never owns this panel."""
 
-from PySide6.QtCore import QEvent, QPointF, Qt, QTimer
+from PySide6.QtCore import QEvent, QPointF, QSignalBlocker, Qt, QTimer
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -18,6 +18,7 @@ from core.features import work_frame
 from core.dimension_inputs import datum,datum_kind,reference
 from .parameters.dimension_inputs import attach as attach_dimension
 from .parameters import datum_methods
+from .parameters.plane_inference import PlaneInputs
 from core.frames import Frame, add, along, children, mul
 from core.options import CHOICES, DISPLAY, FIELDS, MODES, TITLES, WCS_MODES, fields, key
 from core.units import UNITS
@@ -137,7 +138,7 @@ class Editor(QFrame):
         layout.setSpacing(10)
         layout.addWidget(label(("Edit " if uid else "") + title, "heading"))
         work = self.d.model.label(self.d.work) if self.d.work else self.window.part_name()
-        self.target = label(f"{work}   /   {self.d.units}    ·    degrees")
+        self.target = label(f"{work}   /   {self.d.units}    ·    °")
         self.target.setAccessibleName("Work Part and affected occurrences")
         uses = self.d.model.uses(self.d.target)
         if len(uses) > 1 and kind in MODES:
@@ -151,14 +152,21 @@ class Editor(QFrame):
         if kind in MODES:
             self.name = QLineEdit(self.initial.get("name", self.next_name()))
             layout.addWidget(self.name)
-            self.mode = combo([(m, t[0]) for m, t in MODES[kind].items()], self.initial.get("mode"))
+            self.mode = combo(datum_methods.frame_modes(kind, bool(uid)), self.initial.get("mode"))
         elif kind == "wcs":
             self.mode = combo([(m, t[0]) for m, t in WCS_MODES.items()])
         elif kind == "convert":
             self.mode = combo([("point", "Point"), ("vector", "Vector")])
         self.infer = None
+        self.plane_inputs = None
         self.cursor_pick = None
-        if kind in MODES or kind == "wcs":
+        if kind == "plane" and not uid:
+            datum_methods.setup(self, self.mode)
+            self.mode.setToolTip("Plane Type")
+            layout.addWidget(self.mode)
+            self.plane_inputs = PlaneInputs(self)
+            self.window.set_filter("all")
+        elif kind in MODES or kind == "wcs":
             datum_methods.setup(self,self.mode)
             self.infer = QPushButton("Infer")
             self.infer.setCheckable(True)
@@ -306,12 +314,12 @@ class Editor(QFrame):
         return True
 
     def next_name(self):
-        names = {v["name"] for v in self.d.nodes.values()}
-        names.update(v["name"] for v in self.d.active.geometry_datums.values())
-        i = 1
-        while f"{TITLES[self.kind]} {i}" in names:
-            i += 1
-        return f"{TITLES[self.kind]} {i}"
+        return datum_methods.next_name(self.d, self.kind)
+
+    def effective_mode(self):
+        if self.plane_inputs and self.plane_inputs.active:
+            return self.plane_inputs.method
+        return self.mode.currentData() if self.mode else None
 
     def rebuild(self):
         if self.mode and datum_methods.change(self,self.mode.currentData()):
@@ -319,7 +327,8 @@ class Editor(QFrame):
         self.building = True
         if self.placement and self.kind == "wcs":
             self.placement.clear()
-        mode = self.mode.currentData() if self.mode else None
+        mode = self.effective_mode()
+        inferred = self.plane_inputs and self.plane_inputs.active
         old = self.scroll.widget()
         keep = DISPLAY.get(self.kind, []) + [
             "reverse",
@@ -335,6 +344,15 @@ class Editor(QFrame):
         grid_opts = (
             self.grid_panel.value() if self.grid_panel else self.initial.get("grid_options", {})
         )
+        if inferred and old:
+            # Clearing a support temporarily removes its controls. Restore the
+            # user's distances, display settings and motions on the next pick.
+            if self.fields:
+                self.plane_inputs.draft.update({k: value_of(w) for k, w in self.fields.items()})
+                self.plane_inputs.position = motions, grid_opts
+            else:
+                motions, grid_opts = self.plane_inputs.position
+            retained.update(self.plane_inputs.draft)
         self.handle_input = None
         self.handle_value = None
         self.motion_rows = []
@@ -351,8 +369,22 @@ class Editor(QFrame):
         self.form.setSpacing(6)
         requested = []
         self.cursor_pick = None
+        if inferred:
+            self.plane_inputs.mount()
+            # A pick from the combo or its child dialog can still be dispatching.
+            if old:
+                self.scroll.takeWidget().deleteLater()
+            if not mode:
+                self.form.addStretch()
+                self.scroll.setWidget(block)
+                self.arm("objects")
+                self.building = False
+                self.refresh()
+                return
         if self.kind in MODES:
             requested = fields(self.kind, mode)
+            if inferred:
+                requested = [k for k in requested if k not in self.plane_inputs.binding]
             if self.kind == "plane" and mode == "offset" and not self.uid:
                 requested.insert(requested.index("reverse"), "count")
             if mode not in ("snapshot", "work", "view", "frozen"):
@@ -396,10 +428,15 @@ class Editor(QFrame):
             value = retained.get(f, value)
             if self.kind == "axis" and f == "reverse":
                 text = "Reverse axis direction"
+            if inferred and f == "flip_distance":
+                text = "Reverse Direction"
             if f == "axis" and mode in ("angle", "rotate") and self.kind != "axis":
                 text = "Rotation axis"
             if DISPLAY.get(self.kind) and f == DISPLAY[self.kind][0]:
-                self.form.addWidget(label("Display", "heading"))
+                if inferred:
+                    self.form = self.plane_inputs.section("Display", False)
+                else:
+                    self.form.addWidget(label("Display", "heading"))
             if dtype in MODES:
                 items = self.window.options_for(dtype, self.uid)
                 if not self.uid and prefilled is None and self.window.view.selected in dict(items):
@@ -472,11 +509,14 @@ class Editor(QFrame):
             self.form.addWidget(label("Drag a corner or edge handle in the view."))
         if self.kind in ("csys", "plane"):
             self.grid_panel = GridOptions(grid_opts, csys=self.kind == "csys")
-            if not old:
+            if not old or not hasattr(self, "base_grid"):
                 self.base_grid = self.grid_panel.value()
             self.form.addWidget(self.grid_panel)
         if self.kind in MODES:
-            self.form.addWidget(label("Position", "heading"))
+            if inferred:
+                self.form = self.plane_inputs.section("Position", bool(motions))
+            else:
+                self.form.addWidget(label("Position", "heading"))
             self.motion_form = QVBoxLayout()
             self.form.addLayout(self.motion_form)
             self.motion_buttons = row(
@@ -484,8 +524,17 @@ class Editor(QFrame):
                 button("+ Rotate", lambda: self.add_motion("rotate")),
             )
             self.form.addWidget(self.motion_buttons)
+        if inferred:
+            self.form = self.plane_inputs.outer
         self.form.addStretch()
         self.scroll.setWidget(block)
+        if self.plane_inputs:
+            if self.window.editor is self:
+                self.plane_inputs.reveal()
+            else:
+                # Preselection populates the controls before present_editor
+                # restores the last floating size. Measure them after that.
+                QTimer.singleShot(0, self, self.plane_inputs.reveal)
         # Switching methods replaces the pick buttons after the host opens.
         from .selection.selection_art import decorate_shortcuts
         decorate_shortcuts(block, self.window.tabs.dark)
@@ -501,7 +550,16 @@ class Editor(QFrame):
             w.installEventFilter(self)
             w.textChanged.connect(self.refresh)
         for w in block.findChildren(QComboBox):
-            w.currentIndexChanged.connect(self.refresh)
+            if not inferred or w is not self.steps["objects"].box:
+                w.currentIndexChanged.connect(self.refresh)
+        if inferred and mode == "offset":
+            # In At Distance the direction arrow mirrors the plane normal too.
+            # The independent normal control remains available in the same row set.
+            normal = self.fields["reverse"]
+            def mirror_normal():
+                with QSignalBlocker(normal):
+                    normal.toggle()
+            self.fields["flip_distance"].toggled.connect(mirror_normal)
         for w in block.findChildren(QCheckBox):
             w.toggled.connect(self.refresh)
         if self.grid_panel:
@@ -509,7 +567,7 @@ class Editor(QFrame):
         if self.kind in MODES:
             for entry in motions:
                 self.add_motion(entry["type"], entry)
-        if self.picks:
+        if self.picks and (not inferred or self.plane_inputs.types):
             keys = list(self.picks)
             advance = (
                 len(keys) > 1
@@ -625,7 +683,10 @@ class Editor(QFrame):
         self.fields[field] = widget
         if text:
             self.form.addWidget(label(text))
-        self.form.addWidget(coordinate_row(widget) if isinstance(widget, list) else widget)
+        if self.plane_inputs and isinstance(widget, QCheckBox):
+            self.form.addWidget(widget, 0, Qt.AlignLeft)
+        else:
+            self.form.addWidget(coordinate_row(widget) if isinstance(widget, list) else widget)
 
     def add_pick(self, field, kind, box, text):
         self._pick_row(self.form, field, kind, box, text)
@@ -661,10 +722,12 @@ class Editor(QFrame):
 
     def arm(self, field):
         self.active = field
+        if self.plane_inputs:
+            self.plane_inputs.configure()
         for key, step in self.steps.items():
             step.active(key == field)
         if field:
-            self.window.prompt.setText("Select " + self.steps[field].text())
+            self.window.prompt.setText(self.steps[field].pick.accessibleName())
         else:
             self.window.prompt.setText("Review the inputs" if self.steps else "Select a reference")
 
@@ -681,7 +744,10 @@ class Editor(QFrame):
         return False
 
     def take(self, uid):
-        if datum_methods.on_curve(self,uid):
+        if self.plane_inputs and self.plane_inputs.active and self.active == "objects":
+            self.plane_inputs.take(uid)
+            return
+        if not self.plane_inputs and datum_methods.on_curve(self,uid):
             return
         if self.infer and self.infer.isChecked():
             self.infer_pick(uid)
@@ -695,6 +761,12 @@ class Editor(QFrame):
             return
         box.setCurrentIndex(pos)
         self._picked(self.active)
+
+    def dispose(self):
+        if self.plane_inputs:
+            self.plane_inputs.height.restore()
+            if self.plane_inputs.active:
+                self.window.view.group_picks = ()
 
     def eventFilter(self, obj, event):
         if event.type() == QEvent.Type.FocusIn and not self.building and isinstance(obj, QLineEdit):
@@ -712,11 +784,12 @@ class Editor(QFrame):
         """The active field chooses a handle. Dragging only updates the draft."""
         w = self.window
         d = self.d
-        mode = self.mode.currentData() if self.mode else None
+        mode = self.effective_mode()
         if self.change is None or self.kind not in (*MODES, "wcs"):
             return
         q = self.quantities()
         editors = self.fields
+        binding = self.plane_inputs.binding if self.plane_inputs and self.plane_inputs.active else {}
         candidates = []
         result = w.view.result
         uid = self.change.uid if self.kind != "wcs" else None
@@ -742,11 +815,11 @@ class Editor(QFrame):
             if mode == "local":
                 axis = children(d.wcs)[value_of(editors["principal"])]
             else:
-                axis = d.ref(value_of(editors["pivot" if self.kind == "axis" else "axis"]))
+                axis = d.ref(binding.get("axis") or value_of(editors["pivot" if self.kind == "axis" else "axis"]))
             offer("rotate", axis, editors["angle"], value_of(editors["flip_angle"]))
         if "distance" in editors:
             if self.kind == "plane":
-                axis = d.ref(value_of(editors["plane"]))
+                axis = d.ref(binding.get("plane") or value_of(editors["plane"]))
             elif mode == "on_axis":
                 axis = d.ref(value_of(editors["axis"]))
             else:
@@ -800,11 +873,19 @@ class Editor(QFrame):
         w = self.window
         d = self.d
         v = {k: value_of(widget) for k, widget in self.fields.items()}
-        mode = self.mode.currentData() if self.mode else None
+        mode = self.effective_mode()
         ok = True
         scale = UNITS[d.units][0]
         w.display()
         w.view.resize_uid = None
+        if self.plane_inputs:
+            if self.plane_inputs.active:
+                if not mode:
+                    # The first refresh runs before the host installs this editor.
+                    w.view.drawing_datums = True
+                    self.plane_inputs.pending()
+                    return
+                v.update(self.plane_inputs.binding)
         try:
             for step in self.steps.values():
                 if step.required and not step.complete:
@@ -881,6 +962,8 @@ class Editor(QFrame):
         self.feedback.setText(msg)
         self.ok.setEnabled(ok)
         self.apply.setEnabled(ok)
+        if self.plane_inputs:
+            w.view.drawing_datums = True
         w.view.update()
 
     def apply_now(self, close=False):
@@ -910,6 +993,8 @@ class Editor(QFrame):
             self.initial = self.d.nodes[self.uid]
         if self.name and not self.uid:
             self.name.setText(self.next_name())
+        if self.plane_inputs:
+            self.plane_inputs.applied()
         if self.uid and self.mode:
             self.mode.blockSignals(True)
             self.mode.setCurrentIndex(self.mode.findData(self.initial["mode"]))
@@ -917,6 +1002,10 @@ class Editor(QFrame):
         self.scroll.takeWidget().deleteLater()
         self.grid_panel = None
         self.rebuild()
+        if self.plane_inputs and self.plane_inputs.active:
+            # Apply opens a fresh collector. Selection Options must be live
+            # immediately, before a keyboard edit or another viewport pick.
+            return
         self.applied = True
         self.apply.setEnabled(False)
         self.ok.setEnabled(True)

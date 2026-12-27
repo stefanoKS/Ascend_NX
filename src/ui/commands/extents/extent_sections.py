@@ -1,6 +1,6 @@
 """Exact section picks for Extrude and Revolve. Batches remain editable on reopen."""
 
-from collections import defaultdict
+from collections import ChainMap, defaultdict
 import json
 from math import degrees
 
@@ -16,6 +16,7 @@ from modeling.curve.section_intent import (
     retarget_intent, split_intents,
 )
 from modeling.extents.limits_edges import SIDE, edge_names, expand
+from modeling.sections import TOL
 from ui.selection.selections import ObjectList
 
 ERRORS = (ValueError, IndexError, KeyError, RuntimeError, Part.OCCError)
@@ -30,10 +31,31 @@ OPTIONS = {
 }
 
 
+def internal_id(p):
+    if p.kind == "extrude" and not p.uid and p.nested and not p.applied:
+        return p.nested["id"]
+    return None
+
+
+def entry(p, owner):
+    return p.nested if owner == internal_id(p) else p.entries[owner]
+
+
+def source_shapes(p):
+    """Expose the staged sketch to the section resolver, never to the live document."""
+    shapes = p.d.active.shapes
+    owner = internal_id(p)
+    if owner and p.edge_hover.internal:
+        item = p.edge_hover.internal[1]
+        if item["id"] == owner:
+            return ChainMap({owner: item["shape"]}, shapes)
+    return shapes
+
+
 def _source(p, owner):
     box = p.fields["section"]
     if box.findData(owner) < 0:
-        box.addItem("Edges · " + p.entries[owner]["name"], owner)
+        box.addItem("Edges · " + entry(p, owner)["name"], owner)
     p.set_value("section", owner)
 
 
@@ -57,7 +79,8 @@ def _key(data):
 
 def _keep(p, data):
     scope = [data["section"], *data.get("sections", ())]
-    if _row(data).get("stop_at_intersection") or any(p.d.active.shapes[k].Faces for k in scope):
+    if (_row(data).get("stop_at_intersection")
+            or any(p.d.active.shapes[k].Faces for k in scope if k != internal_id(p))):
         data["keep_inputs"] = True
     return data
 
@@ -76,17 +99,17 @@ def _records(p, rule=None):
 
 def _label(p, data):
     owner, row = data["section"], _row(data)
-    title = p.entries[owner]["name"]
+    title = entry(p, owner)["name"]
     if row.get("seed"):
-        seed = next(edge_names(p.d.active.shapes[owner], [row["seed"]]))
+        seed = next(edge_names(source_shapes(p)[owner], [row["seed"]]))
         title += " · " + seed
     elif row.get("boundary"):
-        title += " · " + ", ".join(edge_names(p.d.active.shapes[owner], row["boundary"]))
+        title += " · " + ", ".join(edge_names(source_shapes(p)[owner], row["boundary"]))
     if row.get("end"):
         scope = [owner, *data.get("sections", ())]
         other = scope[row["end_owner"]]
-        edge = next(edge_names(p.d.active.shapes[other], [row["end"]]))
-        title += " → " + p.entries[other]["name"] + " · " + edge
+        edge = next(edge_names(source_shapes(p)[other], [row["end"]]))
+        title += " → " + entry(p, other)["name"] + " · " + edge
     return f"{row['rule']} · {title}"
 
 
@@ -96,7 +119,7 @@ def _labels(p, batches, *, legacy=False):
     if legacy:
         owner = batches[0]["section"]
         keys = [_row(data)["seed"] for data in batches]
-        return list(zip(keys, edge_names(p.d.active.shapes[owner], keys)))
+        return list(zip(keys, edge_names(source_shapes(p)[owner], keys)))
     return [(_key(data), _label(p, data)) for data in batches]
 
 
@@ -116,7 +139,7 @@ def mount(p):
         if rule in GROW and last.get("end"):
             settings["chain_between"] = True
     elif keys:
-        rows = list(zip(keys, edge_names(p.d.active.shapes[owner], keys)))
+        rows = list(zip(keys, edge_names(source_shapes(p)[owner], keys)))
     p.field("sections", list(sections), widget=ObjectList(extra, sections), text="More curves")
     p.field("extent_rule", rule, RULES, text="Edge rule")
     p.field("angle", old["angle"], text="Tangent limit (°)")
@@ -161,7 +184,7 @@ def _retarget(p, previous, options, angle=None):
             continue
         if (options.get("chain_between") or rule == "Chain") and not row.get("end"):
             continue
-        batches[i] = retarget_intent(data, p.d.active.shapes, rule, visible=_visible(p),
+        batches[i] = retarget_intent(data, source_shapes(p), rule, visible=_visible(p),
                                      tangent_angle=angle if rule == "Tangent" else 0.5,
                                      **options).args
         changed = True
@@ -264,17 +287,64 @@ def _fresh(p):
         raise ValueError("The Work Part has changed. Start the section selection again.")
 
 
+def _open_subset(shapes, uid):
+    """Infer only a disjoint, open component. Keep closed profiles and their holes together."""
+    owner, _, name = uid.partition(":")
+    shape = shapes[owner]
+    edges = shape.Edges
+    if len(edges) < 2 or shape.getElement(name).isClosed():
+        return None
+    path = resolve_intent(shapes, uid, "Connected", within_feature=True)
+    if len(path.members) == len(edges):
+        return None
+    ordered = path.shape.Edges
+    if (ordered[0].firstVertex(True).Point - ordered[-1].lastVertex(True).Point).Length <= TOL:
+        return None
+    # Connected follows endpoints. A crossing or a tangency can also touch the
+    # middle of an excluded edge. Never detach one side of that contact.
+    members = set(path.members)
+    rest = [e for i, e in enumerate(edges, 1) if f"{owner}:Edge{i}" not in members]
+    if path.shape.distToShape(Part.makeCompound(rest))[0] <= TOL:
+        return None
+    return resolve_intent(shapes, uid, "Single") if len(members) == 1 else path
+
+
+def select_open(p, uid):
+    """Promote an inferred sketch detail to an ordinary, editable set of section edges."""
+    _fresh(p)
+    h = p.edge_hover
+    hit = h.open_subset(uid)
+    if hit is None:
+        return False
+    _assign(p, [hit.args], notify=False)
+    with QSignalBlocker(p.fields["extent_rule"]):
+        p.set_value("extent_rule", "Infer")
+    p.active = "section_keys"
+    h.rule = "Infer"
+    h.settings.clear()
+    h.last = (_key(hit.args),)
+    p.input_changed()
+    return True
+
+
 def _resolve(p, uid, pick=None, *, first=False, visible=None):
     _fresh(p)
     h = p.edge_hover
     rule = "Single" if first else p.value("extent_rule")
     owner = uid.partition(":")[0]
+    if rule == "Infer":
+        hit = h.open_subset(uid)
+        if hit is not None:
+            return hit
     group = ()
     if rule == "Group":
         group = _group(p, owner)
         if owner in p.window.view.feature_groups:
             uid = owner = group[0]
-    if owner not in p.eligible or owner not in p.d.active.shapes:
+    if owner == internal_id(p):
+        if owner not in p.window.scene_ids or owner not in source_shapes(p):
+            raise ValueError("Pick a section edge in the Work Part")
+    elif owner not in p.eligible or owner not in p.d.active.shapes:
         raise ValueError("Pick a section edge in the Work Part")
     options = {} if first else {k: v for k, _, v in h.selection_options() if k != "chain_between"}
     if rule == "Tangent":
@@ -283,7 +353,7 @@ def _resolve(p, uid, pick=None, *, first=False, visible=None):
     if options.get("stop_at_intersection") and pick is None:
         raise ValueError("Pick a position between the intersections in the graphics view")
     start, end = (h.pending, uid) if h.pending and not first else (uid, "")
-    return resolve_intent(p.d.active.shapes, start, rule, end=end,
+    return resolve_intent(source_shapes(p), start, rule, end=end,
                           visible=_visible(p) if visible is None else visible,
                           group=group, pick=pick, **options)
 
@@ -294,7 +364,10 @@ def _assign(p, batches, *, legacy=False, notify=True):
         raise ValueError("Select up to 512 section edges")
     rows = _labels(p, batches, legacy=legacy)
     if batches:
-        combine_intents(batches, extras=p.value("sections"))
+        combined = combine_intents(batches, extras=p.value("sections"))
+        if internal_id(p) in combined.get("sections", ()):
+            p.edge_hover.sync()
+            raise ValueError("Pick the internal sketch first or clear the section.")
     box = p.fields["section_keys"]
     with QSignalBlocker(p.fields["section"]), QSignalBlocker(box):
         if batches:
@@ -348,10 +421,19 @@ def select(p, uid, *, pick=None):
             begin(p)
             return True
         result = _resolve(p, uid, pick)
+        if (p.kind == "extrude" and not p.uid and not p.nested and h.rule == "Infer"
+                and p.entries[result.args["section"]]["op"] == "sketch"
+                and _key(result.args) not in p.value("section_keys")
+                and not set(h.member_ids).isdisjoint(result.members)):
+            # A different seed on an inferred path cannot add the same path twice.
+            # Leave the actual seed and preview intact. Re-picking that seed removes it.
+            h.sync()
+            raise ValueError("Section selections share an edge. Remove the overlapping pick")
         # A boundary is one editable collection. Its member count is shown on
         # the row. Expanding here into unrelated picks loses its rule on edit.
         _apply(p, [result.args], append=True, toggle=True)
-        p.window.prompt.setText(f"{h.count} section edges" if p.value("section_keys")
+        amount = f"{h.count} section " + ("edge" if h.count == 1 else "edges")
+        p.window.prompt.setText(p.window.tabs.caption(amount) if p.value("section_keys")
                                 else "Pick a section edge or clear the selection channel")
     except ERRORS as exc:
         p.window.prompt.setText(str(exc))
@@ -365,7 +447,7 @@ def _remaining(p, ids):
     keep = []
     for data in old:
         angle = _angle(p) if _row(data)["rule"] == "Tangent" else 0.5
-        selected = replay_intent(data, p.d.active.shapes, angle)
+        selected = replay_intent(data, source_shapes(p), angle)
         if not any(key in wanted or key.partition(":")[0] in wanted for key in selected.members):
             keep.append(data)
     if len(keep) == len(old):
@@ -486,7 +568,7 @@ def inputs(p, ref):
             values["section_rule"] = p.value("extent_rule")
             if values["section_rule"] == "Tangent":
                 values["angle"] = p.value("angle")
-        if p.d.active.shapes[ref].Faces:
+        if ref != internal_id(p) and p.d.active.shapes[ref].Faces:
             values["keep_inputs"] = True
     return values
 
@@ -504,6 +586,8 @@ class EdgeHover(QObject):
         self.marks = ()
         self.member_ids = ()
         self.cache = {}
+        self.internal = None
+        self.generation = 0
         self.rule = p.value("extent_rule")
         self.settings = settings
         p.window.view.hovered.connect(self.hover)
@@ -578,7 +662,7 @@ class EdgeHover(QObject):
         keys = p.value("section_keys")
         if not p.extent_owner or not keys:
             return [], []
-        shapes = p.d.active.shapes
+        shapes = source_shapes(p)
         owner = p.extent_owner
         if not keys[0].startswith("@"):
             shape = shapes[owner]
@@ -631,10 +715,55 @@ class EdgeHover(QObject):
         self.display(tuple((owner, role, (), tuple(indices))
                            for (owner, role), indices in grouped.items()))
 
+    def open_subset(self, uid):
+        p = self.p
+        owner, _, name = uid.partition(":")
+        if (p.kind != "extrude" or p.uid or p.nested or not name.startswith("Edge")
+                or p.entries.get(owner, {}).get("op") != "sketch"):
+            return None
+        key = ("open", p.epoch, uid)
+        if key not in self.cache:
+            if len(self.cache) >= 64:
+                self.cache.clear()
+            try:
+                self.cache[key] = _open_subset(p.d.active.shapes, uid)
+            except ERRORS:
+                # An ambiguous fork, missed token or degenerate curve is never a partial pick.
+                self.cache[key] = None
+        return self.cache[key]
+
+    def sketch_hits(self, owners, pos):
+        # Retain alternative supports in QuickPick, even for two paths in one
+        # sketch. Adjacent segments of the same path are a single choice.
+        w = self.p.window
+        sketches = {key for key in owners if self.p.entries.get(key, {}).get("op") == "sketch"}
+        if not sketches:
+            return owners
+        hits = defaultdict(dict)
+        for uid in w.view.scene.hits(w.view, pos, "edge"):
+            owner = uid.partition(":")[0]
+            if owner not in sketches:
+                continue
+            choices = hits[owner]
+            if w.view.pick_filter == "curve" and not w.selection.accepts(uid):
+                continue
+            path = self.open_subset(uid)
+            if path is None:
+                choices[owner] = owner
+            else:
+                choices.setdefault(frozenset(path.members), uid)
+        return [uid for owner in owners
+                for uid in (hits[owner].values() if owner in hits else (owner,))]
+
     def hover(self, uid, pick=None):
         p = self.p
         if p.window.editor is not p:
             return
+        if p.active == "section" and p.collector.inferring and not p.applied:
+            path = self.open_subset(uid)
+            if path is not None:
+                self.mark((uid,), path.members)
+                return
         if p.active != "section_keys" or p.applied:
             self.clear()
             return

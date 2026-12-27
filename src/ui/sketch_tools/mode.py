@@ -62,6 +62,16 @@ class SketchMode(CanvasBar):
         self.grid = tool("sketch_grid", "Sketch grid", lambda: task.tool("sketch_grid"))
         self.grid.setCheckable(True)
         self.grid.setChecked(task.show_grid)
+        from ui.selection.selection_art import rule_icon
+        self.snap = tool("snap_view", "Snap")
+        self.infer = tool("infer", "Infer")
+        self.infer.setIcon(rule_icon("Infer", True))
+        for control, source in ((self.snap, task.snap), (self.infer, task.infer)):
+            control.setCheckable(True)
+            control.setChecked(source.isChecked())
+            control.setToolTip(source.toolTip())
+            control.toggled.connect(source.setChecked)
+            source.toggled.connect(control.setChecked)
         self.open_path = tool("polyline", "End open", task.open_path.click)
         self.close_path = tool("circle", "Close loop", task.close_path.click)
         for button in (self.open_path, self.close_path):
@@ -77,7 +87,7 @@ class SketchMode(CanvasBar):
         self.update_path()
 
     def groups(self):
-        return ((self.name, self.panel, self.constraints, self.grid),
+        return ((self.name, self.panel, self.constraints), (self.grid, self.snap, self.infer),
                 (self.open_path, self.close_path), (self.finish, self.cancel))
 
     def update_path(self):
@@ -129,6 +139,10 @@ class SketchMode(CanvasBar):
         self.constraints.setToolButtonStyle(
             style.ToolButtonTextBesideIcon if self.view.width() >= 480 else style.ToolButtonIconOnly
         )
+        for toggle in (self.snap, self.infer):
+            toggle.setToolButtonStyle(
+                style.ToolButtonTextBesideIcon if self.view.width() >= 830 else style.ToolButtonIconOnly
+            )
         super().position()
         self.move(self.x(), max(0, self.view.height() - self.height() - 10))
 

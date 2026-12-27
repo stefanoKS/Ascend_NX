@@ -42,6 +42,8 @@ def _flat(items):
 
 PLATES = {
     "plane":{
+        "inferred":(PLANE, hot("M23 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"),
+                    line("M7 13 20 22H14L17 29 14 30 11 23 7 27Z","ink",2)),
         "principal":(PLANE,TRIAD),
         "offset":(LOW,HIGH,line("M16 9v14m-3-11 3-3 3 3m-6 8 3 3 3-3")),
         "mid":(LOW,glass("M2 10 12 2H30L20 10Z"),PLANE),
@@ -127,6 +129,9 @@ GEOMETRY = {
     "Tangent to face":(FACE,HIGH,points((15,12))),
     "At angle along edge":(FACE,datum("M5 9 16 16 19 2 8 3Z"),ROTATE),
     "Two planes midway":(LOW,HIGH,PLANE,points((16,16))),
+    "Two Lines":(PLANE,line("M2 20H29M11 11H31","blue",2.4),points((4,20),(28,11))),
+    "Offset from datum":(glass("M2 21 10 15 29 23 21 29Z"),datum("M2 8 10 2 29 10 21 16Z"),
+                         line("M10 9v13m-3-10 3-3 3 3m-6 7 3 3 3-3","ink",2)),
     "Face axis":(glass("M4 10v13q12 9 24 0V10Z"),metal(oval(16,10,12,5)),UP),
     "Linear edge":(LOW,DERIVED),"Circle axis":(glass(oval(16,17,13,7)),UP),
     "Intersection of planes":(LOW,SIDE,line("M4 19 28 30","rose",2.6)),

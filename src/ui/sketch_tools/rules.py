@@ -28,6 +28,11 @@ TITLES = {
 }
 
 
+def automatic(record):
+    """Legacy and manually kept suggestions have inferred provenance only."""
+    return record.get("automatic") is True and record.get("inferred") is True
+
+
 def title(kind):
     return TITLES.get(kind, kind.replace("sketch_", "").replace("_", " ").capitalize())
 
@@ -327,6 +332,12 @@ class Rules(QWidget):
         selected = self.rows.currentData()
         prefix = "D" if dim else "R"
         records = dict(self.records())[prefix]
+        if not selected and not dim:
+            # Making an implicit snap explicit should not duplicate its equation.
+            for i, old in enumerate(records, 1):
+                if automatic(old) and old["type"] == kind and set(old["refs"]) == set(keys):
+                    selected = f"R{i}"
+                    break
         if selected and selected.startswith(prefix):
             previous = records[int(selected[1:]) - 1]
             if "label_offset" in previous:
@@ -393,10 +404,17 @@ class Rules(QWidget):
             raise ValueError(
                 "Delete linked corners, mirrors or patterns before deleting their seed."
             )
-        for _, records in self.records():
+
+        def uses(record):
+            return any(ref.partition(".")[0] == key for ref in record["refs"])
+
+        # Check every explicit dependency before removing any implicit points
+        # or tangencies. A refused delete must not change the pending sketch.
+        for prefix, records in self.records():
             for r in records:
-                if any(ref.partition(".")[0] == key for ref in r["refs"]):
+                if uses(r) and not (prefix == "R" and automatic(r)):
                     raise ValueError("Delete relations and dimensions using this element first.")
+        self.task.relations[:] = [r for r in self.task.relations if not uses(r)]
         for _, records in self.records():
             for r in records:
                 for i, k in enumerate(r["refs"]):

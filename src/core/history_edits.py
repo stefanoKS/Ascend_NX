@@ -220,6 +220,10 @@ def _slots(rec):
     for key in ("sections", "guides", "tools", "targets"):
         for i, _ in enumerate(args.get(key, ())):
             yield f"{key} {i + 1}", args[key], i, False
+    for snap in args.get("curve_snaps", ()):
+        yield f"Spline point {snap['row']}", snap, "owner", False
+        if snap["kind"] == "intersection":
+            yield f"Crossing curve {snap['row']}", snap["other"], "owner", False
     for i, _ in enumerate(args.get("station_sources", ())):
         yield f"Station source {i + 1}", args["station_sources"], i, False
     if rec["op"] == "sketch":

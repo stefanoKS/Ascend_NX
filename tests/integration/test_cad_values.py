@@ -10,6 +10,15 @@ from core import cad_values as read
 
 
 class CadValues(unittest.TestCase):
+    def test_translated_ellipse_circle_and_trimmed_arc_use_current_location(self):
+        import warnings
+        circle = Part.Circle(App.Vector(5, 7, 11), App.Vector(1, 2, 3), 13)
+        ellipse = Part.Ellipse(App.Vector(2, 3, 6), 8, 4)
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", DeprecationWarning)
+            for curve in (circle, ellipse, Part.ArcOfCircle(circle, 0, 1)):
+                self.assertEqual(tuple(read.center(curve)), tuple(curve.Location))
+
     def test_exact_values_for_transformed_geometry(self):
         part=Part.makeCylinder(2,15,App.Vector(1,2,3),App.Vector(2,-1,1))
         part.translate(App.Vector(-4,5,3))

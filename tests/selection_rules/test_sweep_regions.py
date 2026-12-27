@@ -183,6 +183,10 @@ class RegionPicks(Panel):
         v = self.camera()
         self.click(p.pick_region)
         self.assertIn("_section_pick", self.overlays())
+        # A previous window can leave the cursor on this exact screen pixel.
+        # Enter from outside so Qt delivers a real move into the first cell.
+        self.pick((14, 3, 0), hover=True)
+        self.assertNotIn("_region_hover", self.overlays())
         self.pick((2, 3, 0), hover=True)
         self.assertIn("_region_hover", self.overlays())
         self.assertAlmostEqual(p.region_picker.cell.Area, 40)

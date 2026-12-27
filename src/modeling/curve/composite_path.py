@@ -36,7 +36,7 @@ def _picks(data, shapes):
             raise ValueError(f"Segment {i} needs an existing curve or edge")
         if key:
             try:
-                s = edge_by_token(s, key)
+                s = edge_by_token(s, key, oriented=True)
             except (ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
                 raise ValueError(f"Segment {i} has a missing or ambiguous edge") from exc
         p = wire(s, f"Segment {i}")
@@ -101,7 +101,10 @@ def _join(path, method):
     s = result.toShape()
     if degree is not None and result.Degree != degree:
         raise ValueError("Choose Single spline for this combination of degrees")
-    if abs(s.Length - path.Length) > max(1e-6, 1e-6 * path.Length):
+    # A wire's aggregate property uses a different integration tolerance in
+    # OCCT. Compare the trimmed curves directly, especially after STEP import.
+    length = sum(e.Length for e in path.OrderedEdges)
+    if abs(s.Length - length) > max(1e-6, 1e-6 * length):
         raise ValueError("Joined spline changed the total length. Keep segments")
     for e in path.OrderedEdges:
         for p in e.discretize(Number=7):

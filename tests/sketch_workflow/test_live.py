@@ -18,6 +18,7 @@ LEFT = Qt.MouseButton.LeftButton
 ENTER = Qt.Key.Key_Return
 TAB = Qt.Key.Key_Tab
 ESC = Qt.Key.Key_Escape
+from tests.sketch_workflow.placement import enter_sketch
 
 
 class SketchEntry(unittest.TestCase):
@@ -84,7 +85,7 @@ class SketchEntry(unittest.TestCase):
         caller = self.start("extrude")
         caller.set_value("end", "10 mm")
         self.click(caller.begin_section)
-        t = self.w.editor
+        t = enter_sketch(self, "rectangle", calibrated=True)
         self.pick(-60, -30)
         self.pick(58, 28, True)
         self.key(TAB)
@@ -148,7 +149,8 @@ class SketchEntry(unittest.TestCase):
         self.assertAlmostEqual(self.d.active.shapes[uid].Length, 50.8)
 
     def test_navigator_moves_label_edits_and_stores_reference(self):
-        t = self.start("sketch")
+        self.start("sketch")
+        t = enter_sketch(self, "rectangle", calibrated=True)
         self.pick(-20, -10)
         self.pick(20, 12)
         self.w.search("Rapid Dimension")
@@ -294,6 +296,7 @@ class SketchEntry(unittest.TestCase):
 
     def test_suggestions_ignore_midpoint_and_point_to_line_reference(self):
         t = self.start("line")
+        t.infer.setChecked(False)
         self.pick(-15, 8)
         self.pick(15, 8)
         self.assertEqual(t.suggestions.currentData()["type"], "horizontal")

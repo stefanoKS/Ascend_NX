@@ -1,18 +1,55 @@
 """Ordered weighted rows, linked point selection and work-frame grip movement."""
 
+from math import isfinite
+
+import Part
 from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF, QBrush
-from PySide6.QtWidgets import QHeaderView, QTableWidget, QTableWidgetItem, QWidget
+from PySide6.QtWidgets import QHeaderView, QStyledItemDelegate, QTableWidget, QTableWidgetItem, QWidget
 
 from core.frames import Frame, add, basis, cross, mul, sub
 from core.units import UNITS
 from ui.parameters.callout_controls import NUMBER
 from ui.parameters.dimension_inputs import quantities
 from ui.commands.modeling.primitive_tasks import plane_point
+from ui.selection.pick_controls import current
+from .spline_snap_bar import MODES, SnapBar, drawing
+from .spline_snap import find
+
+
+PICK_ERRORS = (ValueError, KeyError, IndexError, ArithmeticError, RuntimeError, Part.OCCError)
 
 
 def number(n, units):
     return f"{n / UNITS[units][0]:.12g}"
+
+
+class _CoordinateDisplay(QStyledItemDelegate):
+    """Shorten only the painted number. Editing and model reads use the original text."""
+    def initStyleOption(self, option, index):
+        super().initStyleOption(option, index)
+        text = option.text
+        width = option.rect.width() - 8
+        if width <= 0 or option.fontMetrics.horizontalAdvance(text) <= width:
+            return
+        match = NUMBER.fullmatch(text)
+        if not match or not isfinite(value := float(match[1])):
+            return
+        suffix = (" " + match[2]) if match[2] else ""
+        for digits in range(11, 3, -1):
+            compact = f"{value:.{digits}g}" + suffix
+            if option.fontMetrics.horizontalAdvance(compact) <= width:
+                option.text = compact
+                return
+
+
+class _Coordinate(QTableWidgetItem):
+    def data(self, role):
+        value = super().data(role)
+        if role == Qt.ToolTipRole:
+            text = super().data(Qt.DisplayRole)
+            return f"{text}\n{value}" if value else text
+        return value
 
 
 class Rows(QTableWidget):
@@ -21,13 +58,14 @@ class Rows(QTableWidget):
 
     def __init__(self, records):
         super().__init__(0, 4)
+        self.setItemDelegate(_CoordinateDisplay(self))
         self.setHorizontalHeaderLabels(["X", "Y", "Z", "Weight"])
         self.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.horizontalHeader().setMinimumSectionSize(34)
         self.verticalHeader().setDefaultSectionSize(24)
         self.setSelectionMode(QTableWidget.SelectionMode.SingleSelection)
         self.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
-        self.setFixedHeight(153)
+        self.setFixedHeight(112)
         self.setToolTip("Double-click a coordinate or weight. A linked point follows its datum.")
         self.refs = []
         self.locked = set()
@@ -64,7 +102,7 @@ class Rows(QTableWidget):
             for i, (coords, w, ref) in enumerate(records):
                 self.refs.append(ref)
                 for j, val in enumerate((*coords, w)):
-                    self.setItem(i, j, QTableWidgetItem(str(val)))
+                    self.setItem(i, j, _Coordinate(str(val)))
             if records:
                 self.setCurrentCell(min(max(0, select), len(records) - 1), 0)
         finally:
@@ -92,7 +130,7 @@ class Rows(QTableWidget):
                     flag = Qt.ItemFlag.ItemIsEditable
                     item.setFlags(item.flags() & ~flag if i in locked else item.flags() | flag)
                     item.setBackground(self.palette().alternateBase() if i in locked else QBrush())
-                    item.setToolTip("Controlled by a datum or end condition" if i in locked else "")
+                    item.setToolTip("Controlled by geometry or an end condition" if i in locked else "")
             self.locked = locked
         finally:
             self.blockSignals(False)
@@ -165,13 +203,59 @@ def append_point(p, xyz, ref=""):
     return i
 
 
-def insert_at(p, pos):
+def _insert(p, pos, hit):
     base = p.d.active.frames[p.value("frame")]
-    support = plane(p, p.value("draw_plane"), base.o)
-    h = quantities(p).read(p.value("level"), "length")
-    coords = support.point(plane_point(p.window.view, pos, support, h))
+    ref = ""
+    if hit:
+        coords = hit.xyz
+        if p.value("snap_associative"):
+            ref = hit.link(p)
+    else:
+        support = plane(p, p.value("draw_plane"), base.o)
+        h = quantities(p).read(p.value("level"), "length")
+        coords = support.point(plane_point(p.window.view, pos, support, h))
     xyz = [number(n, p.d.units) for n in base.local_point(coords)]
-    append_point(p, xyz)
+    append_point(p, xyz, ref)
+    p.grips.clear_hint()
+    p.window.prompt.setText(p.window.tabs.caption("Point added. Click again to add more or drag a point."))
+
+
+def _snap_hits(p, pos, bypass):
+    """A View drag and a new point obey the same explicit snap and object filters."""
+    if bypass:
+        return []
+    mode = p.grips.bar.mode
+    hits = find(p, pos)
+    if not hits and mode != "free" and (mode != "infer" or p.window.view.pick_filter != "all"):
+        raise ValueError(p.window.tabs.caption("Choose a matching snap point or hold Alt."))
+    return hits
+
+
+def insert_at(p, pos):
+    if not current(p):
+        return
+    try:
+        mode = p.grips.bar.mode
+        bypass = p.window.view.pick_modifiers & Qt.AltModifier
+        hits = _snap_hits(p, pos, bypass)
+        if len(hits) > 1:
+            rows = p.fields["points"].records()
+            choices = {hit.uid: hit for hit in hits}
+            def choose(uid):
+                if (not current(p) or rows != p.fields["points"].records()
+                        or mode != p.grips.bar.mode):
+                    return
+                try:
+                    if choices[uid] not in find(p, pos):
+                        raise ValueError("Selection has changed. Pick again.")
+                    _insert(p, pos, choices[uid])
+                except PICK_ERRORS as exc:
+                    p.window.prompt.setText(str(exc))
+            p.window.selection.quick_pick(list(choices), consume=choose)
+            return
+        _insert(p, pos, hits[0] if hits else None)
+    except PICK_ERRORS as exc:
+        p.window.prompt.setText(str(exc))
 
 
 class Grips(QWidget):
@@ -190,8 +274,13 @@ class Grips(QWidget):
         self.poles = []
         self.samples = []
         self.drag = None
+        self.centers = {}
+        self.crossings = {}
+        self.snap = None
+        self.bar = SnapBar(p)
+        p.window.command_host.installEventFilter(self)
         self.view.installEventFilter(self)
-        self.view.changed.connect(self.update)
+        self.view.changed.connect(self.clear_hint)
         self.table.currentCellChanged.connect(self.selection)
         self.show()
 
@@ -200,14 +289,23 @@ class Grips(QWidget):
         if 0 <= i < len(self.table.refs):
             ref = self.table.refs[i]
             if ref:
+                if isinstance(ref, dict):
+                    ref = ref["owner"]
                 self.panel.window.prompt.setText(
                     f"Row {i + 1} follows {self.panel.window.title_for(ref)}. Release to move it."
                 )
         self.update()
 
+    def clear_hint(self, *_):
+        self.snap = None
+        self.update()
+
     def dispose(self):
+        self.panel.window.command_host.removeEventFilter(self)
+        self.bar.hide()
+        self.bar.deleteLater()
         self.view.removeEventFilter(self)
-        self.view.changed.disconnect(self.update)
+        self.view.changed.disconnect(self.clear_hint)
         self.table.currentCellChanged.disconnect(self.selection)
         self.drag = None
         self.hide()
@@ -215,15 +313,39 @@ class Grips(QWidget):
 
     def eventFilter(self, obj, event):
         kind = event.type()
-        if kind == QEvent.Type.Resize:
-            self.setGeometry(self.view.rect())
+        if kind in (QEvent.Type.Move, QEvent.Type.Resize):
+            if obj is self.view:
+                self.setGeometry(self.view.rect())
+            self.bar.place()
         if obj is not self.view or self.panel.window.editor is not self.panel:
             return False
+        if kind == QEvent.Type.Leave:
+            self.clear_hint()
+        elif kind == QEvent.Type.MouseMove and not event.buttons():
+            p = self.panel
+            active = drawing(p)
+            if active == self.bar.isHidden():
+                self.bar.sync()
+            hits = []
+            if active and not (event.modifiers() & Qt.AltModifier):
+                try:
+                    hits = find(p, event.position())
+                except PICK_ERRORS:
+                    pass
+            snap = hits[0] if len(hits) == 1 else None
+            if self.snap != snap:
+                self.snap = snap
+                self.update()
+            if active and not self.drag:
+                # Do not prehighlight a datum axis under a visible arc center.
+                self.view.set_hover(snap.uid if snap else "")
+                self.view.setCursor(Qt.CrossCursor)
+                return True
         if (
             kind in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonDblClick)
             and event.button() == Qt.MouseButton.LeftButton
         ):
-            if self.panel.spline_pick:
+            if self.panel.spline_pick or getattr(getattr(self.panel, "input_rows", None), "armed", ""):
                 return False
             pos = event.position()
             hit = sorted(
@@ -252,19 +374,24 @@ class Grips(QWidget):
             released = kind == QEvent.Type.MouseButtonRelease
             if released or event.buttons() & Qt.MouseButton.LeftButton:
                 try:
-                    self.move_point(event.position())
-                except (ValueError, KeyError, ArithmeticError) as exc:
+                    self.move_point(event.position(), released, bool(event.modifiers() & Qt.AltModifier))
+                except PICK_ERRORS as exc:
+                    i, _, _, raw = self.drag
+                    if i < self.table.rowCount() and raw != self.table.coordinates(i):
+                        self.table.update_xyz(i, raw)
+                    self.clear_hint()
                     self.panel.window.prompt.setText(str(exc))
                 if released:
                     self.drag = None
+                    self.clear_hint()
                 return True
             self.drag = None
         return False
 
-    def move_point(self, pos):
+    def move_point(self, pos, released=False, bypass=False):
         p = self.panel
         i, start, origin, raw = self.drag
-        if i >= self.table.rowCount():
+        if i >= self.table.rowCount() or not current(p):
             return
         if (pos - start).manhattanLength() < 1:
             if raw != self.table.coordinates(i):
@@ -272,7 +399,15 @@ class Grips(QWidget):
             return
         base = p.d.active.frames[p.value("frame")]
         mode = p.value("movement")
-        if len(mode) == 1:
+        # Free movement can land on real 3D geometry. Axis and plane movement
+        # retain their existing constraints and never acquire an off-plane link.
+        hits = _snap_hits(p, pos, bypass) if mode == "View" else []
+        if len(hits) > 1:
+            raise ValueError("Overlapping snap points. Choose a specific snap type.")
+        hit = hits[0] if hits else None
+        if hit:
+            location = hit.xyz
+        elif len(mode) == 1:
             direction = getattr(base, mode.lower())
             sight = self.view.camera.z
             if self.view.perspective:
@@ -303,8 +438,16 @@ class Grips(QWidget):
                         "Edit the coordinate formula in the table to preserve its link."
                     )
                 coords[j] = number(b, p.d.units)
-        if coords != self.table.coordinates(i):
+        if hit and released and p.value("snap_associative"):
+            if not all(NUMBER.fullmatch(cell) for cell in raw):
+                raise ValueError("Edit the coordinate formula in the table to preserve its link.")
+            rows = self.table.records()
+            rows[i] = (coords, rows[i][1], hit.link(p))
+            self.table.fill(rows, i)
+        elif coords != self.table.coordinates(i):
             self.table.update_xyz(i, coords)
+        self.snap = hit
+        self.update()
 
     def paintEvent(self, event):
         painter = QPainter(self)
@@ -355,5 +498,30 @@ class Grips(QWidget):
                     painter.drawRoundedRect(region, 2, 2)
                     painter.setPen(QColor("white"))
                     painter.drawText(region, Qt.AlignCenter, tag)
+            if self.snap is not None:
+                q = self.view.project(self.snap.xyz)
+                painter.setBrush(Qt.NoBrush)
+                painter.setPen(QPen(QColor("#ffffff"), 4))
+                painter.drawEllipse(q, 7, 7)
+                painter.setPen(QPen(QColor("#007865"), 2))
+                painter.drawEllipse(q, 7, 7)
+                painter.drawLine(q-QPointF(10,0), q+QPointF(10,0))
+                painter.drawLine(q-QPointF(0,10), q+QPointF(0,10))
+                kind = {"start": "end", "vertex": "point"}.get(self.snap.kind, self.snap.kind)
+                text = self.panel.window.tabs.caption(MODES[kind])
+                metrics = painter.fontMetrics()
+                width, height = metrics.horizontalAdvance(text) + 14, metrics.height() + 6
+                candidates = [QRectF(x, y, width, height)
+                              for y in (q.y()+14, q.y()-height-14)
+                              for x in (q.x()+14, q.x()-width-14)]
+                usable = [box for box in candidates if self.rect().contains(box.toAlignedRect())]
+                occupied = [*self.view.tags, QRectF(self.bar.geometry())]
+                tag = min(usable or candidates,
+                          key=lambda box: sum(box.intersects(other) for other in occupied))
+                painter.setPen(Qt.NoPen)
+                painter.setBrush(QColor("#006954"))
+                painter.drawRoundedRect(tag, 2, 2)
+                painter.setPen(QColor("white"))
+                painter.drawText(tag, Qt.AlignCenter, text)
         finally:
             painter.end()

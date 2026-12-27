@@ -9,6 +9,8 @@ from ..commands.assembly.assembly_ja import ASSEMBLY_JA
 
 LABELS = {
     "Suggested":"候補",
+    "Pick the internal sketch first or clear the section.":"内部スケッチを先に選択するか、断面をクリアしてください。",
+    "Choose a curve or use Sketch Section.":"曲線を選択するか、断面をスケッチしてください。",
     "Chamfer type":"面取りタイプ", "Two distances":"2つの距離",
     "Distance and angle":"距離と角度", "Second distance":"第2距離",
     "Review faces":"面を確認", "Return to wall":"肉厚の設定に戻る",
@@ -74,7 +76,7 @@ LABELS = {
     "Fixed object":"固定側", "Select component":"構成部品を選択", "Work part":"作業パート",
     "Filter":"フィルタ", "Selection":"選択", "Selection Intent":"選択意図", "Curve Rule":"曲線規則",
     "Selection Type":"選択タイプ", "Type Filter":"タイプフィルタ", "Subtype":"サブタイプ",
-    "Selection Options":"選択オプション", "Selection Options…":"選択オプション…",
+    "Section Options":"断面オプション", "Selection Options":"選択オプション", "Selection Options…":"選択オプション…",
     "Selection Filters":"選択フィルタ", "Selection Filters…":"選択フィルタ…", "More Filters…":"詳細フィルタ…",
     "Selection Scope":"選択範囲", "Selection Priority":"選択の優先順位", "Priority":"優先順位",
     "All Objects":"すべてのオブジェクト", "Search":"検索", "Newer":"新しい", "Older":"古い",
@@ -281,12 +283,94 @@ LABELS.update({
     "Complete or clear the pending selection":"選択を完了するかクリアしてください",
     "Primary curves":"主曲線", "Cross curves":"交差曲線", "Choose one of the matching references.":"一致する参照を 1 つ選択してください。",
 })
+# Inferred datum, sketch placement and spline Snap Point controls.
+LABELS.update({
+    "Inferred": "推定",
+    "Objects to Define Plane": "平面を定義するオブジェクト",
+    "Select Object": "オブジェクトを選択",
+    "Select a reference in the view or navigator.": "ビューまたはナビゲータで参照を選択してください。",
+    "Plane Type": "平面タイプ",
+    "At Distance": "距離",
+    "Select a second object.": "2 つ目のオブジェクトを選択してください。",
+    "Choose a compatible reference.": "有効な参照を選択してください。",
+    "Remove last object": "最後のオブジェクトを削除",
+    "Number of planes": "平面数",
+    "Reverse offset side": "オフセット方向を反転",
+    "Two Lines": "2 直線",
+    "Offset from datum": "データムからオフセット",
+    "Select two straight edges.": "2 本の直線エッジを選択してください。",
+    "Create Sketch": "スケッチを作成",
+    "Select plane or face": "平面またはフェース",
+    "CSYS, plane or face": "座標系・平面・面",
+    "Automatic direction": "自動方向",
+    "Overlapping snap points. Choose a specific snap type.": "スナップ点が重なっています。種類を指定してください。",
+    "On Plane": "平面上",
+    "Sketch CSYS": "スケッチ座標系",
+    "Plane Method": "平面の指定方法",
+    "New Plane": "新規平面",
+    "Specify CSYS": "座標系を指定",
+    "Select a plane or planar face": "平面または平面フェースを選択",
+    "Select a work-part CSYS, plane or planar face": "作業パートの座標系、平面または平面フェースを選択",
+    "Select a work-part plane or planar face": "作業パートの平面または平面フェースを選択",
+    "Select a work-part point": "作業パートの点を選択",
+    "Select a work-part axis": "作業パートの軸を選択",
+    "Origin Method": "原点の指定方法",
+    "Use Work Part Origin": "作業パートの原点",
+    "Select a CSYS, plane or planar face, then choose OK.": "座標系、平面または平面フェースを選び「OK」。",
+    "Select a plane or planar face, then choose OK.": "平面または平面フェースを選択して「OK」を押してください。",
+    "Choose OK to start sketching.": "「OK」を押してスケッチを開始します。",
+    "Choose a sketch tool to draw on the selected plane.": "スケッチツールを選択し、指定した平面に作図します。",
+    "Select a point for the sketch origin.": "スケッチの原点となる点を選択してください。",
+    "Corner captured as fixed offsets.": "コーナーの位置を固定オフセットとして取得しました。",
+    "Reset origin": "原点をリセット",
+    "Snap to points, curves and directions. Pick just outside a circle for a tangent. Hold Alt to bypass.":
+        "点、曲線、方向にスナップします。円のすぐ外側で接線を指定できます。Alt を押すと一時的に無効になります。",
+    "Quadrant": "四分点",
+    "Select a curve feature, an edge or a planar face to sketch on.":
+        "曲線フィーチャ、エッジ、またはスケッチを作成する平面フェースを選択します。",
+    "Select a planar face for the sketch": "スケッチを作成する平面フェースを選択します。",
+    "Snap Point": "スナップ点",
+    "End Point": "端点",
+    "Mid Point": "中点",
+    "Cursor Location": "カーソル位置",
+    "Specify Points": "点を指定",
+    "Point Location": "点の位置",
+    "Edge rule": "エッジ規則",
+    "degrees": "度",
+    "Snap Point and Selection Options": "スナップ点と選択オプション",
+    "Pick a point in the view. Use the arrow to edit the coordinates.":
+        "ビュー上で点を選択します。矢印を押すと座標を編集できます。",
+    "Pole Location": "制御点の位置",
+    "Parameterization": "パラメータ化",
+    "Drawing Plane": "作図平面",
+    "Movement": "移動",
+    "G0 · Position": "G0 · 位置",
+    "G1 · Tangent": "G1 · 接線",
+    "G2 · Curvature": "G2 · 曲率",
+    "G3 · Flow": "G3 · 曲率変化率",
+    "Choose an oblique vector across each closed profile and away from the section edges":
+        "各閉断面を横切り、断面エッジに平行ではない斜めのベクトルを選択してください",
+    "Three or more section curves share an endpoint. Choose individual curves.":
+        "3本以上の断面曲線が端点を共有しています。曲線を個別に選択してください。",
+    "Specify Poles": "極を指定",
+    "Alt for free placement": "Alt で自由配置",
+    "Link new snap points to geometry. Release a row to edit its coordinates.":
+        "新しいスナップ点を形状に関連付けます。座標は行の関連を解除して編集できます。",
+    "Controlled by geometry or an end condition": "形状または端部条件により制御",
+    "Click to append points. Click the selection row again to finish placing.":
+        "クリックして点を追加します。選択行をもう一度クリックして配置を終了します。",
+    "Choose a matching snap point or hold Alt.": "指定した種類のスナップ点を選択するか、Alt を押してください。",
+    "Turn the view to identify one position on this curve.": "ビューを回転し、この曲線の位置を一意に指定してください。",
+    "Zoom in to separate the snap points.": "ズームしてスナップ点を区別してください。",
+})
 _FOLDED = {text.casefold(): value for text,value in LABELS.items()}
 
 
 def japanese(text):
     if not text:
         return text
+    if count := re.fullmatch(r"(\d+) section edges?", text):
+        return f"断面エッジ {count[1]} 個"
     if count := re.fullmatch(r"(All )?(\d+) free edges?", text):
         return f"自由エッジ {'全' if count[1] else ''}{count[2]}個"
     if count := re.fullmatch(r"(\d+) (edges?|faces?|inputs?)", text):
@@ -296,6 +380,8 @@ def japanese(text):
         return LABELS[text]
     if text.casefold() in _FOLDED:
         return _FOLDED[text.casefold()]
+    if text.startswith("Corner captured as fixed offsets.\n"):
+        return LABELS["Corner captured as fixed offsets."] + text[text.index("\n"):]
     if text.startswith("Find a command"):
         return "コマンドを検索   Ctrl+Space"
     if text != text.strip() and text.strip():

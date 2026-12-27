@@ -1,10 +1,11 @@
 """Associative, plane-local projections and sections from prior work-part features."""
 
-from math import atan2
+from math import atan2, isfinite
 
 from FreeCAD import Vector
 import Part
 
+from core.cad_values import pose
 from core.design import packed_shape
 from core.rigid import inverse
 from modeling.picks import picked_edges, picked_faces
@@ -46,6 +47,72 @@ def _rims(shape):
             yield kind, face.normalAt(0, 0), rim
 
 
+def _bend(edge, t):
+    """Principal normal, independent of traversal. A mirror has the opposite bend."""
+    if abs(edge.curvatureAt(t)) > 1.e-10:
+        return edge.normalAt(t)
+
+
+def local_witness(shape, edge, ratio=0.5):
+    """Identify a free curve or imported rim in the source's own placement."""
+    inv = pose(shape).inverse()
+    t = edge.getParameterByLength(edge.Length * ratio)
+    if ratio == .5 and isinstance(edge.Curve, (Part.BSplineCurve, Part.BezierCurve)) and _bend(edge, t) is None:
+        # An inflection and its mirror can have the same midpoint and tangent.
+        for station in (1/3, 2/3, .25, .75):
+            other = edge.getParameterByLength(edge.Length * station)
+            if _bend(edge, other) is not None:
+                t = other
+                break
+    xyz = inv.multVec(edge.valueAt(t))
+    direction = inv.Rotation.multVec(edge.tangentAt(t)).normalize()
+    if edge.Orientation == "Reversed":
+        direction = -direction
+    normal = _bend(edge, t)
+    bend = [] if normal is None else list(inv.Rotation.multVec(normal).normalize())
+    supports = len(shape.ancestorsOfType(edge, Part.Face)) if shape.Faces else 0
+    return {"local_edge_v1": [edge.Curve.TypeId, edge.isClosed(), list(xyz), list(direction),
+                              bend, supports]}
+
+
+def read_witness(key):
+    """Validate local mm, curve type, tangent, bend and number of supporting faces."""
+    data = key.get("local_edge_v1")
+    if (len(key) != 1 or not isinstance(data, list) or len(data) != 6
+            or not isinstance(data[0], str) or not data[0] or type(data[1]) is not bool
+            or type(data[5]) is not int or data[5] < 0
+            or not all(isinstance(v, list) and len(v) == 3 and all(
+                type(c) in (int, float) and isfinite(c) for c in v)
+                       for v in (data[2:4] if data[4] == [] else data[2:5]))
+            or abs(Vector(*data[3]).Length - 1) > 1e-7
+            or data[4] and abs(Vector(*data[4]).Length - 1) > 1e-7):
+        raise ValueError("Invalid local curve reference")
+    return data
+
+
+def _local_edge(shape, key, oriented):
+    from core.curve_station import _point_parameter
+
+    kind, closed, xyz, direction, bend, supports = read_witness(key)
+    transform = pose(shape)
+    world = transform.multVec(Vector(*xyz))
+    edge, = picked_edges(shape, [world])
+    if not closed and any((world - edge.valueAt(t)).Length <= TOL for t in edge.ParameterRange):
+        raise ValueError("The selected interior point is now an endpoint. Reselect the edge")
+    t = _point_parameter(edge, tuple(world), False)
+    axis = transform.Rotation.multVec(Vector(*direction))
+    normal = _bend(edge, t)
+    if (kind != edge.Curve.TypeId or closed != edge.isClosed()
+            or (len(shape.ancestorsOfType(edge, Part.Face)) if shape.Faces else 0) != supports
+            or abs(edge.tangentAt(t).dot(axis)) < 1 - 1e-7
+            or bool(bend) != (normal is not None)
+            or bend and normal.dot(transform.Rotation.multVec(Vector(*bend))) <= 1.e-7):
+        raise ValueError("The source curve changed at the picked position. Reselect its edge")
+    if oriented and (edge.tangentAt(t).dot(axis) < 0) != (edge.Orientation == "Reversed"):
+        return edge.reversed()
+    return edge
+
+
 def edge_key(shape, subname, *, follow_rim=False):
     """Convert a transient edge pick to support identities or an exact witness."""
     from direct.seeds import face_seed
@@ -77,16 +144,17 @@ def edge_key(shape, subname, *, follow_rim=False):
             pass
     if len(shape.Edges) == 1:
         return {"single": True}
-    witness = edge.valueAt(edge.getParameterByLength(edge.Length / 2))
-    pick = {"point_mm": list(witness)}
+    pick = local_witness(shape, edge)
     selected_edge(shape, pick)
     return pick
 
 
-def selected_edge(shape, key):
+def selected_edge(shape, key, *, oriented=False):
     """Resolve a persisted geometric edge key in a newly evaluated shape."""
     if not isinstance(key, dict) or len(key) != 1:
         raise ValueError("Select an edge on the source")
+    if "local_edge_v1" in key:
+        return _local_edge(shape, key, oriented)
     if "rim" in key:
         values = key["rim"]
         if (

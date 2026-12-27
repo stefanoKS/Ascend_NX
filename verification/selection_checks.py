@@ -10,8 +10,9 @@ import json
 from pathlib import Path
 import sys
 
-from PySide6.QtCore import QCoreApplication, QEvent, qVersion
-from PySide6.QtWidgets import QApplication, QPushButton
+from PySide6.QtCore import QCoreApplication, QEvent, Qt, qVersion
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication, QMenu, QPushButton
 
 from ui.selection.field_rows import FieldRow
 from ui.selection.intent_bar import SelectRow
@@ -47,18 +48,42 @@ def _state(panel, key):
             w.intent.rule.currentData(), repr(panel.value(key)) if key in panel.fields else None)
 
 
+def open_options(p, row):
+    """Exercise the visible route, including an intermediate snap menu."""
+    if row.more.icon().isNull() or row.target.icon().isNull():
+        raise AssertionError(f"Missing input artwork on {p.kind}.{row.key}")
+    row.more.click()
+    flush()
+    modes = []
+    if p.kind == "studio_spline" and row.key == "points":
+        # The point collector offers the snap menu first. Inspect every snap
+        # symbol, then exercise the same full options window as other rows.
+        from ui.commands.curves.spline_snap_bar import MODES
+        menu = row.more.findChild(QMenu, "spline_snap_choices")
+        if not menu or not menu.isVisible():
+            raise AssertionError("Snap Point menu did not open")
+        choices = {a.objectName(): a for a in menu.actions() if a.objectName()}
+        for mode in MODES:
+            if choices["snap_" + mode].icon().isNull():
+                raise AssertionError("Missing snap symbol for " + mode)
+        modes = list(MODES)
+        action = choices["snap_selection_options"]
+        QTest.mouseClick(menu, Qt.LeftButton, pos=menu.actionGeometry(action).center())
+        flush()
+    dialog = getattr(row, "options_dialog", None)
+    if dialog is None or not dialog.isVisible():
+        raise AssertionError(f"Selection Options did not open for {p.kind}.{row.key}")
+    return dialog, modes
+
+
 def _step(p, row, catalog):
     title = row.title if isinstance(row, SelectRow) else row.text()
     data = {"input":row.key, "label":title, "control":type(row).__name__, "opened":False}
     if row.isHidden() or not row.more.isVisible() or not row.more.isEnabled():
         return data
-    if row.more.icon().isNull() or row.target.icon().isNull():
-        raise AssertionError(f"Missing input artwork on {p.kind}.{row.key}")
-    row.more.click()
-    flush()
-    dialog = getattr(row, "options_dialog", None)
-    if dialog is None or not dialog.isVisible():
-        raise AssertionError(f"Selection Options did not open for {p.kind}.{row.key}")
+    dialog, modes = open_options(p, row)
+    if modes:
+        data["snap_modes"] = modes
     try:
         initial = _state(p, row.key)
         _items(dialog.priority)

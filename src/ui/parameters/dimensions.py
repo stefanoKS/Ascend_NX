@@ -1,13 +1,14 @@
 """Editable dimension callouts anchored in part coordinates."""
 
-from PySide6.QtCore import QPointF, QRect
-from PySide6.QtGui import QColor, QPen, QPolygonF
+from PySide6.QtCore import QEvent, QObject, QPoint, QPointF, QRect, QRectF
+from PySide6.QtGui import QColor, QPen, QPolygonF, QRegion
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QWidget
 from .callout_controls import Caption, DimensionEdit, Result
 
 
-class Dimensions:
+class Dimensions(QObject):
     def __init__(self, view, quantity_source=None, *, interactive=True, panel=None):
+        super().__init__()
         self.interactive = interactive
         self.panel = panel
         self.results = {}
@@ -19,6 +20,17 @@ class Dimensions:
         self.segments = {}
         view.dimensions = self
         view.changed.connect(self.position)
+        self.host = getattr(view.window(), "command_host", None) if panel is not None else None
+        if self.host:
+            self.host.installEventFilter(self)
+            view.window().installEventFilter(self)
+
+    def eventFilter(self, obj, event):
+        if (event.type() in (QEvent.Move, QEvent.Resize, QEvent.Show, QEvent.Hide)
+                and self.view.dimensions is self and self.host.panel is self.panel and self.segments):
+            self.position()
+            self.view.update()
+        return False
 
     def clear(self):
         for box, _, _ in self.boxes.values():
@@ -30,6 +42,9 @@ class Dimensions:
         self.manual.clear()
 
     def close(self):
+        if self.host:
+            self.host.removeEventFilter(self)
+            self.view.window().removeEventFilter(self)
         self.clear()
         self.view.changed.disconnect(self.position)
         if self.view.dimensions is self:
@@ -138,7 +153,63 @@ class Dimensions:
         self.position()
         self.view.update()
 
+    def _controls(self):
+        """The modeless host is a separate window. Measure it in view coordinates."""
+        if not self.host or self.host.panel is not self.panel:
+            return []
+        view = self.view
+        owner = view.window()
+        controls = []
+        if self.host.isFloating() and self.host.isVisible():
+            frame = self.host.frameGeometry()
+            frame.moveTopLeft(view.mapFromGlobal(frame.topLeft()))
+            controls.append(frame)
+        for widget in (owner.intent, owner.intent.pointer, owner.active_selection):
+            if widget.isVisible():
+                controls.append(QRect(view.mapFromGlobal(widget.mapToGlobal(QPoint())), widget.size()))
+        return controls
+
+    def _clear_position(self, rect, occupied, anchor):
+        """Keep the nearest free top left for the entire editor, including its caption."""
+        view = self.view.rect()
+        if view.contains(rect) and not any(rect.intersects(r.adjusted(-4, -4, 4, 4)) for r in occupied):
+            return rect.topLeft()
+        w, h = rect.width(), rect.height()
+
+        def blocked(r, gap=4):
+            return r.adjusted(1 - w - gap, 1 - h - gap, gap, gap)
+
+        # Reserve a border where possible. A narrow view may only have room
+        # for the editor itself. If even that fails, leave the panel usable.
+        for gap, area in ((4, view.adjusted(6, 32, -w - 5, -h - 5)),
+                          (0, view.adjusted(0, 0, 1 - w, 1 - h))):
+            if area.isEmpty():
+                continue
+            free = QRegion(area)
+            for other in occupied:
+                free -= blocked(other, gap)
+            if not free.isEmpty():
+                break
+        else:
+            return None
+        # A displaced label must not cover the active pick, axes or witness points.
+        clear = QRegion(free)
+        if anchor is not None:
+            clear -= blocked(anchor, 0)
+        for a, b, *_ in self.segments.values():
+            line = QRectF(self.view.project(a), self.view.project(b)).normalized()
+            line = line.adjusted(-18, -18, 18, 18).intersected(QRectF(self.view.rect()))
+            if not line.isEmpty():
+                clear -= blocked(line.toAlignedRect(), 0)
+        if not clear.isEmpty():
+            free = clear
+        origin = rect.topLeft()
+        candidates = (QPoint(max(r.left(), min(r.right(), origin.x())),
+                             max(r.top(), min(r.bottom(), origin.y()))) for r in free)
+        return min(candidates, key=lambda p: QPoint.dotProduct(p - origin, p - origin))
+
     def position(self):
+        controls = self._controls()
         rects = []
         for key in sorted(self.boxes, key=lambda k: k not in self.manual):
             box, edit, _ = self.boxes[key]
@@ -170,8 +241,8 @@ class Dimensions:
             w, h = box.width(), box.height()
             x = max(6, min(self.view.width() - w - 6, round(midpoint.x() + dx - w / 2)))
             y = max(32, min(self.view.height() - h - 6, round(midpoint.y() + dy - h / 2)))
-            # Keep the center and local axes available to the pointer. A manually
-            # dragged label is always allowed to stay where the user put it.
+            # Keep the center and local axes available to the pointer. Keep
+            # manual offsets relative to geometry when the dialog moves.
             triad = getattr(self.view, "triad", None)
             anchor = self.view.project(triad.frame.o) if triad and triad.frame else None
             # A short preselected wire can be entirely behind Start and End.
@@ -190,10 +261,8 @@ class Dimensions:
                     and y < cy + 110
                     and y + h > cy - 110
                 )
-                if not on_grip and not any(
-                    abs(y - ys) < h + 4 and x < xs + ws + 4 and xs < x + w + 4
-                    for xs, ys, ws in rects
-                ):
+                if not on_grip and not any(QRect(x, y, w, h).intersects(r.adjusted(-4, -4, 4, 4))
+                                           for r in rects):
                     break
                 if y + h + 42 > self.view.height():
                     y = 33
@@ -202,9 +271,17 @@ class Dimensions:
             place = getattr(self.panel, "position_callout", None)
             if place and key not in self.manual:
                 x, y = place(key, QRect(x, y, w, h)).toTuple()
+            elif controls:
+                keep = (QRect(round(cx) - 110, round(cy) - 110, 220, 220)
+                        if anchor is not None and key not in self.manual else None)
+                target = self._clear_position(QRect(x, y, w, h), controls + rects, keep)
+                if target is None:
+                    box.hide()
+                    continue
+                x, y = target.toTuple()
             box.move(x, y)
             box.show()
-            rects.append((x, y, w))
+            rects.append(QRect(x, y, w, h))
         links = getattr(self.panel, "linked_values", None)
         if links and links.popup:
             links.popup.place()
@@ -215,7 +292,7 @@ class Dimensions:
         p.save()
         color = QColor("#116b71")
         for key, (a, b, dx, dy) in self.segments.items():
-            if key not in self.boxes:
+            if key not in self.boxes or self.boxes[key][0].isHidden():
                 continue
             a, b = v.project(a), v.project(b)
             box = self.boxes[key][0]

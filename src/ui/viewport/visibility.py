@@ -55,8 +55,17 @@ def change(w, mode, ids):
     # The visibility resource can also store the local, unqualified body ID.
     local = w.doc.work+"@"
     aliases = {key:key[len(local):] for key in keys if key.startswith(local)}
+    datums = {key for key in keys if key in v.result.frames and reference_type(v.nodes,key)}
+    # Don't change a masked datum behind a layer, occurrence or isolation.
+    blocked = {key for key in datums if key.partition(".")[0] in v.blocked_datums
+               or v.isolation and not v.visible(key)}
+    datums.difference_update(blocked)
+    keys.difference_update(blocked)
+    if not keys:
+        return
     sketches = tuple(uid for uid in ids if section_display.local_sketch(w,uid))
     hidden = all(key in v.hidden or aliases.get(key) in v.hidden
+                 or key in datums and not v.datum_enabled(key)
                  or aliases.get(key) in sketches and section_display.hidden(w,aliases[key])
                  for key in keys)
     show = mode=="show" or mode=="toggle" and hidden
@@ -71,8 +80,11 @@ def change(w, mode, ids):
     if show:
         v.hidden.difference_update(keys)
         v.hidden.difference_update(aliases.values())
+        if not v.supports_enabled:
+            v.shown_datums.update(key for key in datums if v.visible(key))
     else:
         v.hidden.update(keys)
+        v.shown_datums.difference_update(datums)
     v.set_hover("")
 
 

@@ -1,6 +1,7 @@
 """Temporary sketch feedback and planar snaps. No picking by transient mesh vertices."""
 
-from math import cos, hypot, sin
+from dataclasses import dataclass
+from math import cos, dist, hypot, sin
 
 from PySide6.QtCore import QPointF, Qt
 from PySide6.QtGui import QColor, QPen, QPolygonF
@@ -8,16 +9,28 @@ from PySide6.QtWidgets import QApplication
 
 from core.units import UNITS
 from core.features import reference_type
-from sketching.geometry import resolved
+from sketching.constraints import contact as tangent_point
+from sketching.geometry import point as local_point, refs, resolved, segment
+from sketching.inference import Rim, Tangency, circle_hit, projections, tangent_line
 from sketching.extras import members, cut_corners
 from .geometry import from_picks, geometry, intersect
 from .mode import grid_pitch, paint_grid
+
+
+@dataclass(frozen=True)
+class Pick:
+    point: tuple
+    relation: str = ""
+    rim: Rim | None = None
+    tangent: Tangency | None = None
 
 
 class Overlay:
     def __init__(self, task):
         self.task = task
         self.cursor = None
+        self.pending = self.local = None
+        self.accepted = []
         self.points = []
         self.paths = []
         self.issues = []
@@ -28,6 +41,7 @@ class Overlay:
 
     def update_geometry(self):
         t = self.task
+        self.pending = self.local = None
         self.marker_active = False
         self.paths = []
         self.hover = self.hover_ref = None
@@ -64,7 +78,11 @@ class Overlay:
         values = resolved(el, q)
         points, path, _ = geometry(el["type"], values)
         construction = el.get("construction", False)
-        self.points.extend((p, "Point") for p in points)
+        if el["type"] == "circle":
+            self.points.append((points[0], "Point"))
+            self.points.extend((p, "Quadrant") for p in points[1:])
+        else:
+            self.points.extend((p, "Point") for p in points)
         if el["type"] in ("line", "polyline", "rectangle"):
             for a, b in zip(path, path[1:]):
                 self.points.append((((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), "Midpoint"))
@@ -79,7 +97,82 @@ class Overlay:
         else:
             self.paths.append((i, points, path, construction))
 
+    @property
+    def tangent(self):
+        return self.pending.tangent if self.pending else None
+
+    def clicks(self, point):
+        """Use the same sliding contact in the preview, readout and final line."""
+        t = self.task
+        line = self.tangent
+        if (
+            line and line.first and line.end == point
+            and t.snap.isChecked() and not t.live.locked()
+        ):
+            return [line.start]
+        return t.clicks
+
+    def remember(self, point, hint):
+        """Keep cues from the click, not from a previous hover or a typed override."""
+        t = self.task
+        pick = self.pending
+        if not hint or not pick or pick.point != point or not t.snap.isChecked() or t.live.locked():
+            pick = Pick(point)
+        self.accepted[len(t.clicks):] = [pick]
+
+    def proposed(self, records, local):
+        """A coincidental alignment or a bypassed pick must not become a constraint."""
+        anchors = [p.point for p in self.accepted if p.relation in ("point", "tangent")]
+        anchors.extend(p.tangent.start for p in self.accepted if p.tangent and p.tangent.first)
+        for record in records:
+            kind = record["type"]
+            key = record["refs"][0]
+            if kind in ("horizontal", "vertical", "parallel", "perpendicular", "tangent"):
+                # Polyline segment s1 ends at click index 1. Single lines
+                # and each Profile continuation use the last accepted click.
+                i = int(key.split(".s")[1]) if ".s" in key else -1
+                if not self.accepted or i >= len(self.accepted):
+                    continue
+                picked = self.accepted[i]
+                if picked.relation != kind:
+                    continue
+                pair = picked.tangent
+                if not pair or record["refs"][1] in (pair.first, pair.last):
+                    yield record
+            elif any(dist(p, local_point(local, key)) < 1e-8 for p in anchors):
+                yield record
+
+    def elements(self):
+        # Only re-read numeric expressions when the sketch itself changes.
+        if self.local is None:
+            self.local = self.task.rules.local()
+        return self.local
+
+    def circular_pick(self, point, fixed, pixels):
+        t = self.task
+        local = self.elements()
+        # Preserve a point, midpoint or arc endpoint ahead of a nearby rim.
+        rim = circle_hit(local, point, pixels) if not fixed or fixed[1] == "Quadrant" else None
+        first = None
+        if len(t.clicks) == 1 and self.accepted and t.chain.first is None:
+            first = self.accepted[0].rim
+        if t.clicks and (rim or first):
+            end = fixed[0] if fixed else point
+            line = tangent_line(local, t.clicks[-1], end, first, rim, pixels)
+            if line:
+                self.pending = Pick(line.end, "tangent", tangent=line)
+                keys = (line.first, line.last)
+                return line.end, "Tangent " + " + ".join(k for k in keys if k)
+        if rim:
+            if not t.clicks and rim.side > 0:
+                self.pending = Pick(rim.point, "point", rim)
+                return rim.point, "Tangent " + rim.key
+            xy, label = fixed or (rim.point, "On " + rim.key)
+            self.pending = Pick(xy, "point", rim)
+            return xy, label
+
     def point(self, view, pos):
+        self.pending = None
         pos = QPointF(pos)
         t = self.task
         frame = t.frame()
@@ -96,8 +189,24 @@ class Overlay:
         if t.clicks and t.element_type in ("polyline", "spline", "pole_spline"):
             candidates.insert(0, (t.clicks[0], "Start"))
         best, kind = min(candidates, key=lambda pair: distance(pair[0]))
-        if distance(best) <= 7:
-            return best, kind
+        fixed = (best, kind) if distance(best) <= 7 else None
+        circular = (
+            t.element_type in ("line", "polyline")
+            and t.current is None
+            and bool(t.elements)
+            and not t.live.locked()
+            and not mods & Qt.KeyboardModifier.ShiftModifier
+        )
+        if circular:
+            def pixels(a, b):
+                diff = view.project(frame.point((*a, 0))) - view.project(frame.point((*b, 0)))
+                return hypot(diff.x(), diff.y())
+
+            if hit := self.circular_pick(point, fixed, pixels):
+                return hit
+        if fixed:
+            self.pending = Pick(best, "point")
+            return fixed
         # If the support has a displayed grid its pattern uses the plane basis,
         # independently of the direction chosen for the sketch's horizontal axis.
         d = t.d
@@ -127,26 +236,29 @@ class Overlay:
             x, y = t.clicks[-1]
             h = (point[0], y)
             v = (x, point[1])
-            target, label = (h, "Horizontal") if distance(h) <= distance(v) else (v, "Vertical")
+            target, kind = (h, "horizontal") if distance(h) <= distance(v) else (v, "vertical")
             if distance(target) <= 4 or mods & Qt.KeyboardModifier.ShiftModifier:
-                return target, label
+                self.pending = Pick(target, kind)
+                return target, kind.capitalize()
         if t.infer.isChecked() and t.elements and t.current is None:
-            from sketching.inference import nearby
-
             start = (
                 t.clicks[-1]
                 if t.clicks and t.element_type in ("line", "slot", "polyline")
                 else None
             )
             options = sorted(
-                (distance(p), p, label) for p, label in nearby(t.rules.local(), point, start)
+                (distance(p), p, kind, key)
+                for p, kind, key in projections(self.elements(), point, start, circles=not circular)
             )
             if (
                 options
                 and options[0][0] <= 4
                 and (len(options) == 1 or options[1][0] - options[0][0] > 0.5)
             ):
-                return options[0][1:]
+                _, xy, kind, key = options[0]
+                on = kind == "point_on_curve"
+                self.pending = Pick(xy, "point" if on else kind)
+                return xy, ("On" if on else kind.capitalize()) + " " + key
         return point, ""
 
     def pick_index(self, view, pos):
@@ -252,6 +364,26 @@ class Overlay:
                 pass
         return self.preview_stroke
 
+    def active_tangents(self):
+        """Keep accepted line contacts visible while their geometry is active."""
+        t = self.task
+        owners = {str(i + 1) for i in (self.hover, t.current) if i is not None}
+        if not owners or not t.change or t.quick.mode or t.rapid.active:
+            return
+        roles = None
+        for relation in t.relations:
+            if relation["type"] != "tangent" or relation.get("suppressed"):
+                continue
+            a, b = relation["refs"]
+            if not owners.intersection((a.partition(".")[0], b.partition(".")[0])):
+                continue
+            local = self.elements()
+            if roles is None:
+                roles = refs(local)
+            line = next((k for k in (a, b) if "segment" in roles[k]), None)
+            if line:
+                yield tangent_point(local, a, b, roles), *segment(local, line)
+
     def paint(self, view):
         t = self.task
         try:
@@ -267,6 +399,15 @@ class Overlay:
             if len(points) > 1:
                 painter.setPen(QPen(QColor(color), 1.9, style))
                 painter.drawPolyline(QPolygonF([project(p) for p in points]))
+
+        def mark_tangent(contact, a, b):
+            axis = (b - a) / max(1.0, hypot(b.x() - a.x(), b.y() - a.y()))
+            side = QPointF(-axis.y(), axis.x())
+            painter.setPen(QPen(QColor("#c95b04"), 2.0))
+            painter.drawEllipse(contact, 4, 4)
+            symbol = contact + side * 13
+            painter.drawEllipse(symbol + side * 4, 4, 4)
+            painter.drawLine(symbol - axis * 7, symbol + axis * 7)
 
         painter.save()
         try:
@@ -311,6 +452,8 @@ class Overlay:
                     if len(stroke) == 1:
                         painter.setPen(QPen(QColor("#db6500"), 2))
                         painter.drawEllipse(project(stroke[0]), 6, 6)
+            for contact, a, b in self.active_tangents():
+                mark_tangent(project(contact), project(a), project(b))
             if t.quick.mode:
                 path(t.quick.highlight, "#ca3827" if t.quick.mode == "quick_trim" else "#008b90")
                 return
@@ -371,7 +514,7 @@ class Overlay:
                     path(self.spline_preview(t.clicks), "#008b90", Qt.PenStyle.DashLine)
                 return
             pt, hint = self.cursor
-            picks = t.clicks + [pt]
+            picks = self.clicks(pt) + [pt]
             draft = picks
             if spline and len(picks) >= 2:
                 draft = self.spline_preview(picks)
@@ -401,6 +544,13 @@ class Overlay:
                     except ValueError:
                         pass
             path(draft, "#008b90", Qt.PenStyle.DashLine)
+            tangent = self.tangent if t.snap.isChecked() and not t.live.locked() else None
+            if tangent:
+                # Mark the exact contact(s), independently of the pointer end.
+                a, b = project(tangent.start), project(tangent.end)
+                for k, contact in ((tangent.first, a), (tangent.last, b)):
+                    if k:
+                        mark_tangent(contact, a, b)
             center = project(pt)
             painter.setPen(QPen(QColor("#c95b04" if hint else "#137b84"), 2.0))
             painter.drawEllipse(center, 5, 5)
@@ -409,14 +559,25 @@ class Overlay:
             except (ValueError, IndexError):
                 text = f"{pt[0] / self.scale:.5g}, {pt[1] / self.scale:.5g} {t.d.units}"
             if hint and hint != "Locked":
+                if t.window.tabs.language == "ja":
+                    from ui.shell.language import japanese
+
+                    label, space, source = hint.partition(" ")
+                    hint = japanese("On curve" if label == "On" else label) + space + source
                 text = hint + "   " + text
             box = painter.fontMetrics().boundingRect(text).adjusted(-6, -4, 6, 4)
+            dx, dy = 11, 12
+            if tangent:
+                # Keep the line and its contact symbols clear of the readout.
+                dx = 16 if b.x() >= a.x() else -box.width() - 16
+                dy = 24 if b.y() >= a.y() else -box.height() - 24
             box.moveTo(
-                max(3, min(view.width() - box.width() - 3, round(center.x()) + 11)),
-                max(3, min(view.height() - box.height() - 3, round(center.y()) + 12)),
+                max(3, min(view.width() - box.width() - 3, round(center.x()) + dx)),
+                max(3, min(view.height() - box.height() - 3, round(center.y()) + dy)),
             )
-            painter.fillRect(box, QColor("#f5fffe"))
-            painter.setPen(QColor("#125764"))
+            night = t.window.tabs.dark
+            painter.fillRect(box, QColor("#123a45" if night else "#f5fffe"))
+            painter.setPen(QColor("#ecfdfc" if night else "#125764"))
             painter.drawText(box, Qt.AlignmentFlag.AlignCenter, text)
         finally:
             painter.restore()

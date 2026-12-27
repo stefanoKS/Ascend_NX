@@ -8,6 +8,7 @@ from PySide6.QtCore import QPoint, QRect, Qt
 from PySide6.QtTest import QTest
 from core.model import Document
 from tests.command_windows.test_host import WindowCase
+from tests.sketch_workflow.placement import enter_sketch
 
 
 class CanvasEntry(WindowCase):
@@ -21,6 +22,7 @@ class CanvasEntry(WindowCase):
         self.pump()
 
     def rectangle(self, p):
+        enter_sketch(self, "rectangle")
         self.assertIs(self.app.focusWidget(), self.w.view)
         self.type("0")
         self.key(Qt.Key_Return)
@@ -110,7 +112,8 @@ class CanvasEntry(WindowCase):
 
     def test_avoid_floating_host_on_both_sides(self):
         self.w.resize(1060, 785)
-        p = self.open("sketch")
+        self.open("sketch")
+        p = enter_sketch(self, "rectangle", parameters=True)
         v = self.w.view
         for bar in (p.live, p.rapid):
             if bar is p.rapid:

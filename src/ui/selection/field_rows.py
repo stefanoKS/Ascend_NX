@@ -242,6 +242,8 @@ class FieldRows:
                 step.active(step is row)
         if self.armed and not row:
             self.armed = ""
+        if refresh := getattr(p, "point_row_changed", None):
+            refresh()
 
     def arm(self, key):
         p, w = self.panel, self.w

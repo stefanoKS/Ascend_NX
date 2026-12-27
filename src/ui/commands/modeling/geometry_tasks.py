@@ -1,15 +1,21 @@
 """Datum operations using exact faces, edges, curves and earlier reference geometry."""
 
 from PySide6.QtCore import QEvent
-from core.geometry_datums import METHODS,EDGES,FACES,PLANES,choices,face_token,edge_token,edge_by_token
+from PySide6.QtWidgets import QCheckBox,QSizePolicy
+from core.geometry_datums import METHODS,EDGES,FACES,PLANES,EDGE_PAIRS,choices,face_token,edge_token,edge_by_token
 from core.curve_station import LOCATIONS, DIRECTIONS, PLANE_DIRECTIONS, ON_CURVE
 from core.design import index
+from core.frames import ZERO
 from core.options import TITLES
 from core.dimension_inputs import declare,motions
 from ui.parameters import dimension_inputs, datum_methods
 from ui.parameters.curve_location import StationControl
+from ui.parameters.plane_inference import PlaneHeight
+from ui.selection.inference import front_details
 from ui.parameters.reference_steps import ReferenceStep
-from core.units import UNITS
+from ui.selection.area_pick import marks
+from core.units import LITERAL, UNITS
+from ui.viewport.manipulator import Handle
 from ui.editor import label
 from ui.parameters.placement import PlacementControls
 from ui.catalog import GEOMETRY_COMMANDS
@@ -26,6 +32,8 @@ class GeometryTask(StationControl,Task):
         current=records.get(uid,{})
         self.original=current.get("args",{})
         self.datum=kind.split("_")[-1]
+        opening=getattr(window,"_opening",None)
+        from_plane=self.datum=="plane" and opening and opening[0] in ("plane","offsetplane")
         selected=window.view.selected if not uid else ""
         body,_,sub=selected.partition(":")
         self.entries=[]
@@ -42,10 +50,17 @@ class GeometryTask(StationControl,Task):
         method=METHODS[kind][0]
         if body in shapes and (sub.startswith("Edge") or not shapes[body].Faces):
             method=defaults[kind]
-            if self.datum=="axis" and sub.startswith("Edge"):
+            if from_plane and not sub and len(shapes[body].Edges)==1:
+                import Part
+                if isinstance(shapes[body].Edges[0].Curve,Part.Line):
+                    method="Two Lines"
+            elif self.datum in ("axis","plane") and sub.startswith("Edge"):
                 import Part
                 edge=shapes[body].getElement(sub)
-                if isinstance(edge.Curve,(Part.Circle,Part.Ellipse)):
+                if self.datum=="plane":
+                    if isinstance(edge.Curve,Part.Line):
+                        method="Two Lines"
+                elif isinstance(edge.Curve,(Part.Circle,Part.Ellipse)):
                     method="Circle axis"
                 elif not isinstance(edge.Curve,Part.Line):
                     method="Curve tangent"
@@ -60,9 +75,11 @@ class GeometryTask(StationControl,Task):
                 method="Tangent to face"
         if route in METHODS[kind]:
             method=route
-        if route or uid:
+        if route or uid or from_plane:
             self.heading.setText(("Edit " if uid else "")+TITLES[self.datum])
-        self.field("name",current.get("name",GEOMETRY_COMMANDS[kind]+" "+str(1+sum(r["op"]==kind for r in records.values()))))
+        default_name=(datum_methods.next_name(self.d,"plane") if from_plane else
+                      GEOMETRY_COMMANDS[kind]+" "+str(1+sum(r["op"]==kind for r in records.values())))
+        self.field("name",current.get("name",default_name))
         self.mode=self.field("method",self.original.get("method",method),METHODS[kind])
         datum_methods.setup(self,self.mode,geometry=True)
         for box in (self.fields["name"],self.mode):
@@ -95,6 +112,9 @@ class GeometryTask(StationControl,Task):
             opts=window.frame_options(category,uid)
             if k=="origin":
                 opts.insert(0,("","Plane origin"))
+            if k=="plane" and method=="Offset from datum":
+                opts.insert(0,("","Select a reference"))
+                value=selected if selected in dict(opts) else ""
             if k=="plane" and method=="Intersection of planes" and sub.startswith("Face"):
                 try:
                     value=window.face_support(selected)
@@ -105,6 +125,14 @@ class GeometryTask(StationControl,Task):
                 ("last",False,"From end"),("u",.5,"U fraction"),("v",.5,"V fraction"),
                 ("angle",45,"Angle"),("reverse",False,"Reverse direction"),("offset",0,"Normal offset")):
             self.field(k,self.original.get(k,value),text=title)
+        if self.datum=="plane":
+            self.offset_height=PlaneHeight(self)
+            self.offset_choice=QCheckBox("Offset")
+            self.offset_choice.setSizePolicy(QSizePolicy.Maximum,QSizePolicy.Fixed)
+            self.offset_choice.setChecked("offset" in self.original)
+            self.offset_choice.toggled.connect(self.input_changed)
+            self.offset_choice.toggled.connect(self.show_offset)
+            self.form.insertRow(self.form.getWidgetPosition(self.fields["offset"])[0],self.offset_choice)
         if not uid:
             self.field("associative",True,text="Associative")
         self.placement=None
@@ -138,8 +166,16 @@ class GeometryTask(StationControl,Task):
         super().start()
         self.arm(self.first_pick())
 
+    def show_offset(self, enabled):
+        if enabled:
+            self.offset_height.expand()
+        else:
+            self.offset_height.restore()
+
     def first_pick(self):
         method=self.value("method")
+        if method=="Two Lines" and self.value("edge") and not self.value("edge2"):
+            return "edge2"
         if method in ON_CURVE and self.value("location") in ("Through point","Nearest point") and self.value("edge"):
             return "station_point"
         if method in EDGES:
@@ -175,6 +211,8 @@ class GeometryTask(StationControl,Task):
         k=self.active
         kind=("point" if k in ("station_point","origin") else "all" if k in ("plane","end_plane","source","second")
               else "axis" if k=="axis" else "face" if m in FACES else "edge" if m in EDGES else "all")
+        if m=="Offset from datum":
+            kind="plane"
         if kind=="edge" and m in ON_CURVE and self.value("edge"):
             kind="station"
         if self._applied_filter != (m,k,kind):
@@ -185,6 +223,8 @@ class GeometryTask(StationControl,Task):
                 self.window.set_filter(kind)
 
     def graphics_candidates(self,candidates,pos):
+        if self.value("method")=="Two Lines" and self.window.view.pick_filter=="edge":
+            return front_details(self.window.view,pos,self.d.active.shapes)[0]
         if self.value("method") in ON_CURVE and self.active=="edge" and self.value("edge"):
             points=[uid for uid in candidates if self.fields["station_point"].findData(uid)>0]
             if points:
@@ -210,7 +250,7 @@ class GeometryTask(StationControl,Task):
             self.arm("edge")
         elif key=="source" and method in FACES:
             self.arm("face")
-        elif key in ("source","edge") and method=="Intersection":
+        elif key in ("source","edge") and method in EDGE_PAIRS:
             self.arm("edge2")
         elif key=="plane" and method in ("Two planes midway","Intersection of planes"):
             self.arm("end_plane")
@@ -239,9 +279,15 @@ class GeometryTask(StationControl,Task):
         direction=self.value("curve_direction") if curve and self.datum=="plane" else ""
         extra_axis=direction in PLANE_DIRECTIONS and direction!="Relative to object"
         self.steps["axis"].setText("Vector" if extra_axis else "X direction")
+        show_offset=self.datum in ("plane","csys")
+        if self.datum=="plane":
+            self.form.setRowVisible(self.offset_choice,m=="Two Lines")
+            show_offset=m!="Two Lines" or self.offset_choice.isChecked()
+            title="Distance" if m in ("Two Lines","Offset from datum","Planar face") else "Normal offset"
+            self.form.labelForField(self.fields["offset"]).setText(title)
         for key,test in (("source",m in FACES|EDGES or m=="Body centroid"),
-                        ("face",m in FACES),("edge",m in EDGES),("second",m=="Intersection"),
-                        ("edge2",m=="Intersection"),("plane",m in PLANES or direction=="Relative to object"),
+                        ("face",m in FACES),("edge",m in EDGES),("second",m in EDGE_PAIRS),
+                        ("edge2",m in EDGE_PAIRS),("plane",m in PLANES or direction=="Relative to object"),
                         ("end_plane",m in ("Intersection of planes","Two planes midway")),
                         ("axis",m=="Plane and direction" or extra_axis),("origin",m=="Plane and direction"),
                         ("u",m in ("Tangent to face","On face")),("v",m in ("Tangent to face","On face")),
@@ -251,7 +297,7 @@ class GeometryTask(StationControl,Task):
                         ("parameter",curve and location=="Parameter"),("percent",curve and location.endswith("%")),
                         ("station_point",point),("point_offset",point),("curve_direction",curve and self.datum!="point"),
                         ("frenet",curve and self.datum=="csys" and self.value("curve_direction")=="Tangent"),
-                        ("offset",self.datum in ("plane","csys")),
+                        ("offset",show_offset),
                         ("reverse",self.datum!="point")):
             self.show_field(key,test)
         for owner,key in (("source","face"),("source","edge"),("second","edge2")):
@@ -281,6 +327,9 @@ class GeometryTask(StationControl,Task):
         self.hint.setText("Pick a face or edge on an earlier feature." if not curve else
                           "Select a curve and a point. A signed distance shifts the station along the curve." if point else
                           "Select an edge or a single curve. From end measures back from its last point.")
+        self.hint.setVisible(m not in ("Two Lines","Offset from datum"))
+        if self.datum=="plane":
+            self.mark_lines(m)
         if curve and self.value("source") in self.d.active.shapes and self.value("edge"):
             try:
                 edge=edge_by_token(self.d.active.shapes[self.value("source")],self.value("edge"))
@@ -288,6 +337,26 @@ class GeometryTask(StationControl,Task):
                 self.hint.setText(f"Length {length:.7g} {self.d.units}   ·   Parameter {edge.FirstParameter:.6g} – {edge.LastParameter:.6g}")
             except (ValueError,RuntimeError):
                 pass
+
+    def mark_lines(self,method):
+        """Convert the current pair of exact tokens to transient display indices."""
+        picked=[]
+        if method=="Two Lines":
+            for owner,slot in (("source","edge"),("second","edge2")):
+                uid,token=self.value(owner),self.value(slot)
+                shape=self.d.active.shapes.get(uid)
+                if not token or shape is None:
+                    continue
+                try:
+                    edge=edge_by_token(shape,token)
+                    for index,candidate in enumerate(shape.Edges,1):
+                        if candidate.isSame(edge):
+                            picked.append(f"{uid}:Edge{index}")
+                            break
+                except (ValueError,RuntimeError):
+                    # Model validation reports an unresolved edge. Never mark a substitute.
+                    pass
+        self.window.view.selection_marks=marks(self.window,picked)
 
     def take(self,uid):
         body,_,sub=uid.partition(":")
@@ -309,7 +378,7 @@ class GeometryTask(StationControl,Task):
                 pass
         if body not in dict(self.entries):
             return
-        second=self.active in ("second","edge2") and method=="Intersection"
+        second=self.active in ("second","edge2") and method in EDGE_PAIRS
         source="second" if second else "source"
         shape=self.d.active.shapes[body]
         try:
@@ -341,7 +410,9 @@ class GeometryTask(StationControl,Task):
         self.update_choices()
         self.use_filter()
         args={k:self.value(k) for k,w in self.fields.items() if k not in ("name","associative") and self.form.isRowVisible(w)}
-        if args["method"] in EDGES and (not args.get("edge") or args["method"]=="Intersection" and not args.get("edge2")):
+        if args["method"] in EDGES and (not args.get("edge") or args["method"] in EDGE_PAIRS and not args.get("edge2")):
+            if args["method"]=="Two Lines":
+                raise ValueError("Select two straight edges.")
             raise ValueError("Select a curve or a specific edge")
         if args["method"] in FACES and not args.get("face"):
             raise ValueError("Select a face")
@@ -375,6 +446,12 @@ class GeometryTask(StationControl,Task):
     def preview(self,change):
         super().preview(change)
         self.bind_station(self.curve_args,change)
+        if (self.datum=="plane" and self.value("method") in ("Planar face","Two Lines","Offset from datum")
+                and "offset" in self.curve_args and LITERAL.fullmatch(self.fields["offset"].text())):
+            frame=change.model.parts[self.d.target].frames[change.uid]
+            distance=change.result.quantities.read(self.curve_args["offset"],"length")
+            axis=frame.offset((0,0,-distance),ZERO)
+            self.window.view.handle=Handle("translate",axis,distance)
         if self.placement:
             v=self.window.view
             v.triad=None
@@ -382,6 +459,13 @@ class GeometryTask(StationControl,Task):
                 self.placement.triad.bind(change.model.parts[self.d.target].frames[change.uid],change.uid)
                 v.triad=self.placement.triad
             v.update()
+
+    def adjust(self,value):
+        view=self.window.view
+        if self.datum=="plane" and isinstance(view.moving or view.handle,Handle):
+            self.set_value("offset",format(value/UNITS[self.d.units][0],".12g"))
+        else:
+            super().adjust(value)
 
     def status(self,change):
         f=change.model.parts[self.d.target].frames[change.uid]
@@ -391,4 +475,7 @@ class GeometryTask(StationControl,Task):
     def dispose(self):
         self.window.view.handle=None
         self.window.view.triad=None
+        if self.datum=="plane":
+            self.window.view.selection_marks=()
+            self.offset_height.restore()
         self.window.set_filter(self.original_filter)

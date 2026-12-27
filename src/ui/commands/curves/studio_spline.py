@@ -11,12 +11,14 @@ from modeling.curves import parameter
 from modeling.curve.studio_spline import METHODS, MATCHES, SPACING, condition, positions, links
 from ui.editor import row, button, label
 from ui.selection.selection_art import decorate_button, decorate_spline
+from modeling.curve.snap_points import curve_links
 from .curve_context import studio
+from .spline_snap_bar import drawing, point_step
 from .spline_points import Rows, Grips, number, edit_rows, append_point, insert_at
 
 
-END_CHOICES = (("Free", "Free"), ("Direction", "Direction")) + tuple(
-    (kind, f"G{order} · {kind}") for order, kind in enumerate(MATCHES)
+END_CHOICES = (("Free", "None"), ("Direction", "Direction")) + tuple(
+    (kind, f"G{order} · {kind}" if order < 3 else "G3 · Flow") for order, kind in enumerate(MATCHES)
 )
 END_FIELDS = (
     ("start_condition", "axis", "source", "contact", "influence", "reverse"),
@@ -105,43 +107,39 @@ def _link(p, ref):
 def _toggle(p):
     if p.add_points.isChecked():
         p.spline_pick = ""
-        p.window.set_filter(p.original_filter)
+        p.active = "points"
+        if getattr(p, "input_rows", None):
+            p.input_rows.update()
+        p.window.filters.restore(getattr(p, "starting_types", None))
+        p.grips.bar.sync()
         p.window.prompt.setText(
-            "Click to append points. Toggle Add in view again to finish placing."
+            "Click to append points. Click the selection row again to finish placing."
         )
     else:
         p.window.prompt.setText("Drag a point or edit the coordinates in the table.")
 
 
 def mount(p):
+    p.opening_height = 620
     from .curve_inputs import _support
 
     # Keep legacy defaults for API callers. A newly opened task always starts
     # empty. Re-editing uses every saved point, reference and expression.
     data = p.curve_values if p.uid else dict(p.curve_values, points=[])
+    if not p.uid:
+        selected = p.window.view.selected
+        if selected and selected in dict(p.window.frame_options("point", None)):
+            data.update(points=[[0, 0, 0]], point_refs=[selected], point_rows=[1])
+        p.active = "points"
     p.spline_pick = ""
     p.spline_cursor = None
     p.spline_end_locked = False
     p.single_anchor = ""
     p.curve_context = lambda menu, pos: studio(p, menu, pos)
     dark = p.window.tabs.dark
-    methods = p.field("method", data.get("method", METHODS[0]), METHODS, text="Definition")
+    methods = p.field("method", data.get("method", METHODS[0]), METHODS, text="Type")
     decorate_spline(methods, dark)
-    p.field("frame", data["frame"], p.options("frame"), text="Frame")
-    for last, (mode, axis, source, *rest) in enumerate(END_FIELDS):
-        choice = p.field(mode, condition(data, last), END_CHOICES, text="End" if last else "Start")
-        decorate_spline(choice, dark)
-        choice.setToolTip("Free or axis direction. G0 matches position, G1 adds tangency, "
-                          "G2 adds curvature and G3 adds its rate of change.")
-        choice.activated.connect(lambda _, m=mode, s=source: _choose_mode(p, m, s))
-    p.field("degree", data.get("degree", 0), text="Degree").setToolTip(
-        "Enter 0 for automatic degree or 1 through 12."
-    )
-    p.field("single_segment", data.get("single_segment", False), text="Single segment")
-    p.field("closed", data["closed"], text="Periodic")
-    spacing = p.field("spacing_rule", data.get("spacing_rule", SPACING[0]), SPACING, text="Spacing")
-    decorate_spline(spacing, dark)
-    refs = links(data)
+    refs = links(data) | curve_links(data)
     weights = data.get("weights", [1] * len(data["points"]))
     table = Rows([(xyz, weights[i], refs.get(i, "")) for i, xyz in enumerate(data["points"])])
     p.fields["points"] = table
@@ -150,7 +148,7 @@ def mount(p):
     p.form.addRow(table)
     table.changed.connect(p.input_changed)
 
-    p.add_points = button("Add in view", lambda: _toggle(p))
+    p.add_points = button("Specify Points", lambda: _toggle(p))
     decorate_button(p.add_points, "spline_place", dark)
     p.add_points.setCheckable(True)
     p.add_points.setChecked(not p.uid)
@@ -170,28 +168,17 @@ def mount(p):
         decorate_button(tools[key], art, dark)
     tools["up"].setToolTip("Move selected row up")
     tools["down"].setToolTip("Move selected row down")
-    p.form.addRow(row(p.add_points, tools["clear"]))
-    p.form.addRow(row(tools["insert"], tools["delete"], tools["up"], tools["down"]))
-    p.field("draw_plane", "XY", ("XY", "YZ", "ZX", "View"), text="Place on")
-    p.field("level", 0, text="Offset")
-    p.field("movement", "View", ("View", "XY", "YZ", "ZX", "X", "Y", "Z"), text="Drag")
-    p.field(
-        "link_point",
-        "",
-        [("", "Choose a point")] + p.window.frame_options("point", p.uid),
-        text="Datum",
-    )
-    p.link_row = button("Link row", lambda: _link(p, p.value("link_point")))
-    p.form.addRow(row(p.link_row, tools["unlink"]))
-    p.form.addRow(
-        label(
-            "Click a row or drag a numbered point. Squares follow references. Double-click a cell for a coordinate or expression."
-        )
-    )
-    p.field("polygon", True, text="Show point polygon")
-    p.field("net", False, text="Show spline poles")
-    p.field("comb", False, text="Show curvature comb")
+    p.point_step = point_step(p, table)
+    actions = row(tools["insert"], tools["delete"], tools["up"], tools["down"])
+    p.form.addRow(actions)
+    p.point_step.details.toggled.connect(lambda shown: p.form.setRowVisible(actions, shown))
 
+    for last, (mode, axis, source, *rest) in enumerate(END_FIELDS):
+        choice = p.field(mode, condition(data, last), END_CHOICES, text="End" if last else "Start")
+        decorate_spline(choice, dark)
+        choice.setToolTip("Free or axis direction. G0 matches position, G1 adds tangency, "
+                          "G2 adds curvature and G3 adds its rate of change.")
+        choice.activated.connect(lambda _, m=mode, s=source: _choose_mode(p, m, s))
     axes = [("", "Choose an axis")] + p.window.frame_options("axis", p.uid)
     curves = [("", "Select curve or edge")] + [
         (k, p.entries[k]["name"])
@@ -218,20 +205,65 @@ def mount(p):
         )
         p.field(reverse, data.get(reverse, False), text="Reverse " + title.lower() + " tangent")
         p.field(scale, data.get(scale, 1), text="Scale")
+
+    p.field("degree", data.get("degree", 0 if p.uid else 5), text="Degree").setToolTip(
+        "Enter 0 for automatic degree or 1 through 12."
+    )
+    p.field("single_segment", data.get("single_segment", False), text="Single segment")
+    p.field("closed", data["closed"], text="Closed")
+    spacing = p.field("spacing_rule", data.get("spacing_rule", SPACING[0]), SPACING, text="Spacing")
+    decorate_spline(spacing, dark)
+
+    p.field("frame", data["frame"], p.options("frame"), text="Frame")
+    p.field("draw_plane", "View", ("View", "XY", "YZ", "ZX"), text="Place on")
+    p.field("level", 0, text="Offset")
+    p.field("movement", "View", ("View", "XY", "YZ", "ZX", "X", "Y", "Z"), text="Drag")
+    p.field(
+        "link_point",
+        "",
+        [("", "Choose a point")] + p.window.frame_options("point", p.uid),
+        text="Datum",
+    )
+    p.form.addRow(tools["clear"])
+    p.link_row = button("Link row", lambda: _link(p, p.value("link_point")))
+    p.form.addRow(row(p.link_row, tools["unlink"]))
+    p.form.addRow(
+        label(
+            "Click a row or drag a numbered point. Squares follow references. Double-click a cell for a coordinate or expression."
+        )
+    )
+    p.field("snap_associative", True, text="Associative").setToolTip(
+        "Link new snap points to geometry. Release a row to edit its coordinates."
+    )
+    p.field("polygon", True, text="Show point polygon")
+    p.field("net", False, text="Show spline poles")
+    p.field("comb", False, text="Show curvature comb")
+
     p.spline_hint = label("")
     p.form.addRow(p.spline_hint)
+    p.form.split_sections([
+        (p.point_step, "Point Location", True),
+        (p.fields["start_condition"], "Constraints", True),
+        (p.fields["degree"], "Parameterization", True),
+        (p.fields["frame"], "Drawing Plane", True),
+        (p.fields["movement"], "Movement", True),
+        (p.fields["snap_associative"], "Settings", True),
+    ], p.spline_hint)
     p.grips = Grips(p)
+    p.point_row_changed = p.grips.bar.sync
+    p.add_points.toggled.connect(p.grips.bar.sync)
 
 
 def dispose(p):
     if getattr(p, "grips", None):
+        p.point_row_changed = None
         p.grips.dispose()
         p.grips = None
 
 
 def _update(p, args, frames, q, edge=None):
     table = p.fields["points"]
-    pts = positions(args, q, frames, edge)
+    pts = positions(args, q, frames, edge, shapes=p.d.active.shapes)
     # Even before the second point can produce a preview, changing the contact
     # in the dialog must move the one locked grip to the selected endpoint.
     if len(pts) == 1 and p.single_anchor and not table.refs[0]:
@@ -264,10 +296,16 @@ def arguments(p):
     if not poles:
         keys.append("spacing_rule")
     args = {k: p.value(k) for k in keys}
+    if (not poles and not closed and str(args["degree"]).strip() != "0"
+            and p.curve_values.get("balanced_knots", not p.uid)):
+        args["balanced_knots"] = True
     if poles:
         args["weights"] = [r[1] for r in table.records()]
-    linked = [(i, k) for i, k in enumerate(table.refs) if k]
-    locked = {i for i, _ in linked}
+    linked = [(i, k) for i, k in enumerate(table.refs) if k and isinstance(k, str)]
+    locked = {i for i, k in enumerate(table.refs) if k}
+    snaps = [dict(link, row=i+1) for i, link in enumerate(table.refs) if isinstance(link, dict)]
+    if snaps:
+        args["curve_snaps"] = snaps
     if linked:
         args["point_refs"] = [k for i, k in linked]
         args["point_rows"] = [i + 1 for i, k in linked]
@@ -307,6 +345,7 @@ def arguments(p):
             if token and args[source] == uid:
                 args[source + "_key"] = token
     table.protect(locked)
+    p.grips.bar.sync()
     p.grips.samples = []
     p.grips.poles = []
     p.grips.xyz = []
@@ -366,14 +405,10 @@ def take(p, uid):
 
 
 def place(p, pos):
-    if not p.add_points.isChecked():
+    if not drawing(p):
         p.spline_cursor = pos if p.spline_pick else None
         return False
-    try:
-        insert_at(p, pos)
-        p.window.prompt.setText("Point added. Click again to add more or drag a point.")
-    except (ValueError, KeyError) as exc:
-        p.window.prompt.setText(str(exc))
+    insert_at(p, pos)
     return True
 
 

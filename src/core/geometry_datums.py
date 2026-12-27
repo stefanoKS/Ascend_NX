@@ -11,28 +11,31 @@ from .topology import line_frame
 from .curve_station import ON_CURVE, station_frame
 
 METHODS={
-    "geometry_plane":("Planar face","Tangent to face","Normal to curve","At angle along edge","Two planes midway"),
+    "geometry_plane":("Planar face","Tangent to face","Normal to curve","At angle along edge",
+                      "Two planes midway","Two Lines","Offset from datum"),
     "geometry_axis":("Face axis","Linear edge","Circle axis","Curve tangent","Intersection of planes"),
     "geometry_point":("Endpoint","Midpoint","Arc center","Along curve","Curve parameter","Intersection","On face","Body centroid"),
     "geometry_csys":("Planar face","Tangent to face","Normal to curve","Face axis","Plane and direction"),
 }
+EDGE_PAIRS={"Intersection","Two Lines"}
 EDGES={"Normal to curve","At angle along edge","Linear edge","Circle axis","Curve tangent",
-       "Endpoint","Midpoint","Arc center","Along curve","Curve parameter","Intersection"}
+       "Endpoint","Midpoint","Arc center","Along curve","Curve parameter",*EDGE_PAIRS}
 FACES={"Planar face","Tangent to face","Face axis","On face"}
-PLANES={"Intersection of planes","Two planes midway","Plane and direction","At angle along edge"}
+PLANES={"Intersection of planes","Two planes midway","Plane and direction","At angle along edge",
+        "Offset from datum"}
 
 def edge_token(shape,sub,*,follow_rim=False):
     from sketching.references import edge_key
     return json.dumps(edge_key(shape,sub,follow_rim=follow_rim),separators=(",",":"),sort_keys=True)
 
 
-def edge_by_token(shape,token):
+def edge_by_token(shape, token, *, oriented=False):
     from sketching.references import selected_edge
     if not token and len(shape.Edges)==1:
         return shape.Edges[0]
     if not token:
         raise ValueError("Select a specific curve or edge")
-    return selected_edge(shape,json.loads(token))
+    return selected_edge(shape, json.loads(token), oriented=oriented)
 
 
 def face_token(shape,sub):
@@ -142,10 +145,20 @@ def compute(args,q,frames,shapes):
             if not isinstance(curve,(Part.Circle,Part.Ellipse)):
                 raise ValueError("Select a circular or elliptical edge")
             return along(tuple(curve_location(curve)),tuple(surface_axis(curve)))
-        if method=="Intersection":
+        if method in EDGE_PAIRS:
             other=edge_by_token(shape("second"),args.get("edge2",""))
             if edge.isSame(other):
                 raise ValueError("Choose two different edges")
+            if method=="Two Lines":
+                from .constructions import plane_axes
+                def axis(line):
+                    if not isinstance(line.Curve,Part.Line):
+                        raise ValueError("Select two straight edges.")
+                    t=line.FirstParameter
+                    return along(tuple(line.valueAt(t)),tuple(line.tangentAt(t)))
+                # Use the infinite supporting lines. Parallel distinct lines
+                # define one plane, coincident and skew lines do not.
+                return plane_axes(axis(edge),axis(other))
             intersection=edge.section(other)
             pts=[tuple(vertex.Point) for vertex in intersection.Vertexes]
             if len(pts)!=1 or intersection.Edges or edge.common(other).Edges:
@@ -182,6 +195,10 @@ def compute(args,q,frames,shapes):
         c=tuple(sum(s.Volume*tuple(center_of_mass(s))[i] for s in solids)/total for i in range(3))
         return Frame(c)
     a=frame("plane")
+    if method=="Offset from datum":
+        # Unlike a pre-history datum, this support may follow a modeled face.
+        # The signed normal offset is applied once in derive().
+        return a
     if method=="Plane and direction":
         result=plane_axis(a,frame("axis").z)
         if args.get("origin"):

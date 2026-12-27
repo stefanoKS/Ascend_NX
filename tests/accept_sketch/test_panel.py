@@ -12,6 +12,7 @@ from core.frames import ABS
 from sketching.references import reference
 from ui.window import Window
 from .checks import detail, evidence, line, rule, solved
+from tests.sketch_workflow.placement import enter_sketch
 
 
 class Panel(unittest.TestCase):
@@ -81,6 +82,7 @@ class Panel(unittest.TestCase):
         caller = self.start("extrude")
         caller.set_value("end", "13 mm")
         self.click(caller.begin_section)
+        enter_sketch(self, "rectangle", calibrated=True)
         self.pick((-20, -10), (20, 10))
         self.w.command("finish_sketch")
         self.pump()
@@ -281,6 +283,7 @@ class Panel(unittest.TestCase):
         d = self.d
         before = d.state()
         t = self.start("line")
+        t.infer.setChecked(False)
         self.pick((-15, 8), (15, 8))
         first = t.suggestions.currentData()["type"]
         self.click(t.skip_suggestion)

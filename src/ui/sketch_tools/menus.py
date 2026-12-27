@@ -269,6 +269,11 @@ def sketch_context_menu(window, menu, pos):
         item.setCheckable(True)
         item.setChecked(visible)
         item.triggered.connect(lambda checked=False, k=key: t.tool(k))
+    for control, picture in ((t.snap, icon("snap_view", night)), (t.infer, rule_icon("Infer", night))):
+        toggle = menu.addAction(picture, control.text())
+        toggle.setCheckable(True)
+        toggle.setChecked(control.isChecked())
+        toggle.toggled.connect(control.setChecked)
     snap = menu.addAction(icon("sketch_snap_grid",night), "Snap to sketch grid")
     snap.setCheckable(True)
     snap.setChecked(t.snap_grid)

@@ -88,6 +88,8 @@ class CommandWindowHost(QDockWidget):
         if self.isFloating():
             self._layout.activate()
             height = panel.sizeHint().height() + self.bar.sizeHint().height() + 2
+            # A preferred opening height never overrides a user's previous resize.
+            height = max(height, getattr(panel, "opening_height", 0))
             hint = QSize(max(272, width), max(186, height)) if compact else QSize(max(320, width), min(620, max(320, height)))
             self.resize(self._sizes.get(self._size_key, hint))
             self._place(self._position)

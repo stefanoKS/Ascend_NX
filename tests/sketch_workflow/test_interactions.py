@@ -539,6 +539,7 @@ class SketchInteractions(unittest.TestCase):
     def test_parameter_and_callout_do_not_change_shape_until_enter(self):
         t = self.start()
         t.set_element("rectangle", x=-10, y=-10, width=20, height=10)
+        self.click(t.mode_bar.panel)
         original = t.change
         field = t.fields["width"]
         self.type(field, "Span = 44 mm")

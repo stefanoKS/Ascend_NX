@@ -20,6 +20,7 @@ class Workspace:
         self.caller=None
         self.display_root=""
         self.displays=[]
+        self.datum_shows={}
         self.assembly_page=QFrame()
         self.assembly_page.setObjectName("nav")
         left=QVBoxLayout(self.assembly_page)
@@ -389,6 +390,32 @@ class Workspace:
             return uid
         return None
 
+    def refresh_datum_eyes(self):
+        """Match the Show column to the same persistent supports used by picking."""
+        d, v = self.doc, self.view
+        v.shown_datums = self.datum_shows.setdefault((self.display_root,d.work),set())
+        if not v.result:
+            return
+        blocked = set()
+        parent = d.work
+        while parent:
+            rec = d.model.occurrences[parent]
+            if parent in v.hidden or rec.get("hidden") or rec.get("layer",1) in v.hidden_layers:
+                blocked.update(v.nodes)
+                blocked.add("ABS")
+                break
+            parent = parent.rpartition("/")[0]
+        for owner in v.nodes:
+            rec = self.records.get(owner,{})
+            if rec.get("hidden") or rec.get("suppressed") or rec.get("layer",1) in v.hidden_layers:
+                blocked.add(owner)
+        v.blocked_datums = blocked
+        for uid in v.result.frames:
+            if uid in self.items and (kind := reference_type(v.nodes,uid)):
+                off = not v.displayed(uid,kind,persistent=True)
+                if self.items[uid].icon(1).isNull() != off:
+                    self.part_nav.muted(uid,off)
+
     def refresh_scene(self,preview=None,highlight=True):
         d=self.doc
         v=self.view
@@ -421,9 +448,17 @@ class Workspace:
             from core.feature_groups import expand
             import json
             group_selection=set(expand(index(json.loads(preview.design)[d.target]["groups"]),[uid]))
+        from core.design import DEFAULT_COLOR
+        local = model.parts[d.target].outputs
         for item in model.scene(d.work,uid,include_sketches=True):
             path,fid=item["path"],item["feature"]
             sid=item["id"]
+            # Narrow sketch strokes need more contrast than a shaded body's fill.
+            # Keep saved and overridden colours, and leave exchange geometry alone.
+            if path == d.work and item["color"] == DEFAULT_COLOR:
+                rec = local.get(fid, {})
+                if rec.get("op") == "sketch" and "color" not in rec:
+                    item["color"] = (.025, .38, .51)
             if rolled is not None and sid==rolled.uid:
                 # The live sketch overlay already draws the pending geometry.
                 continue
@@ -483,6 +518,8 @@ class Workspace:
             entries = boolean_tasks.scene(self.editor,entries)
             self.scene_ids = {entry["id"]:entry for entry in entries}
         v.scene.set_items(entries)
+        if not preview:
+            self.refresh_datum_eyes()
         if self.studio:
             self.studio.from_view()
         from annotations3d.overlay import sync as sync_annotations
@@ -546,7 +583,6 @@ class Workspace:
         active_types = self.filters.snapshot()
         self.install(SketchTask(self,plane=plane,caller=caller))
         self.editor.starting_types = active_types
-        self.show_sketch_tab()
 
     def finish_sketch(self,record=None):
         self.dispose_editor()
@@ -706,13 +742,17 @@ class Workspace:
             if route=="rollback":
                 from core.organize import rollback
                 staged = rollback(d,uid)
-            panel=SketchTask(self,uid=rec.get("id"),plane=self.preselected_plane())
+            try:
+                support = self.preselected_plane()
+            except ValueError:
+                # An incompatible preselection is not a sketch attachment.
+                support = None
+            panel=SketchTask(self,uid=rec.get("id"),plane=support,direct=bool(route))
             if route=="rollback":
                 panel.rollback_preview = staged
                 panel.heading.setText("Edit Sketch with Rollback")
                 route=""
             self.install(panel)
-            self.show_sketch_tab()
             if route:
                 panel.tool(route)
         elif k in AUTOMATION_COMMANDS:

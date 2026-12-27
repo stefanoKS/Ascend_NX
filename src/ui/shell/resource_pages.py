@@ -9,6 +9,8 @@ from PySide6.QtCore import QIODevice,QSaveFile,Qt
 from PySide6.QtWidgets import (
     QFrame,QHBoxLayout,QLineEdit,QListWidget,QListWidgetItem,QTextBrowser,QVBoxLayout,
 )
+from core.features import reference_type
+from core.frames import ABS
 from core.locations import ROOT
 from ui.editor import button,label
 from ui.style import icon
@@ -305,8 +307,14 @@ class Visibility(QFrame):
         v = self.w.view
         for key,count in self.counts.items():
             if key in v.flags:
-                state = v.flags[key] and (v.show_supports or not v.scene.items or key=="wcs")
+                state = v.flags[key] and (v.supports_visible or key == "wcs" and v.wcs != ABS)
                 count.setText("On" if state else "Off")
+                if not state and key in self.SUPPORTS and v.shown_datums:
+                    kind = {"axes":"axis", "planes":"plane", "triad":"csys"}[key]
+                    refs = [uid for uid in v.result.frames if reference_type(v.nodes,uid)==kind]
+                    shown = sum(v.displayed(uid,kind,persistent=True) for uid in refs)
+                    if shown:
+                        count.setText(f"{shown}/{len(refs)}")
             else:
                 items = groups[key]
                 count.setText(f"{sum(uid in self.w.scene_ids for _,uid in items)}/{len(items)}")
@@ -334,6 +342,8 @@ class Visibility(QFrame):
                     v.hidden.add(stable)
         if key in ("datums","all"):
             v.show_supports = on
+            if not on:
+                v.shown_datums.clear()
         self.w.visibility("refresh")
         self.refresh()
 

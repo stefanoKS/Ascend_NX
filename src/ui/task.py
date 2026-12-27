@@ -16,6 +16,7 @@ class _TaskForm(QFormLayout):
     def __init__(self, parent):
         super().__init__(parent)
         self._sections = {}
+        self._headings = {}
         self.setContentsMargins(0, 1, 4, 4)
         self.setVerticalSpacing(4)
         self.setHorizontalSpacing(6)
@@ -34,6 +35,16 @@ class _TaskForm(QFormLayout):
     def labelForField(self, field):
         form = self._sections.get(field)
         return super().labelForField(field) if form is None else form.labelForField(field)
+
+    def section_heading(self, field):
+        """The heading for a grouped field, including during a method switch."""
+        return self._headings.get(field)
+
+    def set_section_visible(self, field, visible):
+        heading = self.section_heading(field)
+        if heading is not None:
+            heading.setVisible(visible)
+            self._sections[field].parentWidget().setVisible(visible and heading.isChecked())
 
     def split_sections(self, starts, tail=None):
         # Only static forms opt in. Dynamic forms still own their complete row order.
@@ -65,12 +76,14 @@ class _TaskForm(QFormLayout):
                 form.setVerticalSpacing(self.verticalSpacing())
                 form.setFieldGrowthPolicy(self.fieldGrowthPolicy())
                 box.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
-                self.addRow(_Section(title, box, expanded))
+                heading = _Section(title, box, expanded)
+                self.addRow(heading)
                 self.addRow(box)
             item = self.takeRow(row)
             field = item.fieldItem.widget()
             if form is not self:
                 self._sections[field] = form
+                self._headings[field] = heading
             if item.labelItem is None:
                 form.addRow(field)
             else:
@@ -127,7 +140,7 @@ class Task(QFrame):
         self.layout_main.addWidget(self.heading)
         part=self.d.design[self.d.target]
         uses=self.d.model.uses(self.d.target)
-        msg=part["name"]+"   /   "+self.d.units+"    ·    degrees"
+        msg=part["name"]+"   /   "+self.d.units+"    ·    °"
         if len(uses)>1:
             msg+="\nShared by "+", ".join(self.d.model.label(p) for p in uses[:6])
         self.target=label(msg)

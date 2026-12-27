@@ -42,13 +42,15 @@ def open_context(w,pos,graphics,*,at_pointer=True):
     menu = w.popup = QMenu(w)
     editor = w.editor
     point = QPointF(w.view.mapFromGlobal(pos))
+    placement = getattr(editor, "setup", None) if getattr(editor, "kind", "") == "sketch" else None
     epoch = w.doc.owner,w.doc.work,w.doc.revision,editor
     target = viewport_target(w,point,at_pointer=at_pointer) if graphics and not editor else w.view.selected
     targets = selection(w,target)
     dark = dark_icons(w)
 
     def invoke(callback, bind):
-        if epoch != (w.doc.owner,w.doc.work,w.doc.revision,w.editor):
+        if (epoch != (w.doc.owner,w.doc.work,w.doc.revision,w.editor)
+                or placement is not None and placement is not editor.setup):
             w.prompt.setText("The model changed. Open the shortcut menu again.")
             return
         if bind and target!=w.view.selected:
@@ -68,7 +70,7 @@ def open_context(w,pos,graphics,*,at_pointer=True):
     if graphics:
         if editor and hasattr(editor,"curve_context"):
             editor.curve_context(menu,point)
-        if getattr(editor,"kind",None)=="sketch":
+        if getattr(editor,"kind",None)=="sketch" and placement is None:
             from ui.sketch_tools.menus import sketch_context_menu
             sketch_context_menu(w,menu,pos)
         elif editor:

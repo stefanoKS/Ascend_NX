@@ -14,6 +14,7 @@ from .geometry import (
     segment,
     turn,
     unit,
+    vertices,
 )
 
 RELATIONS = {
@@ -115,13 +116,27 @@ def contains(elements, key, p, roles):
     if "segment" in roles[key]:
         a, b = segment(elements, key)
         return dist(a, p) + dist(b, p) <= dist(a, b) + 1e-7
-    v = item(elements, key)
+    return on_sweep(item(elements, key), p)
+
+
+def on_sweep(v, p):
+    """Reject radial hits on the extended, untrimmed part of an arc."""
     if v["type"] != "arc":
         return True
     angle = atan2(p[1] - v["y"], p[0] - v["x"])
     start, end = v["start"], v["end"]
     sweep = ((angle - start) * (1 if end > start else -1)) % tau
     return sweep <= abs(end - start) + 1e-8 or tau - sweep <= 1e-8
+
+
+def segment_ends(elements, key):
+    """Point refs at each end of a line or indexed segment, in wire order."""
+    owner, _, side = key.partition(".")
+    if not side:
+        return key + ".start", key + ".end"
+    i = int(side[1:])
+    n = len(vertices(item(elements, key)))
+    return f"{owner}.p{i}", f"{owner}.p{i % n + 1}"
 
 
 def contact(elements, k1, k2, roles):
@@ -246,13 +261,27 @@ def equation(record, initial, roles, group, q, joins=()):
         if "segment" in roles[b]:
             a, b = b, a
         if "segment" in roles[a]:
-            # A line meeting an arc endpoint is tangent when the radius there
-            # is normal to the line. The usual center-distance residual would
-            # be singular in combination with the coincident endpoint.
+            # With contact constrained at an endpoint the distance-to-line
+            # equation and the on-curve equation have the same gradient.
+            # Use the independent right angle between the line and radius.
+            ends = segment_ends(initial, a)
+            for key in ends:
+                if frozenset((key, b)) in joins:
+                    # Preserve the chosen side even if the radius shrinks
+                    # enough for an unsigned perpendicular to flip branches.
+                    radial = difference(point(initial, key), point(initial, b))
+                    side = 1 if dot(normal(direction(initial, a)), radial) >= 0 else -1
+
+                    def at_contact(v):
+                        x, y = normal(direction(v, a))
+                        r = difference(point(v, key), point(v, b))
+                        return (turn((side * x, side * y), r),)
+
+                    return at_contact
             if item(initial, b)["type"] == "arc":
                 for end in ("start", "end"):
                     key = b + "." + end
-                    if any(frozenset((key, a + "." + k)) in joins for k in ("start", "end")):
+                    if any(frozenset((key, e)) in joins for e in ends):
                         return lambda v: (
                             dot(
                                 unit(direction(v, a)), unit(difference(point(v, key), point(v, b)))

@@ -95,6 +95,12 @@ def referenced(args):
         # Versioned path tokens contain owner slots. Parent identifiers stay
         # in the feature arguments for repair, copy and rebuild invalidation.
         yield from sources
+    if "curve_snaps" in args:
+        from modeling.curve.snap_points import curve_links
+        for link in curve_links(args).values():
+            yield link["owner"]
+            if link["kind"] == "intersection":
+                yield link["other"]["owner"]
     for ref in args.get("point_refs",[]):
         if not isinstance(ref,str) or not ref:
             raise ValueError("Select a valid point reference")
@@ -245,6 +251,12 @@ def regenerate(built,records,q,build_part,old=None):
             if op in DATUM_METHODS:
                 derive(built,rec,args,q)
                 continue
+            if op == "extrude" and args.get("output") == "Inferred":
+                from modeling.limits import inferred_body
+
+                # Resolve inside the trial so a nested sketch is available.
+                # Parent edits must never silently change a saved body's kind.
+                rec["args"]["output"] = args["output"] = inferred_body(args, built.shapes, q)
             if op=="hole":
                 resolve_hole(args,built.frames)
             if op in ("hole","threaded_hole"):

@@ -99,6 +99,8 @@ class View(QWidget):
         self.lighting=DEFAULT_LIGHTING
         self.drawing_datums = False
         self.show_supports = False
+        self.shown_datums = set()
+        self.blocked_datums = set()
         self.scene = Scene()
         self.overlay = None
         self.motion_trace = None
@@ -191,19 +193,36 @@ class View(QWidget):
             return self.isolation in (owner, uid) or owner in self.feature_groups.get(self.isolation, ())
         return not ({uid, owner} & self.hidden)
 
-    def displayed(self, uid, kind):
-        if not self.visible(uid):
+    @property
+    def supports_visible(self):
+        return self.drawing_datums or self.supports_enabled
+
+    @property
+    def supports_enabled(self):
+        """'Datums with bodies' applies to solids and sheets, not a wire sketch."""
+        if self.show_supports:
+            return True
+        if getattr(self, "_supports_revision", None) != self.scene.revision:
+            self._supports_revision = self.scene.revision
+            self._wire_view = not any(i.mesh.kind in ("solid", "sheet") for i in self.scene.items)
+        return self._wire_view
+
+    def datum_enabled(self, uid):
+        return (self.supports_enabled or uid in self.shown_datums
+                or uid.partition(".")[0] in self.shown_datums)
+
+    def displayed(self, uid, kind, *, persistent=False):
+        if not self.visible(uid) or uid.partition(".")[0] in self.blocked_datums:
             return False
-        if (
-            self.scene.items
-            and not self.show_supports
-            and not self.drawing_datums
-            and self.pick_filter in ("all", "body", "component", "curve", "face", "edge",
-                                     "feature", "solid", "sheet")
-            and uid not in (self.selected, self.hover)
-            and uid.partition(".")[0] not in self.highlight
-        ):
-            return False
+        if not self.datum_enabled(uid):
+            # Hover, a collector or a filter may briefly expose supports. They
+            # never change the meaning of the next click in the Show column.
+            if persistent or not (
+                self.drawing_datums or self.pick_filter not in (
+                    "all", "body", "component", "curve", "face", "edge", "feature", "solid", "sheet"
+                ) or uid in (self.selected, self.hover) or uid.partition(".")[0] in self.highlight
+            ):
+                return False
         if kind == "axis":
             return self.flags["axes"] and (self.flags["triad"] or "." not in uid)
         if kind == "plane":
@@ -263,6 +282,7 @@ class View(QWidget):
 
     def candidates(self, pos):
         from annotations3d.overlay import hit
+        pos = QPointF(pos)
         modes = self.mixed_types if self.pick_filter == "mixed" else (self.pick_filter,)
         annotation=hit(self,pos)
         if annotation and ("annotation" in modes or "all" in modes):
@@ -502,8 +522,10 @@ class View(QWidget):
         strip = getattr(self.window(), "intent", None)
         if strip is None:
             return baseline
-        for control in (strip, strip.pointer):
-            if control.parentWidget() is not self or not control.isVisibleTo(self):
+        editor = getattr(self.window(), "editor", None)
+        snaps = getattr(getattr(editor, "grips", None), "bar", None)
+        for control in (strip, strip.pointer, snaps):
+            if control is None or control.parentWidget() is not self or not control.isVisibleTo(self):
                 continue
             text = QRectF(x, baseline-height, width, height+4)
             if text.intersects(QRectF(control.geometry())):
@@ -533,10 +555,18 @@ class View(QWidget):
         self.tags = []
         self.handles = []
         on_top = []
+        preview_planes = []
         if not self.result:
             return
         p.setFont(QFont("Segoe UI", 9, QFont.Weight.DemiBold))
         labels = []
+        axis_tags = {}
+        # Sketch paints its own grid and axes. Keep the original hit map so
+        # Reattach and Project can use the next click without a stale frame.
+        task = getattr(self.overlay, "task", None)
+        sketch = (getattr(task, "kind", None) == "sketch" and self.overlay is task.overlay
+                  and not task.pick_role)
+        support = task.value("plane") if sketch else None
         frames = self.result.frames
         for kind in ("plane", "axis", "csys", "point"):
             for uid, f in frames.items():
@@ -563,6 +593,15 @@ class View(QWidget):
                 width = 2.7 if active else 1.7 if preview or parent_active else 1.1
                 if kind == "plane":
                     poly = QPolygonF([self.project(o) for o in self.patch(uid, f)])
+                    self.hits.append((3, uid, poly))
+                    for i in range(4):
+                        self.hits.append((1, uid, (poly[i], poly[(i + 1) % 4])))
+                    if sketch:
+                        if uid == support:
+                            self.pen(tint("#497d96", 132), 1, True)
+                            p.setBrush(tint("#2384a1", 6))
+                            p.drawPolygon(poly)
+                        continue
                     if not active and not parent_active and not preview:
                         ink = {"XY": "#4075ae", "ZX": "#16826d", "YZ": "#ad5354"}.get(
                             suffix, "#3275aa"
@@ -570,9 +609,8 @@ class View(QWidget):
                     self.pen(tint(ink, 205 if active or not suffix else 128), width, bool(suffix))
                     p.setBrush(tint(ink, 62 if active else 39 if not suffix else 17))
                     p.drawPolygon(poly)
-                    self.hits.append((3, uid, poly))
-                    for i in range(4):
-                        self.hits.append((1, uid, (poly[i], poly[(i + 1) % 4])))
+                    if preview and not suffix and self.scene.items:
+                        preview_planes.append((poly, ink))
                     if uid in self.result.patches:
                         w, h, step = self.result.patches[uid]
                         if step:
@@ -598,27 +636,47 @@ class View(QWidget):
                     start, end = self.result.extents.get(uid, (0, 38))
                     a = self.project(f.point((0, 0, start)))
                     b = self.project(f.point((0, 0, end)))
+                    self.hits.append((2, uid, (a, b)))
+                    if sketch:
+                        continue
                     if suffix and not active and not parent_active:
                         ink = AXIS_COLORS["XYZ".index(suffix)]
                     self.arrow(a, b, ink, max(width, 2.2), not suffix)
-                    self.hits.append((2, uid, (a, b)))
                     if self.flags["labels"]:
-                        labels.append((b, suffix or name, ink))
+                        # One glyph per physically coincident CSYS axis, even
+                        # though QuickPick must retain both underlying IDs.
+                        tag = (suffix, f.o, f.z, start, end)
+                        if suffix and tag in axis_tags:
+                            if active or parent_active or preview:
+                                labels[axis_tags[tag]] = (b, suffix, ink)
+                        else:
+                            axis_tags[tag] = len(labels)
+                            labels.append((b, suffix or name, ink))
                 else:
                     self.hits.append((0, uid, center))
+                    if sketch and (kind == "csys" or suffix):
+                        continue
                     radius = 8 if kind == "csys" else 4
                     self.pen(ink, 2.0)
                     if kind == "point":
                         p.setBrush(QColor("#ffffff"))
                     p.drawEllipse(center, radius, radius)
-                    if not suffix and self.flags["labels"]:
+                    if not sketch and not suffix and self.flags["labels"]:
                         labels.append((center, name, ink if preview or active else "#203e56"))
         self.scene.draw(self)
+        # A temporary plane can pass behind the body that defined it. Trace its
+        # outline over the shading without adding a hit target or hiding the body.
+        for poly, ink in preview_planes:
+            p.save()
+            p.setBrush(Qt.NoBrush)
+            self.pen(tint("#ffffff", 166), 2.4, True)
+            p.drawPolygon(poly)
+            self.pen(tint(ink, 231), 1.5, True)
+            p.drawPolygon(poly)
+            p.restore()
         if (
-            self.flags["wcs"]
-            and (
-                not self.scene.items or self.show_supports or self.drawing_datums or self.wcs != ABS
-            )
+            not sketch and self.flags["wcs"]
+            and (self.supports_visible or self.wcs != ABS)
             and not (
                 self.triad
                 and length2d(self.project(self.wcs.o) - self.project(self.triad.frame.o)) < 2

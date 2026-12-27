@@ -22,6 +22,11 @@ def center_of_mass(shape):
 
 
 def center(geometry):
+    # Since FreeCAD 26.3 the center of a conic is its Location. Surfaces
+    # such as cylinders and bounding boxes still expose Center.
+    import Part
+    if isinstance(geometry, (Part.Conic, Part.ArcOfConic)):
+        return location(geometry)
     return object.__getattribute__(geometry,"Center")
 
 

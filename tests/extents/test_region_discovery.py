@@ -43,6 +43,9 @@ class RegionDiscovery(base.Panel):
         d = self.setup_part()
         p = self.begin()
         self.assertEqual(p.value("section"), self.second)
+        # An earlier window may have left the pointer on this same interior pixel.
+        self.pick((11, -4, 0), hover=True)
+        self.assertNotIn("_region_hover", self.overlays())
         self.pick((11, 8, 0), hover=True)
         self.assertIn("_region_hover", self.overlays())
         self.assertIn("_region_outline", self.overlays())

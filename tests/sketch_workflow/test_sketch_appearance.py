@@ -14,6 +14,7 @@ from ui.sketch_tools.menus import METHODS
 
 
 LEFT, RIGHT = Qt.MouseButton.LeftButton, Qt.MouseButton.RightButton
+from tests.sketch_workflow.placement import enter_sketch
 
 
 class SketchAppearance(WindowCase):
@@ -39,6 +40,8 @@ class SketchAppearance(WindowCase):
 
     def invoke(self, command):
         self.click(self.command_button(command))
+        if command == "sketch":
+            return enter_sketch(self)
         return self.w.editor
 
     def toggle(self):
@@ -164,7 +167,9 @@ class SketchAppearance(WindowCase):
         self.toggle()
         self.assertEqual(p.grips.xyz, original)
         self.assertIn("点を追加しました", self.w.prompt.text())
-        self.assertIn("制御点 3", p.feedback.text())
+        self.assertEqual(p.point_step.count.text(), "(3)")
+        self.assertIn("次数 5", p.feedback.text())
+        self.assertIn("制御点 6", p.feedback.text())
         self.at(self.v, self.v.project(original[1]).toPoint(), RIGHT)
         menu = self.app.activePopupWidget()
         self.assertIsNotNone(menu)
@@ -173,7 +178,9 @@ class SketchAppearance(WindowCase):
         self.at(menu, menu.actionGeometry(delete).center())
         self.assertEqual(p.grips.xyz, original[::2])
         self.toggle()
-        self.assertIn("2 poles", p.feedback.text())
+        self.assertEqual(p.point_step.count.text(), "(2)")
+        self.assertIn("Degree 5", p.feedback.text())
+        self.assertIn("6 poles", p.feedback.text())
 
     def test_ja_composite_connected_selection_and_shortcut(self):
         first = self.d.create("curve_line", "Lead", x=-12, y=-2, z=0, x2=4, y2=-2, z2=0)

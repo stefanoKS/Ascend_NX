@@ -67,6 +67,7 @@ class SectionCollector:
         self.panel = p
         self.w = p.window
         self.rows = p.extent_rows
+        self.infer = p.kind == "extrude" and not p.uid and not p.extent_owner
         self.frozen = False
         p.curve_context = lambda menu, pos: section_edit.context(p, menu, pos)
 
@@ -84,19 +85,25 @@ class SectionCollector:
             return None
         h = p.edge_hover
         return (p.extent_owner, tuple(p.value("section_keys")), p.value("angle"), h.pending,
-                tuple(sorted(h.settings.items())))
+                tuple(sorted(h.settings.items())), h.generation)
 
     def quick_remove(self, choices):
         section_edit.quick_remove(self.panel, choices)
 
     @property
     def field(self):
-        return "section_keys" if self.rule not in WHOLE else "section"
+        return "section_keys" if not self.inferring and self.rule not in WHOLE else "section"
 
     @property
     def pending_chain(self):
         h = self.panel.edge_hover
         return bool(h.pending or h.awaiting)
+
+    @property
+    def inferring(self):
+        p = self.panel
+        return (self.infer and not p.extent_owner and p.active not in (*CHANNELS, "section_face")
+                and not p.edge_hover.awaiting and not p.region_picker.running and p.value("region") == "All")
 
     @property
     def rule(self):
@@ -113,7 +120,7 @@ class SectionCollector:
             return "region_pick"
         if p.extent_owner and p.active != "section":
             return p.value("extent_rule")
-        return "section"
+        return "Infer" if self.inferring else "section"
 
     def fresh(self):
         p = self.panel
@@ -127,7 +134,7 @@ class SectionCollector:
 
     def activate(self):
         p = self.panel
-        if not p.active and not p.value("section"):
+        if not p.active and (self.inferring or not p.value("section")):
             p.active = "section"
             extent_rows.update_steps(p)
         self.update()
@@ -170,6 +177,7 @@ class SectionCollector:
                 if rule == "section_face":
                     extent_options.arm_boundary(p)
                 elif rule == "section":
+                    self.infer = False
                     extent_sections.choose_section(p)
                     self.w.prompt.setText("Select a complete sketch, curve feature or planar face")
                 else:
@@ -297,6 +305,8 @@ class SectionCollector:
                 last = False
             elif rule == "section_face":
                 hint = "Pick a planar face to use its complete boundary and normal."
+            elif self.inferring:
+                hint = "Select a curve feature, an edge or a planar face to sketch on."
             elif rule not in WHOLE:
                 n = p.edge_hover.count
                 count = str(n) + (" edge" if n == 1 else " edges")

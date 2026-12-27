@@ -16,6 +16,7 @@ from core.model import Document
 from modeling.fields import ELEMENTS
 from ui.sketch import SketchTask
 from ui.window import Window
+from tests.sketch_workflow.placement import enter_sketch
 
 
 class SketchChecks(unittest.TestCase):
@@ -55,6 +56,8 @@ class SketchChecks(unittest.TestCase):
         self.w.command(command)
         self.pump()
         self.assertIsInstance(self.w.editor, SketchTask, self.w.prompt.text())
+        if command == "sketch":
+            enter_sketch(self, parameters=True)
         self.assertIs(self.v.overlay, self.w.editor.overlay)
         return self.w.editor
 
@@ -323,6 +326,7 @@ class SketchChecks(unittest.TestCase):
         caller = self.w.editor
         caller.fields["end"].setText("10 mm")
         self.click(caller.begin_section)
+        enter_sketch(self)
         self.assertFalse(self.w.editor.ok.isEnabled())
         self.click(self.w.editor.cancel)
         self.assertIs(self.w.editor, caller)
@@ -369,6 +373,7 @@ class SketchChecks(unittest.TestCase):
         self.d.parameter("Span", "length", "60 mm")
         self.w.sync()
         p = self.start()
+        self.w.command("rectangle")
         self.look()
         self.point(-60, -30)
         self.assertFalse(p.ok.isEnabled())
@@ -563,7 +568,7 @@ class SketchChecks(unittest.TestCase):
         caller = self.w.editor
         caller.set_value("end", 12)
         self.click(caller.begin_section)
-        p = self.w.editor
+        p = enter_sketch(self, parameters=True)
         refs = p.references
         self.click(refs.toggle)
         self.click(refs.edge)

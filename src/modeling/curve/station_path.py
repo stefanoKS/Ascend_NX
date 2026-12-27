@@ -2,7 +2,7 @@
 
 A row owns slot zero. Other slots are 1-based references into the feature's
 flat station_sources pool. No feature IDs or transient EdgeN indices are
-embedded in a saved path. Edge witnesses use work-part mm. Travel is unitless.
+embedded in a saved path. Local and legacy absolute witnesses use mm. Travel is unitless.
 """
 
 import json
@@ -47,6 +47,11 @@ def _witness(key):
     if not isinstance(data, dict) or len(data) != 1:
         raise ValueError
     if data.get("single") is True:
+        return
+    if "local_edge_v1" in data:
+        from sketching.references import read_witness
+
+        read_witness(data)
         return
     point = data.get("point_mm")
     if (not isinstance(point, list) or len(point) != 3
@@ -201,18 +206,25 @@ def _whole(shape):
     for i, edge in enumerate(edges, 1):
         lookup.setdefault(edge.hashCode(), []).append((i, edge))
     result = []
-    sorted_shape = None
-    for position, edge in enumerate(ordered, 1):
+    for edge in ordered:
         match = next((i for i, source in lookup.get(edge.hashCode(), ())
                       if source.isSame(edge)), None)
         if match is None:
             # sortEdges may construct a new reversed curve. Recover the original
             # identity with a unique point on that edge, never the row number.
-            if sorted_shape is None:
-                sorted_shape = Part.makeCompound(ordered)
-            key = section_token(sorted_shape, f"Edge{position}")
-            name, = edge_names(shape, [key])
-            match = int(name[4:])
+            from sketching.references import local_witness, selected_edge
+
+            for ratio in (0.5, 1/3, 2/3, 0.25, 0.75):
+                try:
+                    # The detached copy has no reliable placement. Use the
+                    # original source frame to locate the reversed edge.
+                    candidate = selected_edge(shape, local_witness(shape, edge, ratio))
+                    match = next(i for i, source in enumerate(edges, 1) if source.isSame(candidate))
+                    break
+                except (ValueError, StopIteration):
+                    continue
+            if match is None:
+                raise ValueError("Reselect a whole feature with distinct usable edges")
         result.append(match)
     if len(result) != len(edges) or len(set(result)) != len(edges):
         raise ValueError("Reselect a whole feature with distinct usable edges")

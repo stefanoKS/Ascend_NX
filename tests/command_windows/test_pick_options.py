@@ -373,6 +373,9 @@ class PickOptions(WindowCase):
     def test_datum_picker_and_object_specific_types(self):
         w=self.w
         p=self.open("plane")
+        self.assertEqual(p.mode.currentData(), "inferred")
+        p.mode.setCurrentIndex(p.mode.findData("principal"))
+        self.pump()
         step=p.steps[p.active]
         self.click(step.target)
         pointer=w.intent.pointer

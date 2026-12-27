@@ -199,7 +199,7 @@ def _distribute(path, mode, v, frames):
     return [at(x * length) for x in stations]
 
 
-def _spline(path, mode, uid, v, frames, entries):
+def _spline(path, mode, uid, v, frames, entries, shapes):
     if len(path.Edges) != 1:
         raise ValueError("Select a single spline")
     edge = path.Edges[0]
@@ -216,7 +216,7 @@ def _spline(path, mode, uid, v, frames, entries):
         from .studio_spline import positions
 
         data = CURVES["studio_spline"] | rec["args"]
-        pts = positions(data, v.q, frames, edge)
+        pts = positions(data, v.q, frames, edge, shapes=shapes)
         if len(pts) > 2 and (pts[0] - pts[-1]).Length <= TOL:
             pts.pop()
     elif mode == SPLINE[1]:
@@ -315,7 +315,7 @@ def _resolve(args, q, frames, shapes, entries):
                 s = edge_by_token(s, args["guide_key"])
             path = wire(s)
             if mode in SPLINE:
-                yield from _spline(path, mode, uid, v, frames, entries)
+                yield from _spline(path, mode, uid, v, frames, entries, shapes)
             else:
                 yield from _distribute(path, mode, v, frames)
     elif mode in FACE:

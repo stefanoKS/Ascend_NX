@@ -21,6 +21,7 @@ LEFT = Qt.MouseButton.LeftButton
 ENTER = Qt.Key.Key_Return
 ESC = Qt.Key.Key_Escape
 TAB = Qt.Key.Key_Tab
+from tests.sketch_workflow.placement import enter_sketch
 
 
 class Normalization(unittest.TestCase):
@@ -162,7 +163,7 @@ class NamedSketch(unittest.TestCase):
             parent = self.start("extrude")
             parent.set_value("end", "Depth = 8 mm")
             self.click(parent.begin_section)
-            t = self.w.editor
+            t = enter_sketch(self, "rectangle", calibrated=True)
             self.pick(0, 0)
             self.pick(16, 8, True)
             self.type("Width = Depth * 3")
@@ -212,7 +213,8 @@ class NamedSketch(unittest.TestCase):
 
     def test_grip_drag_preserves_callout_declaration_apply_and_second_apply(self):
         d = self.d
-        t = self.start("sketch")
+        self.start("sketch")
+        t = enter_sketch(self, parameters=True, calibrated=True)
         t.set_element("rectangle", x=-10, y=2, width=20, height=12)
         field = t.dims.boxes["width"][1]
         self.assertEqual(field.property("dimensionKind"), "length")

@@ -76,6 +76,8 @@ def capture_scene(window, path, width, height, annotation="", *, viewport=None):
         "perspective",
         "clip",
         "show_supports",
+        "shown_datums",
+        "blocked_datums",
         "flags",
         "hidden",
         "isolation",

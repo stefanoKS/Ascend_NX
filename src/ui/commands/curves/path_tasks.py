@@ -44,7 +44,8 @@ def status(p, c):
     points = MODULES[p.kind].markers(shape)
     p.path_markers.show_points(points)
     info = MODULES[p.kind].summary(p, c, shape)
-    return f"{info} · {shape.Length / UNITS[p.d.units][0]:.7g} {p.d.units}"
+    length = sum(edge.Length for edge in shape.Edges) if p.kind == "composite" else shape.Length
+    return f"{info} · {length / UNITS[p.d.units][0]:.7g} {p.d.units}"
 
 
 class PathMarkers(QWidget):

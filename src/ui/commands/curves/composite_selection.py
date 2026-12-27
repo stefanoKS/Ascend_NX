@@ -274,7 +274,10 @@ class CompositeCollector(Collector):
                 raise ValueError("Choose an unambiguous segment of the curve")
             token = edge_token(path, f"Edge{index}")
             original = edge_by_token(source, token)
-            yield owner, token, original.Orientation != edge.Orientation
+            # Bind the unmodified source. The row's flip is applied exactly once,
+            # even when the temporary traversal above has already been reversed.
+            name = next(f"Edge{i}" for i, e in enumerate(source.Edges, 1) if e.isSame(original))
+            yield owner, edge_token(source, name), original.Orientation != edge.Orientation
 
     def _subtract(self, removed):
         groups = []

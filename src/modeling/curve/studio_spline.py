@@ -38,12 +38,17 @@ def links(data):
     return {i - 1: ref for i, ref in zip(rows, refs)}
 
 
-def positions(data, q, frames, edge=None):
+def positions(data, q, frames, edge=None, *, shapes=None):
     """Defining positions for interpolation, control points and Point Set."""
     rows = data.get("points")
     if not isinstance(rows, (list, tuple)):
         raise ValueError("Enter a list of points")
+    from .snap_points import curve_links, resolve
+
     refs = links(data)
+    snaps = curve_links(data)
+    if refs.keys() & snaps.keys():
+        raise ValueError("Choose one reference per spline row")
     base = frames.get(data.get("frame", "ABS"))
     if not base:
         raise ValueError("Select a coordinate system")
@@ -51,6 +56,9 @@ def positions(data, q, frames, edge=None):
     for i, row in enumerate(rows):
         if not isinstance(row, (list, tuple)) or len(row) != 3:
             raise ValueError(f"Enter three coordinates on row {i + 1}")
+        if i in snaps:
+            result.append(resolve(snaps[i], shapes or {}))
+            continue
         if i in refs:
             f = frames.get(refs[i])
             if not f:
@@ -114,7 +122,48 @@ def _poles(points, v, degree, closed):
     return curve.toShape()
 
 
-def _interpolate(points, v, degree, closed, connections, spacing):
+def _balanced_inner(u, degree, inner):
+    """Choose a dyadic interior knot near each averaged parameter."""
+    if degree < 2 or not len(inner):
+        return inner
+    # A single rounding bit can decide a strict quarter-boundary tie. Add
+    # each window from its last station backwards in a fixed order, leaving
+    # the original averages intact for fallback and legacy evaluation.
+    bounds = [0.0]
+    for i in range(1, len(inner) + 1):
+        total = 0.0
+        for j in range(i + degree - 1, i - 1, -1):
+            total += float(u[j])
+        bounds.append(total / degree)
+    bounds.append(1.0)
+    chosen = []
+    for i, site in enumerate(bounds[1:-1], 1):
+        # A quarter of either neighbouring gap leaves at least half of
+        # every original span between successive candidates.
+        low = site + (bounds[i - 1] - site) / 4
+        high = site + (bounds[i + 1] - site) / 4
+        a, b = 0.0, 1.0
+        for _ in range(52):
+            mid = (a + b) / 2
+            if low < mid < high:
+                # Uneven chords can move a knot outside its defining stations.
+                # Keep the ordinary averages for the entire basis in that case.
+                if not u[i] < mid < u[i + degree - 1]:
+                    return inner
+                chosen.append(mid)
+                break
+            if mid <= low:
+                a = mid
+            else:
+                b = mid
+        else:
+            return inner
+    return chosen
+
+
+def _interpolate(
+    points, v, degree, closed, connections, spacing, *, target, balanced, averaged=False
+):
     import numpy as np
     from scipy.interpolate import make_interp_spline
 
@@ -125,6 +174,18 @@ def _interpolate(points, v, degree, closed, connections, spacing):
     u /= u[-1]
     if np.min(np.diff(u)) < 1e-10:
         raise ValueError("Stations are too close for this parameterization")
+    retry = False
+
+    def unstable(message):
+        # Retry only a changed basis. The averaged fit must pass the same checks.
+        if not retry:
+            raise ValueError(message)
+        return _interpolate(
+            points, v, degree, closed, connections, spacing,
+            target=target, balanced=True, averaged=True,
+        )
+
+    response = 0
     if closed:
         spline = make_interp_spline(u, rows, k=degree, bc_type="periodic")
         poles = spline.c[: len(points)]
@@ -150,6 +211,10 @@ def _interpolate(points, v, degree, closed, connections, spacing):
         # for each specified derivative. These knots set a clamped Hermite basis.
         params = np.r_[[0.0] * len(conditions[0]), u, [1.0] * len(conditions[1])]
         inner = [params[i : i + degree].mean() for i in range(1, len(params) - degree)]
+        if balanced and not averaged:
+            proposal = _balanced_inner(u, degree, inner)
+            retry = proposal != inner
+            inner = proposal
         knots = np.r_[0.0, inner, 1.0]
         if np.min(np.diff(knots)) < 1e-11:
             raise ValueError("Increase the degree or remove competing end conditions")
@@ -158,19 +223,41 @@ def _interpolate(points, v, degree, closed, connections, spacing):
         args = {"t": np.repeat(knots, mults)}
         if any(conditions):
             args["bc_type"] = tuple(c or None for c in conditions)
-        spline = make_interp_spline(u, rows, k=degree, **args)
-        poles = spline.c
+        # A fourth ordinate solves for the response to alternating unit errors.
+        # For ordered, unconstrained B-spline interpolation the inverse has
+        # checkerboard signs, so its largest response is the infinity norm.
+        guard = not any(conditions) and (balanced or target > degree)
+        ordinates = np.column_stack((rows, (-1.0) ** np.arange(len(u)))) if guard else rows
+        try:
+            spline = make_interp_spline(u, ordinates, k=degree, **args)
+        except np.linalg.LinAlgError:
+            return unstable("Stations are ill-conditioned. Use Uniform spacing or Auto degree")
+        if guard:
+            response = np.max(np.abs(spline.c[:, 3]))
+            if not np.isfinite(response) or response > 1e8:
+                return unstable("Stations are ill-conditioned. Use Uniform spacing or Auto degree")
+        poles = spline.c[:, :3]
     if not np.isfinite(poles).all() or np.max(np.abs(poles)) > 1e15:
-        raise ValueError("Spline is ill-conditioned. Reduce the degree or adjust the points")
+        return unstable("Spline is ill-conditioned. Reduce the degree or adjust the points")
     curve = Part.BSplineCurve()
     curve.buildFromPolesMultsKnots(
         [Vector(*row) for row in poles], mults.tolist(), knots.tolist(), closed, degree
     )
+    if target > degree:
+        # Elevate the unique lower-degree Hermite interpolant. No artificial
+        # points or end derivatives are introduced to fill the extra poles.
+        curve.increaseDegree(target)
     if max((curve.value(float(t)) - p).Length for t, p in zip(u, points)) > 1e-6:
-        raise ValueError(
+        return unstable(
             "Spline interpolation missed a point. Choose a lower degree or wider spacing"
         )
     edge = curve.toShape()
+    # Highly sensitive fits can hit every station yet loop far outside the
+    # part. Check the actual excursion before rejecting a large control net.
+    if response > 100 and edge.Length > 10 * lengths.sum():
+        return unstable("Excessive spline oscillation. Use Uniform spacing or Auto degree")
+    if (balanced or target > degree) and not edge.isValid():
+        return unstable("Invalid interpolated edge. Check the degree and point spacing")
     for last, connection in enumerate(connections):
         if connection:
             u_end = parameter(edge, edge.Length if last else 0)
@@ -226,9 +313,9 @@ def build(v, frames, shapes):
                 raise ValueError("Choose a coordinate system or direction")
             return ref
 
-        return _spline("studio_spline", v, frame, positions(data, v.q, frames))
+        return _spline("studio_spline", v, frame, positions(data, v.q, frames, shapes=shapes))
 
-    points = positions(data, v.q, frames)
+    points = positions(data, v.q, frames, shapes=shapes)
     if not (3 if closed else 2) <= len(points) <= MAX_POINTS:
         raise ValueError(
             f"Use at least {3 if closed else 2} and at most {MAX_POINTS} ordered points"
@@ -240,8 +327,9 @@ def build(v, frames, shapes):
             p = connection[0]
             if p is not None:
                 i = len(points) - 1 if last else 0
-                if i in links(data):
-                    raise ValueError("Release the endpoint datum before matching a curve")
+                from .snap_points import curve_links
+                if i in links(data) or i in curve_links(data):
+                    raise ValueError("Release the endpoint reference before matching a curve")
                 points[i] = p
             conditions += len(connection) - 1
     if closed and (points[0] - points[-1]).Length <= TOL:
@@ -256,15 +344,20 @@ def build(v, frames, shapes):
     if single and degree and degree != max_degree:
         raise ValueError(f"Single segment needs degree {max_degree} or Auto")
     minimum = max(len(c or [None]) for c in connections)
+    balanced = bool(degree) and not (poles or closed or conditions) and v.flag("balanced_knots")
     degree = degree or (max_degree if single else min(max(3, minimum), max_degree))
-    if not 1 <= degree <= min(12, max_degree):
-        raise ValueError(f"Use degree 1 to {min(12, max_degree)} for these inputs")
+    limit = min(12, max_degree) if poles or closed else 12
+    if not 1 <= degree <= limit:
+        raise ValueError(f"Use degree 1 to {limit} for these inputs")
     if degree < minimum:
         raise ValueError("Increase the degree for the requested endpoint derivatives")
     if poles:
         return _poles(points, v, degree, closed)
     enriched = Inputs({"influence": 1, "end_influence": 1, **data}, v.q)
     try:
-        return _interpolate(points, enriched, degree, closed, connections, spacing)
+        return _interpolate(
+            points, enriched, min(degree, max_degree), closed, connections, spacing,
+            target=degree, balanced=balanced,
+        )
     except (RuntimeError, ArithmeticError, ValueError) as exc:
         raise ValueError(f"Check spline degree, ends and spacing. {exc}") from exc

@@ -262,6 +262,11 @@ class Window(Workspace,QMainWindow):
             for k, options in {**MODES, "wcs": WCS_MODES}.items()
             for mode, titles in options.items()
         }
+        # Include the visible creation labels and keep the earlier edit
+        # names as aliases. Inferred is a route, never a saved datum method.
+        from .parameters.datum_methods import frame_modes
+        for mode, title in frame_modes("plane"):
+            methods[f"{NAMES['plane']} / {title}"] = "plane/" + mode
         methods.update({s:s for s in ("Shaded","Wireframe","Shaded with Edges")})
         # Preserve the existing "Extract Face" alias for Extract Geometry.
         # The Surface panel must still be reachable by its full ribbon path.
@@ -599,10 +604,14 @@ class Window(Workspace,QMainWindow):
 
     def toggle_supports(self):
         self.view.show_supports=not self.view.show_supports
+        if not self.view.show_supports:
+            self.view.shown_datums.clear()
+        self.refresh_datum_eyes()
         self.view.update()
 
     def toggle(self, key):
         self.view.flags[key] = not self.view.flags[key]
+        self.refresh_datum_eyes()
         self.view.update()
 
     def visibility(self, mode, *, targets=None):
@@ -1057,7 +1066,10 @@ class Window(Workspace,QMainWindow):
         if k=="clip_section":
             from .commands.review.view_tasks import ClipTask
             return self.install(ClipTask(self))
-        if v.perspective and k not in ("capture_scene","named_views","guide","four_bar","linear_stage","ur10e","index_set","open","save","saveas","export_step"):
+        # Sketch owns a temporary orthographic camera and restores the incoming projection.
+        sketch_entry = (k.partition("/")[0] == "sketch" or
+                        k in ("edit", "dimension") and self.records.get(self.selected_id(), {}).get("op") == "sketch")
+        if v.perspective and not sketch_entry and k not in ("capture_scene","named_views","guide","four_bar","linear_stage","ur10e","index_set","open","save","saveas","export_step"):
             v.set_perspective(False)
             self.prompt.setText("Orthographic view for precise editing")
         if k in ("undo", "redo"):
@@ -1067,6 +1079,14 @@ class Window(Workspace,QMainWindow):
             return self.file_command(k)
         if k in ("plane","axis","point","csys") and ":" in v.selected and v.selected.partition(":")[0] in self.doc.active.shapes:
             k="geometry_"+k
+        if k == "plane" and v.selected in self.doc.active.shapes:
+            selected_shape = self.doc.active.shapes[v.selected]
+            if not selected_shape.Faces and len(selected_shape.Edges) == 1:
+                k = "geometry_plane"
+        if (k in ("plane", "offsetplane")
+                and v.selected.partition(".")[0] in self.doc.active.geometry_datums
+                and reference_type(self.doc.reference_nodes, v.selected) == "plane"):
+            k = "geometry_plane/Offset from datum"
         command,_,preset=k.partition("/")
         if command in catalog.NAMES or command=="edit":
             try:
@@ -1159,6 +1179,7 @@ class Window(Workspace,QMainWindow):
         old, self.doc = self.doc, doc
         self.display_root=""
         self.displays.clear()
+        self.datum_shows.clear()
         self.view.hidden_layers.clear()
         self.view.set_perspective(False)
         self.view.set_clip()

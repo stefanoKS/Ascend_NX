@@ -88,7 +88,7 @@ class ExtentChannels(unittest.TestCase):
     def test_tolerance_and_start_symmetric_with_open_profile(self):
         c = self.profile(dict(type="polyline", closed=False,
                               points=[[0, 0], [6, 0], [6, 4], [0, 4], [0, .005]]))
-        e = self.start("extrude", section=c, end=8, start_limit="Symmetric")
+        e = self.start("extrude", section=c, end=8, output="Solid", start_limit="Symmetric")
         self.assertEqual(e.value("limit"), "Symmetric")
         self.assertFalse(e.ok.isEnabled())
         e.set_value("tolerance", "Gap = .006 mm")

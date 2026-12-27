@@ -112,6 +112,8 @@ class Appearance(QObject):
             owner.render_tab()
             for child in owner.findChildren(QWidget):
                 self.update_control(child)
+            if refresh := getattr(owner.editor, "point_row_changed", None):
+                refresh()
             owner.fit_ribbon()
         finally:
             self._changing = False

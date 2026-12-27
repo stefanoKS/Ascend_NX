@@ -11,7 +11,7 @@ take(p, uid) and place(p, pos) consume navigator and viewport picks.
 """
 
 import Part
-from PySide6.QtCore import QEvent, QObject
+from PySide6.QtCore import QEvent, QObject, QSignalBlocker
 
 from core.feature_inputs import section_center, section_plane
 from core.units import UNITS
@@ -252,6 +252,12 @@ class RegionPicker(QObject):
             p.window.display()
             p.window.set_filter("all")
             curves = tuple(curve_sources(p))
+            if source == "" and p.kind == "extrude" and not p.uid and len(curves) > 1:
+                # Show the most recent visible candidate only during region search.
+                # No selection is accepted until a click confirms the owner and cell.
+                self.suggested = next((c for c in curves if p.window.selection.accepts(c)), "")
+                with QSignalBlocker(p.fields["section"]):
+                    p.set_value("section", self.suggested)
             if not source or curves != (source,) or not p.window.selection.accepts(source):
                 self.hint = "Pick inside a visible profile, or select a curve or planar face"
                 self.search = InteriorSearch(self, curves)

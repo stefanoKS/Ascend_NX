@@ -545,7 +545,8 @@ class PartNavigator(QWidget):
             rec = w.records.get(uid,{})
             if not rec.get("suppressed") and "moving" not in rec:
                 w.view.selected = uid
-                w.visibility("toggle",targets=(uid,) if rec.get("op")=="sketch" else None)
+                single = rec.get("op")=="sketch" or uid in w.view.result.frames
+                w.visibility("toggle",targets=(uid,) if single else None)
         elif column==2:
             self.make_current(uid)
         elif column==3 and uid in w.records:

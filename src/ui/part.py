@@ -29,7 +29,7 @@ from .selection.selections import ObjectList
 from .catalog import PART_COMMANDS,caption
 from .parameters.dimensions import Dimensions
 from .parameters import dimension_inputs
-from core.dimension_inputs import declare
+from core.dimension_inputs import declare, dimension_kind
 from .parameters.feature_dimensions import additional,caption_for
 from .editor import button,row,label,combo
 from .viewport.manipulator import Handle
@@ -98,6 +98,7 @@ class PartTask(Task):
         self.entries=index(self.d.design[self.d.target]["features"])
         self.original=self.entries.get(uid,{})
         self.nested=None
+        self.inferred_sketch_plane=None
         plane,on_face=_initial_support(window,kind,uid,preset)
         self.support=plane or ("ABS.ZX" if kind=="revolve" else "ABS.XY")
         self.dimensions=None
@@ -120,8 +121,11 @@ class PartTask(Task):
                 self.name.setText("Separated objects")
                 self.heading.setText("Separate Bodies")
         if kind=="extrude":
-            self.args=dict(section="",plane="ABS.XY",direction="",output="Solid",boolean="New",target="",
-                           limit="Value",start=0,end=10,end_plane="",limit_offset=0)
+            # Use the part's own units for a fresh command. Saved edits with
+            # an omitted value keep the historical ten-unit fallback.
+            travel = DEFAULTS[kind]["end"] if uid else (1 if self.d.units == "in" else 25)
+            self.args=dict(section="",plane="ABS.XY",direction="",output="Inferred",boolean="New",target="",
+                           limit="Value",start=0,end=travel,end_plane="",limit_offset=0)
         if kind in ("hole","threaded_hole"):
             self.args={"position":"",**self.args}
             self.args.setdefault("reverse",False)
@@ -148,9 +152,15 @@ class PartTask(Task):
                 if self.kind=="studio_surface" and key in ("target","tool") and len(available)<2:
                     continue
                 if key=="section" and ":Face" in window.view.selected and self.support in available:
-                    self.args[key]=self.support
+                    if kind == "extrude" and not preset:
+                        self.inferred_sketch_plane = self.support
+                    else:
+                        self.args[key]=self.support
                 elif selected in available and key in ("target","section","axis","guide","path","source","position"):
                     self.args[key]=selected
+                elif kind=="extrude" and key=="section":
+                    # A suggested profile is not a pick. Wait for a section or an internal sketch.
+                    continue
                 elif key in ("target","section","guide","source","second") and available and not (key=="section" and (window.view.selected in self.d.active.frames or all("." in v for v in available))):
                     exclude={self.args.get(k) for k in ("section","guide","source") if k!=key}
                     self.args[key]=next((v for v in available if v not in exclude),"")
@@ -243,6 +253,9 @@ class PartTask(Task):
                     self.active=key
             else:
                 text={"base":"Reference body","face2":"Reference face"}.get(key) if kind in DUAL_FACE else None
+                if key=="output" and kind=="extrude":
+                    text="Body type"
+                    opts=[("Inferred","Inferred"), *opts]
                 if kind=="point_set":
                     text=pointsets.LABELS.get(key)
                 if kind in primitives.METHODS:
@@ -382,6 +395,8 @@ class PartTask(Task):
             self.collector.activate()
         if self.kind in drive_tasks.OPERATIONS:
             drive_pick.ready(self)
+        if self.inferred_sketch_plane:
+            self.start_section(support=self.inferred_sketch_plane)
 
     def toggle_dimensions(self,enabled):
         if self.dimensions is not None and not enabled:
@@ -755,24 +770,36 @@ class PartTask(Task):
     def symmetric(self):
         self.set_value("limit","Symmetric")
 
-    def start_section(self):
+    def start_section(self, *, support=None):
         self.linked_values.close()
         if self.dimensions:
             self.dimensions.close()
             self.dimensions=None
-        self.window.begin_sketch(self,self.support)
+        self.window.begin_sketch(self, support or self.support)
 
     def accept_section(self,rec):
         if self.kind in sweep_tasks.OPERATIONS and sweep_tasks.accept(self,rec):
             return
         self.building=True
         if rec is not None:
+            if self.kind in ("extrude", "revolve"):
+                from .commands.extents.extent_sections import reset, internal_id
+                if self.extent_owner == internal_id(self) == rec["id"] and self.value("section_keys"):
+                    # Keep exact witnesses on re-edit. A changed or lost seed
+                    # must fail replay, never turn into the whole sketch.
+                    self.active = "section_keys"
+                    self.edge_hover.pending = self.edge_hover.awaiting = ""
+                else:
+                    reset(self)
+                    self.active = "section"
             self.nested=rec
             self.support=rec["args"]["plane"]
             self.begin_section.setText("Edit Sketch Section…")
             combo=self.fields["section"]
             if combo.findData(rec["id"])<0:
                 combo.insertItem(0,rec["name"]+"  ·  internal",rec["id"])
+            elif self.kind == "extrude" and not self.uid:
+                combo.setItemText(combo.findData(rec["id"]), rec["name"]+"  ·  internal")
             self.set_value("section",rec["id"])
             if "plane" in self.fields:
                 self.set_value("plane",self.support)
@@ -891,10 +918,20 @@ class PartTask(Task):
             return holes.arguments(self,args)
         return args
 
-    def dimension_parameters(self):
+    def dimension_parameters(self, *, for_sketch=False):
         """Expression table for a nested sketch, without committing the parent."""
-        params=self.linked_values.parameters()
-        _,created,_=declare(params,self.kind,self.arguments())
+        params = self.linked_values.parameters()
+        if self.kind in ("extrude", "revolve") and (for_sketch or self.window.caller is self):
+            # The new sketch replaces the section only on Finish. Reading the
+            # full feature now would validate unfinished picks on the suspended
+            # parent. Keep its active dimension declarations, excluding the
+            # previous section's tangent tolerance. Collapsed groups still count.
+            inputs = {key: self.value(key) for key, field in self.fields.items()
+                      if key != "angle" and dimension_kind(self.kind, key)
+                      and self.form.isRowVisible(field)}
+        else:
+            inputs = self.arguments()
+        _, created, _ = declare(params, self.kind, inputs)
         return created if created is not None else params
 
     def invalid(self,exc):
@@ -934,7 +971,11 @@ class PartTask(Task):
             if parameters is None:
                 parameters=params
             nested={**nested,"args":normalize(nested["args"],parameters)}
-        return self.d.plan_feature(self.kind,self.name.text().strip(),self.proposed,self.uid,nested=nested,parameters=parameters)
+        change = self.d.plan_feature(self.kind, self.name.text().strip(), self.proposed, self.uid,
+                                     nested=nested, parameters=parameters)
+        if self.kind == "extrude" and not self.uid and self.collector.rule == "Infer":
+            extents.validate_inferred_section(self, change)
+        return change
 
     def refresh(self):
         super().refresh()
@@ -973,6 +1014,10 @@ class PartTask(Task):
         v.handle=None
         if self.kind in ("extrude","revolve"):
             if self.kind=="extrude":
+                if args["output"] == "Inferred":
+                    resolved = "Solid" if model.shapes[c.uid].Solids else "Sheet"
+                    self.proposed["output"] = args["output"] = resolved
+                    self.form.setRowVisible(self.infer_boolean, resolved == "Solid" and args["boolean"]=="New")
                 records=dict(self.entries)
                 if self.nested:
                     records[self.nested["id"]]=self.nested
@@ -1164,6 +1209,17 @@ class PartTask(Task):
         super().after_commit(uid,close)
 
     def dispose(self):
+        if self.kind == "extrude" and self.nested:
+            owner = self.nested["id"]
+            v = self.window.view
+            if owner not in self.d.active.shapes:
+                self.window.names.pop(owner, None)
+                if v.selected.partition(":")[0] == owner:
+                    context = self.launch_context
+                    epoch = (self.d.owner, self.d.revision, self.d.work)
+                    v.selected = context[1] if context and self.epoch == epoch else ""
+            if v.hover.partition(":")[0] == owner:
+                v.hover = ""
         if self.kind=="boolean":
             v = self.window.view
             if v.selected.partition(":")[0] in self.region_list.ids:

@@ -41,7 +41,7 @@ def active_rule(w):
     if (not target or target.family not in PATHS or target.show_result
             or target is not w.intent.target or p.applied):
         return ""
-    if target.family == "section" and p.active != "section_keys":
+    if target.family == "section" and p.active != "section_keys" and not target.inferring:
         return ""
     if target.family == "path_input" and not target.field:
         return ""
@@ -60,13 +60,22 @@ def candidates(w, ids, pos, mode, rule):
     shapes = p.d.active.shapes
     if rule in ("Feature", "Group"):
         return [key for key in ids if key in shapes and not shapes[key].Faces]
+    if rule == "Infer" and mode == "curve" and p.kind == "extrude" and not p.uid and not p.nested:
+        return p.edge_hover.sketch_hits(ids, pos)
     if rule == "Infer" and mode == "all":
         owners = {uid for uid in ids if uid in shapes}
-        edges = [key for key in w.view.scene.hits(w.view, pos, "edge")
+        if p.kind == "extrude":
+            from .inference import front_details
+
+            edge_hits, face_hits = front_details(w.view, pos, shapes)
+        else:
+            edge_hits = w.view.scene.hits(w.view, pos, "edge")
+            face_hits = w.view.scene.hits(w.view, pos, "face")
+        edges = [key for key in edge_hits
                  if (owner := key.partition(":")[0]) in shapes and shapes[owner].Faces]
         seen = {key.partition(":")[0] for key in edges}
         faces = []
-        for key in w.view.scene.hits(w.view, pos, "face"):
+        for key in face_hits:
             owner = key.partition(":")[0]
             if owner not in owners or owner in seen:
                 continue
@@ -76,8 +85,13 @@ def candidates(w, ids, pos, mode, rule):
                 continue
             faces.append(key)
         curves = [key for key in ids if key in owners and not shapes[key].Faces]
+        if curves and p.kind == "extrude" and not p.uid and not p.nested:
+            curves = p.edge_hover.sketch_hits(curves, pos)
         return curves + edges + faces
     if rule in INDIVIDUAL:
+        if p.kind == "extrude" and p.nested:
+            from ui.commands.extents.extent_sections import source_shapes
+            shapes = source_shapes(p)
         return [uid for uid in w.view.scene.hits(w.view, pos, "edge")
                 if (key := uid.partition(":")[0]) in shapes
                 and (mode != "curve" or not shapes[key].Faces)]
@@ -89,8 +103,17 @@ def candidates(w, ids, pos, mode, rule):
 def curve_seed(w, uid):
     """A curve subtype on a multi-curve sketch must match the hit edge itself."""
     owner, _, sub = uid.partition(":")
-    if not sub.startswith("Edge") or w.view.pick_filter != "curve" or active_rule(w) not in INDIVIDUAL:
+    if not sub.startswith("Edge"):
         return None
+    if getattr(w.editor, "kind", None) == "studio_spline" and "curve" in w.filters.rules:
+        if "edge" in w.filters.rules and w.filters.allows(uid):
+            return True
+    elif w.view.pick_filter != "curve":
+        return None
+    else:
+        rule = active_rule(w)
+        if rule not in INDIVIDUAL and not (rule == "Infer" and w.editor.kind == "extrude"):
+            return None
     row = w.scene_ids.get(owner)
     if not row or row["shape"].Faces or not w.filters.allows(owner):
         return False

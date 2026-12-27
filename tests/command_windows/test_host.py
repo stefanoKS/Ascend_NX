@@ -96,6 +96,7 @@ class CommandWindows(WindowCase):
         self.assertIs(self.host.panel, p)
         self.assertTrue(p.heading.isHidden())
         self.assertEqual(self.host.windowTitle(), p.heading.text())
+        self.assertEqual(float(p.value("end")), 25)
         self.click(p.begin_section)
         self.w.editor.set_element("rectangle", x=0, y=0, width=30, height=20)
         self.click(self.w.editor.ok)
@@ -120,7 +121,7 @@ class CommandWindows(WindowCase):
         self.assertEqual(edit.value("end"), "17 mm")
         self.click(edit.cancel)
         self.assertEqual((self.d.state(), self.d.depth, self.w.view.camera), before)
-        self.assertAlmostEqual(self.d.active.shapes[uid].Volume, 6000)
+        self.assertAlmostEqual(self.d.active.shapes[uid].Volume, 30 * 20 * 25)
 
     def test_collapse_preserves_conditional_fields_and_preview(self):
         p = self.open("extrude")

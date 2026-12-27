@@ -190,9 +190,9 @@ def solve(args, q, *, drag=None):
             frozenset(r["refs"])
             for r in relations
             if isinstance(r, dict)
-            and r.get("type") == "coincident"
+            and r.get("type") in ("coincident", "point_on_curve")
             and not r.get("suppressed")
-            and isinstance(r.get("refs"), list)
+            and isinstance(r.get("refs"), (list, tuple))
             and all(isinstance(k, str) for k in r["refs"])
         ]
     for field, prefix, group in (("relations", "R", RELATIONS), ("dimensions", "D", DIMENSIONS)):

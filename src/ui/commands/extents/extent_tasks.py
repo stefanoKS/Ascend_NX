@@ -2,7 +2,7 @@
 
 from core.feature_inputs import section_plane
 from core.frames import Frame
-from PySide6.QtCore import QSignalBlocker
+from PySide6.QtCore import QSignalBlocker, QTimer
 
 from modeling.limits import EXTENSIONS, SELECTED, STOPS, REGIONS, OFFSETS, vector_frame
 from . import extent_options, extent_rows, extent_sections
@@ -39,6 +39,7 @@ def mount(p):
         p.fields[vector].addItem("Normal · " + title, ref)
     p.set_value(vector, p.args[vector])
     if linear:
+        p.fields["output"].activated.connect(lambda index: _keep_body_type_visible(p, index))
         box = p.fields["limit"]
         box.clear()
         for mode in ("Value", "From Start", "Symmetric", "Until Next", "Until Selected",
@@ -143,6 +144,18 @@ def mount(p):
     p.extent_gestures = Gestures(p)
 
 
+def _keep_body_type_visible(p, index):
+    """After a user choice, let both the Boolean rows and feedback settle."""
+    box = p.fields["output"]
+
+    def reveal():
+        if (p.window.editor is p and p.focusWidget() is box
+                and box.isVisible() and box.currentIndex() == index):
+            p.scroll.ensureWidgetVisible(box, 0, 6)
+
+    QTimer.singleShot(0, box, reveal)
+
+
 def _remember_tolerance(p):
     """Retain only the committed physical value. Named expressions belong to their part."""
     if p.applied:
@@ -153,6 +166,45 @@ def _remember_tolerance(p):
 
 def _label(key):
     return {"From Start": "Value From Start Limit", "Symmetric": "Symmetric Value"}.get(key, key)
+
+
+def validate_inferred_section(p, change):
+    """Count endpoints on the proposed section, not the entire source sketch."""
+    from modeling.curve.path_selection import _Path
+    from modeling.limits import profile_source
+
+    shapes = change.model.parts[p.d.target].shapes
+    edges = profile_source(p.proposed, shapes, change.result.quantities).Edges
+    if len(edges) < 3:
+        return
+    # Reuse Connected Curves' spatial index and tolerance across independent
+    # wires. A closed curve's seam is not a pair of free endpoints.
+    graph = _Path(topology=False, tangent=False, limit=0, follow_fillet=False)
+    for index, edge in enumerate(edges):
+        if not edge.isClosed():
+            graph.add(index, edge)
+    for key, side in graph.ends:
+        if len({other for other, _ in graph.neighbors(key, side)}) > 1:
+            raise ValueError("Three or more section curves share an endpoint. Choose individual curves.")
+
+
+def _automatic_vector(p, args):
+    """Resolve an edge-on section without overriding a chosen vector or sketch support."""
+    if (p.uid or not args.get("section") or args.get("direction") or args.get("point_refs")
+            or args["section"] not in p.d.active.shapes or "." in args["section"]
+            or p.entries[args["section"]]["op"] == "sketch"):
+        return
+    from modeling.limits import profile_source, transversal_axis
+
+    # Interpret an uncommitted tangent expression just as the selection preview
+    # does. Keep the declaration intact for the eventual feature transaction.
+    profile = dict(args, angle=extent_sections._angle(p)) if "angle" in args else args
+    shape = profile_source(profile, p.d.active.shapes, p.d.result.quantities)
+    if shape is not None and shape.Edges:
+        frames = p.d.active.frames
+        ref = transversal_axis(shape, args.get("plane", "ABS.XY"), frames)
+        if ref:
+            args["direction"] = ref
 
 
 def arguments(p, args):
@@ -176,8 +228,9 @@ def arguments(p, args):
     points = linear and p.value("vector_method") == "Two Points"
     wall = mode in ("Single-Sided", "Two-Sided", "Symmetric per side")
     if wall and args["output"] != "Solid":
-        with QSignalBlocker(p.fields["output"]):
-            p.set_value("output", "Solid")
+        if args["output"] != "Inferred":
+            with QSignalBlocker(p.fields["output"]):
+                p.set_value("output", "Solid")
         args["output"] = "Solid"
     p.fields["output"].setEnabled(not wall)
     visibility = dict(
@@ -252,6 +305,10 @@ def arguments(p, args):
         if len(p.value("point_refs")) != 2 and args["section"]:
             raise ValueError("Select two points in order for the extrusion direction")
     notes = []
+    if linear and not points and not p.value("direction"):
+        _automatic_vector(p, args)
+        if args.get("direction"):
+            notes.append("Automatic direction · " + p.window.title_for(args["direction"]))
     if scoped:
         notes.append("Limit bodies control travel separately. Leave empty to use the targets.")
     if multiple:

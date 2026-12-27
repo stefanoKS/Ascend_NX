@@ -106,7 +106,9 @@ def _options(panel, key, rule=None):
     picker = getattr(panel, "selection_types", None)
     row = getattr(getattr(panel, "input_rows", None), "rows", {}).get(key)
     supplied = getattr(getattr(panel, "collector", None), "selection_types", None)
-    if callable(picker):
+    if panel.kind == "studio_spline" and key == "points":
+        kinds = ("point", "curve", "edge")
+    elif callable(picker):
         kinds = picker(key)
     elif supplied and (declared := supplied(key)):
         kinds = declared
@@ -522,6 +524,8 @@ class Options(QDialog):
             self.subtype.addItem("Keep multiple types", None)
             self.subtype.setCurrentIndex(self.subtype.count()-1)
         decorate_filters(self.subtype,self.panel.window.tabs.dark,subtype_of=kind)
+        # A changed filter populates the subtype list after the dialog was shown.
+        self.panel.window.appearance.translate_combo(self.subtype)
 
     def filter_text(self, text):
         text = text.casefold().strip()

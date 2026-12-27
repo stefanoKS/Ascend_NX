@@ -10,6 +10,7 @@ from core.frames import ABS
 from core.model import Document
 from ui.window import Window
 from verification.actions import roundtrip, undo_redo
+from tests.sketch_workflow.placement import enter_sketch
 
 
 class Profiles(unittest.TestCase):
@@ -130,6 +131,7 @@ class Profiles(unittest.TestCase):
 
     def test_open_chain_escape_switch_and_invalid_pick(self):
         t = self.start("line")
+        t.infer.setChecked(False)
         self.click(t.chain.enabled)
         self.draw((-15, 8), (15, 8), (15, 8))
         self.assertEqual(len(t.elements), 1)
@@ -150,6 +152,7 @@ class Profiles(unittest.TestCase):
 
     def test_chain_closes_at_start_without_infer(self):
         t = self.start("line")
+        t.infer.setChecked(False)
         self.click(t.chain.enabled)
         self.draw((-20, -5), (20, -5), (20, 10), (-20, -5))
         self.assertFalse(t.drawing)
@@ -162,6 +165,7 @@ class Profiles(unittest.TestCase):
 
     def test_find_existing_relation_and_double_click_drive(self):
         t = self.start("line")
+        t.infer.setChecked(False)
         self.draw((-20, 10), (20, 10))
         self.click(t.skip_suggestion)
         self.assertEqual(t.relations, [])
@@ -290,7 +294,7 @@ class Profiles(unittest.TestCase):
         parent.set_value("end", "Depth = 8 mm")
         self.click(parent.begin_section)
         t = self.w.editor
-        self.click(t.pose_button)
+        t.setup.method.setCurrentIndex(t.setup.method.findData("new"))
         t.set_value("plane_dz", "BaseZ = Depth / 2")
         t.set_value("plane_rx", "Slope = 30 deg")
         t.set_element("rectangle", x=-10, y=-5, width=20, height=10)
@@ -410,8 +414,7 @@ class Profiles(unittest.TestCase):
         caller = self.start("extrude")
         caller.set_value("end", "Height = 8 mm")
         self.click(caller.begin_section)
-        t = self.w.editor
-        t.tool("circle")
+        t = enter_sketch(self, "circle", calibrated=True)
         self.pick(0, 0)
         self.assertEqual(t.live.keys, ("diameter",))
         self.key(Qt.Key_F6)

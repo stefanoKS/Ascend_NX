@@ -263,6 +263,9 @@ class Navigator(QWidget):
         rules = self.load()
         entry = t.dims.boxes.get(key)
         if entry and not entry[1].isReadOnly() and key in t.dims.segments:
+            # The navigator may have just re-opened in a floating command.
+            # Keyboard input belongs to the dimension in the graphics window.
+            entry[1].window().activateWindow()
             entry[1].setFocus()
             entry[1].selectAll()
         else:

@@ -37,7 +37,9 @@ class Ribbon(unittest.TestCase):
 
     def test_direct_access_resize_and_no_lost_commands(self):
         w=self.w
+        w.select("ABS.XY")
         w.command("sketch")
+        w.editor.ok.click()
         self.app.processEvents()
         original=w.editor
         required={"Assembly":"add_component move_component constraint mirror_component",

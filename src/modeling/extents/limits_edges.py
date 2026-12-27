@@ -43,8 +43,10 @@ def section_token(shape, name):
         # An interior crossing can invalidate the usual midpoint probe. Accept
         # another witness only if the current B-rep resolves it uniquely.
         for ratio in (1 / 3, 2 / 3, 0.25, 0.75):
-            xyz = target.valueAt(target.getParameterByLength(target.Length * ratio))
-            token = json.dumps({"point_mm": tuple(xyz)}, separators=(",", ":"))
+            from sketching.references import local_witness
+
+            witness = local_witness(shape, target, ratio)
+            token = json.dumps(witness, separators=(",", ":"))
             try:
                 if edge_by_token(shape, token).isSame(target):
                     return token

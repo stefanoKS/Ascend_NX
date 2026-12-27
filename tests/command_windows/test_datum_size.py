@@ -46,6 +46,11 @@ class DatumSizing(WindowCase):
                 panel = self.open(kind)
                 with self.subTest(theme=theme, kind=kind, method="default"):
                     self.assert_footer(panel)
+                    if kind == "plane":
+                        self.assertEqual(panel.mode.currentData(), "inferred")
+                        self.assert_references_fit(panel)
+                        panel.mode.setCurrentIndex(panel.mode.findData("principal"))
+                        self.pump()
                     if kind in ("plane", "csys", "point"):
                         self.assertEqual(panel.steps["parent"].box.currentText(), "Absolute CSYS")
                     self.assert_references_fit(panel)

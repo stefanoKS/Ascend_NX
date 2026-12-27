@@ -87,7 +87,44 @@ class _SectionCaption(QObject):
         button.setToolTip(tabs.caption(row.title))
 
 
+def _section_options(p):
+    """Reveal the secondary inputs when a rule starts to collect there."""
+    heading = getattr(p, "section_options", None)
+    if heading is None:
+        return
+    if p.region_picker.running or p.value("region") != "All":
+        request = "region"
+    elif p.active == "section_keys" and p.value("extent_rule") == "Infer":
+        request = ""
+    elif p.active in ("section_keys", "sections", "angle", "extent_rule", "position"):
+        request = p.active
+    else:
+        request = ""
+    previous = p.last_section_request
+    p.last_section_request = request
+    if request and request != previous:
+        heading.setChecked(True)
+        if request == "region":
+            # A suggested source is editable even before the first cell pick.
+            button = p.extent_rows["section"].details
+            with QSignalBlocker(button):
+                button.setChecked(True)
+            p.show_field("section", True)
+    # Keep the actual member input beside the main collector during Infer.
+    _edge_row(p)
+
+
+def _edge_row(p):
+    row = p.extent_rows["section_keys"]
+    picked = bool(p.value("section_keys"))
+    shown = (p.section_options.isChecked() or picked or p.active == "section_keys"
+             or p.edge_hover.awaiting == "section_keys")
+    p.form.setRowVisible(row, shown)
+    p.show_field("section_keys", shown and row.details.isChecked() and picked)
+
+
 def update_steps(p):
+    _section_options(p)
     picker = p.region_picker
     picking = picker.running
     active = "section" if picking or p.active == "section_face" else p.active
@@ -282,6 +319,21 @@ def take(p, uid):
         if snap:
             _snap(p, key[5:], uid)
             return True
+        if (key in ("section", "section_keys") and p.kind == "extrude"
+                and p.collector.rule == "Infer" and sub.startswith("Face")
+                and not p.value("section_keys") and not p.uid and not p.nested):
+            if owner not in p.eligible:
+                raise ValueError("Choose an earlier face in the Work Part")
+            # Infer Curves on a planar face starts an internal sketch. Keep the
+            # explicit Planar Face Boundary route separate, including on Cancel.
+            face = p.window.face_support(uid)
+            if not face or p.fields["section"].findData(face) < 0:
+                raise ValueError("Select a planar face for the sketch")
+            p.start_section(support=face)
+            return True
+        if (key == "section" and p.collector.inferring and sub.startswith("Edge")
+                and extent_sections.select_open(p, uid)):
+            return True
         if key == "section_keys":
             if p.value("extent_rule") == "Infer" and sub.startswith("Face"):
                 key = "section"
@@ -335,7 +387,7 @@ def take(p, uid):
 
 def infer(p):
     """Resolve an explicit operation and receiver; never guess between several."""
-    if not p.change or p.value("boolean") != "New" or p.value("output") != "Solid":
+    if not p.change or p.value("boolean") != "New" or p.proposed["output"] != "Solid":
         _message(p, "Preview a new solid before inferring its target")
         return
     tool = p.change.model.parts[p.d.target].shapes[p.change.uid]
@@ -377,10 +429,14 @@ def mount(p, linear):
     decorate_shortcut(p.snap_end, "shortcut", "end", p.window.tabs.dark)
     p.form.addRow(p.snap_start)
     p.form.addRow(p.snap_end)
-    curve = _step(p, "section", "Select Curve")
+    compact = linear and not p.uid
+    if compact:
+        p.opening_height = 620
+    curve = _step(p, "section", "Select Curve", detail=not compact or bool(p.value("section")))
     _step(p, "sections", "Add Curve Features", detail=bool(p.value("sections")))
     _step(p, "section_keys", "Select Section Edges", detail=bool(p.value("section_keys")))
-    direction = _step(p, "direction" if linear else "axis", "Specify Vector")
+    direction = _step(p, "direction" if linear else "axis", "Specify Vector",
+                      detail=not compact or bool(p.value("direction")))
     if not linear:
         _step(p, "origin", "Specify Point", detail=bool(p.value("origin")))
     for key, title in (("position", "Inside Point"), ("start_ref", "Select Start Object"),
@@ -397,15 +453,20 @@ def mount(p, linear):
     # The shared task already supplies the direction and symmetric shortcuts.
     shortcuts = p.form.itemAt(p.form.getWidgetPosition(p.fields["end"])[0] + 1,
                               p.form.ItemRole.SpanningRole).widget()
+    selections = (["section", "section_keys", p.begin_section, "sections"] if compact else
+                  ["section", p.begin_section, "sections", "section_keys"])
+    limits = (["start_limit", "start", "start_ref", "start_offset",
+               "limit", "end", "end_plane", "limit_offset", p.snap_start, p.snap_end] if compact else
+              ["start_limit", "start", p.snap_start, "start_ref", "start_offset",
+               "limit", "end", p.snap_end, "end_plane", "limit_offset"])
     order = [
-        "section", p.begin_section, "sections", "section_keys", "extent_rule", "angle",
+        *selections, "extent_rule", "angle",
         p.pick_boundary, p.pick_region, "region", "position",
         p.region_cells.actions, p.region_cells.list, "region_x", "region_y", p.region_cells.xy,
         "reverse_section",
         *(["vector_method", "direction", "point_refs"] if linear else ["axis"]),
         "reverse", *([] if linear else ["origin"]),
-        "start_limit", "start", p.snap_start, "start_ref", "start_offset",
-        "limit", "end", p.snap_end, "end_plane", "limit_offset", shortcuts,
+        *limits, shortcuts,
         *(["tools", p.all_limits] if linear else ["bounded_limits"]), "closure",
         "boolean", *([p.infer_boolean] if linear else []), "target", "targets",
         *(["draft_from", "draft_sense", "match_reference", "angle_option", "draft_angle", "back_angle",
@@ -425,14 +486,22 @@ def mount(p, linear):
             else:
                 p.form.insertRow(row, widget)
             row += 1
-    groups = [(curve, "Section", True),
-              (p.fields["vector_method"] if linear else direction, "Direction" if linear else "Axis", True),
-              (p.fields["start_limit"], "Limits", True), (p.fields["boolean"], "Boolean", True)]
+    groups = [(curve, "Section", True)]
+    if compact:
+        # The normal route is Select Curve → Specify Vector → Limits. Keep
+        # alternate collectors accessible without five extra rows at entry.
+        groups.append((p.extent_rows["sections"], "Section Options", False))
+    groups.extend([(p.fields["vector_method"] if linear else direction, "Direction" if linear else "Axis", True),
+              (p.fields["start_limit"], "Limits", True), (p.fields["boolean"], "Boolean", True)])
     if linear:
         groups.append((p.fields["draft_from"], "Draft", bool(p.uid)))
     groups.extend([(p.fields["offset_mode"], "Offset", bool(p.uid)),
                    (p.fields["output"], "Settings", True)])
     p.form.split_sections(groups, p.extent_note)
+    if compact:
+        p.section_options = p.form.section_heading(p.extent_rows["sections"])
+        p.last_section_request = ""
+        p.section_options.toggled.connect(lambda _: _edge_row(p))
 
 
 def sync(p, visible):
