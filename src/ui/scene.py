@@ -225,6 +225,7 @@ class Scene:
         self._corners = []
         self._cache = {}
         self._projection = None
+        self._label_segments = None
         self._image = None
         self._renderer = None
         self._emphasis = ()
@@ -273,6 +274,7 @@ class Scene:
             )
         self.items, self._cache = entries, live
         self.revision += 1
+        self._label_segments = None
         self._pixels = []
         self._packed = None
         self._ranges = []
@@ -311,6 +313,7 @@ class Scene:
         if key != self._projection:
             self._projection = key
             self._image = None
+            self._label_segments = None
             axes = np.asarray((view.camera.x, view.camera.y, view.camera.z)).T
             projection = axes * (view.scale, -view.scale, 1)
             if not self._display:
@@ -336,6 +339,39 @@ class Scene:
     def render_geometry(self, view):
         self._project(view)
         return tuple(self._display)
+
+    def wire_label_test(self, view):
+        """Check datum captions against displayed strokes, independent of picking."""
+        pixels = self._project(view)
+        if self._label_segments is None:
+            spans = []
+            for item, xy in zip(self._display, pixels):
+                mesh = item.mesh
+                if mesh.kind == "curve" and len(mesh.segments):
+                    spans.append(xy[mesh.segments, :2])
+                elif mesh.kind == "point":
+                    spans.append(np.repeat(xy[:, None, :2], 2, axis=1))
+            self._label_segments = ()
+            if spans:
+                segments = np.concatenate(spans)
+                a, b = segments[:, 0], segments[:, 1]
+                mid = (a + b) * .5
+                half = (b - a) * .5
+                self._label_segments = (*mid.T, *half.T, *np.abs(half).T)
+        if not self._label_segments:
+            return None
+        x, y, dx, dy, ax, ay = self._label_segments
+
+        def overlaps(box):
+            # Separating axes of a rectangle and segment. Testing only the
+            # ends misses a long line through the middle of the caption.
+            center = box.center()
+            u, v = x - center.x(), y - center.y()
+            w, h = box.width() * .5 + 5, box.height() * .5 + 5
+            return np.any((np.abs(u) <= w + ax) & (np.abs(v) <= h + ay)
+                          & (np.abs(u * dy - v * dx) <= w * ay + h * ax))
+
+        return overlaps
 
     def pick_geometry(self, view):
         pixels = self._project(view)

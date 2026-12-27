@@ -78,6 +78,53 @@ class SketchEntry(unittest.TestCase):
             QTest.keyClicks(self.app.focusWidget(), char)
         self.pump()
 
+    def test_typed_diameter_yields_the_upper_contact_then_returns_for_editing(self):
+        w, v = self.w, self.v
+        self.start("sketch")
+        t = enter_sketch(self, "circle", calibrated=True)
+        v.scale = 6.5
+        v.setFocus()
+        self.pump()
+        self.pick(0, 0)
+        self.pick(9, 0, True)
+        self.type("20")
+        self.assertFalse(t.elements)
+        self.key(ENTER)
+        self.assertAlmostEqual(t.solved[0]["diameter"], 20)
+        upper = v.project(t.frame().point((5, sqrt(75), 0))).toPoint()
+        label = t.dims.boxes["D1"][0]
+        self.assertTrue(label.isVisible())
+        self.assertTrue(label.geometry().contains(upper))
+        before = self.d.state(), self.d.depth
+        w.command("line")
+        self.pump()
+        self.assertIsNone(v.childAt(upper))
+        self.assertTrue(t.live.isVisible())
+        self.pick(20, 0)
+        self.assertIsNone(v.childAt(upper))
+        global_pos = v.mapToGlobal(upper)
+        if self.app.screenAt(global_pos):
+            self.assertIs(self.app.widgetAt(global_pos), v)
+        QTest.mouseMove(v, upper)
+        self.pump()
+        self.assertEqual(t.overlay.cursor[1], "Tangent 1")
+        QTest.mousePress(v, LEFT, pos=upper)
+        QTest.mouseRelease(v, LEFT, pos=upper)
+        self.pump()
+        self.assertEqual(t.relations[-1]["type"], "tangent")
+        self.assertGreater(t.solved[1]["y2"], 0)
+        box, field, _ = t.dims.boxes["D1"]
+        self.assertTrue(box.isVisible() and field.isEnabled())
+        self.click(field)
+        field.selectAll()
+        self.type("18")
+        self.assertAlmostEqual(t.solved[0]["diameter"], 20)
+        self.key(ENTER)
+        self.assertAlmostEqual(t.solved[0]["diameter"], 18)
+        self.assertEqual((self.d.state(), self.d.depth), before)
+        self.click(t.mode_bar.cancel)
+        self.assertEqual((self.d.state(), self.d.depth), before)
+
     def test_feature_first_locked_rectangle_cancel_and_rebuild(self):
         self.d.parameter("Span", "length", "120 mm")
         self.w.sync()

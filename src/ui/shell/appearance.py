@@ -93,6 +93,7 @@ class Appearance(QObject):
             raise ValueError("Unknown display preference")
         if self.language == language and self.theme == theme:
             return
+        language_changed = self.language != language
         active = language == "ja" or theme == "dark"
         owner = self.owner
         self._changing = True
@@ -112,6 +113,13 @@ class Appearance(QObject):
             owner.render_tab()
             for child in owner.findChildren(QWidget):
                 self.update_control(child)
+            if language_changed and owner.view.result is not None:
+                owner.update_work_caption()
+                owner.refresh_csys_captions()
+                owner.inspect()
+                if owner.view.hover:
+                    owner.hovered(owner.view.hover)
+                owner.view.update()
             if refresh := getattr(owner.editor, "point_row_changed", None):
                 refresh()
             owner.fit_ribbon()
@@ -172,7 +180,10 @@ class Appearance(QObject):
             put(translated)
 
     def translate(self, obj):
-        if obj is self.owner.title or obj is self.owner.work or obj in (self.language_button,self.theme_button):
+        # These compose localized terms with user-defined names. Translating
+        # the assembled string would also rename a part or datum called Home.
+        if obj in (self.owner.title, self.owner.work, self.owner.info, self.owner.hint,
+                   self.language_button, self.theme_button):
             return
         if isinstance(obj, (QLabel,QAbstractButton)):
             # The title and working part/instance labels are document data.
@@ -234,6 +245,16 @@ class Appearance(QObject):
         with QSignalBlocker(box):
             for i in range(box.count()):
                 data = box.itemData(i)
+                if isinstance(data, str) and "." in data and data in self.owner.items:
+                    # Preserve compact and custom reference labels. Update only
+                    # the standard child caption, without changing item data.
+                    source = self.owner.title_for(data)
+                    localized = self.owner.title_for(data, caption=japanese)
+                    title = box.itemText(i)
+                    text = localized if self.language == "ja" else source
+                    if title in (source, localized) and title != text:
+                        box.setItemText(i, text)
+                    continue
                 if data is None or isinstance(data,str) and ("@" in data or len(data)>=32):
                     continue
                 title = box.itemText(i)

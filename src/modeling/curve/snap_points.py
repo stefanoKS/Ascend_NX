@@ -55,6 +55,8 @@ def reference(owner, shape, sub, kind, fraction=None):
         direction = edge.tangentAt(lo + fraction * (hi - lo))
         link["station_mm"] = [edge.Length, list(inv.multVec(xyz)),
                               list(inv.Rotation.multVec(direction).normalize())]
+        if isinstance(curve, (Part.Circle, Part.Ellipse)):
+            link["conic_center_mm"] = list(inv.multVec(location(curve)))
     if (not shape.Faces and isinstance(curve, (Part.Circle, Part.Ellipse))
             and sum(type(e.Curve) is type(curve) and e.isClosed() == edge.isClosed()
                     for e in shape.Edges) == 1):
@@ -109,7 +111,9 @@ def _flipped(link, edge, shapes):
         current = _ends(shape, edge, link["kind"])
         matches = {i != j for i, p in enumerate(map(_vector, ends)) for j, q in enumerate(current)
                    if (p - q).Length < 1e-7}
-        if len(matches) == 1:
+        # An arc can be retrimmed so that its new start is exactly the old
+        # end. Its oriented plane normal distinguishes that edit from reversal.
+        if len(matches) == 1 and not isinstance(edge.Curve, (Part.Circle, Part.Ellipse)):
             return matches.pop()
     sign = direction.dot(_travel(shape, edge, link["kind"]))
     if abs(sign) < 1e-8:
@@ -197,16 +201,34 @@ def crossings(first, second):
     return [((i, j, len(points)), p) for i, j, p in zip(ranks(first), ranks(second), points)]
 
 
-def _periodic_position(shape, edge, station, proposed):
-    """Prefer an unchanged geometric location to a reparameterized station."""
+def _periodic_position(shape, edge, link, proposed):
+    """Keep the geometric contact through seam changes in the source frame."""
+    station = link["station_mm"]
     if (not edge.isClosed() or not isinstance(station, list) or len(station) != 3
             or type(station[0]) not in (int, float) or not isfinite(station[0]) or station[0] <= 0):
         raise ValueError("Invalid closed curve location")
     transform = pose(shape)
-    old = transform.multVec(_vector(station[1]))
-    tangent = transform.Rotation.multVec(_vector(station[2]))
-    if abs(tangent.Length - 1) > 1e-7:
+    position, direction = _vector(station[1]), _vector(station[2])
+    if abs(direction.Length - 1) > 1e-7:
         raise ValueError("Invalid direction for a snapped spline point")
+    tangent = transform.Rotation.multVec(direction)
+    curve = edge.Curve
+    conic = isinstance(curve, (Part.Circle, Part.Ellipse))
+    if "conic_center_mm" in link:
+        # Translate the witness with the conic before checking for a moved
+        # seam. A translation by one diameter can leave the old point on the
+        # opposite side of the new circle with an antiparallel tangent.
+        radial = position - _vector(link["conic_center_mm"])
+        if not conic or radial.Length <= 1e-9:
+            raise ValueError("Invalid center for a closed conic snap")
+        if isinstance(curve, Part.Circle) and (
+            abs(radial.Length - station[0] / (2 * pi)) > 1e-7
+            or abs(radial.dot(direction)) > 1e-7 * max(1, radial.Length)
+        ):
+            raise ValueError("Inconsistent circle center and snapped location")
+        old = location(curve) + transform.Rotation.multVec(radial)
+    else:
+        old = transform.multVec(position)
     if abs(station[0] - edge.Length) > 1e-7 or (old - proposed).Length < 1e-8:
         return proposed
     # A real resize or reshaping still uses the requested relative station.
@@ -214,12 +236,21 @@ def _periodic_position(shape, edge, station, proposed):
     if edge.distToShape(Part.Vertex(old))[0] > 1e-7:
         return proposed
     t = _point_parameter(edge, tuple(old), False)
-    if abs(tangent.dot(edge.tangentAt(t))) > 1 - 1e-7:
+    alignment = tangent.dot(edge.tangentAt(t))
+    if abs(alignment) > 1 - 1e-7:
+        if conic and "conic_center_mm" not in link and alignment < 0:
+            # An older record cannot distinguish an antipodal reversal from
+            # a translated center. Do not silently commit either interpretation.
+            center = location(curve)
+            if ((old - center) + (proposed - center)).Length <= 1e-7:
+                raise ValueError("Ambiguous closed conic contact. Reselect the spline point")
         return edge.valueAt(t)
     return proposed
 
 
 def resolve(link, shapes):
+    if "conic_center_mm" in link and (link["kind"] != "curve" or "station_mm" not in link):
+        raise ValueError("Invalid center for a closed conic snap")
     if link["kind"] == "vertex":
         shape = shapes.get(link["owner"])
         if shape is None or shape.Edges or len(shape.Vertexes) != 1:
@@ -254,7 +285,7 @@ def resolve(link, shapes):
         station = 1 - station
     value = point_on(edge, kind, station)
     if kind == "curve" and "station_mm" in link:
-        return _periodic_position(shapes[link["owner"]], edge, link["station_mm"], value)
+        return _periodic_position(shapes[link["owner"]], edge, link, value)
     return value
 
 

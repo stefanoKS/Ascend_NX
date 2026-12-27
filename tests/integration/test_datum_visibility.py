@@ -59,6 +59,49 @@ class DatumVisibility(WindowCase):
         self.assertEqual(not self.w.items[uid].icon(1).isNull(), shown, self.w.title_for(uid))
         self.assertEqual(uid in {key for _,key,_ in self.v.hits}, shown, self.w.title_for(uid))
 
+    def test_origin_captions_leave_both_legs_of_a_short_profile_visible(self):
+        w, v, d = self.w, self.v, self.d
+        from ui.view import ISO
+        from ui.shell.new_part import show_origin
+
+        show_origin(w)
+        uid = d.create("sketch", "Elbow", plane=self.csys + ".XY", elements=[
+            dict(type="polyline", points=[[0, 0], [12, 0], [12, 8]], closed=False)])
+        w.sync()
+        w.select("")
+        v.camera, v.focus, v.scale = ISO, (0, 0, 0), 7.0
+        before = d.state(), d.depth
+        start = v.project((0, 0, 0))
+        sample = [(i / 2, 0, 0) for i in range(25)] + [(12, i / 2, 0) for i in range(17)]
+        for perspective in (False, True):
+            v.set_perspective(perspective)
+            v.grab()
+            self.assertTrue(v.tags)
+            for xyz in sample:
+                pt = v.project(xyz)
+                self.assertFalse(any(tag.adjusted(-2, -2, 2, 2).contains(pt) for tag in v.tags), xyz)
+        v.set_perspective(False)
+        v.grab()
+        # The two captions still exist, one of them on the other side of the origin.
+        self.assertGreaterEqual(sum((box.center() - start).manhattanLength() < 106
+                                    for box in v.tags), 2)
+        w.command("extrude")
+        self.pump()
+        mark = v.project((6, 0, 0)).toPoint()
+        QTest.mouseMove(v, mark)
+        self.pump()
+        self.assertEqual(v.hover.partition(":")[0], uid)
+        self.assertFalse(any(box.contains(mark) for box in v.tags))
+        self.press(v, mark)
+        p = w.editor
+        self.assertTrue(p.change, p.feedback.text())
+        self.assertEqual(p.proposed["output"], "Sheet")
+        sheet = p.change.model.parts[d.target].shapes[p.change.uid]
+        self.assertAlmostEqual(sheet.Area, 500)
+        self.assertEqual((len(sheet.Faces), len(sheet.Solids)), (2, 0))
+        w.cancel()
+        self.assertEqual((d.state(), d.depth), before)
+
     def test_individual_eye_show_selected_and_real_pick_on_sheet(self):
         self.check_extrude("Sheet")
 

@@ -498,17 +498,34 @@ class View(QWidget):
             self.p.setBrush(QColor(color))
             self.p.drawPolygon(QPolygonF([b, b - v * 7 + t * 2.6, b - v * 7 - t * 2.6]))
 
-    def tag(self, pos, text, ink):
-        # Reserve a free line for each annotation, including coincident origins.
-        size = self.p.fontMetrics().horizontalAdvance(text) + 12
+    def draw_wcs(self, labels):
+        w = self.wcs
+        c = self.project(w.o)
+        for v in (w.x, w.y, w.z):
+            self.arrow(c, self.project(add(w.o, mul(v, 43 / self.scale))), "#008785", 1.7)
+        if self.flags["labels"]:
+            labels.append((c + QPointF(0, 23), "WCS", TEAL))
+
+    def tag_position(self, pos, size, crosses_wire):
+        # Stack coincident origins. With visible curves, try both sides of
+        # the anchor and keep the entire text clear of selectable strokes.
+        rows = (0, 22, -22, 44, -44, 66, -66) if crosses_wire else range(0, 176, 22)
+        sides = (7, -size - 7) if crosses_wire else (7,)
+        for dy in rows:
+            for dx in sides:
+                box = QRectF(pos.x() + dx, pos.y() - 21 + dy, size, 20)
+                if any(b.intersects(box) for b in self.tags):
+                    continue
+                if crosses_wire and (not self.rect().contains(box.toAlignedRect()) or crosses_wire(box)):
+                    continue
+                return box
+
+    def tag(self, pos, text, ink, *, crosses_wire=None):
         if not self.rect().adjusted(-70, -60, 40, 40).contains(pos.toPoint()):
             return
-        box = QRectF(pos.x() + 7, pos.y() - 21, size, 20)
-        for _ in range(8):
-            if not any(b.intersects(box) for b in self.tags):
-                break
-            box.translate(0, 22)
-        else:
+        size = self.p.fontMetrics().horizontalAdvance(text) + 12
+        box = self.tag_position(pos, size, crosses_wire)
+        if box is None:
             return
         self.tags.append(box)
         self.p.setPen(Qt.PenStyle.NoPen)
@@ -663,6 +680,21 @@ class View(QWidget):
                     p.drawEllipse(center, radius, radius)
                     if not sketch and not suffix and self.flags["labels"]:
                         labels.append((center, name, ink if preview or active else "#203e56"))
+        # Draw the WCS behind exposed sketches, as with other datum axes.
+        # Keep the overlay in front when a shaded body obscures its origin.
+        show_wcs = (
+            not sketch and self.flags["wcs"]
+            and (self.supports_visible or self.wcs != ABS)
+            and not (
+                self.triad
+                and length2d(self.project(self.wcs.o) - self.project(self.triad.frame.o)) < 2
+            )
+        )
+        under_wires = show_wcs and not any(
+            item.mesh.kind in ("solid", "sheet") for item in self.scene.items
+        )
+        if under_wires:
+            self.draw_wcs(labels)
         self.scene.draw(self)
         # A temporary plane can pass behind the body that defined it. Trace its
         # outline over the shading without adding a hit target or hiding the body.
@@ -674,28 +706,17 @@ class View(QWidget):
             self.pen(tint(ink, 231), 1.5, True)
             p.drawPolygon(poly)
             p.restore()
-        if (
-            not sketch and self.flags["wcs"]
-            and (self.supports_visible or self.wcs != ABS)
-            and not (
-                self.triad
-                and length2d(self.project(self.wcs.o) - self.project(self.triad.frame.o)) < 2
-            )
-        ):
-            w = self.wcs
-            c = self.project(w.o)
-            for v in (w.x, w.y, w.z):
-                self.arrow(c, self.project(add(w.o, mul(v, 43 / self.scale))), "#008785", 1.7)
-            if self.flags["labels"]:
-                labels.append((c + QPointF(0, 23), "WCS", TEAL))
+        if show_wcs and not under_wires:
+            self.draw_wcs(labels)
         for args, center_xy in on_top:
             draw_grid(self, *args, center_xy=center_xy)
         for pt, _, _ in self.handles:
             self.pen(TEAL, 1.6)
             p.setBrush(QColor("#ffffff"))
             p.drawRect(QRectF(pt.x() - 4, pt.y() - 4, 8, 8))
+        crosses_wire = self.scene.wire_label_test(self) if labels else None
         for label in labels:
-            self.tag(*label)
+            self.tag(*label, crosses_wire=crosses_wire)
         from annotations3d.overlay import paint as paint_annotations
         paint_annotations(self)
         if self.motion_trace:
@@ -718,14 +739,16 @@ class View(QWidget):
         self.pen("#546d81")
         p.setFont(QFont("Segoe UI", 9))
         mode = "PERSPECTIVE" if self.perspective else "ORTHOGRAPHIC"
-        camera = mode + ("   ·   SECTION" if self.clip else "")
+        # A standalone image renderer has no ribbon or language selector.
+        caption = getattr(getattr(self.window(), "tabs", None), "caption", str)
+        camera = caption(mode) + ("   ·   " + caption("SECTION") if self.clip else "")
         metrics = p.fontMetrics()
         height = metrics.height()
         left = self.status_baseline(16, metrics.horizontalAdvance(camera), height)
         p.drawText(16, left, camera)
         if self.highlight:
             self.pen(TEAL)
-            message = "●   Preview"
+            message = "●   " + caption("Preview")
             x = max(16, self.width()-106)
             top = left + height + 3 if x < 26 + metrics.horizontalAdvance(camera) else 25
             p.drawText(x, self.status_baseline(x, metrics.horizontalAdvance(message), height, top), message)

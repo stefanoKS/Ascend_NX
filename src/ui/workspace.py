@@ -274,14 +274,28 @@ class Workspace:
         self.assembly.blockSignals(False)
         self.assembly_hint.setText("Double-click a component to make it the Work Part." if available
                                    else "This part has no components. Add a component to create an assembly.")
-        if available or root["name"]!="Untitled":
-            uses=len(d.model.uses(d.target))
-            target=d.model.label(d.work) if d.work else root["name"]
-            if getattr(d.model.at(d.work),"installed_key",None):
-                target="Nominal · "+target
-            display_name=design[d.model.owners[self.display_root]]["name"]
-            self.work.setText(f"Work   {target[:36]}"+(f"  ·  {uses} shared uses" if uses>1 else "")+
-                              f"     /     Displayed   {display_name[:22]}    ·    {d.units}")
+        self.update_work_caption(design)
+
+    def update_work_caption(self, design=None):
+        """Localize labels around the real occurrence and display names."""
+        d, caption = self.doc, self.tabs.caption
+        design = d.design if design is None else design
+        root = design[ROOT]
+        displayed = caption("Displayed")
+        if root["components"] or root["name"] != "Untitled":
+            uses = len(d.model.uses(d.target))
+            target = d.model.label(d.work) if d.work else root["name"]
+            if getattr(d.model.at(d.work), "installed_key", None):
+                target = caption("Nominal") + " · " + target
+            shared = "  ·  " + caption(f"{uses} shared uses") if uses > 1 else ""
+            name = design[d.model.owners[self.display_root]]["name"]
+            text = (f"{caption('Work')}   {target[:36]}{shared}"
+                    f"     /     {displayed}   {name[:22]}    ·    {d.units}")
+        else:
+            name = self.part_name()[:24]
+            text = f"{caption('Work part')}    {name}     /     {displayed}    {name}     ·     {d.units}"
+        self.work.setText(text)
+        self.work.setToolTip(text)
 
     def fill_history(self):
         d=self.doc

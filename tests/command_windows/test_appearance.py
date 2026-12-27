@@ -39,6 +39,144 @@ class Appearance(WindowCase):
         self.addCleanup(close)
         return other
 
+    def test_workspace_switch_translates_csys_children_not_user_names_or_ids(self):
+        from core.templates import new_project
+
+        w = self.w
+        self.d = d = new_project(name="Home", units="in")
+        csys = d.add("csys", "Insert", offset=(12, 18, 1))
+        plane = d.add("plane", "Modeling", mode="offset", plane=csys+".XY", distance=5)
+        w.replace(d)
+        w.items[csys].setExpanded(True)
+        uid = csys + ".XY"
+        w.select(uid)
+        p = self.open("plane")
+        box = p.steps["objects"].box
+        preview = p.change
+        before = d.state(), d.depth, w.view.camera, w.view.scale, w.view.selected
+        self.assertEqual(box.currentData(), uid)
+        self.assertIsNotNone(preview)
+        for ja in (True, False, True, False):
+            self.click(self.a.language_button)
+            self.assertEqual(w.title.text().rstrip(" *"), "Home")
+            self.assertIn("Home", w.work.text())
+            self.assertIn("作業パート" if ja else "Work", w.work.text())
+            self.assertIn("表示パート" if ja else "Displayed", w.work.text())
+            self.assertTrue(w.work.text().endswith("in"))
+            self.assertEqual(w.work.toolTip(), w.work.text())
+            self.assertEqual(w.items["ABS"].text(0), "絶対座標系" if ja else "Absolute CSYS")
+            self.assertEqual(w.items[csys].text(0), "Insert")
+            self.assertEqual(w.items[plane].text(0), "Modeling")
+            self.assertEqual(w.report.itemText(w.report.findData(csys)), "Insert")
+            for sub, en, jp in (("O","Origin","原点"), ("X","X axis","X軸"), ("Y","Y axis","Y軸"),
+                                ("Z","Z axis","Z軸"), ("XY","XY plane","XY平面"),
+                                ("YZ","YZ plane","YZ平面"), ("ZX","ZX plane","ZX平面")):
+                for owner in ("ABS", csys):
+                    key = owner+"."+sub
+                    self.assertEqual(w.items[key].text(0), jp if ja else en)
+                    self.assertEqual(w.items[key].data(0, Qt.UserRole), key)
+            title = "Insert  ·  " + ("XY平面" if ja else "XY plane")
+            self.assertIn(title, w.items[uid].toolTip(0))
+            self.assertTrue(w.info.text().startswith(title), w.info.text())
+            self.assertEqual(box.currentText(), title)
+            self.assertEqual(box.currentData(), uid)
+            self.assertIs(p.change, preview)
+            self.assertEqual((d.state(), d.depth, w.view.camera, w.view.scale, w.view.selected), before)
+        self.click(p.cancel)
+
+    def test_sheet_readout_keeps_the_feature_name_and_scales_area_separately(self):
+        from core.templates import new_project
+
+        for unit, width, travel in (("mm", 20, 5), ("in", 2, 3)):
+            with self.subTest(unit=unit):
+                self.d = d = new_project(units=unit)
+                plane, = d.nodes
+                line = dict(type="line", x=0, y=0, x2=width, y2=0)
+                sketch = d.create("sketch", "Stroke", plane=plane + ".XY", elements=[line])
+                sheet = d.create("extrude", "Area", section=sketch, output="Sheet", end=travel)
+                self.w.replace(d)
+                self.w.select(sheet)
+                before = d.state(), d.depth
+                for lang, title in (("en", "Sheet area"), ("ja", "シート面積"), ("en", "Sheet area")):
+                    self.a.apply(lang, "light")
+                    self.pump()
+                    self.assertEqual(self.w.info.text().splitlines()[:2],
+                                     ["Area", f"{title}   {width * travel} {unit}²"])
+                    self.assertEqual(self.w.view.selected, sheet)
+                    self.assertEqual((d.state(), d.depth), before)
+
+    def test_status_and_painted_projection_switch_at_rest_and_during_preview(self):
+        from PySide6.QtGui import QPainter
+        from core.frames import ABS
+        from core.templates import new_project
+
+        w = self.w
+        self.click(self.a.language_button)
+        self.click(self.a.theme_button)
+        self.d = d = new_project()
+        csys, = d.nodes
+        w.replace(d)
+        self.pump()
+        self.assertIn("作業パート", w.work.text())
+        self.assertIn("表示パート", w.work.text())
+        self.assertIn("Untitled", w.work.text())
+        self.assertIn("WCS原点", w.hint.text())
+        self.assertIn("データム 1 個", w.hint.text())
+        self.assertEqual(w.items[csys].text(0), "Datum CSYS")
+        painted = []
+
+        class Readout(QPainter):
+            def drawText(self, *args):
+                if len(args) == 3 and isinstance(args[-1], str):
+                    painted.append(args[-1])
+                return super().drawText(*args)
+
+        def labels():
+            painted.clear()
+            with patch("ui.view.QPainter", Readout):
+                w.view.grab()
+            return list(painted)
+
+        self.assertIn("平行投影", labels())
+        d.add("plane", "Home", mode="offset", plane=csys+".XY", distance=5)
+        d.move_wcs(delta=(4, 5, 6))
+        w.sync()
+        w.view.set_perspective(True)
+        w.view.set_clip(ABS)
+        self.assertIn("透視投影   ·   断面", labels())
+        self.assertEqual(w.hint.text(), "WCS原点   4   5   6  mm      ·      データム 2 個")
+        self.click(self.a.language_button)
+        self.assertIn("PERSPECTIVE   ·   SECTION", labels())
+        self.assertEqual(w.hint.text(), "WCS origin   4   5   6  mm      ·      2 datums")
+        w.select(csys+".XY")
+        p = self.open("plane")
+        self.assertIn("●   Preview", labels())
+        self.click(self.a.language_button)
+        self.assertIn("●   プレビュー", labels())
+        self.click(p.cancel)
+
+    def test_shared_part_caption_keeps_occurrence_and_display_names(self):
+        from assembly.actions import add_component
+        from core.templates import new_project
+
+        self.d = d = new_project(name="Length")
+        first = d.commit(add_component(d, "Insert", new_name="Surface"))
+        d.commit(add_component(d, "Second", d.model.owners[first]))
+        self.w.replace(d)
+        self.w.switch_work(first)
+        old = self.w.work.text()
+        self.assertIn("2 shared uses", old)
+        self.click(self.a.language_button)
+        current = self.w.work.text()
+        self.assertIn("作業パート", current)
+        self.assertIn("表示パート", current)
+        self.assertIn("Insert", current)
+        self.assertIn("Length", current)
+        self.assertIn("共有 2 箇所", current)
+        self.assertEqual(d.work, first)
+        self.click(self.a.language_button)
+        self.assertEqual(self.w.work.text(), old)
+
     def test_dimensions_checkbox_remains_clickable_across_widths_and_languages(self):
         self.w.resize(1420, 890)
         self.pump()

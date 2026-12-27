@@ -231,7 +231,9 @@ class SketchDimensions(Dimensions):
 
     def collecting(self):
         t = self.task
-        return t.rules.target is not None or t.rapid.active or t.quick.mode or t.pick_role
+        # Even a first point can be under an existing dimension. The live
+        # input bar owns the stroke until the drawing tool releases the view.
+        return t.drawing or t.rules.target is not None or t.rapid.active or t.quick.mode or t.pick_role
 
     def position(self):
         # An edit box can completely cover a nearby curve. Keep every

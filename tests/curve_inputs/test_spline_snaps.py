@@ -762,3 +762,119 @@ class LocalLinks(unittest.TestCase):
                         ["Line",False,[True,0,0],[1,0,0]]):
             with self.assertRaises(ValueError):
                 _witness(json.dumps({"local_edge_v1": invalid}))
+
+    def test_closed_contact_follows_a_diameter_translation_on_tilted_support(self):
+        from math import atan2, tau
+        from core.model import Document
+        from modeling.curve.snap_points import reference, resolve
+        from verification.actions import reopened, undo_redo
+
+        d = Document()
+        self.addCleanup(d.close)
+        base = d.add("csys", "Datum", mode="offset")
+        plane = d.add("plane", "Raised", mode="offset", plane=base+".XY", distance=5)
+        circle = dict(type="circle", x=0, y=0, diameter=20)
+        line = dict(type="line", x=-10, y=-20, x2=10, y2=-20)
+        source = d.create("sketch", "Source", plane=plane, elements=[circle, line])
+        shape = d.active.shapes[source]
+        links = [
+            dict(reference(source, shape, "Edge1", "center"), row=1),
+            dict(reference(source, shape, "Edge2", "mid"), row=2),
+            dict(reference(source, shape, "Edge1", "curve", atan2(8, 6)/tau), row=3),
+        ]
+        guide = d.create("studio_spline", "Guide", degree=5, balanced_knots=True,
+                         points=[list(resolve(link, d.active.shapes)) for link in links],
+                         curve_snaps=links)
+
+        def check(model, xy, rim):
+            frame = model.active.frames[plane]
+            edge = model.active.shapes[guide]
+            for last, pt in ((False, xy), (True, rim)):
+                end = edge.lastVertex(True) if last else edge.firstVertex(True)
+                self.assertLess(dist(end.Point, frame.point((*pt, 0))), 1e-7)
+
+        check(d, (0, 0), (6, 8))
+        d.edit(plane, distance=11)
+        d.edit(base, angles=(23, -17, 38))
+        d.revise(source, elements=[dict(circle, diameter=24), line])
+        check(d, (0, 0), (7.2, 9.6))
+        d.undo()
+        moved = dict(circle, x=12, y=16)
+        before = d.state()
+        d.revise(source, elements=[line, moved])
+        check(d, (12, 16), (18, 24))
+        undo_redo(d, before)
+        roundtrip(d, lambda model: check(model, (12, 16), (18, 24)))
+        saved = d.state(), d.depth
+        for invalid in (None, [1, 2], [True, 0, 0], [6, 8, 0], [11, 3, 4]):
+            with self.assertRaises(ValueError):
+                d.revise(guide, curve_snaps=[*links[:2], dict(links[2], conic_center_mm=invalid)])
+            self.assertEqual((d.state(), d.depth), saved)
+
+        # Legacy station-only links are valid unless a translated rim and
+        # a reversed seam are indistinguishable.
+        d.undo()
+        legacy = dict(links[2])
+        del legacy["conic_center_mm"]
+        d.revise(guide, curve_snaps=[*links[:2], legacy])
+        with reopened(d) as model:
+            check(model, (0, 0), (6, 8))
+            model.revise(source, elements=[dict(moved, y=15.9), line])
+            check(model, (12, 15.9), (18, 23.9))
+            model.undo()
+            before = model.state(), model.depth
+            with self.assertRaisesRegex(ValueError, "Ambiguous"):
+                model.revise(source, elements=[moved, line])
+            self.assertEqual((model.state(), model.depth), before)
+
+    def test_reseaming_and_reversing_a_closed_conic_keeps_the_same_side(self):
+        from math import atan2, tau
+        from FreeCAD import Vector
+        import Part
+        from modeling.curve.snap_points import reference, resolve
+
+        for edge, y in ((Part.makeCircle(10), 8), (Part.Ellipse(Vector(), 10, 6).toShape(), 4.8)):
+            link = reference("owner", Part.makeCompound([edge]), "Edge1", "curve", atan2(8, 6)/tau)
+            for reverse in (False, True):
+                for seam in (0, 180):
+                    changed = edge.copy()
+                    if reverse:
+                        changed.rotate(Vector(), Vector(1, 0, 0), 180)
+                    changed.rotate(Vector(), Vector(0, 0, 1), seam)
+                    legacy = dict(link)
+                    del legacy["conic_center_mm"]
+                    p = resolve(legacy, {"owner": Part.makeCompound([changed])})
+                    self.assertLess(dist(p, (6, y, 0)), 1e-7)
+                    changed.translate(Vector(12, 2*y, 0))
+                    for current in (changed, changed.reversed()):
+                        p = resolve(link, {"owner": Part.makeCompound([current])})
+                        self.assertLess(dist(p, (18, 3*y, 0)), 1e-7)
+
+    def test_arc_retrim_at_previous_end_and_true_reversal(self):
+        from math import cos, radians, sin
+        from core.model import Document
+        from modeling.curve.snap_points import reference, resolve
+        from verification.actions import reopened
+
+        d = Document()
+        self.addCleanup(d.close)
+        guides = []
+        for sign in (1, -1):
+            arc = d.create("curve_arc", f"Arc {sign}", radius=10, start=0, end=90*sign)
+            links = [dict(reference(arc, d.active.shapes[arc], "Edge1", kind, .25), row=i)
+                     for i, kind in enumerate(("start", "curve", "end"), 1)]
+            guide = d.create("studio_spline", f"Guide {sign}", curve_snaps=links,
+                             points=[list(resolve(link, d.active.shapes)) for link in links])
+            guides.append((sign, arc, guide))
+        with reopened(d) as model:
+            for sign, arc, guide in guides:
+                for start, end in ((90, 0), (90, 180), (180, 90)):
+                    model.revise(arc, start=sign*start, end=sign*end)
+                    edge = model.active.shapes[guide]
+                    saved = index(model.design[model.target]["features"])[guide]["args"]
+                    points = [edge.firstVertex(True).Point,
+                              resolve(saved["curve_snaps"][1], model.active.shapes),
+                              edge.lastVertex(True).Point]
+                    for p, offset in zip(points, (0, 22.5, 90)):
+                        t = radians(sign * (min(start, end) + offset))
+                        self.assertLess(dist(p, (10*cos(t), 10*sin(t), 0)), 1e-7)

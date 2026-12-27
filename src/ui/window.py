@@ -657,7 +657,7 @@ class Window(Workspace,QMainWindow):
             if reference_type(nodes, r) == kind and r.split(".")[0] != exclude
         ]
 
-    def title_for(self, r):
+    def title_for(self, r, *, caption=None):
         if r in self.doc.model.annotations:
             return self.doc.model.annotations[r]["name"]
         from core.topology import display_name
@@ -668,7 +668,22 @@ class Window(Workspace,QMainWindow):
                 return self.doc.model.label(path)+("  ·  "+uid.split(":")[-1] if ":" in uid else "")
         owner,_,sub=uid.partition(":")
         title = self.names.get(owner, owner)
-        return title + ("  ·  " + HUMAN.get(suffix,display_name(suffix)) if suffix else "")+("  ·  "+sub if sub else "")
+        if caption and owner == "ABS":
+            title = caption(title)
+        if suffix:
+            child = HUMAN.get(suffix, display_name(suffix))
+            title += "  ·  " + (caption(child) if caption and suffix in HUMAN else child)
+        return title + ("  ·  " + sub if sub else "")
+
+    def refresh_csys_captions(self):
+        """Only fixed CSYS labels change. Leave the navigator rows and their IDs in place."""
+        for uid, item in self.items.items():
+            owner, _, suffix = uid.partition(".")
+            if uid == "ABS" or suffix in HUMAN:
+                title = self.title_for(uid, caption=self.tabs.caption)
+                short = suffix in HUMAN and owner not in self.records
+                item.setText(0, self.tabs.caption(HUMAN[suffix]) if short else title)
+                item.setToolTip(0, title + "\n" + uid)
 
     def display(self, preview=None):
         v = self.view
@@ -704,9 +719,6 @@ class Window(Workspace,QMainWindow):
         dirty = "  *" if d.dirty else ""
         self.setWindowTitle(name + dirty + "  —  " + NAME)
         self.title.setText(name[:38] + dirty)
-        self.work.setText(
-            f"Work part    {name[:24]}     /     Displayed    {name[:24]}     ·     {d.units}"
-        )
         self.sync_assembly()
         self.selection.fit()
         from assembly.components.representation import display_note
@@ -741,6 +753,8 @@ class Window(Workspace,QMainWindow):
         for uid, item in self.items.items():
             item.setData(0, Qt.UserRole, uid)
             item.setToolTip(0, self.title_for(uid) + "\n" + uid)
+        if self.tabs.language == "ja":
+            self.refresh_csys_captions()
         if v.selected not in self.items and v.selected not in self.occ_items:
             path=(d.work+"/" if d.work else "")+v.selected
             v.selected=path if path in self.occ_items else ""
@@ -782,37 +796,40 @@ class Window(Workspace,QMainWindow):
             if self.report.currentData() == "WCS"
             else v.result.frames.get(self.report.currentData(), ABS)
         )
+        caption = self.tabs.caption
         info = (
-            f"{self.title_for(v.selected or 'ABS')}   ·   {d.units}\n"
+            f"{self.title_for(v.selected or 'ABS', caption=caption)}   ·   {d.units}\n"
             f"XYZ   {fmt(frame.local_point(p))}\nWCS   {fmt(v.wcs.local_point(p))}\nABS   {fmt(p)}"
         )
         kind = reference_type(v.nodes, v.selected)
         if kind in ("plane", "axis"):
-            title = "Normal" if kind == "plane" else "Direction"
+            title = caption("Normal" if kind == "plane" else "Direction")
             info += f"\n{title}   {vector_text(frame.local_vector(v.result.frames[v.selected].z))}"
         key=v.selected.partition(":")[0]
         if key in d.active.shapes:
             shape=d.active.shapes[key]
             if shape.Solids:
-                info=f"{self.title_for(key)}\nVolume   {sum(s.Volume for s in shape.Solids)/scale**3:,.4g} {d.units}³\nArea   {shape.Area/scale**2:,.4g} {d.units}²"
+                info = (f"{self.title_for(key)}\n{caption('Volume')}   "
+                        f"{sum(s.Volume for s in shape.Solids)/scale**3:,.4g} {d.units}³"
+                        f"\n{caption('Area')}   {shape.Area/scale**2:,.4g} {d.units}²")
+            elif shape.Faces:
+                info = (f"{self.title_for(key)}\n{caption('Sheet area')}   "
+                        f"{shape.Area/scale**2:,.7g} {d.units}²"
+                        f"\n{caption('Edge length')}   {shape.Length/scale:,.5g} {d.units}")
             else:
-                info=f"{self.title_for(key)}\nLength   {shape.Length/scale:,.5g} {d.units}"
+                info = f"{self.title_for(key)}\n{caption('Length')}   {shape.Length/scale:,.5g} {d.units}"
         if key in d.model.occurrences or "@" in key:
             path=key.partition("@")[0]
             if path in d.model.world:
                 info=d.model.label(path)+"\nXYZ   "+fmt(d.model.world[path].o)
         self.info.setText(info)
         count = len(d.reference_nodes)
-        self.hint.setText(
-            "WCS origin   "
-            + fmt(v.wcs.o)
-            + f"  {d.units}      ·      {count} datum"
-            + ("s" if count != 1 else "")
-        )
+        amount = caption(f"{count} datum" + ("s" if count != 1 else ""))
+        self.hint.setText(f"{caption('WCS origin')}   {fmt(v.wcs.o)}  {d.units}      ·      {amount}")
 
     def hovered(self, uid):
         if uid in self.items:
-            self.hint.setText(self.title_for(uid))
+            self.hint.setText(self.title_for(uid, caption=self.tabs.caption))
         elif uid and uid.partition(":")[0] in self.scene_ids:
             key,_,sub=uid.partition(":")
             if key in getattr(getattr(self.editor,"region_list",None),"ids",{}):
@@ -823,7 +840,9 @@ class Window(Workspace,QMainWindow):
             path=entry["path"]
             from .viewport.section_display import displayed_record
             rec=displayed_record(model,path,entry["feature"])
-            self.hint.setText("   /   ".join(t for t in (model.label(path) if path and path in model.owners else "",rec.get("name","Preview"),sub) if t))
+            label = model.label(path) if path and path in model.owners else ""
+            name = rec.get("name", self.tabs.caption("Preview"))
+            self.hint.setText("   /   ".join(t for t in (label, name, sub) if t))
         else:
             self.inspect()
 

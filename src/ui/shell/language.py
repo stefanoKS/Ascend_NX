@@ -32,6 +32,12 @@ LABELS = {
     **DIALOGS,
     **COMMANDS,
     **NAVIGATOR_JA,
+    "Work":"作業パート", "Displayed":"表示パート", "Nominal":"公称", "WCS origin":"WCS原点",
+    "X axis":"X軸", "Y axis":"Y軸", "Z axis":"Z軸",
+    "XY plane":"XY平面", "YZ plane":"YZ平面", "ZX plane":"ZX平面",
+    "Preview":"プレビュー", "Volume":"体積", "Area":"面積",
+    "Sheet area":"シート面積", "Edge length":"エッジ長",
+    "Work part changed":"作業パートを変更しました",
     "File":"ファイル", "Home":"ホーム", "Modeling":"モデリング", "Curve":"曲線",
     "Surface":"サーフェス", "Assembly":"アセンブリ", "Analysis":"解析",
     "Direct Edit":"直接編集", "Sheet Metal":"板金", "Tools":"ツール", "View":"表示",
@@ -376,6 +382,10 @@ def japanese(text):
     # Match the three numeric components of vector_text, preserving their spacing and precision.
     if text.startswith("Normal   ") and re.fullmatch(r"Normal(?:   -?\d+(?:\.\d+)?(?:e[+-]\d+)?){3}", text):
         return LABELS["Normal"] + text[len("Normal"):]
+    if count := re.fullmatch(r"(\d+) datums?", text):
+        return f"データム {count[1]} 個"
+    if count := re.fullmatch(r"(\d+) shared uses", text):
+        return f"共有 {count[1]} 箇所"
     if count := re.fullmatch(r"(\d+) section edges?", text):
         return f"断面エッジ {count[1]} 個"
     if count := re.fullmatch(r"(All )?(\d+) free edges?", text):
