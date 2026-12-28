@@ -1,7 +1,7 @@
 {
-  "date": "26 Dec 2026",
-  "revision": "6d79615871d0",
-  "focus": 24,
+  "date": "28 Dec 2026",
+  "revision": "82aa30bc36da",
+  "focus": 25,
   "environment": "Windows 11 x64 · FreeCAD 26.3 · Qt 6.11.3",
   "gates": [
     {
@@ -180,7 +180,9 @@
           "Review multi-region selection",
           "U2.html"
         ]
-      ]
+      ],
+      "rev": "6d79615871d0",
+      "date": "26 Dec 2026"
     },
     {
       "key": "U2",
@@ -292,7 +294,9 @@
           "Thicken face rules",
           "OPTIONS.html#icons"
         ]
-      ]
+      ],
+      "rev": "6d79615871d0",
+      "date": "26 Dec 2026"
     },
     {
       "key": "U3",
@@ -424,7 +428,9 @@
           "Search command locations",
           "BASE-COMMANDS.html"
         ]
-      ]
+      ],
+      "rev": "6d79615871d0",
+      "date": "26 Dec 2026"
     },
     {
       "key": "U4",
@@ -540,7 +546,9 @@
           "Scripted median"
         ]
       ],
-      "run": ".\\run.cmd test\n.\\run.cmd walkthrough --short\nThe short walkthrough measures one trial after warm-up. The full report uses five."
+      "run": ".\\run.cmd test\n.\\run.cmd walkthrough --short\nThe short walkthrough measures one trial after warm-up. The full report uses five.",
+      "rev": "6d79615871d0",
+      "date": "26 Dec 2026"
     },
     {
       "key": "B0",
@@ -676,7 +684,8 @@
           "OPTIONS.html"
         ]
       ],
-      "run": ".\\run.cmd benchmark-base .runtime\\base-check.json"
+      "run": ".\\run.cmd benchmark-base .runtime\\base-check.json",
+      "rev": "6d79615871d0"
     },
     {
       "key": "B1",
@@ -796,7 +805,8 @@
           "Compare NX import",
           "evidence/B1-nx.json"
         ]
-      ]
+      ],
+      "rev": "6d79615871d0"
     },
     {
       "key": "I0",
@@ -3636,6 +3646,406 @@
         [
           "evidence/U20-strip-920.png",
           "With less horizontal space the available strip moves below the floating dialog."
+        ]
+      ]
+    },
+    {
+      "key": "U21",
+      "label": "Datum to sheet",
+      "title": "Sketch on a datum and extrude an open curve",
+      "owner": "Part modeling and integration",
+      "intro": "Follow the same part through the seven reported interactions. Each view shows the actual Ascend NX command or viewport. The three-dot menu and the graphics bar control the next selection.",
+      "now": "Select a visible datum and accept the sketch plane. Hover to choose a tangent. Studio Spline takes the center and rim. Extrude turns an open section into a sheet and reports its area.",
+      "next": "Development is paused. When the owner resumes, the next comparison follows a periodic section across a seam and checks guide direction, continuity and thickness.",
+      "input": "No action is needed during the break. If you try the build, the first unexpected click, expected highlight and screen scale would help the next review.",
+      "question": "Which first click, highlight or default differs from the same task in your NX setup?",
+      "metrics": [
+        [
+          "7",
+          "reported interactions"
+        ],
+        [
+          "5",
+          "tested display scales"
+        ],
+        [
+          "324",
+          "spline comparisons"
+        ],
+        [
+          "2",
+          "sheets returned by NX"
+        ]
+      ],
+      "links": [
+        [
+          "19 illustrated steps",
+          "U21-WALK.html"
+        ],
+        [
+          "日本語",
+          "U21-WALK.html#ja-01"
+        ],
+        [
+          "Profile and Polyline",
+          "U21-PATHS.html"
+        ],
+        [
+          "Compare the curves",
+          "U21-SPLINES.html"
+        ],
+        [
+          "Selection by tool",
+          "SELECTION-REVIEW.html?rule=Infer#extrude/section"
+        ],
+        [
+          "Command list",
+          "U21-COMMANDS.html"
+        ],
+        [
+          "Handover",
+          "HANDOVER.html"
+        ]
+      ],
+      "checks": [
+        [
+          "Tested",
+          "1 · Inferred datum plane",
+          "The command starts on Select Object. A click on the XY patch of Datum CSYS placed a plane at Z = 5 mm. Named ABS planes remain available. Choosing two incompatible references cannot commit geometry. Switching language preserves the names and identifiers."
+        ],
+        [
+          "Tested",
+          "2 · Sketch placement and return",
+          "OK closes the window and exposes the grid, drawing tools, constraints and Finish Sketch. Double-click reopens the curves directly. Finishing or canceling an internal sketch returns to the waiting command. Pending edge picks no longer block a valid internal sketch."
+        ],
+        [
+          "Tested",
+          "3 · Tangent side and automatic constraints",
+          "A line from (20, 0) to a 10 mm radius circle has contacts at (5, ±8.660254). Hover selects the side. Shift keeps the line horizontal or vertical. Alt allows a free point. A stationary pointer updates as Snap changes. Existing dimensions return for editing when drawing ends."
+        ],
+        [
+          "Tested",
+          "4 · Finish, Show and history",
+          "The camera returned to the original view with seven sketch edges and visible plane patches. After extrusion, Show restored the sketch and the plane. Ctrl-click Now moved the part from station 4 to 1 and back. Sketch redisplay survived native reopen. Showing a single datum is a view preference."
+        ],
+        [
+          "Tested",
+          "5 · Studio Spline inputs",
+          "Specify Points starts empty. Inferred acquired the center, rim and a line midpoint at Z = 5 mm. QuickPick separated three overlapping owners. Frame returns the point filter when you edit Degree. The three-point fit has degree 5, six poles and length 24.26304647 mm in the measured example."
+        ],
+        [
+          "Tested",
+          "6 · Open profiles produce sheets",
+          "The 20 mm line and 12 + 8 mm open chain each produced 100 mm² with 5 mm travel. The spline sheet measured 121.315232 mm². An uncommitted internal sketch supports Single Curve after whole-profile rejection. Make the internal sketch the first owner."
+        ],
+        [
+          "Partial",
+          "7 · Defaults and command options",
+          "New End is 25 mm or 1 inch. Without an offset, a single open path gives a sheet and a closed planar loop can give a solid. Explicit Solid rejects the open path here. The NX builder returned a sheet for that request. Datum starts on Inferred. Sketch uses manual confirmation. Verify your role’s defaults."
+        ],
+        [
+          "Measured",
+          "What the saved part proves",
+          "All three screen runs checked 48 press recipients each, with separate native and STEP reopens. Moving the datum from 5 to 11 mm kept both areas. Adding an ambiguous second circle left the model and undo depth unchanged. An imported trimmed spline also retained its intended side after a tested retrim."
+        ],
+        [
+          "Tested",
+          "Typing in the default view",
+          "Seven New Model runs used pointer input, and seven more used a typed diameter and length. The typed values produced the same 100 mm² flat sheet in all seven. A separate Profile and Polyline check kept each leg of an open section visible under the WCS. All four 12 + 8 mm cases reopened as two faces."
+        ],
+        [
+          "Tested",
+          "Moves and retrims",
+          "A rim point at (6, 8) followed a circle center translated by (12, 16) to the intended contact at (18, 24). Trimming an arc into the adjacent quadrant preserves its start, end and quarter point. An ambiguous older link can require selection again."
+        ],
+        [
+          "Tested",
+          "Turn the sheet into a wall",
+          "At 5 mm travel the same open chain gave a 100 mm² sheet and then a 100 mm³ solid with 1 mm total thickness. The capped wall has 250 mm² surface area. Removing the offset before accepting restored Sheet. Older uncapped offset sheets reopened unchanged."
+        ],
+        [
+          "Measured",
+          "Which way does the wall go?",
+          "Use the rightward 12 mm leg, then 8 mm up, with End at 5 mm along +Z. Under Offset → Two-Sided use 0 and 1 mm. The outer wall measures 105 mm³. Reverse offset direction moves the wall inside, giving 95 mm³. The arrow stays fixed. Older signed walls keep their side."
+        ],
+        [
+          "Partial",
+          "Two explicit choices differ from NXOpen",
+          "Twelve of 14 cases matched. For an open chain with no wall, NXOpen returned a sheet when asked for Solid. Ascend disables OK. NXOpen rejected SingleOffset here. Ascend allows Single-Sided. Use Inferred for the sheet or Two-Sided from 0 to 1 mm for the outer wall."
+        ],
+        [
+          "Tested",
+          "Hold a contact at fractional scale",
+          "Five stationary picks at 175% retained the previewed endpoints after Finish, undo, redo and native reopen. Four On cues stayed on the circle. Tangent added tangency. Installed modules at 125% and 175% also handled both tangent sides, three spline snaps and a separate wall."
+        ],
+        [
+          "Tested",
+          "Switch language while entering a value",
+          "The next point prompt, wall settings and solid counts switch between English and Japanese. The narrow panel shows the entire direction note. Switching during an edit preserved the value, selection and caret. Zero thickness blocked OK."
+        ],
+        [
+          "Measured",
+          "Independent reference",
+          "NX 2406.1700 read AP242 and returned AP214. Two open sheets remained in contact. The separate spline comparison matched 324 open degree 5 curves within 0.001 mm of the NX lengths and compared 1,620 interior points. It excludes periodic and constrained fits."
+        ],
+        [
+          "Tested",
+          "Visible controls",
+          "The entry window shows Section, Direction and Limits. Section Options exposes extra collectors. When a user choice produces a Solid error, the body chooser stays reachable. An obstructed dimension moves into free space. In an extremely small view use the dialog fields until space is available."
+        ],
+        [
+          "Open",
+          "Physical review and release",
+          "The tested NX builder, Qt events and physical operator are separate checks. Role-specific defaults and mouse timing need observation. Translation coverage outside this workflow needs review. A clean offline Windows test, complete option coverage and drafting remain open."
+        ],
+        [
+          "Tested",
+          "Current Windows build",
+          "All 2,670 tests passed without skips. The same 817-case subset also passed at 150% and 200%. A separate Windows launch check opened a new Model and the Guide assembly from the restored development checkout."
+        ],
+        [
+          "Measured",
+          "Setup and secondary benchmark",
+          "Windows setup passed 23 checks. All eight launchers opened. The installed copy opened eight native practice models and one STEP file. The separate six-joint arm reopened 23 solids and checked three tool targets. Its source geometry stays private."
+        ]
+      ],
+      "refs": [
+        [
+          "Sheet or solid wall",
+          "U21-PATHS.html#wall"
+        ],
+        [
+          "Holiday handover",
+          "../../HANDOVER.md#use-the-current-build"
+        ],
+        [
+          "On or Tangent?",
+          "U21-WALK.html#contacts"
+        ],
+        [
+          "Compare 14 cases",
+          "U21-PATHS.html#nx-compare"
+        ],
+        [
+          "Saved contacts",
+          "evidence/U21-contacts.json"
+        ],
+        [
+          "Wall measurements",
+          "evidence/U21-wall.json"
+        ],
+        [
+          "14 NX measurements",
+          "evidence/U21-nx-offsets.json"
+        ],
+        [
+          "Signed offsets",
+          "evidence/U21-offsets.json"
+        ],
+        [
+          "Stationary contacts",
+          "evidence/U21-fractional.json"
+        ],
+        [
+          "Installed picks",
+          "evidence/U21-installed-picks.json"
+        ],
+        [
+          "Written steps",
+          "SELECTION-GUIDE.md#from-a-datum-to-two-sheets"
+        ],
+        [
+          "Measured clicks",
+          "evidence/U21-targets.json"
+        ],
+        [
+          "All named tests",
+          "U21-CHECKS.html"
+        ],
+        [
+          "Part walk",
+          "evidence/U21-part.json"
+        ],
+        [
+          "Default view",
+          "evidence/U21-new-model.json"
+        ],
+        [
+          "Typed dimensions",
+          "evidence/U21-typed.json"
+        ],
+        [
+          "Open chains",
+          "evidence/U21-paths.json"
+        ],
+        [
+          "Earlier trials",
+          "evidence/U21-trials.json"
+        ],
+        [
+          "Installed examples",
+          "evidence/U21-practice.json"
+        ],
+        [
+          "NX transfer",
+          "evidence/U21-exchange.json"
+        ],
+        [
+          "Selection rules",
+          "evidence/U21-switches.json"
+        ],
+        [
+          "NX reference",
+          "evidence/U21-nx2406.json"
+        ],
+        [
+          "Installer",
+          "evidence/U21-install.json"
+        ],
+        [
+          "Source and results",
+          "evidence/U21.json"
+        ],
+        [
+          "Evidence limits",
+          "../VALIDATION.md"
+        ],
+        [
+          "Siemens topics",
+          "../NX-SOURCES.md#nx-2406-topics-used-for-u21"
+        ]
+      ],
+      "trial": [
+        "Home → Datum Plane. Hover over the XY plane of the model CSYS and click it. Set a 5 mm offset and press OK. Start Sketch on the new datum and press OK.",
+        "Click the origin with Circle, point right, type 20 in Diameter and press Enter. Start Line near (20, 0), try both tangent cues and accept the upper one. Start Line again near (−10, −20), point right, type 20 in Length and press Enter. Add a rectangle and finish without Fit.",
+        "Choose Curve → Studio Spline. Snap to the center, the rim near (6, −8), then the midpoint of the separate line. At an overlap choose the circle entry in QuickPick.",
+        "Extrude the spline by 5 mm. Click blank space. Start Extrude again. On Select Curve choose the three dots, Selection Intent → Single Curve → OK. Click the separate line and cancel Extrude. Clear the selection. Reopen Extrude, leave Infer Curves selected, pick the same line and set End to 5 mm.",
+        "Click Show for the plane and sketch. Click blank space, then Ctrl-click Now beside the sketch and final extrusion. Save and reopen. Check both sheets after moving the datum."
+      ],
+      "run": "python -IB -X utf8 docs/usability/check_part_flow.py\npython -IB -X utf8 docs/usability/check_pick_targets.py\npython -IB -X utf8 docs/usability/check_new_model.py\npython -IB -X utf8 docs/usability/check_new_model.py --typed\npython -IB -X utf8 docs/usability/check_new_model.py --chain\npython -IB -X utf8 docs/usability/check_new_model.py --contacts\npython -IB -X utf8 docs/usability/check_spline_reference.py\npython -IB -X utf8 docs/usability/check_offset_reference.py\npython -IB -X utf8 docs/usability/replay_selection.py --display",
+      "date": "28 Dec 2026",
+      "rev": "82aa30bc36da",
+      "state": "Holiday pause",
+      "shot": "evidence/U21-05-center.png",
+      "caption": "Studio Spline starts with zero points. The marker identifies the circle center on the finished sketch. Click once to add it.",
+      "views": [
+        "Circle center",
+        "Datum",
+        "Placement",
+        "Tangency",
+        "Before Finish",
+        "After Finish",
+        "QuickPick",
+        "Spline",
+        "Spline sheet",
+        "Extrude",
+        "Three dots",
+        "Curve rules",
+        "Line sheet",
+        "Two sheets",
+        "Show",
+        "History",
+        "150%",
+        "日本語",
+        "断面",
+        "選択意図",
+        "New Model",
+        "Typed size",
+        "長さ入力",
+        "シート"
+      ],
+      "extra": [
+        [
+          "evidence/U21-01-plane.png",
+          "Select Object accepted Datum CSYS · XY plane. The At Distance group previews 5 mm."
+        ],
+        [
+          "evidence/U21-02-placement.png",
+          "A selected plane sets the sketch CSYS. Press OK to enter the drawing canvas."
+        ],
+        [
+          "evidence/U21-03-tangent.png",
+          "Hover on the upper side of the circle. The proposed tangent follows the pointer before the endpoint is accepted."
+        ],
+        [
+          "evidence/U21-03b-before-finish.png",
+          "The drawing contains one circle, two lines and a four-sided profile. Finish Sketch is available on the canvas."
+        ],
+        [
+          "evidence/U21-04-finished.png",
+          "The earlier viewing angle returns. All seven edges remain visible along with the datum planes."
+        ],
+        [
+          "evidence/U21-center-choices.png",
+          "In a top view the center overlaps two origins. The installed application offers the circle and both coordinate systems separately."
+        ],
+        [
+          "evidence/U21-06-spline.png",
+          "Each pick added exactly one linked point. The XYZ rows agree on the 5 mm plane."
+        ],
+        [
+          "evidence/U21-07-spline-sheet.png",
+          "The open Studio Spline previews a sheet. Both in-view dimensions are reachable."
+        ],
+        [
+          "evidence/U21-07b-extrude-panel.png",
+          "With no selection, Select Curve is active. Limits show the 25 mm starting value. Extra collectors are under Section Options."
+        ],
+        [
+          "evidence/U21-07c-options.png",
+          "Selection Options stages a curve rule, filter, subtype, scope and priority. OK returns to the appropriate collector."
+        ],
+        [
+          "evidence/U21-pick-40.png",
+          "The Section collector exposes Single Curve, Connected Curves, Tangent Curves and region or face rules on the same menu."
+        ],
+        [
+          "evidence/U21-08-open-line.png",
+          "A click on the independent stroke in Sketch 1 selects one edge. At End = 5 mm the preview is a 100 mm² sheet."
+        ],
+        [
+          "evidence/U21-09-complete.png",
+          "The two separate sheets touch along a vertical edge. The consumed sketch can be restored."
+        ],
+        [
+          "evidence/U21-10-redisplay.png",
+          "After deselection, the explicitly shown datum and sketch remain visible over both sheets."
+        ],
+        [
+          "evidence/U21-11-history.png",
+          "Ctrl-clicking Now on Sketch 1 rolls back to the first station. The later features remain in history."
+        ],
+        [
+          "evidence/U21-150-08-open-line.png",
+          "At 150% the Start and End controls remain clear of the command window."
+        ],
+        [
+          "evidence/U21-ja-06-spline.png",
+          "Japanese dark theme at 200%. The three selected locations remain on the selected plane."
+        ],
+        [
+          "evidence/U21-ja-07b-extrude-panel.png",
+          "Japanese Extrude at 200%. The additional section controls are folded on entry."
+        ],
+        [
+          "evidence/U21-ja-07c-options.png",
+          "The same Single Curve choice uses the Japanese selection window in the dark theme."
+        ],
+        [
+          "evidence/U21-new-finish.png",
+          "New Model at 1366 × 768, with the camera untouched. All seven edges and the datum plane remain visible. The absolute coordinate system is collapsed."
+        ],
+        [
+          "evidence/U21-typed-diameter.png",
+          "Type a diameter of 20 mm. Enter accepts the value. While the next line is in progress the diameter box no longer covers the upper tangent."
+        ],
+        [
+          "evidence/U21-typed-length.png",
+          "ビュー内で長さに 20 を入力し、Enter で線を確定します。次の要素の入力中は既存の寸法欄が非表示になります。"
+        ],
+        [
+          "evidence/U21-new-sheets.png",
+          "日本語のダーク表示で確認した 2 枚のシートです。スケッチはナビゲータの表示欄から再表示できます。"
         ]
       ]
     }

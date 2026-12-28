@@ -15,10 +15,10 @@ from ui.shell.view_toolbar import gallery_data as view_gallery
 
 
 def render():
-    gate = "U20" if "--u20" in sys.argv else "U16" if "--u16" in sys.argv else "U12"
-    art = gate if gate in ("U16", "U20") else "U11"
-    if "--u12" not in sys.argv and "--u16" not in sys.argv and "--u20" not in sys.argv:
-        raise SystemExit("Use --u20 to refresh the current icon library. U3 stays archived.")
+    gate = next((g for g in ("U21", "U20", "U16", "U12") if "--" + g.lower() in sys.argv), None)
+    art = gate if gate in ("U16", "U20", "U21") else "U11"
+    if gate is None:
+        raise SystemExit("Use --u21 to refresh the current icon library. U3 stays archived.")
     from verification.snapshot import fingerprint
     from build_command_review import load, symbol, titles
     actions, choices = load(gate+"-actions.json"), load(gate+"-rules.json")
@@ -60,6 +60,10 @@ def render():
                                            aliases=" ".join(sorted(aliases.get(key, ()))),
                                            family="Selection rules", svg=svg)
                                        for key,svg in choices["rules"].items()]))
+    if gate == "U21":
+        groups.append(("Snap Point", [dict(id="snap/" + key, name=item["name"],
+                                             aliases=item["ja"]+" Studio Spline", family="Snap Point",
+                                             svg=item["svg"]) for key,item in choices["snaps"].items()]))
     total = sum(len(data) for _,data in groups)
     parts = [
         '<details class="galleryControls sheet" id="tools"><summary>Explore the icon library</summary>',

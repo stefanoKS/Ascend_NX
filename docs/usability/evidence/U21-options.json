@@ -1,0 +1,90 @@
+[
+  {
+    "id": "plane",
+    "topic": "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id652256/id652226/feat_datum_plane_dialg.html",
+    "source": "Siemens NX 2406 · Datum Plane dialog",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Start on Home → Construction. The first method is Inferred. With no pick, Select Object is active. Use the viewport, tree or named input. A preview alone cannot be accepted.",
+    "gap": "Check your NX role’s initial selection and plane extents. An NXOpen plane may start undefined before a dialog picks a method."
+  },
+  {
+    "id": "plane/inferred",
+    "topic": "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id652256/id652226/feat_datum_plane_dialg.html",
+    "source": "Siemens NX 2406 · Datum Plane dialog",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Hover a plane of the model CSYS, then click. The chosen plane drives an At Distance preview. The model wins over identical ABS graphics. Distinct overlaps still offer a choice.",
+    "gap": "The document stores a resolved method and references. Inferred is a creation choice. Use the named input or tree to pick ABS deliberately."
+  },
+  {
+    "id": "plane/offset",
+    "topic": "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id652256/id652226/feat_datum_plane_dialg.html",
+    "source": "Siemens NX 2406 · Datum Plane dialog",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "The visible command is At Distance. Pick a parent, type a signed offset or reverse it. A 5 mm offset stays linked when the parent moves.",
+    "gap": "Check reverse normal and direction separately when moving the command between monitors."
+  },
+  {
+    "id": "plane/angle",
+    "topic": "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id652256/id652226/feat_datum_plane_dialg.html",
+    "source": "Siemens NX 2406 · Datum Plane dialog",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "At Angle accepts a base plane, a rotation axis and an angle. The previous Rotate about axis Finder label still works.",
+    "gap": "Check near-coincident alternatives on the intended part."
+  },
+  {
+    "id": "geometry_plane/Two Lines",
+    "topic": "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id652256/id652226/id911242.html",
+    "source": "Siemens NX 2406 · Create a datum plane using offset",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Two straight edges define a plane. Distinct parallel edges and intersecting coplanar edges are supported. Skew or coincident inputs cannot define a unique plane.",
+    "gap": "Check the resulting orientation and size on imported geometry. Ambiguous replacement edges require a new pick."
+  },
+  {
+    "id": "geometry_plane/Offset from datum",
+    "topic": "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id652256/id652226/feat_datum_plane_dialg.html",
+    "source": "Siemens NX 2406 · Datum Plane dialog",
+    "nx_class": "NXOpen.Features.DatumPlaneBuilder",
+    "observed": "Offset an earlier geometry-based datum. Its position follows the selected datum and the signed distance.",
+    "gap": "Verify that the selected parent is in the active Work Part. Cross-part linking stays separate."
+  },
+  {
+    "id": "sketch",
+    "topic": "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/xid1849545/xid1849716/xid1850134/xid2291122.html",
+    "source": "Siemens NX 2406 · Create Sketch on Plane, Manual",
+    "nx_class": "NXOpen.SketchInPlaceBuilder",
+    "observed": "Choose a visible plane, planar face or CSYS and press OK. The creation window closes and the grid, constraints and Finish Sketch appear. Double-click a sketch to draw directly. The caller and viewing direction are restored on Finish.",
+    "gap": "The owner requested explicit confirmation. NX also has an Automatic creation style. A face corner stores local offsets. It does not follow a later change in that corner’s location."
+  },
+  {
+    "id": "line",
+    "topic": "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/xid1849545/xid1849716/xid1849553/xid1849735/xid1849975.html",
+    "source": "Siemens NX 2406 · Close a profile with lines",
+    "nx_class": "NXOpen.SketchLineBuilder",
+    "observed": "Approach the circle on either side to preview that tangent. With inference on, the saved relation follows a radius change. Alt bypasses inference for free placement.",
+    "gap": "Try the first point on the circle as well as outside it. Non-tangent contacts and free placements remain valid."
+  },
+  {
+    "id": "studio_spline",
+    "topic": "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid863171/id651566/id653696/sspline_options_dialog.html",
+    "source": "Siemens NX 2406 · Studio Spline dialog",
+    "nx_class": "NXOpen.Features.StudioSplineBuilderEx",
+    "observed": "Through points opens empty at degree 5. The Specify Points row has nine snap modes and Selection Options. The center, circumference and midpoint each add one linked row. Use Release to make a linked coordinate editable.",
+    "gap": "The 324 degree 5 cases matched the measured length and knot thresholds. Periodic and constrained curves require separate comparisons. G0–G3 matching is at supported ends. Full internal-point, pole projection and extension controls remain open."
+  },
+  {
+    "id": "extrude",
+    "topic": "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id651611/id652566/feat_extrude_dialog.html",
+    "source": "Siemens NX 2406 · Extrude dialog",
+    "nx_class": "NXOpen.Features.ExtrudeBuilder",
+    "observed": "Use Infer Curves or preselect a section. The three dots open intent and filters. Expand Section Options for auxiliary inputs. A planar face starts a sketch. Open profiles give sheets, closed planar loops give solids. Fresh End is 25 mm or 1 inch. An isolated line and a 12 + 8 mm path each produce 100 mm² at 5 mm travel. At End 5 mm, Two-Sided from 0 to 1 mm gives an outer 105 mm³ wall for the rightward then upward path along +Z. Reverse offset direction gives an inner 95 mm³ wall.",
+    "gap": "In 12 of 14 trials the results matched. NXOpen returned a sheet for an explicit open Solid request without a wall, which Ascend rejects. NXOpen rejected SingleOffset on the open path, which Ascend allows as Single-Sided. Use Inferred without a wall or Two-Sided from zero for the shared results. Complete Section or Feature Curves selects the whole sketch."
+  },
+  {
+    "id": "composite",
+    "topic": "https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid863171/id651596/id651976/ext_cur_op.html",
+    "source": "Siemens NX 2406 · Composite Curve dialog",
+    "nx_class": "NXOpen.Features.CompositeCurveBuilder",
+    "observed": "An imported trimmed spline retains its selected side after a rigid move and retrim. The 22.955871494 mm parabolic example permits three spline join choices. Ambiguous replacements reject without moving history.",
+    "gap": "Existing absolute point references remain readable. Reselect older edges to create a local reference. More complex spline fitting and cross-part parents need additional cases."
+  }
+]

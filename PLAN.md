@@ -1,10 +1,10 @@
 # Ascend NX delivery plan
 
-**26 December 2026 UTC · U20 complete, development paused for the holiday.** M0 passed G4. F4 selected the integrated desktop runtime. The [selection and feedback gates](docs/usability/GATES.md) cover navigation, sketch display, curve and tool selection, icons and the integrated review. Track differences per command and per option. User acceptance and exact NX equivalence require separate evidence.
+**U21 · Interaction review.** M0 passed G4. F4 selected the integrated desktop runtime. Track the [selection and feedback gates](docs/usability/GATES.md) per command, input and visible action. The target is the operator’s normal NX modeling sequence. Keep unmeasured options and physical acceptance open.
 
 ## Current checkpoint
 
-The next job is [U21 · Seven owner reports](HANDOVER.md#next-checkpoint). After the owner resumes work, follow the datum → sketch → finish → Studio Spline → sheet extrusion sequence on one part. Record inferred defaults throughout. The prior checks below remain the baseline.
+**Holiday pause · 28 December 2026 UTC.** The [seven U21 reports](HANDOVER.md#u21-results) and the split STEP boundary have repeatable checks. Keep the verified application, installer and evidence together. Wait for the owner to resume. [U22](HANDOVER.md#next-checkpoint) is the proposed next comparison and has not started. It covers surface continuity and wall behavior at a seam. Preserve U21 as a regression during surface changes.
 
 | Completed work | Next decision |
 | --- | --- |
@@ -17,13 +17,14 @@ The next job is [U21 · Seven owner reports](HANDOVER.md#next-checkpoint). After
 | [U13](docs/usability/U13.html) and [U14](docs/usability/U14.html) verify a selected cell, individual collection changes, joined sections and station replacement. | Compare branches, periodic seams and imported split edges. Keep a reproducer for the first wrong highlight. |
 | [U15](docs/usability/U15.html) covers faces, rims, mixed selections and regeneration. [U16](docs/usability/U16.html) covers control visibility, rule changes, history and display scale. | Compare operator recognition and placement in the target role. Check a physical display move in addition to simulated scaling. |
 | [U17](docs/usability/U17.html) covers mirrored pins, current Work Part, the robot and independent NX returns. | Preserve the six STEP combinations and five surface examples. Track structure, appearance and metadata independently. |
-| [U18](docs/usability/U18.html) covers sub-selection, QuickPick filters and exact Composite Curve edits. | After the seven reports, compare a trimmed imported edge and a branching spline. Compare immediate, delayed and Shift picks in the target role. |
+| [U18](docs/usability/U18.html) covers sub-selection, QuickPick filters and exact Composite Curve edits. | Preserve the trimmed-edge and branching cases added at U21. Include a real mixed-owner part in operator review. |
 | [U19](docs/usability/U19.html) covers origin rails and sweep seams. | Compare closed spline alignment, a split guide and more than one possible intersection. Keep unsupported wrapped rails explicit. |
 | [U20](docs/usability/U20.html) covers floating controls, edge access and the combined checks. | Inspect real mixed-scale monitors, navigator occlusion and language switching while an input is active. Preserve the nine [replay comparisons](docs/usability/replay_selection.py). |
+| [U21](docs/usability/U21.html) covers inferred plane selection, sketch placement, automatic tangency, visibility, spline snaps, open profiles and trimmed STEP edges. | Compare a periodic profile, guide direction, continuity and wall thickness in U22. Record the operator’s first differing action on the original part when available. |
 
 ### Verification order
 
-1. Reconcile the [current handover](HANDOVER.md), local changes and [U20 evidence](docs/usability/evidence/U20.json). Preserve the owner’s files, prior reports and the unmerged prototype.
+1. Reconcile the [handover](HANDOVER.md), local changes and [U21 evidence](docs/usability/evidence/U21.json). Preserve the owner’s files, earlier results and unmerged prototype.
 2. Reproduce the first user-visible discrepancy against official Siemens documentation and the intended role. Verify the actual mouse sequence and measured output. Use the [operator checks](docs/ACCEPTANCE.md#operator-review-checks).
 3. On an authorized candidate, exercise valid and invalid picks, cancellation, undo, native reopen and the continuous session. Recheck affected STEP transfers independently. Avoid substituting a local export and import for external acceptance.
 4. Record the first unresolved difference, update the HTML gate, and leave distribution and M1–M4 open until the [release criteria](docs/VALIDATION.md#acceptance-still-open) are met. Drafting is last.

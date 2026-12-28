@@ -1,8 +1,10 @@
 # Ascend NX technology and libraries
 
-**Windows x64 · 26 December 2026 · U20 application and prior U17 external exchange**
+**Windows x64 · 27 December 2026 · U21 application and NX 2406 reference comparisons**
 
-Use [status](../STATUS.md) to identify the build, [command comparison](usability/U20-COMMANDS.html) and [selection by command](usability/SELECTION-REVIEW.html) for individual options and [U20](usability/U20.html) for the review. The resumed cycle uses the same runtime and geometry libraries.
+The [U21 installation check](usability/evidence/U21-install.json) imported 629 application modules. The setup manifest contains 637 files including launch support and the public examples. [New Model tests](usability/check_new_model.py) use the same Qt and CAD libraries as the desktop app. The illustrated guides use local HTML, CSS, images and JavaScript. They require no hosted service.
+
+Use [status](../STATUS.md) to identify the build. The [command comparison](usability/U21-COMMANDS.html), [selection browser](usability/SELECTION-REVIEW.html) and [U21 review](usability/U21.html) separate operator actions and geometry checks from the underlying libraries.
 
 Ascend NX is a local Python desktop application. It runs inside a private FreeCAD distribution that supplies the Python interpreter, native documents, a geometric modeling kernel and graphical libraries. The project implements the command flow, modeling operations, feature history, constraints, assembly behavior and interface. Normal modeling and STEP exchange work offline without Siemens NX, a paid CAD seat or a license server.
 
@@ -19,6 +21,17 @@ The [single-file installer](../bat/Install.bat) uses Windows PowerShell 5.1 and 
 The [WPF welcome window](../bat/setup/Setup.xaml) and [PowerShell worker](../bat/setup/Install-Core.ps1) install for the current Windows user. The [staging code](../bat/setup/stage.py) copies allowed packages, examples and notices, checks the result and gives each distinct build its own folder. Windows Script Host saves the shortcuts after a successful Guide check. The [launcher](../bat/Launch.pyw) starts the embedded interpreter with a private profile. The [Qt symbol](../src/ui/branding.py) also supplies [ten Windows icon sizes](../verification/desktop_icon.py) and the [setup artwork](../bat/AscendNX.png). No additional Python package is required.
 
 The [U20 installation record](usability/evidence/U20-install.json) lists library versions reported by the isolated interpreter. All 624 application modules from the 29 source packages imported from the staged directory. The eight other files are the launcher, two icon files, First steps, three STEP examples and runtime notes. The [installed Guide](usability/evidence/U20-installed-walkthrough.json) exercised 355 application modules. Actual command checks are reported separately. The [U8 installation](usability/evidence/U8-install.json) used 591 modules.
+
+## U21 implementation
+
+No new application dependency is required. The [installer receipt](usability/evidence/U21-install.json) identifies the interpreter, installed files and pinned runtime used for this checkpoint. See the [architecture](ARCHITECTURE.md#inferred-input-and-persistent-geometry) for the paths behind each change.
+
+| Function | Implementation |
+| --- | --- |
+| Sketch placement, selection, feedback and dimensions | PySide6 widgets, Qt event routing, vector artwork and model-space projection. QtTest verifies press and release at the visible recipient. |
+| Datum plane, curve points, sections and sheets | FreeCAD Part and OCCT work on precise curves, surfaces, trimmed edges and B-reps. The scene projects those results for interaction. |
+| Sketch constraints and spline fits | NumPy and SciPy provide numerical routines. The resulting spline is an OCCT curve. [Measured lengths, parameters and positions](usability/U21-SPLINES.html) are checked independently of its display tessellation. |
+| External reference | The development PC used an authorized Siemens NX 2406.1700 session with synthetic parts. It supplied [builder observations](usability/evidence/U21-nx2406.json), [14 open-section measurements](usability/U21-PATHS.html#nx-compare) and a [STEP return](usability/evidence/U21-exchange.json). The program and local replay have no NX runtime requirement. |
 
 ## U13–U20 implementation
 

@@ -279,7 +279,8 @@ def inspect():
                  rule_rows=sum(bool(r.get("rules")) for r in rows+conditional),
                  missing_shortcut_art=sum(len(m.get("missing_shortcut_art",())) for m in methods.values()),
                  shortcut_buttons=sum(len(m.get("separate_actions",())) for m in methods.values()))
-    check(stats["methods"]==97,"Method register changed. Review coverage before publishing.",families)
+    check(families == dict(plane=27, axis=18, point=25, csys=18, wcs=12),
+          "Method register changed. Review coverage before publishing.", families)
     check(stats["staged_cancels"]==stats["opened"]+stats["conditional_opened"],"Missing option checks")
     return dict(methods=methods, stats={**stats,"families":families}, subtypes=subtypes)
 

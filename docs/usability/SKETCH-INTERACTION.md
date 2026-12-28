@@ -1,4 +1,18 @@
-# U6 · Sketch interaction review
+# Sketch interaction review
+
+## U21 placement and drawing
+
+[U21 review](U21.html) · [Reproduce the part](SELECTION-GUIDE.md#from-a-datum-to-two-sheets) · [Placement and return](../../tests/sketch_workflow/test_sketch_session.py) · [Tangent cases](../../tests/sketch_workflow/test_tangent_snap.py)
+
+**New sketch.** Select a support before or after starting Sketch. Inferred accepts a datum, planar face or coordinate system. A whole CSYS supplies XY. Check the horizontal or vertical reference. Use Specify Point or Use Work Part Origin if the inferred origin is unsuitable. A chosen face corner provides local offsets. Recheck the origin if that corner later moves. Press OK to end placement and enter the canvas. The command window no longer stays open over the drawing.
+
+**Tangent.** With Line, approach a circle from either side or start at its rim and move out. Check the marker before accepting. Alt permits free placement. A deliberate ordinary rim contact remains a different constraint. The two external solutions for a 10 mm radius and a start 20 mm from its center have coordinates (5, ±√75) in the test frame. The regression also checks common tangents, arcs, radius changes, locked inputs and rejected picks.
+
+**Override a suggestion.** In Line, hold Shift to lock a horizontal or vertical stroke and click or press Enter. Release Shift to restore automatic inference. Alt bypasses snapping for a free click. In the active preview, changing Snap from the bottom bar or the right-click menu recomputes the proposed point without moving the mouse. Infer controls whether to keep a relationship automatically. A typed length remains locked. Shift-click in a selection list or on a selected curve outside the drawing tool still removes a member.
+
+**Finish.** The camera returns to its earlier orientation. Check the datum patches and sketch before using Fit. Showing a consumed sketch after extrusion is separate from restoring the drawing view. If a second tool opened Sketch, Finish restores its inputs and Cancel restores any pending pick. Refer to the [Manual placement dialog](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/xid1849545/xid1849716/xid1850134/xid2291122.html) and [Automatic placement dialog](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/xid1849545/xid1849716/xid1850134/xid1931583.html) for the two Siemens options. The U21 sequence uses the owner’s explicit OK step.
+
+## Earlier U6 comparison
 
 [U6 design review](U6.html) · [Operator checks](../ACCEPTANCE.md#operator-review-checks) · [Command comparison](COMMAND-REVIEW.html) · [Current evidence](../../STATUS.md)
 

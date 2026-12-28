@@ -1,8 +1,35 @@
 # Selecting geometry in Ascend NX
 
-26 December 2026 · [Interactive examples](SELECTION-REVIEW.html) · [All commands](U20-COMMANDS.html) · [Review gates](index.html) · [Verification](../VALIDATION.md)
+27 December 2026 · [Interactive examples](SELECTION-REVIEW.html) · [All commands](U21-COMMANDS.html) · [Review gates](index.html) · [Verification](../VALIDATION.md)
 
-The guide offers 14 worked examples under specific tool and rule combinations. Try [overlap filtering](SELECTION-REVIEW.html?rule=Single#composite/sections), [one feature as a path](SELECTION-REVIEW.html?rule=Feature#composite/sections), [the origin guide](SELECTION-REVIEW.html?rule=Connected#curve_mesh/guides), [a seam on a closed section](SELECTION-REVIEW.html?rule=Connected#swept/sections) or [one free edge](SELECTION-REVIEW.html?rule=Single#extend_sheet/edges). Each card links to its review. The circle filter example is a preselection exercise. The options available inside an active tool can be narrower.
+The guide offers 15 worked examples under specific tool and rule combinations. Try [overlap filtering](SELECTION-REVIEW.html?rule=Single#composite/sections), [one feature as a path](SELECTION-REVIEW.html?rule=Feature#composite/sections), [the origin guide](SELECTION-REVIEW.html?rule=Connected#curve_mesh/guides), [a seam on a closed section](SELECTION-REVIEW.html?rule=Connected#swept/sections) or [one free edge](SELECTION-REVIEW.html?rule=Single#extend_sheet/edges). Each card links to its review. The circle filter example is a preselection exercise. The options available inside an active tool can be narrower.
+
+## From a datum to two sheets
+
+Use a new millimeter model. Use [the illustrated guide](U21-WALK.html) or its [Japanese version](U21-WALK.html#ja-01) to see the actual targets. The [U21 review](U21.html) also includes full-size command windows. Choose a point in the graphics area after the target row turns yellow. A suggested object in a list does not count as a pick.
+
+1. **Home → Datum Plane.** Leave **Inferred** at the top of the method list. Hover over the XY patch of **Datum CSYS** until that plane highlights. Click it, set Distance to 5 mm and choose OK. To use Absolute CSYS deliberately, choose its named plane in the tree.
+2. **Home → Sketch.** Click the new plane, check the origin and choose OK. Placement closes. Use the grid, Sketch tab, Constraints and Finish Sketch. Double-click the sketch to return directly to the curves. If a command launched Sketch, Finish returns to it. Cancel restores its values and pending input.
+3. Choose **Circle**, click the origin, point right, type **20** in **Diameter** and press **Enter**. With automatic constraints on, start **Line** near (20, 0). Move near (5, −8.66) and then (5, 8.66). If the cue reads **On**, move slightly outside the circle until it reads **Tangent**. Click to accept the upper contact. An ordinary point on the rim is a different relation. Choose **Line** again, click near (−10, −20), point right, type **20** in **Length** and press **Enter**. Draw a rectangle from (23, 8) to (31, 19). [Typing both values](evidence/U21-typed.json) avoids the rounding that comes from clicking the nearest screen pixel.
+4. Choose **Finish Sketch**. Before using Fit, look for all seven edges, the plane and the restored camera. If you intentionally hid an item, use the **Show** column. A section can also be hidden later when a feature consumes it.
+5. **Curve → Studio Spline.** Start with no point selected. Leave Through points, Degree 5 and View. Hover near the circle center, then click. Repeat near (6, −8) on the circle and at the midpoint of the separate line. Check the marker and the XYZ list before accepting. All three rows should have Z = 5 mm. The rim location follows the exact curve near the cursor, so the last decimals may vary with the view. Use the icons or the three dots if you need a particular snap. After Arc Center, return to Inferred for the rim. Keep all three points linked. In a top view the center can align with both CSYS origins. Choose the **Sketch 1 · Edge1 · Circle** row in [QuickPick](evidence/U21-center-choices.png) to keep the reference on the circle.
+6. Select the spline by name, choose **Home → Extrude** and set End to 5 mm. Keep **Infer Curves** and **Body type → Inferred**. Check for **Sheet** and click OK. Click blank space to clear selection, then start Extrude again. Click the **three dots** on Select Curve. Choose **Selection Intent → Single Curve → OK**. In Extrude, **Section Options** expands and Select Section Edges becomes active. Click the independent line and then **Cancel**. Only the first sheet should remain. Click blank space to clear any retained selection.
+7. Reopen Extrude. Leave **Infer Curves** active and click the independent line away from its midpoint. Set End to 5 mm, check for **100 mm²** and choose OK. A 12 + 8 mm open chain with the same perpendicular travel also gives 100 mm².
+8. Use **Show** for the plane and sketch. Click the dash beside the hidden item to restore its eye icon. Click blank space and check both stay visible. The individual datum override belongs to the current view. Showing a consumed sketch is an undoable native change that survives reopen. **Ctrl-click Now** beside the sketch and then the last extrusion to compare the two stations. Ctrl-clicking a name changes the selection.
+
+**If starting from a face.** A preselected planar face can start Sketch in the inferred workflow. To use its full boundary, cancel the nested Sketch, choose **Planar Face Boundary** on Select Curve and pick the face again.
+
+**A smaller example.** To use only two straight legs, follow the [Profile and Polyline exercise](U21-PATHS.html). It shows which tool to choose, how to enter a 90° turn, how to stop drawing without closing the loop and where to type 5 mm for the sheet. The [Japanese version](U21-PATHS.html#ja-line-01) uses a datum 5 mm above XY.
+
+**Inferred has four meanings in this sequence.** Datum chooses a construction from the references. Sketch infers a support and origin. Studio Spline looks for a point. Extrude has a curve rule and a separate body type. For an open wire without an offset, explicit Solid reports an error. Return to Inferred or Sheet. A fork needs an explicit curve choice.
+
+**For a solid wall, use Offset.** Try the [same two legs as a sheet and as a wall](U21-PATHS.html#wall). Set End to 5 mm. With Offset → Total thickness, type 1 in Wall thickness. You should see one solid at 100 mm³. Its area including both caps is 250 mm². Symmetric takes the distance **per side**. Enter 0.5 mm there for the same width. Editing a plain sheet and choosing Total thickness switches to Solid. Switching back to None / Profile shift before accepting restores Sheet. Previous projects with uncapped offset sheets keep their saved choice. A line, a straight chain and a single arc support this open wall. A mixed line and arc or open spline can be extruded as a sheet without a wall.
+
+**Choose a side at the bend.** In a fresh Extrude, use a rightward leg followed by an upward leg. Set the in-view End to 5 mm along +Z. Press Enter for the preview. Under **Offset → Two-Sided**, type **0** as Start offset, Tab, **1** as End offset, Tab. Enter in the dialog can accept Extrude. The wall goes outside the corner. **Reverse offset direction** moves it inside. The arrow still points up. [Compare the two previews](U21-PATHS.html#wall) or [filter the NXOpen results](U21-PATHS.html#nx-compare) to the two differences. The 1 mm outer wall is 105 mm³ and the inner wall is 95 mm³. A single reversal of path or arrow changes the side. Reversing both restores it.
+
+**Change the proposed point.** [Compare the five point cues](U21-WALK.html#contacts). While placing a line, hold Shift for a horizontal or vertical segment or Alt for a free click. Toggle Snap in the sketch bar or right-click menu to compare the candidate before pressing Enter. Toggle Infer to review the relationship before keeping it. In Studio Spline, return from Frame by clicking the **Specify Points** target or editing Degree. To pick a center, use the snap toolbar or **Specify Points → … → Arc Center**. Use **… → Selection Options** to change the filter. Clicking the active row label again ends point placement. A deliberate Circle filter continues to exclude line midpoints.
+
+**Check the fresh view.** The [illustrations](U21-WALK.html) show both coordinate systems to test overlapping picks. A new Model normally hides and collapses Absolute CSYS. Its sketch zoom follows the window size. Follow the named controls and type exact dimensions where needed. See the [new-model comparison](evidence/U21-new-model.json) for the separately measured window sizes.
 
 ## Start with the highlighted row
 
@@ -76,18 +103,27 @@ The Assembly Navigator shows occurrences and the Work Part. Constraint Navigator
 
 [Follow the Guide example](U17.html). Move Pin-L off the plate. Select its axis and a cylindrical wall for Coaxial, then seat its shoulder using Touch. Two freedoms remain after Coaxial and one after Touch. Lock rotation to remove the last one. Unlock it and use Mirror Component with Reuse. Map the axis to Right bore and keep the contact on Plate top. The two occurrences share a pin definition. With the plate active, changing HalfSpacing from 35 to 40 mm moves both pins. Native save retains all four mates. See [script and exact selections](check_mirrored_pins.py).
 
-Use [STEP](../EXCHANGE.md) for geometry and product structure. Save a native project to retain editable features, formulas and constraints. The [UR10e check](evidence/U20-robot.json) exercises a model’s inverse kinematics with three targets. It says nothing about a physical robot’s accuracy, collision avoidance or safe motion.
+Use [STEP](../EXCHANGE.md) for geometry and product structure. Save a native project to retain editable features, formulas and constraints. The [UR10e check](evidence/U21-robot.json) exercises a model’s inverse kinematics with three targets. It says nothing about a physical robot’s accuracy, collision avoidance or safe motion.
 
 ## Repeat the examples
 
 On a prepared Windows checkout with Python 3.10 or later, open a terminal at the project root and run the [example checker](replay_selection.py).
 
 ```powershell
+python -IB -X utf8 docs/usability/check_part_flow.py
+python -IB -X utf8 docs/usability/check_new_model.py
+python -IB -X utf8 docs/usability/check_new_model.py --typed
+python -IB -X utf8 docs/usability/check_new_model.py --chain
+python -IB -X utf8 docs/usability/check_spline_reference.py
 python -IB -X utf8 docs/usability/replay_selection.py --display
 ```
 
-The checker creates a fresh folder under `.runtime/checks`. The default six reports cover history, section picks, surface and edge intent, [Composite Curve](check_rail.py), [wrapped networks and Swept](check_network.py) and mirrored pins. The rail opens in a separate process. The optional `--display` adds QuickPick and pointer checks plus two layout comparisons, one offscreen and one with hidden Windows widgets. Expect **Matched 9 reports on the recorded build** on the measured source. A different source fingerprint is reported separately. These comparisons use synthetic parts and isolated profiles.
+The [part checker](check_part_flow.py) draws the part at three scales. It tests a canceled selection before using the independent line, reopens the native file separately, moves the datum, rejects an ambiguous parent edit and checks the two STEP sheets. The [spline checker](check_spline_reference.py) compares the actual CAD curves against the [measured reference](U21-SPLINES.html). Neither requires NX.
+
+To make a set of editable practice files, run `python -IB -X utf8 docs/usability/make_practice.py "<part-walk-folder>"` with the folder printed by the **part** checker. Use a new part run if you previously created its Practice folder. Open **Practice → Read me.html**. The [installed check](evidence/U21-practice.json) used eight independent native stages and one AP242 example. File selection and STEP report confirmation were automated.
+
+The selection replay creates a fresh folder under `.runtime/checks`. The default six reports cover history, section picks, surface and edge intent, [Composite Curve](check_rail.py), [wrapped networks and Swept](check_network.py) and mirrored pins. The rail opens in a separate process. The optional `--display` adds QuickPick and pointer checks plus two layout comparisons, one offscreen and one with hidden Windows widgets. Expect **Matched 9 reports on the recorded build** on the measured source. A different source fingerprint is reported separately. These comparisons use synthetic parts and isolated profiles.
 
 ## What to report
 
-Use the [review form](U20.html#feedback-title). Give the tool and ribbon tab, yellow input, rule, filter, Work Part, first unexpected click and expected highlight. For an icon or placement problem, add the theme, language and Windows scale. Responses are saved locally. No private CAD file is required.
+Use the [review form](U21.html#feedback-title). Give the tool and ribbon tab, yellow input, rule, filter, Work Part, first unexpected click and expected highlight. For an icon or placement problem, add the theme, language and Windows scale. Responses are saved locally. No private CAD file is required.

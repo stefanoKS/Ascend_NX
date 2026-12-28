@@ -1,0 +1,162 @@
+{
+  "date_utc": "2026-12-27T17:24:41+00:00",
+  "command": "Installed Python with the staged application and verification.walkthrough",
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "qt_platform": "offscreen",
+  "system": "Windows 11",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 23 Model 49 Stepping 0, AuthenticAMD",
+  "python": "3.13.18",
+  "freecad": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)"
+  ],
+  "occt": "8.0.2",
+  "qt": "6.11.3",
+  "stages": {
+    "W0": "Assembly and Plate Work Part, expression, CSYS, offset, WCS move and reset",
+    "W1": "Preserve plane selection across tabs, sketch inside Extrude, verify blank",
+    "W2": "Section-first sheet, trim, construction, mirrored hole, new pin and revolve",
+    "W3": "Move, constrain, lock, blocked drag, release seat, cancel, resume and conflict",
+    "W4": "Mirror pin, edit linked spacing, undo, compare shared and unique head edits",
+    "W5": "Save, reopen, edit spacing, undo, export STEP, import STEP in the same application",
+    "W6": "Heal and undo, reject invalid offset, raise, enlarge, blend, reopen and revise offset"
+  },
+  "limits": "Scripted Qt command timings with geometry assertions and a viewport capture at each checkpoint. File chooser and transfer confirmations automated. Includes real STEP and native file I/O. One hidden window per sequence, warm process. Excludes application startup and operator time. Asymmetric stop and independent NX tests run separately.",
+  "start": {
+    "working_mib": 107.859,
+    "private_mib": 6100.836,
+    "peak_working_mib": 108.52,
+    "handles": 281,
+    "documents": 0
+  },
+  "warmup_ms": {
+    "W0": 509.934,
+    "W1": 2203.158,
+    "W2": 2111.666,
+    "W3": 2417.413,
+    "W4": 2157.321,
+    "W5": 1708.665,
+    "W6": 1979.02
+  },
+  "after_warmup": {
+    "working_mib": 573.238,
+    "private_mib": 6806.223,
+    "peak_working_mib": 702.031,
+    "handles": 550,
+    "documents": 0
+  },
+  "trials": [
+    {
+      "stages_ms": {
+        "W0": 380.122,
+        "W1": 873.327,
+        "W2": 2226.827,
+        "W3": 1441.353,
+        "W4": 2279.735,
+        "W5": 1169.45,
+        "W6": 2041.948
+      },
+      "total_ms": 10412.762,
+      "after": {
+        "working_mib": 589.801,
+        "private_mib": 6837.711,
+        "peak_working_mib": 732.539,
+        "handles": 550,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 399.572,
+        "W1": 852.153,
+        "W2": 2193.111,
+        "W3": 1387.874,
+        "W4": 2264.569,
+        "W5": 1175.208,
+        "W6": 2017.368
+      },
+      "total_ms": 10289.855,
+      "after": {
+        "working_mib": 597.266,
+        "private_mib": 6842.078,
+        "peak_working_mib": 741.098,
+        "handles": 548,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 386.069,
+        "W1": 955.312,
+        "W2": 2143.109,
+        "W3": 1393.942,
+        "W4": 2259.872,
+        "W5": 1162.206,
+        "W6": 2022.586
+      },
+      "total_ms": 10323.096,
+      "after": {
+        "working_mib": 604.145,
+        "private_mib": 6841.035,
+        "peak_working_mib": 748.848,
+        "handles": 548,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 350.144,
+        "W1": 1018.376,
+        "W2": 2148.314,
+        "W3": 1388.002,
+        "W4": 2232.606,
+        "W5": 1120.573,
+        "W6": 2002.087
+      },
+      "total_ms": 10260.102,
+      "after": {
+        "working_mib": 626.184,
+        "private_mib": 6870.695,
+        "peak_working_mib": 748.926,
+        "handles": 544,
+        "documents": 0
+      }
+    },
+    {
+      "stages_ms": {
+        "W0": 371.104,
+        "W1": 826.816,
+        "W2": 2130.113,
+        "W3": 1352.852,
+        "W4": 2178.779,
+        "W5": 1112.629,
+        "W6": 1925.864
+      },
+      "total_ms": 9898.157,
+      "after": {
+        "working_mib": 629.191,
+        "private_mib": 6875.289,
+        "peak_working_mib": 751.801,
+        "handles": 544,
+        "documents": 0
+      }
+    }
+  ],
+  "medians_ms": {
+    "W0": 380.122,
+    "W1": 873.327,
+    "W2": 2148.314,
+    "W3": 1388.002,
+    "W4": 2259.872,
+    "W5": 1162.206,
+    "W6": 2017.368
+  },
+  "median_total_ms": 10289.855,
+  "installed_modules": 360,
+  "installed_files": 637,
+  "build_directory": "87b14eec553d0baa",
+  "input_scope": "Source fingerprint includes test harness and fixtures. Every application module was imported from the isolated installation. File digests match the source."
+}

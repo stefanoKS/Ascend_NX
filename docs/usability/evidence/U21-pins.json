@@ -1,0 +1,85 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "checks": {
+    "moved_xyz_mm": [
+      -28.0,
+      6.0,
+      18.0
+    ],
+    "freedoms_after_each_edit": [
+      2,
+      1,
+      0,
+      1
+    ],
+    "blocked_offset_mm": 4,
+    "cancelled_cleanly": true,
+    "navigator_mates": 4,
+    "missing_mapping_blocked": true,
+    "shared_definition": true,
+    "uses": 2,
+    "displayed_instances_during_work_part_change": 3,
+    "seated_mm": [
+      [
+        -35.0,
+        0.0,
+        10.0
+      ],
+      [
+        35.0,
+        0.0,
+        10.0
+      ]
+    ],
+    "after_spacing_edit_mm": [
+      [
+        -40.0,
+        0.0,
+        10.0
+      ],
+      [
+        40.0,
+        0.0,
+        10.0
+      ]
+    ],
+    "undo_mm": [
+      [
+        -35.0,
+        0.0,
+        10.0
+      ],
+      [
+        35.0,
+        0.0,
+        10.0
+      ]
+    ],
+    "redo_mm": [
+      [
+        -40.0,
+        0.0,
+        10.0
+      ],
+      [
+        40.0,
+        0.0,
+        10.0
+      ]
+    ],
+    "reopened_mm": [
+      [
+        -40.0,
+        0.0,
+        10.0
+      ],
+      [
+        40.0,
+        0.0,
+        10.0
+      ]
+    ]
+  },
+  "platform": "offscreen",
+  "scope": "Synthetic Guide. Qt command panels, programmatic occurrence and face selections, widened command windows, Qt button clicks and native reopen. No physical pointer or interactive NX comparison."
+}

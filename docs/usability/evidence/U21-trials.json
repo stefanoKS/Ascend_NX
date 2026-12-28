@@ -1,0 +1,391 @@
+{
+  "gate": "U21",
+  "scope": "Earlier runs. Their results stay separate from the final test index. Two scale runs repeat subsets of discovery. See the validation notes for other preliminary probes.",
+  "trials": [
+    {
+      "source_sha256": "48398313855f22094b66764a933afa8b5111350e6bd6334927f2393f2e9fde7e",
+      "inputs": 1151,
+      "suites": {
+        "discovery": {
+          "state": "failed",
+          "tests": 2599,
+          "seconds": 3099.346,
+          "exit": 1,
+          "skipped": 0,
+          "started_utc": "2026-12-27T12:41:20+00:00",
+          "finished_utc": "2026-12-27T13:33:10+00:00",
+          "log_sha256": "47eb13fa0027fff0dda188aac5a020cac57e7104eca84dc9787f2535734b99e2",
+          "failures": [
+            {
+              "type": "ERROR",
+              "test": "tests.integration.test_part_workflow.PartWorkflows.test_limits_faces_selection_and_dependent_regeneration"
+            },
+            {
+              "type": "ERROR",
+              "test": "tests.integration.test_part_workflow.PartWorkflows.test_oblique_plane_sections_and_pole_edits"
+            },
+            {
+              "type": "FAIL",
+              "test": "tests.command_windows.test_host.CommandWindows.test_start_from_ribbon_edit_by_search_and_recover"
+            },
+            {
+              "type": "FAIL",
+              "test": "tests.sketch_workflow.test_sketch_appearance.SketchAppearance.test_ja_studio_menu_removes_only_selected_point"
+            }
+          ]
+        },
+        "150%": {
+          "state": "failed",
+          "tests": 737,
+          "seconds": 1460.524,
+          "exit": 1,
+          "skipped": 0,
+          "started_utc": "2026-12-27T12:41:35+00:00",
+          "finished_utc": "2026-12-27T13:06:00+00:00",
+          "log_sha256": "f1fc742f281d99d5a72ffd2f823537f2e0e2f50e3a24ed42b088d0d91a52878a",
+          "failures": [
+            {
+              "type": "FAIL",
+              "test": "tests.command_windows.test_host.CommandWindows.test_start_from_ribbon_edit_by_search_and_recover"
+            },
+            {
+              "type": "FAIL",
+              "test": "tests.sketch_workflow.test_sketch_appearance.SketchAppearance.test_ja_studio_menu_removes_only_selected_point"
+            }
+          ]
+        },
+        "200%": {
+          "state": "failed",
+          "tests": 737,
+          "seconds": 1590.309,
+          "exit": 1,
+          "skipped": 0,
+          "started_utc": "2026-12-27T12:41:38+00:00",
+          "finished_utc": "2026-12-27T13:08:13+00:00",
+          "log_sha256": "16328e68f0ae8eeaaa1138b99bc5621ce8957704acb78d3eab75b8a0e6302734",
+          "failures": [
+            {
+              "type": "FAIL",
+              "test": "tests.command_windows.test_host.CommandWindows.test_start_from_ribbon_edit_by_search_and_recover"
+            },
+            {
+              "type": "FAIL",
+              "test": "tests.sketch_workflow.test_sketch_appearance.SketchAppearance.test_ja_studio_menu_removes_only_selected_point"
+            }
+          ]
+        }
+      },
+      "outcome": "Updated outdated expectations for preselected faces, the default end limit and the new degree 5 spline basis. The following trial ran more cases."
+    },
+    {
+      "source_sha256": "29929e23a34520963934b13e74a94ae95fd756b72bf1f5afe167bcd69137f9d5",
+      "inputs": 1156,
+      "suites": {
+        "discovery": {
+          "state": "failed",
+          "tests": 2626,
+          "seconds": 3628.317,
+          "exit": 1,
+          "skipped": 0,
+          "started_utc": "2026-12-27T13:50:26+00:00",
+          "finished_utc": "2026-12-27T14:51:11+00:00",
+          "log_sha256": "b524344fa39f11679ccfcc1167a872ba94816ef90c02b5f9a0572dac9fe54f95",
+          "failures": [
+            {
+              "type": "FAIL",
+              "test": "tests.tool_icons.test_u16_dialog_art.DialogArtwork.test_active_inputs_and_compact_caption_in_extrude_and_revolve"
+            }
+          ]
+        },
+        "150%": {
+          "state": "failed",
+          "tests": 773,
+          "seconds": 1933.809,
+          "exit": 1,
+          "skipped": 0,
+          "started_utc": "2026-12-27T13:50:22+00:00",
+          "finished_utc": "2026-12-27T14:22:46+00:00",
+          "log_sha256": "1e4466ac1a12ef95e51616188e7c0374ad94abe921c5eee78ffa9a448f334c57",
+          "failures": [
+            {
+              "type": "FAIL",
+              "test": "tests.tool_icons.test_u16_dialog_art.DialogArtwork.test_active_inputs_and_compact_caption_in_extrude_and_revolve"
+            }
+          ]
+        },
+        "200%": {
+          "state": "failed",
+          "tests": 773,
+          "seconds": 2160.893,
+          "exit": 1,
+          "skipped": 0,
+          "started_utc": "2026-12-27T13:50:26+00:00",
+          "finished_utc": "2026-12-27T14:26:36+00:00",
+          "log_sha256": "ecc2fff2dbad5bc7e0d1a1ad3ad166e140e697fb5d3c7a7c323bb77d2da42911",
+          "failures": [
+            {
+              "type": "FAIL",
+              "test": "tests.tool_icons.test_u16_dialog_art.DialogArtwork.test_active_inputs_and_compact_caption_in_extrude_and_revolve"
+            }
+          ]
+        }
+      },
+      "outcome": "Opened Section Options through its header before measuring the visible fields. Only the test and setup pin changed. A fresh discovery and two configured runs follow."
+    },
+    {
+      "source_sha256": "0911c096041689ff9a73c15c565abfbdbbbc07cd8856a9416dff045c88158e17",
+      "inputs": 1156,
+      "suites": {
+        "discovery": {
+          "state": "passed",
+          "tests": 2626,
+          "seconds": 3471.873,
+          "exit": 0,
+          "skipped": 0,
+          "started_utc": "2026-12-27T14:15:52+00:00",
+          "finished_utc": "2026-12-27T15:13:54+00:00",
+          "log_sha256": "d8fbb5c873de32b2192e1a11ef64c2d98765be3204e82a7a413e51f2ec2155e6"
+        },
+        "150%": {
+          "state": "passed",
+          "tests": 773,
+          "seconds": 1691.14,
+          "exit": 0,
+          "skipped": 0,
+          "started_utc": "2026-12-27T14:15:52+00:00",
+          "finished_utc": "2026-12-27T14:44:08+00:00",
+          "log_sha256": "91561307145d702040fe273869d17c1ddfbc878c42cf3f789c598bf16125eaa5"
+        },
+        "200%": {
+          "state": "passed",
+          "tests": 773,
+          "seconds": 1846.144,
+          "exit": 0,
+          "skipped": 0,
+          "started_utc": "2026-12-27T14:15:56+00:00",
+          "finished_utc": "2026-12-27T14:46:47+00:00",
+          "log_sha256": "3401b980a0dd8b3753ca15a095bbf7658a3c2ee62feaa893e111320e86b207bf"
+        }
+      },
+      "code_commit": "0b6e04723dc0fcae47b59bcd6ffc44383a44cd68",
+      "bootstrap_commit": "627a507190c0de362e97a2151a42ed7edda56644",
+      "outcome": "All suites passed. Further pointer and localization checks found uncovered cases in Shift placement, stationary snaps, Frame filters and two Japanese readouts. The following trial adds ten tests.",
+      "later_regressions": [
+        "tests.command_windows.test_plane_inference.InferredPlane.test_live_plane_normal_switches_without_reformatting_coordinates",
+        "tests.command_windows.test_plane_inference.InferredPlane.test_new_model_prompt_switches_without_changing_the_view",
+        "tests.curve_inputs.test_spline_snaps.SnapFocus.test_focus_only_returns_to_points_and_manual_filter_override_survives",
+        "tests.curve_inputs.test_spline_snaps.SnapFocus.test_frame_target_label_reentry_and_accept_keep_deliberate_filter",
+        "tests.curve_inputs.test_spline_snaps.SnapFocus.test_frame_to_degree_focus_after_quickpick_cancel_restores_snaps",
+        "tests.sketch_workflow.test_tangent_snap.CircleGesture.test_shift_click_commits_the_horizontal_preview_instead_of_removing",
+        "tests.sketch_workflow.test_tangent_snap.CircleGesture.test_shift_enter_and_alt_refresh_stationary_line_end",
+        "tests.sketch_workflow.test_tangent_snap.CircleGesture.test_shift_line_vertical_then_regular_rim_and_cancel",
+        "tests.sketch_workflow.test_tangent_snap.CircleGesture.test_snap_changes_preserve_locked_values_and_manual_inference",
+        "tests.sketch_workflow.test_tangent_snap.CircleGesture.test_turning_snap_off_from_mode_bar_or_menu_refreshes_enter"
+      ]
+    },
+    {
+      "source_sha256": "8fb7b9016efb1122c053e3100ed17005e90558935b455920259414fcd87b73bd",
+      "inputs": 1156,
+      "suites": {
+        "discovery": {
+          "state": "interrupted",
+          "planned": 2636,
+          "started_utc": "2026-12-27T14:54:00+00:00"
+        },
+        "150%": {
+          "state": "interrupted",
+          "planned": 783,
+          "started_utc": "2026-12-27T14:53:39+00:00"
+        },
+        "200%": {
+          "state": "interrupted",
+          "planned": 783,
+          "started_utc": "2026-12-27T14:53:49+00:00"
+        }
+      },
+      "code_commit": "b897079249b681758c70071ef309c46e1ac81b9f",
+      "bootstrap_commit": "4f77f65cb8a8c5fe6237bd0aeef5fc1f79625d84",
+      "outcome": "The original storage device became unavailable during all three suites. No final verdict was retained. Git integrity and the source fingerprint were verified in a second checkout. The following run starts discovery and both subsets from the beginning.",
+      "followup": "Clearance of typed dimensions and WCS captions, native conic links after edits, language switching and sheet area units.",
+      "later_regressions": [
+        "tests.command_windows.test_appearance.Appearance.test_shared_part_caption_keeps_occurrence_and_display_names",
+        "tests.command_windows.test_appearance.Appearance.test_sheet_readout_keeps_the_feature_name_and_scales_area_separately",
+        "tests.command_windows.test_appearance.Appearance.test_status_and_painted_projection_switch_at_rest_and_during_preview",
+        "tests.command_windows.test_appearance.Appearance.test_workspace_switch_translates_csys_children_not_user_names_or_ids",
+        "tests.curve_inputs.test_spline_snaps.LocalLinks.test_arc_retrim_at_previous_end_and_true_reversal",
+        "tests.curve_inputs.test_spline_snaps.LocalLinks.test_closed_contact_follows_a_diameter_translation_on_tilted_support",
+        "tests.curve_inputs.test_spline_snaps.LocalLinks.test_reseaming_and_reversing_a_closed_conic_keeps_the_same_side",
+        "tests.integration.test_datum_visibility.DatumVisibility.test_origin_captions_leave_both_legs_of_a_short_profile_visible",
+        "tests.sketch_workflow.test_live.SketchEntry.test_typed_diameter_yields_the_upper_contact_then_returns_for_editing"
+      ]
+    },
+    {
+      "source_sha256": "8ec6eaf5376143689b8431970fd5e1f2cfac3e02b6b80a34907de3cad4771c41",
+      "inputs": 1156,
+      "suites": {
+        "discovery": {
+          "state": "passed",
+          "tests": 2645,
+          "seconds": 2497.908,
+          "exit": 0,
+          "skipped": 0,
+          "started_utc": "2026-12-27T15:36:30+00:00",
+          "finished_utc": "2026-12-27T16:18:16+00:00",
+          "log_sha256": "fceac9b51a70172ec8ead741f7b249b5baac12ef6551ffdfd85d4a128c10c412"
+        },
+        "150%": {
+          "state": "passed",
+          "tests": 792,
+          "seconds": 1221.63,
+          "exit": 0,
+          "skipped": 0,
+          "started_utc": "2026-12-27T15:36:06+00:00",
+          "finished_utc": "2026-12-27T15:56:31+00:00",
+          "log_sha256": "3da56dee266b051ef6531db6cbf975f84581a0acac2dc6ddcda93532a03a2853"
+        },
+        "200%": {
+          "state": "passed",
+          "tests": 792,
+          "seconds": 1294.003,
+          "exit": 0,
+          "skipped": 0,
+          "started_utc": "2026-12-27T15:36:17+00:00",
+          "finished_utc": "2026-12-27T15:57:54+00:00",
+          "log_sha256": "ad59cd7fe8c8d2f8c9958488303f73ee05a86503e5c1025693140ff963e216d2"
+        }
+      },
+      "code_commit": "af360e0fa3aa9736a6e0a940acfbea1d0784f858",
+      "bootstrap_commit": "c1b86441a91a501ed677cd73f5f38906f45018e4",
+      "outcome": "All suites passed. Additional checks on Polyline and Offset exposed English text in Japanese, and Total thickness did not close a saved plain sheet. A new wall now creates a solid. Previously saved uncapped offset sheets remain editable as sheets.",
+      "later_regressions": [
+        "tests.command_windows.test_wall_translation.WallTranslation.test_disjoint_walls_preserve_plural_and_cubic_inches",
+        "tests.command_windows.test_wall_translation.WallTranslation.test_sheet_to_solid_and_invalid_thickness_keep_names_and_values",
+        "tests.command_windows.test_wall_translation.WallTranslation.test_studio_spline_closed_checkbox_keeps_its_state",
+        "tests.extents.test_wall_output.OffsetWall.test_edit_sheet_to_wall_then_restore_sheet_and_cancel",
+        "tests.extents.test_wall_output.OffsetWall.test_existing_uncapped_wall_reopens_unchanged",
+        "tests.extents.test_wall_output.OffsetWall.test_invalid_width_then_one_millimeter_through_native_reopen",
+        "tests.sketch_workflow.test_numbered_prompts.NumberedPhrases.test_only_complete_numbered_instructions_are_ui_text",
+        "tests.sketch_workflow.test_numbered_prompts.NumberedPrompts.test_polyline_status_while_typing_and_switching_language",
+        "tests.sketch_workflow.test_numbered_prompts.NumberedPrompts.test_splines_use_numbered_points_and_poles_without_a_mode_switch"
+      ]
+    },
+    {
+      "source_sha256": "bbebde6426003ee6b8c006a9e5db519d220724d5156557e2436817dcb0aab926",
+      "inputs": 1159,
+      "code_commit": "19fd9700c02bb939c0263d8448bfc6e8c245abfb",
+      "bootstrap_commit": "621852b19aaa27d59eb6d1f608c9bf1632e45ff9",
+      "suites": {
+        "discovery": {
+          "state": "passed",
+          "tests": 2654,
+          "seconds": 2680.284,
+          "exit": 0,
+          "skipped": 0,
+          "started_utc": "2026-12-27T16:25:53+00:00",
+          "finished_utc": "2026-12-27T17:10:41+00:00",
+          "log_sha256": "2e72449de136d7ea88e37837483e743874fbf49b52d17527e0af8206460dd147"
+        },
+        "150%": {
+          "state": "passed",
+          "tests": 801,
+          "seconds": 1263.524,
+          "exit": 0,
+          "skipped": 0,
+          "started_utc": "2026-12-27T16:25:49+00:00",
+          "finished_utc": "2026-12-27T16:46:56+00:00",
+          "log_sha256": "c2b7ad07943bd71f4285fc8f3d2bd6a3e2bcba852494f4dc1d904e97a139af9a"
+        },
+        "200%": {
+          "state": "passed",
+          "tests": 801,
+          "seconds": 1347.628,
+          "exit": 0,
+          "skipped": 0,
+          "started_utc": "2026-12-27T16:25:49+00:00",
+          "finished_utc": "2026-12-27T16:48:20+00:00",
+          "log_sha256": "da18240e71e6a25308027b3507eca465df7c99ec09841785ca09d4da59ea1d1f"
+        }
+      },
+      "outcome": "All three suites passed. Further installed-model checks at 175% found a near-rim contact changing its relation on press. Five fixed physical points separated a real application problem from two controls where the Qt test moved the cursor. The next revision uses the live local press for sketch and Studio Spline.",
+      "later_regressions": [
+        "tests.curve_inputs.test_fractional_spline.FractionalSpline.test_inferred_rim_preview_is_accepted_and_reopened_at_same_xyz",
+        "tests.sketch_workflow.test_fractional_picks.FractionalPicks.test_clear_inner_contact_keeps_its_preview_position",
+        "tests.sketch_workflow.test_fractional_picks.FractionalPicks.test_exact_rim_still_offers_a_tangent",
+        "tests.sketch_workflow.test_fractional_picks.FractionalPicks.test_near_inner_pick_does_not_turn_into_a_tangent"
+      ]
+    },
+    {
+      "source_sha256": "e8964f1ee6885052f6148882f4ef9c01d1787551378d161500d65a0440608e43",
+      "inputs": 1161,
+      "code_commit": "2ebe85b052870bc7623c8c86331369cf6d262e07",
+      "bootstrap_commit": "84c5a8d77c56c2ad778049863ae83f6fba862373",
+      "suites": {
+        "discovery": {
+          "state": "passed",
+          "tests": 2658,
+          "seconds": 2722.089,
+          "exit": 0,
+          "skipped": 0,
+          "started_utc": "2026-12-27T16:55:26+00:00",
+          "finished_utc": "2026-12-27T17:40:56+00:00",
+          "log_sha256": "509a657697c457fd45c7a8327c9b185fd2b3c0d776299d16b24f996333ab62cc"
+        },
+        "150%": {
+          "state": "passed",
+          "tests": 805,
+          "seconds": 1264.621,
+          "exit": 0,
+          "skipped": 0,
+          "started_utc": "2026-12-27T16:55:18+00:00",
+          "finished_utc": "2026-12-27T17:16:26+00:00",
+          "log_sha256": "a2772d6814f230488b85eee5cb47a84a019a7690289656d4c36b614a474b7910"
+        },
+        "200%": {
+          "state": "passed",
+          "tests": 805,
+          "seconds": 1341.32,
+          "exit": 0,
+          "skipped": 0,
+          "started_utc": "2026-12-27T16:55:18+00:00",
+          "finished_utc": "2026-12-27T17:17:43+00:00",
+          "log_sha256": "48ba416359d618c31eae5bdcf6a2035f0a18199c25f168b11db5c65fa295c503"
+        }
+      },
+      "outcome": "The precise pointer fix retained the five stationary previews. A separate NXOpen check then found opposite sides for a new two-sided open extrusion. Live label tests found clipping when switching language with two in-view offsets. The next revision corrects the side of new walls, moves Reverse into Offset and refits active labels.",
+      "later_regressions": [
+        "tests.command_windows.test_live_label_sizes.LiveLabels.test_immediate_cancel_and_replace_leaves_only_the_new_callouts",
+        "tests.command_windows.test_live_label_sizes.LiveLabels.test_switch_preserves_the_active_editor_and_resizes_both_offsets",
+        "tests.extents.test_open_wall_side.OpenWallSide.test_arc_width_reverses_at_the_section_not_the_guide",
+        "tests.extents.test_open_wall_side.OpenWallSide.test_closed_circle_in_mixed_section_and_revolve_keep_original_sense",
+        "tests.extents.test_open_wall_side.OpenWallSide.test_negative_offsets_and_manual_reverse_do_not_change_the_guide",
+        "tests.extents.test_open_wall_side.OpenWallSide.test_oblique_two_point_direction_keeps_one_mm_in_the_plane",
+        "tests.extents.test_open_wall_side.OpenWallSide.test_old_signed_records_and_other_offset_modes_keep_their_sides",
+        "tests.extents.test_open_wall_side.OpenWallSide.test_parent_edit_undo_and_native_reopen",
+        "tests.extents.test_open_wall_side.OpenWallSide.test_path_and_extrusion_reversal_are_independent",
+        "tests.extents.test_wall_side_ui.WallSide.test_legacy_wall_keeps_its_original_side_on_edit",
+        "tests.extents.test_wall_side_ui.WallSide.test_preselect_reverse_extrusion_drag_inward_and_cancel",
+        "tests.extents.test_wall_side_ui.WallSide.test_view_pick_reverse_offset_invalid_width_and_native_reopen"
+      ]
+    }
+  ],
+  "rechecked_source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "rechecked": "U21.json",
+  "earlier_part_replay": {
+    "source_sha256": "bbebde6426003ee6b8c006a9e5db519d220724d5156557e2436817dcb0aab926",
+    "start": "2026-12-27T16:25:47+00:00",
+    "finished": "2026-12-27T16:27:18+00:00",
+    "elapsed": 91.344,
+    "exit": 1,
+    "log_sha256": "e49ac0d467cfc02d1e26deb5e6be7d7a748367b65a0aa37e1ebb30a7159b94a8",
+    "problem": "The harness read a stale Qt screen object while assembling the Japanese profile report. A full repeat read the display before the walkthrough and reacquired it at the end.",
+    "replacement_log_sha256": "d55f9b2ede67a097551b7b172ef17e5423da28c58e8f0b1870f56d847736e01d"
+  },
+  "earlier_fractional_check": {
+    "source_sha256": "bbebde6426003ee6b8c006a9e5db519d220724d5156557e2436817dcb0aab926",
+    "screen": "175% Japanese, 2560 x 1440",
+    "observed": "The first installed-model replay expected a tangent. The delivered hover was displaced into the ordinary rim band. The press changed the contact. Further checks used a fixed window pixel for all three events.",
+    "old_harness_log_sha256": "7d8be93c097385d9b98a2b588943ee751668769773dc1c44c0462db817e2b9c8",
+    "comparison": "U21-fractional.json",
+    "replacement": "U21-installed-picks.json"
+  }
+}

@@ -1,6 +1,6 @@
 # What we are comparing
 
-**Scope.** This earlier usability reference is retained with its original checks. See the [latest sources](../NX-SOURCES.md), [interaction comparison](NX-CLICK-AUDIT.md) and [U8 command evidence](COMMAND-REVIEW.html) for the 26 December pause.
+**Scope.** This earlier usability reference retains its original checks. Use the [Siemens sources](../NX-SOURCES.md), [current command comparison](U21-COMMANDS.html), [U21 defaults](evidence/U21-options.json) and [recorded outcomes](U21-PATHS.html#nx-compare) for the holiday build.
 
 Use the [Siemens new-user resources](https://www.siemens.com/en-us/products/designcenter/cad-software/new-user/) as the entry point. The linked [interface](https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.nx_interface/xid664040), [Discover NX](https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.exnx/exnx_ovr), [Modeling](https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.modeling/id1363307) and [Assemblies](https://docs.sw.siemens.com/en-US/doc/209349590/PL20231101866122454.assemblies/id1456702) manuals cover NX 2406. The Sketch link opens the legacy guide. Do not infer the modern Sketch environment from that link alone. The [June 2024 update](https://blogs.sw.siemens.com/designcenter/whats-new-in-nx-june-2024-core-design/) covers the newer workflow. Exact layout depends on the role, release and available screen area.
 

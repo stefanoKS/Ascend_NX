@@ -75,63 +75,62 @@ ol{padding-left:1.4em;margin:8px 0 0}ol li+li{margin-top:4px}small{white-space:n
 <body>
 <header><div class="container">
 <strong class="brand"><img width="32" height="32" src="ascend.svg" alt="">Ascend NX</strong>
-<nav aria-label="Review"><a href="index.html">Design reviews</a><a href="U20-COMMANDS.html">All commands</a><a href="SELECTION-REVIEW.html">Selection guide</a></nav>
+<nav aria-label="Review"><a href="U21.html">U21 review</a><a href="U21-COMMANDS.html">All commands</a><a href="SELECTION-REVIEW.html">Selection</a></nav>
 </div></header>
 <main class="container">
 <div class="hero">
 <div>
-<div class="state"><i aria-hidden="true"></i> HOLIDAY PAUSE &nbsp; / &nbsp; U20 VERIFIED &nbsp; / &nbsp; U21 QUEUED</div>
-<h1>Project handover</h1>
-<p>After the break, follow one part from a datum plane to an open sheet. Seven reported issues await reproduction. The results below belong to the previous build.</p>
-<a class="primary" href="#open">See the seven reports &nbsp; →</a>
+<div class="state"><i aria-hidden="true"></i> U21 &nbsp; / &nbsp; HOLIDAY HANDOVER &nbsp; / &nbsp; 28 DEC 2026</div>
+<h1>From a datum to two sheets</h1>
+<p>Try the seven reported interactions on a single part. The checks follow each pick from the highlighted object to the saved result.</p>
+<a class="primary" href="U21.html">Open the design review &nbsp; →</a>
 </div>
 <figure>
-<a href="evidence/U18-rims-en.png" aria-label="Enlarge the QuickPick example"><img src="evidence/U18-rims-en.png" width="1264" height="834" alt="QuickPick lists two circular edges of the plate and excludes eleven other candidates"></a>
-<figcaption>QuickPick · The Circle filter narrows 13 choices to two rims.</figcaption>
+<a href="evidence/U21-08-open-line.png" aria-label="Enlarge the Extrude view"><img src="evidence/U21-08-open-line.png" width="1560" height="920" alt="Extrude highlights a single edge in the sketch and displays a 100 square millimeter sheet preview"></a>
+<figcaption>The separate 20 mm stroke creates a 100 mm² sheet at 5 mm travel.</figcaption>
 </figure>
 </div>
 <section aria-labelledby="changes">
-<h2 id="changes">Earlier checks to preserve</h2>
+<h2 id="changes">Where to start</h2>
 <div class="reviews">
-<a href="U16.html"><b class="number">U16</b><strong>Restore a sketch</strong><span>Ctrl-click the timeline. Return to Now. On the extrusion choose Show Sketch, then double-click its outline.</span></a>
-<a href="U18.html"><b class="number">U18</b><strong>Edit a path</strong><span>Right-click a picked segment to change its rule. Shift-click the last edge to keep 14 mm of a 20 mm path.</span></a>
-<a href="U19.html"><b class="number">U19</b><strong>Move a start point</strong><span>Change Origin rail in Through Curve Mesh. Reorder a Swept section and check its 25% seam.</span></a>
-<a href="U20.html"><b class="number">U20</b><strong>Pick a free edge</strong><span>Move the panel. Pick either side of a sheet and enter 6 mm for Distance. Confirm that the seam stays out.</span></a>
+<a href="U21-WALK.html"><b class="number">01</b><strong>Repeat the picks</strong><span>Offset a visible plane. Enter Sketch on OK. Move between tangent contacts.</span></a>
+<a href="U21-SPLINES.html"><b class="number">02</b><strong>Compare splines</strong><span>Switch among 324 curves and check five independent NX samples on each.</span></a>
+<a href="SELECTION-REVIEW.html?rule=Infer#extrude/section"><b class="number">03</b><strong>Choose a section</strong><span>Try Infer, Single and Connected. Inspect the row that owns the next pick.</span></a>
+<a href="evidence/U21-exchange.json"><b class="number">04</b><strong>Inspect the return</strong><span>NX returned both sheets through STEP. Use the native project for edits.</span></a>
 </div>
-<p class="scope">Explore <a href="SELECTION-REVIEW.html">307 tools and methods</a>, <a href="U20.html#tools">671 gallery entries</a>, <a href="ICON-REVIEW.html">12 icon pairs</a> and <a href="U20-COMMANDS.html">639 comparison entries</a>. Compare the <a href="SELECTION-REVIEW.html?rule=Tangent#extrude/section">three segments</a> or the <a href="SELECTION-REVIEW.html?rule=Equal%20radius#move_face/face">two bores</a>.</p>
 </section>
 <section aria-labelledby="testing">
-<h2 id="testing">What passed on this Windows PC through U20</h2>
+<h2 id="testing">What was checked</h2>
 <div class="metrics">
-<a href="U20-CHECKS.html"><strong>2,501</strong><span>Tests passed, none skipped</span></a>
-<a href="evidence/U20.json"><strong>538</strong><span>Checks at each of 150% and 200% scaling</span></a>
-<a href="evidence/U20-installed-walkthrough.json"><strong>5 + 5</strong><span>Guide runs from source and after installation</span></a>
-<a href="evidence/U20-install.json"><strong>23</strong><span>Windows setup checks</span></a>
+<a href="U21-CHECKS.html"><strong>2,670</strong><span>Automated tests</span></a>
+<a href="evidence/U21.json"><strong>817</strong><span>Repeated at both 150% and 200%</span></a>
+<a href="evidence/U21-part.json"><strong>48</strong><span>Press recipients per part walk</span></a>
+<a href="evidence/U21-install.json"><strong>23</strong><span>Windows setup checks</span></a>
 </div>
-<p class="scope">Display checks repeat a subset of the tests on simulated screens. The <a href="../VALIDATION.md">verification notes</a> explain the fixtures, failures and limits.</p>
+<p class="scope">The <a href="../VALIDATION.md">verification notes</a> separate software checks, simulated display scales and independent CAD measurements from operator acceptance.</p>
 </section>
 <section aria-labelledby="open">
-<h2 id="open">U21 · First job after the break</h2>
+<h2 id="open">What to try on your workstation</h2>
 <div class="next">
-<article><h3>Datum and Sketch</h3><ol>
-<li>Pick a visible datum in Inferred mode. Check the control location. <small>Image 1</small></li>
-<li>Choose a sketch support. OK closes placement and starts sketching.</li>
-<li>Snap a line to the intended side of a circle and retain tangency. <small>Image 2</small></li>
-<li>Check the view and visible objects after Finish Sketch. <small>Image 3</small></li>
+<article><h3>Current behavior</h3><ol>
+<li>Datum Plane starts on Inferred. Sketch placement closes on OK.</li>
+<li><a href="U21-WALK.html#contacts">Hover picks a tangent side.</a> Finish restores the model view.</li>
+<li>Studio Spline snaps to the center, rim or another curve. Use QuickPick at overlaps.</li>
+<li><a href="U21-PATHS.html">Open profiles</a> produce sheets. Show restores a consumed sketch. Ctrl-click Now to move through history.</li>
 </ol></article>
-<article><h3>Curves, sheets and defaults</h3><ol start="5">
-<li>Snap Studio Spline points to the circle center, rim and other curves. <small>Image 4</small></li>
-<li>Extrude a line, open polyline or spline as a sheet. Verify the default body choice. <small>Image 5</small></li>
-<li>Compare the initial selection mode and hover cue with NX at every step.</li>
+<article><h3>Limits and next checks</h3><ol>
+<li>Graphical defaults and physical mouse timing can vary by NX role.</li>
+<li>Use Inferred for an open sheet or <a href="U21-PATHS.html#wall">Two-Sided</a> for a wall. Two explicit settings differ in the <a href="U21-PATHS.html#nx-compare">14 NX cases</a>.</li>
+<li>Review a moved face corner and use the internal sketch as the first section owner.</li>
+<li>Work is paused. U22 will check continuity at a seam after the owner resumes. The clean PC test remains open.</li>
 </ol></article>
 </div>
-<div class="resume"><h3>All seven reports remain open</h3>
-<p>See the <a href="../../HANDOVER.md#next-checkpoint">reproduction steps and acceptance checks</a>. The five original images are in <code>dist/handovers/U21.html</code> on the owner’s PC. Compare the imported boundary after these reports.</p></div>
+<div class="resume"><h3>During the break</h3>
+<p>No input is needed. If a gesture differs, give the first unexpected click, active tool and expected highlight in the <a href="U21.html#feedback-title">local feedback form</a>. For a starting model, open a <a href="SELECTION-GUIDE.md#repeat-the-examples">practice file</a>.</p></div>
 </section>
 </main>
 <footer class="container">
-<div class="flex"><nav aria-label="Project"><a href="../../HANDOVER.md">Technical handover</a><a href="../../AGENTS.md">Agent instructions</a><a href="../TECHNOLOGY.md">Libraries</a><a href="../../bat/GettingStarted.html">Windows setup</a></nav>
-<a href="evidence/U20.json">Tested source <code>a3ec0e67a385</code></a></div>
+<div class="flex"><nav aria-label="Project"><a href="../../HANDOVER.md">Engineering handover</a><a href="../../AGENTS.md">Agent instructions</a><a href="../TECHNOLOGY.md">Libraries</a><a href="../../bat/GettingStarted.html">Windows setup</a></nav>
+<a href="evidence/U21.json">Source <code>82aa30bc36da</code></a></div>
 </footer>
-
 </body></html>

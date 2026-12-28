@@ -1,0 +1,167 @@
+{
+  "gate": "U21",
+  "code_commit": "bf6ffd01b3923d9e00adbeef6e9fde06e12908a2",
+  "bootstrap_commit": "da19edc29d82ad7613e7fdf68a1794e01e9ce402",
+  "installer_sha256": "9915a9f70245ecfee3f36b7084911898bb9efe9f45d02703849c58a31c9a7042",
+  "installer_bytes": 5276,
+  "application_manifest_sha256": "69d8e7b6e365ed5aeea1199e303dbcf7af2d2ead4c9e24581859086d0b145a21",
+  "runtime": "FreeCAD 26.3.0 Windows x64",
+  "runtime_sha256": "097f7bb05e43770583599ed9f079ae3a70649be23a776fa7c426cb33c3413a5a",
+  "runtime_bytes": 361281290,
+  "setup": {
+    "started_utc": "2026-12-27T17:18:47+00:00",
+    "finished_utc": "2026-12-27T17:21:44+00:00",
+    "elapsed_s": 176.265,
+    "log_sha256": "ef5db173ce9463147fe1ae6b27502a401981bcc65d4d7db380d6fb42f50b7e6f",
+    "exit": 0,
+    "command": "powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File .\\verification\\check_installer.ps1 -Full",
+    "assertions": [
+      "cancel before any files are written",
+      "Another shortcut",
+      "unrelated link unchanged",
+      "empty folder",
+      "unrelated destination preserved",
+      "No download was attempted",
+      "failed its checksum",
+      "bad archive leaves no launcher, extraction or partial file",
+      "onboarding opens with offline and shortcut choices",
+      "invalid path shows a recoverable message",
+      "back restores the choices",
+      "background failure reaches the welcome window",
+      "offline install in a fresh folder",
+      "console-free target, arguments, working folder and icon",
+      "Windows shortcut opens Model",
+      "Windows shortcut opens Guide",
+      "Windows shortcut opens Training arm",
+      "Windows shortcut opens STEP",
+      "launch checks isolate settings",
+      "repeat install reuses build and keeps profile",
+      "repair restores the installed icon without temporary files",
+      "only the installation-folder launcher remains when desktop creation is off",
+      "Windows shortcut opens Folder shortcut"
+    ]
+  },
+  "windows_launchers": [
+    {
+      "path": "Ascend NX.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 3.453,
+      "platform": "windows",
+      "workspace_ready": true,
+      "log_sha256": "ae618a1cd4a7d43edb47ed5faef78398825ce504d23b6129129b27e58f05d1b1"
+    },
+    {
+      "path": "examples/Open example.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 3.39,
+      "platform": "windows",
+      "workspace_ready": true,
+      "log_sha256": "44c6da1ce6d3a5ad369031b681cb9a19a5dead64c8b170bb59f039422cf67515"
+    },
+    {
+      "path": "examples/Open Four Bar.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 5.329,
+      "platform": "windows",
+      "workspace_ready": true,
+      "log_sha256": "d33c0471d86fcfce9da85a779347eead127b5edd12a5ff738850b25892e90475"
+    },
+    {
+      "path": "examples/Open Guide.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 4.86,
+      "platform": "windows",
+      "workspace_ready": true,
+      "log_sha256": "21ee34c94c8f4a5ba9a5a72264e00ba396639822ef64b3adbf8eecd2d6e245f9"
+    },
+    {
+      "path": "examples/Open Index Set.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 4.625,
+      "platform": "windows",
+      "workspace_ready": true,
+      "log_sha256": "f10babeef4c526068cd8e3c5cb61c3dda4c9ed14ceea020555e6abc085fcdc1a"
+    },
+    {
+      "path": "examples/Open Linear Stage.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 5.406,
+      "platform": "windows",
+      "workspace_ready": true,
+      "log_sha256": "ae618a1cd4a7d43edb47ed5faef78398825ce504d23b6129129b27e58f05d1b1"
+    },
+    {
+      "path": "examples/Open STEP Guide.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 5.062,
+      "platform": "windows",
+      "workspace_ready": true,
+      "log_sha256": "f10babeef4c526068cd8e3c5cb61c3dda4c9ed14ceea020555e6abc085fcdc1a"
+    },
+    {
+      "path": "examples/Open UR10e.cmd",
+      "exit_code": 0,
+      "elapsed_seconds": 4.36,
+      "platform": "windows",
+      "workspace_ready": true,
+      "log_sha256": "fd230a5de98f3a8892307ba3b2bf7bf2909c25ff659151797328594a66549b20"
+    }
+  ],
+  "all_module_import": {
+    "libraries": {
+      "freecad": [
+        "26",
+        "3",
+        "0",
+        "20261203 (Git shallow)"
+      ],
+      "occt": "8.0.2",
+      "pyside6": "6.11.3",
+      "qt": "6.11.3",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "python": "3.13.18"
+    },
+    "modules": 629,
+    "files": 637,
+    "directory": "87b14eec553d0baa",
+    "interpreter": "3.13.18",
+    "match": true
+  },
+  "installed": {
+    "steps": [
+      "Install offline to a fresh destination and disposable desktop",
+      "Check each staged file, offline application version and digest against this checkout",
+      "Import each module, then exercise W0 through W6 with installed application code and a separate test harness"
+    ],
+    "checked_files": 637,
+    "walkthrough_modules": 360,
+    "receipt": "U21-installed-walkthrough.json",
+    "exit": 0
+  },
+  "logs": {
+    "installation": {
+      "started_utc": "2026-12-27T17:21:44+00:00",
+      "finished_utc": "2026-12-27T17:23:14+00:00",
+      "elapsed_s": 90.204,
+      "log_sha256": "1b05c58f6f44d508304f1a49e5880fb79bd4aed15113f4e73bc62b1466b89eb8",
+      "exit": 0
+    },
+    "imports": {
+      "started_utc": "2026-12-27T17:24:32+00:00",
+      "finished_utc": "2026-12-27T17:24:39+00:00",
+      "elapsed_s": 6.25,
+      "log_sha256": "dddcfcfdf61112f9f6f65d1426045f62975971e3de7d01d6189f07f570266f07",
+      "exit": 0
+    },
+    "guide": {
+      "started_utc": "2026-12-27T17:24:39+00:00",
+      "finished_utc": "2026-12-27T17:25:51+00:00",
+      "elapsed_s": 72.719,
+      "log_sha256": "648662ffedf4e0dfe44f382ebfd2321ab82283fb6e5a03720d4b67f9da153f0c",
+      "exit": 0
+    }
+  },
+  "limits": "Local Windows 11 PC. A separate clean machine, user role and monitor check remain open.",
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa"
+}

@@ -2,11 +2,11 @@
 
 Open [the Guide assembly](../../examples/Open%20Guide.cmd) on Windows. This is a new editable example each time. [The STEP example](../../examples/Guide.step) is the version used in the NX 2406 transfer check. Keep a native FCStd project for feature edits, expressions, groups and constraints.
 
-**Edition guide.** These instructions describe the U16 workspace. See [version boundaries](../../STATUS.md#which-copy-to-use) for the older portable ZIP, and [all guides](../INDEX.md) for additional operations. Local extraction is available in this workspace. Extracting a selected region directly from a sibling occurrence remains a separate prototype.
+**Edition guide.** This handover uses the U21 workspace. The original Guide exercise is still available. [Version boundaries](../../STATUS.md#which-copy-to-use) distinguish older portable ZIPs. To begin on a single part, use the [datum-to-sheet exercise](../usability/U21-WALK.html). See [all guides](../INDEX.md) for more operations. Local extraction is available. Extraction directly from a sibling occurrence remains a separate prototype.
 
 ## Current interaction guide
 
-See the [U13–U17 review](../usability/index.html) and [command comparison](../usability/U16-COMMANDS.html) for the 26 December build. Switch language and appearance in the top bar. Drag the navigator divider to resize it. Right-click a heading to select columns. The three navigators share one view. A saved sketch opens directly with a double-click. Press Enter to accept a sketch dimension. Start a spline with your own points. Use the ellipsis on a pick row to inspect the available filters and rules.
+See the [U21 review](../usability/index.html) and [command comparison](../usability/U21-COMMANDS.html) for the holiday build. Switch language and appearance in the top bar. Drag the navigator divider to resize it. Right-click a heading to select columns. The three navigators share one view. A saved sketch opens directly with a double-click. Press Enter to accept a sketch dimension. Start a spline with your own points. Use the ellipsis on a pick row to inspect the available filters and rules.
 
 To revisit a feature, click the timeline or **Now**. Ctrl-click a **Time Stamp** cell to jump directly, or Ctrl-click names to select several features. Right-click Extrude or Revolve and choose **Show Sketch**. The sketch's own **Show** cell also restores it. Use **Curve** to isolate it for the next pick. See the [navigator guide](../usability/NAVIGATOR-INTERACTION.md) for layers, temporary visibility and shared occurrences.
 

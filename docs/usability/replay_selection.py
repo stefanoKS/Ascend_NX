@@ -1,4 +1,4 @@
-"""Run the U13–U20 examples against the latest measurements without changing the recorded evidence.
+"""Run the selection examples against U21 without changing the recorded evidence.
 
 Use Python 3.10+ on a Windows checkout with the pinned runtime already present.
 Run from the project root. Every run creates a new folder under .runtime/checks.
@@ -16,17 +16,17 @@ ROOT = HERE.parents[1]
 RUNTIME = ROOT / ".runtime" / "FreeCAD_26.3-Windows-x86_64"
 PYTHON = RUNTIME / "bin" / "python.exe"
 CASES = (
-    ("check_history", "U20-history", "offscreen"),
-    ("check_sections", "U20-sections", "offscreen"),
-    ("check_surfaces_and_edges", "U20-surfaces", "offscreen"),
-    ("check_rail", "U18-composite", "offscreen"),
-    ("check_network", "U19-network", "offscreen"),
-    ("check_mirrored_pins", "U20-pins", "offscreen"),
+    ("check_history", "U21-history", "offscreen"),
+    ("check_sections", "U21-sections", "offscreen"),
+    ("check_surfaces_and_edges", "U21-surfaces", "offscreen"),
+    ("check_rail", "U21-composite", "offscreen"),
+    ("check_network", "U21-network", "offscreen"),
+    ("check_mirrored_pins", "U21-pins", "offscreen"),
 )
 DISPLAY = (
-    ("check_pick_feedback", "U20-feedback", "offscreen"),
-    ("check_display", "U20-art", "offscreen"),
-    ("check_display", "U20-windows", "windows"),
+    ("check_pick_feedback", "U21-feedback", "offscreen"),
+    ("check_display", "U21-art", "offscreen"),
+    ("check_display", "U21-windows", "windows"),
 )
 
 
@@ -34,7 +34,7 @@ def read(file):
     return json.loads(file.read_text(encoding="utf-8"))
 
 
-def run(case, folder):
+def run(case, folder, *, capture=False):
     script, name, platform = case
     target = folder / name
     plugins = RUNTIME / "lib/qt6/plugins"
@@ -57,12 +57,14 @@ def run(case, folder):
                         str(target)], cwd=ROOT, env=env, check=True)
     display = script == "check_display"
     current = read(target / ("report.json" if display else "measurements.json"))
-    expected = read(HERE / "evidence" / (name + ".json"))
     if current.get("qt_platform", current.get("platform", "offscreen")) != platform:
         raise RuntimeError(f"{name} used an unexpected Qt platform")
     if display and current["summary"]["horizontal_overflow"]:
         raise RuntimeError(f"Horizontal overflow in {name}")
-    keys = ("summary", "methods") if display else ("checks",)
+    if capture:
+        return dict(source_sha256=current["source_sha256"], platform=platform, compared=[])
+    expected = read(HERE / "evidence" / (name + ".json"))
+    keys = ("summary", "methods", "visits") if display else ("checks",)
     if script == "check_network":
         keys = ("measurements",)
     matched = all(current[key] == expected[key] for key in keys)
@@ -76,6 +78,8 @@ def run(case, folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--display", action="store_true", help="also check overlapping picks, floating controls and both Qt platforms")
+    parser.add_argument("--capture", action="store_true",
+                        help="collect a fresh local candidate without comparing or publishing results")
     args = parser.parse_args()
     if not PYTHON.exists():
         parser.error("Run the project launcher once to prepare the pinned runtime.")
@@ -84,10 +88,13 @@ def main():
     folder = Path(mkdtemp(prefix="selection-", dir=parent))
     print("Results", folder, flush=True)
     cases = CASES + (DISPLAY if args.display else ())
-    results = {case[1]: run(case, folder) for case in cases}
+    results = {case[1]: run(case, folder, capture=args.capture) for case in cases}
     if len({v["source_sha256"] for v in results.values()}) != 1:
         raise RuntimeError("The program changed during the checks. Repeat on a frozen checkout.")
     (folder / "summary.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf8")
+    if args.capture:
+        print("Captured", len(results), "reports for review. No comparison made.")
+        return
     print("Matched", len(results), "reports on",
           "the recorded build" if all(v["same_build"] for v in results.values()) else "a different build")
 

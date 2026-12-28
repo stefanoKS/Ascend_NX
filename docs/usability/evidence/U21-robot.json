@@ -1,0 +1,80 @@
+{
+  "fixture": "Private UR10e STEP assembly verified after the part benchmark",
+  "guide": "../../guides/UR10E.md",
+  "started_utc": "2026-12-27T17:20:58+00:00",
+  "elapsed_seconds": 360.154,
+  "log_sha256": "405b9637cf4272479d57c3b445d1638fd2bec31dc571b69e7524cbfcf34e299a",
+  "links": 7,
+  "solids_reopened": 23,
+  "joints": 6,
+  "independent_motion_checks": 6,
+  "rejected": {
+    "out_of_reach": "Target is outside the reach of this Hinge chain",
+    "travel": "J3 · Elbow · Joint travel limit exceeded"
+  },
+  "tests": {
+    "position_only": {
+      "target_mm": [
+        -600.0,
+        -350.0,
+        550.0
+      ],
+      "solved_tcp_mm": [
+        -599.9999999999992,
+        -349.9999999999999,
+        550.0000000000001
+      ],
+      "position_only": true,
+      "error_mm": 8.118864148562864e-13,
+      "nominal_error_mm": 0.004531746861335472,
+      "largest_gap_mm": 5.684341886080802e-14,
+      "evaluations": 5,
+      "preview_unchanged": true,
+      "undo_redo": true
+    },
+    "offset_tcp": {
+      "target_mm": [
+        -660.0,
+        -290.0,
+        370.0
+      ],
+      "solved_tcp_mm": [
+        -660.0,
+        -290.0,
+        370.0000000000001
+      ],
+      "position_only": false,
+      "error_mm": 1.1368683772161603e-13,
+      "nominal_error_mm": 0.004531731062969372,
+      "largest_gap_mm": 9.987170412891968e-14,
+      "evaluations": 5,
+      "preview_unchanged": true,
+      "undo_redo": true,
+      "orientation_error_deg": 2.2225339422973422e-14
+    },
+    "fixed_orientation": {
+      "target_mm": [
+        -650.0,
+        -320.0,
+        390.0
+      ],
+      "solved_tcp_mm": [
+        -650.0000000000001,
+        -319.9999999999999,
+        390.0000000000002
+      ],
+      "position_only": false,
+      "error_mm": 2.7847474288855413e-13,
+      "nominal_error_mm": 0.004531675656288136,
+      "largest_gap_mm": 1.2715538963571249e-13,
+      "evaluations": 5,
+      "preview_unchanged": true,
+      "undo_redo": true,
+      "orientation_error_deg": 2.652047919962184e-14
+    }
+  },
+  "original_nominal_length_difference_mm": 0.0045299499618067784,
+  "reopened_rim_error_mm": 3.788092517776508e-12,
+  "limits": "CAD solver check with geometry-specific dimensions. No hardware, controller, collision or operational safety claim. The private file was not submitted to another application or included with the distribution.",
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa"
+}

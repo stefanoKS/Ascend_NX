@@ -1,26 +1,33 @@
 # Ascend NX documentation
 
-**26 December 2026 · U20 modeling and interaction review**
+**28 December 2026 · U21 holiday handover**
 
 Start with the [one-page overview](usability/HANDOVER.html), [technical handover](../HANDOVER.md), [current status](../STATUS.md) and [offline HTML review](usability/index.html). The original reports, test lists and 23 December inventory refer to their own snapshots. Review the [build comparison](../STATUS.md#which-copy-to-use) before drawing conclusions from them.
 
 | I want to | Start here | Supporting material |
 | --- | --- | --- |
-| Review the current command list | [Search 639 entries](usability/U20-COMMANDS.html) · [U20](usability/U20.html) | [476 command routes](usability/evidence/U20-actions.json) · [190 part panels](usability/evidence/U20-base.json) |
+| Follow the seven owner reports | [Datum to sheet](usability/U21.html) · [Operator steps](usability/U21-WALK.html) · [日本語](usability/U21-WALK.html#ja-01) | [Part walk](usability/evidence/U21-part.json) · [Independent STEP return](usability/evidence/U21-exchange.json) |
+| Distinguish On and Tangent | [Compare hover with the accepted contact](usability/U21-WALK.html#contacts) | [Five fixed pixels](usability/evidence/U21-contacts.json) · [Installed checks](usability/evidence/U21-installed-picks.json) |
+| Type an open profile | [Profile and Polyline](usability/U21-PATHS.html) · [日本語](usability/U21-PATHS.html#ja-profile-01) | [Check 12 + 8 mm paths](usability/evidence/U21-paths.json) · [Seven typed trials](usability/evidence/U21-typed.json) · [Pointer comparison](usability/evidence/U21-new-model.json) |
+| Add a wall to an open section | [Sheet, wall and result](usability/U21-PATHS.html#wall) | [Offset measurements](usability/evidence/U21-wall.json) · [Saved sheet edits](../tests/extents/test_wall_output.py) |
+| Choose the wall direction | [14 NX comparisons](usability/U21-PATHS.html#nx-compare) | [NXOpen inputs](usability/evidence/U21-nx-offsets.json) · [Ascend results](usability/evidence/U21-offsets.json) |
+| Check two returned sheets | [Export and reimport](EXCHANGE.md#u21--a-pair-of-open-sheets) | [Comparison script](usability/check_sheet_exchange.py) · [NX return measurements](usability/evidence/U21-exchange.json) |
+| Inspect Studio Spline | [Compare 324 curves](usability/U21-SPLINES.html) | [NX measurements](usability/evidence/U21-nx2406.json) · [Ascend results](usability/evidence/U21-splines.json) |
+| Review the current command list | [Search 642 entries](usability/U21-COMMANDS.html) · [U21](usability/U21.html) | [476 command routes](usability/evidence/U21-actions.json) · [190 part panels](usability/evidence/U21-base.json) |
 | Edit picked members | [U18](usability/U18.html) · [Composite Curve](usability/CURVE-INTERACTION.md) | [Fresh-process rail check](usability/check_rail.py) · [QuickPick](usability/evidence/U20-feedback.json) |
 | Choose a mesh or sweep start | [U19](usability/U19.html) | [Measured network](usability/evidence/U19-network.json) |
-| Keep the next click clear | [U20](usability/U20.html) | [Extend Sheet](usability/evidence/U20-extend.json) · [Repeat the checks](usability/replay_selection.py) |
+| Keep the next click clear | [U20](usability/U20.html) | [Extend Sheet](usability/evidence/U21-extend.json) · [Repeat the checks](usability/replay_selection.py) |
 | Move in history or show a sketch | [U9](usability/U9.html) · [Navigation steps](usability/NAVIGATOR-INTERACTION.md) | [Click tests](../tests/integration/test_history_pointer.py) · [Plate measurements](usability/evidence/U9-plate.json) |
-| Inspect a pick window or a symbol | [Selection by command](usability/SELECTION-REVIEW.html) · [U10](usability/U10.html) · [U11](usability/U11.html) | [Icon scope](usability/ICONS-OPTIONS.md) · [Alternate modes](usability/evidence/U20-optional.json) |
+| Inspect a pick window or a symbol | [Selection by command](usability/SELECTION-REVIEW.html) · [U10](usability/U10.html) · [U11](usability/U11.html) | [Icon scope](usability/ICONS-OPTIONS.md) · [Alternate modes](usability/evidence/U21-optional.json) |
 | Check the selected interval | [Three-cutter illustration](usability/evidence/U10-cut-selection.png) · [Curve guide](usability/CURVE-INTERACTION.md) | [Reopen results](usability/evidence/U10-span.json) · [Spline regression](../tests/extents/test_section_intent.py) |
-| Find or compare icons | [Search 671 entries](usability/U20.html#tools) · [Try 12 pairs](usability/ICON-REVIEW.html) | [Rendering checks](usability/evidence/U11-art.json) |
-| Compare a workflow with NX | [Comparison plan](usability/PARITY-PLAN.md) · [Reference key](NX-SOURCES.md) | [Gate criteria](usability/GATES.md) · [Review feedback](usability/U20.html#feedback-title) |
+| Find or compare icons | [Search 683 entries](usability/U21.html#tools) · [Try 12 pairs](usability/ICON-REVIEW.html) | [Rendering checks](usability/evidence/U11-art.json) |
+| Compare a workflow with NX | [Comparison plan](usability/PARITY-PLAN.md) · [Reference key](NX-SOURCES.md) | [Gate criteria](usability/GATES.md) · [Review feedback](usability/U21.html#feedback-title) |
 | Pick objects or change view | [U5 navigators](usability/U5.html) · [Mouse and view comparison](usability/NX-CLICK-AUDIT.md) | [History and suppression](usability/NAVIGATOR-INTERACTION.md) · [Display controls](usability/evidence/U8-display-options.json) |
 | Edit sketches | [U6](usability/U6.html) · [Reentry, arcs and constraints](usability/SKETCH-INTERACTION.md) | [Dimension entry](guides/SKETCH.md) · [Sketch options](usability/evidence/U6-sketch-options.json) |
 | Select curves or position a datum | [U7](usability/U7.html) · [Path and station guide](usability/CURVE-INTERACTION.md) | [Datum methods](usability/evidence/U8-methods-options.json) · [Surface comparison](usability/NX-SURFACE-AUDIT.md) |
 | Check assembly positioning | [Assembly options](usability/ASSEMBLY-OPTIONS.md) · [Cylindrical Joint](usability/CYLINDRICAL-JOINT.md) | [Constraints](guides/MATE-OPTIONS.md) · [Occurrence selection](usability/NAVIGATOR-INTERACTION.md) |
 | Review detailed command gaps | [Modeling](usability/NX-MODELING-AUDIT.md) · [Editing](usability/NX-EDIT-AUDIT.md) | [Analysis](usability/NX-ANALYSIS-AUDIT.md) · [Tools](usability/NX-TOOLS-AUDIT.md) |
-| Verify a current case | [U20 tests](usability/U20-CHECKS.html) · [Case list](usability/evidence/U20-tests.json) | [U20 source and verdict](usability/evidence/U20.json) · [Guide runs](usability/evidence/U20-walkthrough.json) · [Installation](usability/evidence/U20-install.json) |
+| Verify a current case | [U21 tests](usability/U21-CHECKS.html) · [Case list](usability/evidence/U21-tests.json) | [Source and verdict](usability/evidence/U21.json) · [Guide runs](usability/evidence/U21-guide.json) · [Installation](usability/evidence/U21-install.json) |
 | Find or change code | [Source map](../src/README.md) · [Application entry](../src/ui/main.py) | [Tests](../tests/README.md) · [Verification tools](../verification/README.md) |
 | Run a sample model | [Examples and launchers](../examples/README.md) | [Integrated workflow](guides/INTEGRATED.md) · [Robot assembly](guides/UR10E.md) |
 | Set up a Windows PC | [Get Install.bat](https://github.com/stefanoKS/Ascend_NX/blob/main/bat/Install.bat) · [First steps](../bat/GettingStarted.html) | [Install, repair and work offline](../bat/README.md) · [Installation review](usability/I0.html) |
@@ -39,7 +46,7 @@ Start with the [one-page overview](usability/HANDOVER.html), [technical handover
 
 ## Current modeling checks
 
-[Selection steps](usability/SELECTION-GUIDE.md) · [U13 Inside picks](usability/U13.html) · [U14 Sections](usability/U14.html) · [U15 Faces and edges](usability/U15.html) · [U16 Integrated review](usability/U16.html) · [U17 Assembly and STEP](usability/U17.html) · [U18 Curve edits](usability/U18.html) · [U19 Surface picks](usability/U19.html) · [U20 Layout](usability/U20.html)
+[Selection steps](usability/SELECTION-GUIDE.md) · [U13 Inside picks](usability/U13.html) · [U14 Sections](usability/U14.html) · [U15 Faces and edges](usability/U15.html) · [U16 Integrated review](usability/U16.html) · [U17 Assembly and STEP](usability/U17.html) · [U18 Curve edits](usability/U18.html) · [U19 Surface picks](usability/U19.html) · [U20 Layout](usability/U20.html) · [U21 Datum to sheet](usability/U21.html)
 
 ## Follow an example
 

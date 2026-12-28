@@ -4,7 +4,7 @@
 
 Ascend NX runs locally without a paid CAD seat or license server. Siemens NX 2406.1700 provided a workflow reference and a separate STEP translator for the interoperability checks. Only the optional reference trials use NX.
 
-**26 December 2026 · Modeling and assembly review.** Start with the [one-page overview](docs/usability/HANDOVER.html). This is a development build. Operator and independent clean-machine acceptance remain open.
+**U21 · Holiday build · 28 December 2026 UTC.** Development is paused. The Windows build is ready for the tested modeling workflows. [Open the design review](docs/usability/U21.html), [follow the 19 illustrated steps in English or Japanese](docs/usability/U21-WALK.html) or [read the one-page handover](docs/usability/HANDOVER.html). Compare [point and tangent snaps](docs/usability/U21-WALK.html#contacts) or [14 open-section results](docs/usability/U21-PATHS.html#nx-compare). Physical operator and independent clean-machine acceptance remain open.
 
 ## Install on a new PC
 
@@ -12,15 +12,15 @@ Ascend NX runs locally without a paid CAD seat or license server. Siemens NX 240
 
 1. Open **[Install.bat on GitHub](https://github.com/stefanoKS/Ascend_NX/blob/main/bat/Install.bat)** and choose **Download raw file**. You only need that file.
 2. Double-click **Install.bat**. Keep **Create an Ascend NX desktop shortcut** checked and choose **Install**. Allow 3 GB of free space.
-3. Choose **Open Ascend NX** or **Open Guide assembly**. Use **First steps** for an illustrated exercise.
+3. Choose **Open Ascend NX** or **Open Guide assembly**. Choose **First steps** in setup for the illustrated exercise.
 
 Setup downloads and checks the app and FreeCAD 26.3 (361 MB) automatically. You can work offline after installation. Windows supplies the setup tools. You do not need to install Git or Python or run setup as administrator.
 
-Already have a copy of the project? Open **[bat/Install.bat](bat/Install.bat)** to use its local files. For development, **[Create Desktop Shortcut.bat](bat/Create%20Desktop%20Shortcut.bat)** launches that working copy directly. See [offline setup, updates and removal](bat/README.md), [first steps](bat/GettingStarted.html) and the [installation review](docs/usability/I0.html).
+Already have a copy of the project? Open **[bat/Install.bat](bat/Install.bat)** to use its local files. For development, **[Create Desktop Shortcut.bat](bat/Create%20Desktop%20Shortcut.bat)** creates a link to that working copy. See [offline setup, updates and removal](bat/README.md), [first steps](bat/GettingStarted.html) and the [installation review](docs/usability/I0.html).
 
 ## Find your way around the project
 
-Start [Ascend NX.cmd](Ascend%20NX.cmd) for a blank design. The [example launchers](examples/README.md) live beside the public models. The developer entry point remains [run.cmd](run.cmd).
+Double-click [Ascend NX.cmd](Ascend%20NX.cmd) to open a millimeter **Model** with Datum CSYS. **New → Model** restores that starting setup. The separate **Blank** template omits the datum. Use [Open Guide.cmd](examples/Open%20Guide.cmd) to explore an assembly. The developer entry point is [run.cmd](run.cmd).
 
 | Folder | What belongs here |
 | --- | --- |
@@ -34,12 +34,18 @@ Start [Ascend NX.cmd](Ascend%20NX.cmd) for a blank design. The [example launcher
 
 Keep local settings and downloaded binaries in `.runtime`, private example geometry in `local-models` and generated packages in `dist`. These locations are ignored by Git.
 
-## Review the 26 December build
+## Try the U21 workflow
 
-Open the **[HTML review](docs/usability/index.html)** locally. Its 25 checkpoints describe the measured builds, next steps and useful operator feedback. [Find a command](docs/usability/U20-COMMANDS.html) by English or Japanese name, command ID or field. [Compare inputs](docs/usability/SELECTION-REVIEW.html) or follow the [selection guide](docs/usability/SELECTION-GUIDE.md). The review works offline. The Siemens links require internet access.
+Open the **[HTML review](docs/usability/index.html)** locally. Its 26 checkpoints describe what was measured, what comes next and where operator feedback would help. [Find a command](docs/usability/U21-COMMANDS.html) by name, ID or field, [inspect its selection rules](docs/usability/SELECTION-REVIEW.html) or follow the [selection guide](docs/usability/SELECTION-GUIDE.md). The review works offline. The linked Siemens topics require internet access.
+
+For a short exercise, open `08 Extrude an open chain.FCStd` from the [separate practice set](HANDOVER.md#local-offline-handover) with **File → Open**. Click blank space, choose **Home → Extrude**, and click the first leg with **Infer Curves**. Both legs should highlight. Set the in-view **End** to 5 mm, press Enter and click OK. The resulting sheet measures **100 mm²**. [Start from a new Model instead](docs/usability/U21-PATHS.html) if you do not have the practice set.
 
 | Try this | What to look for |
 | --- | --- |
+| [Create a sketch](docs/usability/U21-WALK.html#en-03) | Choose Home → Datum Plane → Inferred, click Datum CSYS → XY plane in the view, enter 5 mm and click OK. Start Sketch, choose Datum Plane 1 and press OK. The grid, constraints and Finish Sketch replace the setup window. |
+| [Draw a tangent and a spline](docs/usability/SELECTION-REVIEW.html#studio_spline/points) | Approach a circle from either side for tangency. Hold Shift for a horizontal or vertical line, or Alt for a free point. Finish Sketch. Choose Studio Spline, hover over the center and then the circumference. Use the three dots for snap modes and type filters. |
+| [Extrude an open profile](docs/usability/U21-PATHS.html) | Draw a 20 mm line or two legs of 12 and 8 mm. Leave [Infer Curves](docs/usability/SELECTION-REVIEW.html?rule=Infer#extrude/section) active. Type 5 mm in End. Select the sheet to check its area of 100 mm². |
+| [Change a sheet to a solid wall](docs/usability/U21-PATHS.html#wall) | Edit the two-leg extrusion. Choose **Offset → Total thickness** and enter **1 mm**. Check for one solid with 100 mm³ volume and 250 mm² area. |
 | [Restore a consumed sketch](docs/usability/U16.html) | Ctrl-click a timeline position or Time Stamp. Return to the latest feature. Right-click the extrusion, choose Show Sketch and double-click the profile. |
 | [Edit part of a curve](docs/usability/U18.html) | Use the right-click rule menu on a picked segment. Shift-click an end segment to remove it. Pause before clicking to narrow an overlap in QuickPick. |
 | [Set the start of a surface](docs/usability/U19.html) | Pick an existing Origin rail in Through Curve Mesh. In Swept, change Seam % and move that section to verify which start follows the move. |
@@ -47,20 +53,20 @@ Open the **[HTML review](docs/usability/index.html)** locally. Its 25 checkpoint
 | [Choose a region](docs/usability/U13.html) | Hover in a divided sketch. Confirm the opening and the source before clicking. Use a member’s right-click menu to change just one set. |
 | [Join separate curves](docs/usability/U14.html) | Select Chain Between. Pick two ends, inspect the section order, then replace one row. |
 | [Select faces and rims](docs/usability/U15.html) | Compare Tangent Faces in Thicken and Loop versus Perimeter in Law Extension. |
-| [Inspect symbols](docs/usability/ICON-REVIEW.html) | Compare small command icons, both palettes and active selections. The [gallery](docs/usability/U20.html#tools) also accepts Japanese search text. |
+| [Inspect symbols](docs/usability/ICON-REVIEW.html) | Compare command icons and active selections in both palettes. The [gallery](docs/usability/U21.html#tools) includes the nine Snap Point choices and accepts Japanese searches. |
 | [Constrain and mirror](docs/usability/U17.html) | Seat a pin, map it to the opposite bore, edit the plate in the assembly and inspect the four mates. |
 
-The [part benchmark](docs/usability/evidence/U20-base.json) opened 190 tools. It recorded 82 immediate creations with undo, 189 native edit checks and one independent copy. Thicken now requires an explicit source in mixed stock. The [input review](docs/usability/SELECTION-REVIEW.html) covers 887 opened input rows across those commands, 97 datum and WCS methods and 20 constraint types. A visible option still needs a geometry check for the intended part.
+The [part benchmark](docs/usability/evidence/U21-base.json) opened 190 tools. It recorded 82 immediate creations with undo, 189 saved edit checks and one independent copy. The [input review](docs/usability/SELECTION-REVIEW.html) covers 894 input visits across part tools, 100 datum and WCS methods and 20 constraint types. Opening an input does not establish that every geometry case succeeds.
 
-All [2,501 tests in 364 modules](docs/usability/U20-CHECKS.html) passed with no skips. The [verification guide](docs/VALIDATION.md) separates display checks, earlier U17 STEP exchanges through NX, installed workflow runs and the private robot benchmark. The robot geometry stays local. The public examples work without it.
+The [test index](docs/usability/U21-CHECKS.html) lists the individual cases. [Validation](docs/VALIDATION.md) separates automated CAD checks, simulated displays, independent STEP returns through NX and the private UR10e benchmark. Only the optional reference measurements require Siemens software. The example parts and replay tools run without it.
 
 [Project handover](HANDOVER.md) · [Technology and libraries](docs/TECHNOLOGY.md) · [All guides](docs/INDEX.md) · [December 23 archive](docs/reports/GPT_NX-holiday-handover-2026-12-23.pdf)
 
-With the pinned runtime ready, run `python -IB -X utf8 docs/usability/replay_selection.py --display` from the project root to repeat nine comparisons. They include a separate kernel process for reopening the curve. Each run writes to a new directory under `.runtime/checks`.
+After preparing the pinned runtime, run `python -IB -X utf8 docs/usability/check_part_flow.py` for the illustrated part and `python -IB -X utf8 docs/usability/replay_selection.py --display` for nine comparisons. Each run writes to a new folder under `.runtime/checks`.
 
 ## Start from a project folder
 
-On Windows x64, open **[Ascend NX.cmd](Ascend%20NX.cmd)** for a blank design or **[Open Guide.cmd](examples/Open%20Guide.cmd)** for an assembly. First launch needs the [pinned FreeCAD archive or a one-time download](runtime/README.md). Double-click **Plate-1**, open **Expressions**, select **HalfSpacing** and type **40 mm** to move both pins. Use **Ctrl+Z** to undo. [Read the integrated guide](docs/guides/INTEGRATED.md) or open the [tested STEP sample](examples/Guide.step).
+On Windows x64, open **[Ascend NX.cmd](Ascend%20NX.cmd)** for a new Model or **[Open Guide.cmd](examples/Open%20Guide.cmd)** for an assembly. First launch needs the [pinned FreeCAD archive or a one-time download](runtime/README.md). Double-click **Plate-1**, open **Expressions**, select **HalfSpacing** and type **40 mm** to move both pins. Use **Ctrl+Z** to undo. [Read the integrated guide](docs/guides/INTEGRATED.md) or open the [tested STEP sample](examples/Guide.step).
 
 ![Ascend NX with the Guide assembly in the shared work area](docs/usability/evidence/u4-guide.png)
 
@@ -92,7 +98,7 @@ Launch [run.cmd](run.cmd) and choose **Home → Datum CSYS**. Drag the orange ce
 
 **[Datum options and illustrated workflow](docs/guides/DATUM-SETTINGS.md)** · Select Top in the example and open Modeling. Use Offset plane for a spaced set, At angle for a new angled support or Rotate datum to change Top itself. The orange grip changes the active distance or angle. The [datum sweep](docs/guides/DATUM-SETTINGS.md#verification) exercised 62 methods and 12 WCS modes.
 
-Double-click [Open example.cmd](examples/Open%20example.cmd) to explore the rotated CSYS, linked plane, mirrored point and axis. Use [run.cmd](run.cmd) for a blank part. Double-click Fixture A in the Part Navigator and change its first offset from 100 to 125. The dependent geometry updates in preview.
+Double-click [Open example.cmd](examples/Open%20example.cmd) to explore the rotated CSYS, linked plane, mirrored point and axis. Use [run.cmd](run.cmd) for a new Model. Double-click Fixture A in the Part Navigator and change its first offset from 100 to 125. The dependent geometry updates in preview.
 
 [Operator guide, controls and G4 results](docs/M0.md) · [Runtime setup](runtime/README.md) · [Current status](STATUS.md)
 

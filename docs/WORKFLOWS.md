@@ -2,13 +2,31 @@
 
 See the [selection guide](usability/SELECTION-GUIDE.md) for input priority, section replacement, editable edges, picker recovery and assembly examples.
 
-**26 December 2026 · U20 handover.** [Ribbon and command locations](RIBBON.md) · [U5 navigation review](usability/U5.html) · [U20 review](usability/U20.html) · [Command review](usability/U20-COMMANDS.html)
+**27 December 2026 · U21.** [Ribbon and command locations](RIBBON.md) · [Navigation](usability/U5.html) · [Current review](usability/U21.html) · [Command review](usability/U21-COMMANDS.html)
 
 [History and Show Sketch](usability/U9.html) · [Input browser](usability/SELECTION-REVIEW.html) · [Per-tool selection](usability/U10.html) · [Method icons](usability/U11.html) · [NX comparison plan](usability/PARITY-PLAN.md)
 
 Open the command and activate a yellow input. From the ellipsis, choose the supported type and rule. The graphics-area strip follows the current input. Selecting a new row changes the target of the next pick. Cancel a partially selected chain before committing a different result. **Ctrl+click** on the history bar or Time Stamp jumps to a position. Ctrl-click names for multiple selection. The sketch Show cell and the consuming feature’s **Show Sketch** command restore the outline over the result.
 
 This guide describes the current source and retains the Guide fixture as a repeatable comparison plan. The reference is Siemens NX 2406.1700 and its [published workflows](REFERENCES.md). Actual action counts, timing and the owner's personalized NX layout remain unmeasured. The earlier walkthrough and option checks below apply to their recorded builds. They do not establish complete NX equivalence.
+
+## Try Profile or Polyline
+
+[Follow the seven illustrated steps](usability/U21-PATHS.html). In Sketch, choose Profile or Polyline and click the origin. Type `12`, Tab, `0`, Enter, then `8`, Tab, `90`, Enter. End the path with Escape for Profile or **End open** for Polyline. Finish Sketch, click blank space and open Extrude. Pick the first leg with Infer Curves active. Replace End with 5 mm, press Enter to preview and click OK. The selected sheet reports 100 mm². The separate edge-length readout counts the edges of the two faces.
+
+For a [wall on the same profile](usability/U21-PATHS.html#wall), edit the extrusion and choose **Offset → Total thickness**. Enter 1 mm in **Wall thickness**. The preview switches to a solid. At 5 mm travel its volume is 100 mm³ and its surface area is 250 mm². **Symmetric** takes the width per side, so 0.5 mm matches a 1 mm total. To return to the sheet before committing, choose **None / Profile shift**.
+
+For a wall on one side, use a fresh **Extrude** on the path from left to right, then up. Set the in-view End to 5 mm along +Z and press Enter to preview. Choose **Offset → Two-Sided**. In the dialog enter **0**, Tab, **1**, Tab for the two offsets. Enter in the dialog can commit the feature. The wall is outside the bend (105 mm³). **Reverse offset direction** moves the wall inside (95 mm³) without changing the extrusion arrow. [The comparison](usability/evidence/U21-offsets.json) records the two cases in which Ascend and NXOpen behaved differently.
+
+During Line input, Shift chooses the nearer sketch axis and Alt bypasses snapping for a free click. The current proposal updates when those keys or Snap change. After drawing, select an existing dimension and type a new value. Enter applies the change. Escape restores the previous value.
+
+## Make two sheets in one part
+
+Follow the [step-by-step example](usability/SELECTION-GUIDE.md#from-a-datum-to-two-sheets). On a new model, hover the Datum CSYS plane, pick it in Inferred and offset it. Create Sketch uses a separate placement step. OK opens the sketch tools and closes placement. With Snap and Infer on, hover near the desired side of the circle. If the cue says **On**, move slightly outwards until it says **Tangent**, then click. Finish returns the earlier camera. The Sketch tab is contextual and shares the same part and history.
+
+Use Studio Spline on the visible sketch. **Specify Points** accepts the circle center, the circumference and a line midpoint. In Extrude the three dots beside Select Curve control selection intent. Open **Section Options** for additional features and regions. Use the in-view End value or the Limits group. Inferred output chooses a sheet for an open line, wire or spline and a solid for a suitable closed section. Changing the curve rule and changing the body type are independent actions. Explicit Solid requires a closed or otherwise valid solid section.
+
+With an inferred planar face, Extrude can start Sketch. Finish returns to the same Extrude with its limits. A canceled internal sketch restores the earlier input and any pending chain. To use a complete face as a section, choose **Planar Face Boundary**. The [U21 results](usability/evidence/U21-part.json) cover the datum, all seven sketch edges, a linked curve, two sheet bodies, redisplay and rollback.
 
 ## Follow the command in progress
 

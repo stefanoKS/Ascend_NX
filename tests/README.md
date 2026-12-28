@@ -1,10 +1,24 @@
 # Automated checks
 
-**U20 · 26 December 2026.** The [case browser](../docs/usability/U20-CHECKS.html) and [named test list](../docs/usability/evidence/U20-tests.json) refer to `a3ec0e67a385`. Keep [U8](../docs/usability/U8-CHECKS.html) and [U4](../docs/usability/CHECKS.html) with their original case names and counts. Source packages live under `src`. Tests retain the `tests.` prefix.
+**U21 · 27 December 2026.** The [test browser](../docs/usability/U21-CHECKS.html) and [named tests](../docs/usability/evidence/U21-tests.json) identify the current source. Keep the [earlier U20 discovery](../docs/usability/U20-CHECKS.html) with its own measurements. Source packages live under `src`. Tests retain the `tests.` prefix.
+
+The [single-part walk](../docs/usability/check_part_flow.py) enters each tool on the ribbon and verifies real Qt recipients, visible geometry, native changes, an invalid edit and the separate STEP reopens. Use both [display profiles](../verification/README.md#repeat-the-display-checks) for gesture fixes.
+
+```powershell
+.\run.cmd test tests.command_windows.test_plane_inference tests.sketch_workflow.test_sketch_session tests.sketch_workflow.test_tangent_snap
+.\run.cmd test tests.curve_inputs.test_spline_snaps tests.curve_inputs.test_spline_degree tests.curve_inputs.test_trimmed_import
+.\run.cmd test tests.extents.test_auto_direction tests.extents.test_inferred_extrude tests.extents.test_open_sketch_inference
+.\run.cmd test tests.extents.test_section_options tests.extents.test_body_type_focus tests.command_windows.test_dimension_clearance tests.integration.test_datum_visibility
+python -IB -X utf8 docs/usability/check_part_flow.py
+python -IB -X utf8 docs/usability/check_new_model.py
+python -IB -X utf8 docs/usability/check_new_model.py --typed
+python -IB -X utf8 docs/usability/check_new_model.py --chain
+python -IB -X utf8 docs/usability/check_spline_reference.py
+```
 
 The [focused pointer replay](../docs/usability/check_history.py) covers the timeline, sketch display and native reopen. The [mirror trial](../docs/usability/check_mirrored_pins.py) checks constraint mapping on two uses of the pin. For the new selection regressions, include `tests.extents.test_section_transitions`, `tests.extents.test_nx_edge_intent`, `tests.curve_inputs.test_station_transitions`, `tests.surface_options.test_thicken_interaction` and `tests.tool_icons.test_u16_dialog_art`.
 
-For the selection and history fixes, use the [U20 verification notes](../verification/README.md), [input browser](../docs/usability/SELECTION-REVIEW.html) and these focused checks.
+For the selection and history fixes, use the [U21 verification notes](../verification/README.md), [input browser](../docs/usability/SELECTION-REVIEW.html) and these focused checks.
 
 ```powershell
 .\run.cmd test tests.integration.test_history_pointer tests.extents.test_section_interaction tests.extents.test_section_intent
@@ -14,6 +28,9 @@ For the selection and history fixes, use the [U20 verification notes](../verific
 .\run.cmd test tests.curve_inputs.test_composite_members tests.integration.test_quickpick_geometry
 .\run.cmd test tests.sweep_options.test_mesh_origin_picks tests.sweep_options.test_swept_seam_picks
 .\run.cmd test tests.command_windows.test_selection_strip tests.surface_options.test_extend_sheet_controls tests.surface_options.test_extend_sheet_picks
+.\run.cmd test tests.extents.test_wall_output tests.command_windows.test_wall_translation tests.sketch_workflow.test_numbered_prompts
+.\run.cmd test tests.sketch_workflow.test_fractional_picks tests.curve_inputs.test_fractional_spline
+.\run.cmd test tests.extents.test_open_wall_side tests.extents.test_wall_side_ui tests.command_windows.test_live_label_sizes
 python -IB -X utf8 docs/usability/replay_selection.py --display
 ```
 

@@ -1,0 +1,94 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "measurements": [
+    {
+      "name": "mesh-01-default",
+      "volume_mm3": 6283.18531,
+      "first_patch_center_mm": [
+        -6.3662,
+        -6.3662,
+        10.0
+      ],
+      "seams": null,
+      "reversed_rows": [
+        4
+      ]
+    },
+    {
+      "name": "mesh-02-north",
+      "volume_mm3": 6283.18531,
+      "first_patch_center_mm": [
+        -6.3662,
+        6.3662,
+        10.0
+      ],
+      "seams": null,
+      "reversed_rows": [
+        4
+      ]
+    },
+    {
+      "name": "mesh-03-reopened-input",
+      "volume_mm3": 6283.18531,
+      "first_patch_center_mm": [
+        -6.3662,
+        6.3662,
+        10.0
+      ],
+      "seams": null,
+      "reversed_rows": [
+        4
+      ]
+    },
+    {
+      "name": "mesh-04-east",
+      "volume_mm3": 6283.18531,
+      "first_patch_center_mm": [
+        6.3662,
+        6.3662,
+        10.0
+      ],
+      "seams": null,
+      "reversed_rows": [
+        4
+      ]
+    },
+    {
+      "name": "swept-01-cylinder",
+      "volume_mm3": 6283.18531,
+      "first_patch_center_mm": [
+        6.3662,
+        6.3662,
+        10.0
+      ],
+      "seams": null,
+      "reversed_rows": null
+    },
+    {
+      "name": "swept-02-quarter",
+      "volume_mm3": 4188.7902,
+      "first_patch_center_mm": [
+        -0.0,
+        6.3662,
+        10.0
+      ],
+      "seams": {
+        "@section2": "25"
+      },
+      "reversed_rows": null
+    },
+    {
+      "name": "swept-03-reopen-move",
+      "volume_mm3": 4188.7902,
+      "first_patch_center_mm": [
+        -0.0,
+        6.3662,
+        10.0
+      ],
+      "seams": {
+        "@section1": "25"
+      },
+      "reversed_rows": null
+    }
+  ]
+}

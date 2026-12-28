@@ -1,0 +1,231 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "platform": "offscreen",
+  "cases": [
+    {
+      "command": "move_face",
+      "rule": "Coaxial faces",
+      "selected_walls": 1,
+      "preview": {
+        "walls_mm": [
+          [
+            -23.0,
+            -2.1503773612884817e-16,
+            5.0
+          ],
+          [
+            25.0,
+            -2.1503773612884817e-16,
+            5.0
+          ]
+        ],
+        "volume_mm3": 58429.20367320509
+      },
+      "committed": true,
+      "undo_redo": true,
+      "reopened": {
+        "walls_mm": [
+          [
+            -23.0,
+            -2.1503773612884817e-16,
+            5.0
+          ],
+          [
+            25.0,
+            -2.1503773612884817e-16,
+            5.0
+          ]
+        ],
+        "volume_mm3": 58429.20367320509
+      }
+    },
+    {
+      "command": "move_face",
+      "rule": "Equal radius",
+      "selected_walls": 2,
+      "preview": {
+        "walls_mm": [
+          [
+            -23.0,
+            -2.1503773612884817e-16,
+            5.0
+          ],
+          [
+            27.0,
+            -2.1503773612884817e-16,
+            5.0
+          ]
+        ],
+        "volume_mm3": 58429.20367320509
+      },
+      "committed": true,
+      "undo_redo": true,
+      "reopened": {
+        "walls_mm": [
+          [
+            -23.0,
+            -2.1503773612884817e-16,
+            5.0
+          ],
+          [
+            27.0,
+            -2.1503773612884817e-16,
+            5.0
+          ]
+        ],
+        "volume_mm3": 58429.20367320509
+      }
+    },
+    {
+      "command": "pull_face",
+      "rule": "Coaxial faces",
+      "selected_walls": 1,
+      "preview": {
+        "walls_mm": [
+          [
+            -23.0,
+            -2.1503773612884817e-16,
+            5.0
+          ],
+          [
+            25.0,
+            -2.1503773612884817e-16,
+            5.0
+          ]
+        ],
+        "volume_mm3": 58429.20367320509
+      },
+      "committed": true,
+      "undo_redo": true,
+      "reopened": {
+        "walls_mm": [
+          [
+            -23.0,
+            -2.1503773612884817e-16,
+            5.0
+          ],
+          [
+            25.0,
+            -2.1503773612884817e-16,
+            5.0
+          ]
+        ],
+        "volume_mm3": 58429.20367320509
+      }
+    },
+    {
+      "command": "pull_face",
+      "rule": "Equal radius",
+      "selected_walls": 2,
+      "preview": {
+        "walls_mm": [
+          [
+            -23.0,
+            -2.1503773612884817e-16,
+            5.0
+          ],
+          [
+            27.0,
+            -2.1503773612884817e-16,
+            5.0
+          ]
+        ],
+        "volume_mm3": 58429.20367320509
+      },
+      "committed": true,
+      "undo_redo": true,
+      "reopened": {
+        "walls_mm": [
+          [
+            -23.0,
+            -2.1503773612884817e-16,
+            5.0
+          ],
+          [
+            27.0,
+            -2.1503773612884817e-16,
+            5.0
+          ]
+        ],
+        "volume_mm3": 58429.20367320509
+      }
+    },
+    {
+      "command": "offset_region",
+      "rule": "Coaxial faces",
+      "selected_walls": 1,
+      "preview": {
+        "walls_mm": [
+          [
+            -25.0,
+            8.912735501702387e-17,
+            3.0
+          ],
+          [
+            25.0,
+            -6.599019442545059e-19,
+            5.0
+          ]
+        ],
+        "volume_mm3": 58931.858497779474
+      },
+      "committed": true,
+      "undo_redo": true,
+      "reopened": {
+        "walls_mm": [
+          [
+            -25.0,
+            8.912735501702387e-17,
+            3.0
+          ],
+          [
+            25.0,
+            -6.599019442545059e-19,
+            5.0
+          ]
+        ],
+        "volume_mm3": 58931.858497779474
+      }
+    },
+    {
+      "command": "offset_region",
+      "rule": "Equal radius",
+      "selected_walls": 2,
+      "preview": {
+        "walls_mm": [
+          [
+            -25.0,
+            8.912735501702387e-17,
+            3.0
+          ],
+          [
+            25.0,
+            8.912735501702387e-17,
+            3.0
+          ]
+        ],
+        "volume_mm3": 59434.51332235384
+      },
+      "committed": true,
+      "undo_redo": true,
+      "reopened": {
+        "walls_mm": [
+          [
+            -25.0,
+            8.912735501702387e-17,
+            3.0
+          ],
+          [
+            25.0,
+            8.912735501702387e-17,
+            3.0
+          ]
+        ],
+        "volume_mm3": 59434.51332235384
+      }
+    }
+  ],
+  "fixture": "100 × 60 × 10 mm stock with two 5 mm radius bores at x = −25 and +25 mm.",
+  "procedure": "Choose a rule in the row dialog. Set translation or normal offset in the panel. Click the back wall of the left hole in the viewport. Check both centers, radii and volume in preview, after OK, after undo and redo, and after reopening the native file.",
+  "limits": "Parameters use panel setters. The dialog, pick and OK use Qt mouse events. The synthetic analytic model does not cover damaged or split imported faces."
+}

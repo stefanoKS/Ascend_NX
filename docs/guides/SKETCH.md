@@ -14,13 +14,19 @@ Open **Constraints** on the ribbon, the sketch strip or the right-click menu. Fo
 
 ## Place a sketch
 
-Select a plane or planar face before starting Sketch, or use **Plane** and **Face** in the panel. The default orientation and origin come from the support. To customize it, project an axis and a point with **Axis** and **Origin**, then open **Orient and offset plane**.
+Start **Home → Sketch**. With **Plane Method → Inferred**, use **Specify CSYS** to select a CSYS, datum plane or planar face. A whole CSYS supplies its XY plane. You can preselect the support. Use **Reference** for Horizontal or Vertical and **Origin Method** to set the origin. Click **OK**. The placement panel closes and the grid and sketch commands remain. To change placement during editing, open **Sketch parameters**. See [the illustrated placement](../usability/U21-WALK.html#en-03).
 
 - **Use axis as vertical** aligns local Y with the projected direction. Otherwise the axis sets local X. A direction normal to the plane has no projection and must be replaced.
 - **Reverse normal** changes the working side. **Reverse axis direction** flips the projected direction while keeping a right-handed sketch.
 - **Shift X**, **Shift Y** and **Shift Z** move the origin in the aligned sketch frame. The three rotation fields then turn the axes about that new origin, first about the original X direction, then Y and then Z. **Look at plane** faces the result. Collapsing the settings keeps the values.
 
 For example, in a nested Extrude with `Depth = 8 mm`, set Shift Z to `BaseZ = Depth / 2` and the X rotation to `Slope = 30 deg`. The section origin moves 4 mm along the initial normal. Extrude follows the tilted normal unless you explicitly set another direction. Edit Depth or Slope to update the section and extrusion together. Individual sketch points used for hole positions also follow the placement.
+
+## Choose a circle contact
+
+Turn on **Snap** and **Infer**. Draw a 20 mm diameter circle centered at the origin. Start **Line** near (20, 0). Move near (5, −8.66), then (5, 8.66), and choose the tangent cue on your preferred side. A point slightly inside the circle can show **On**. Move outward until **Tangent** appears to add tangency. Hold Alt for free placement. [Compare five actual picks](../usability/U21-WALK.html#contacts) and the relation each saved.
+
+Finish returns to the original modeling view. After extrusion, click the dash under **Show** beside the sketch to restore its eye icon. Clear the selection and check that the geometry stays visible. This change supports undo and native save.
 
 ## Draw and edit a chain
 

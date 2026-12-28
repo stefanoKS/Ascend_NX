@@ -2,15 +2,17 @@
 
 Start **Extrude** or **Revolve** in Modeling. Select an earlier sketch or curve, use **Pick section face** on a planar face of the Work Part, or create a **Sketch Section** inside the command. **Finish Sketch** returns to the same feature and retains its limits. **Apply** or **OK** accepts a new internal sketch, the feature and newly declared expressions together. **Cancel** discards the preview.
 
+**U21 quick check.** A new Extrude starts with **Infer Curves** and **Body type → Inferred**. For an unoffset open line, chain or spline this creates a sheet. A suitable closed planar section can produce a solid. The initial End is 25 mm or 1 inch. In the [two-leg example](../usability/U21-PATHS.html), clicking the first leg selects both. Change the in-view End to 5 mm and press Enter for a 100 mm² preview. OK commits it. A fork needs an explicit choice. Use the three dots on **Select Curve** to choose **Single Curve**. The active input then moves to **Select Section Edges**.
+
 ## Choose the section
 
-A face pick uses its outer and inner boundaries. A unique planar support must remain available after upstream changes. An ambiguous support requires another pick. The source face remains on its original body unless that body is consumed by a Boolean operation.
+**Pick section face** takes the outer and inner boundaries. A preselected planar face may instead start Sketch. To take its perimeter, cancel the nested sketch, choose **Planar Face Boundary** in the section rule and pick the face. A unique planar support must remain available after upstream changes. An ambiguous support requires another pick. The source face stays on its body unless a Boolean consumes it.
 
 | Section region | How the profile is interpreted |
 |---|---|
 | All | Sweep the full section. For solids, nesting alternates between material and void. |
 | Outer only | Keep the outermost closed loops and ignore their interiors. Loops must be separate or nested. |
-| Inside point | Select **Pick region in view**, then click inside the desired area. Edit Region X and Region Y in the local sketch or face frame. |
+| Inside point | Select **Region Boundary Curves**, then click inside the desired area. Edit Region X and Region Y in the local sketch or face frame. |
 | Datum point | Choose a point reference. Its projection onto the profile controls the selected area as the design changes. |
 
 A point selects one continuous area. For example, with two concentric circles pick between them for an annulus, or inside the smaller circle for a disk. With crossing circles, picking their overlap produces a lens. Geometry is divided at exact intersections on a temporary copy. The saved input remains a coordinate or point reference, so moving it to another area deliberately changes the result. Points on a boundary or outside the profile are invalid.
@@ -19,17 +21,24 @@ Point selection expects simple, closed, coplanar loops. Each picked region can u
 
 ## Control the wall
 
-| Profile offsets | Result |
-|---|---|
-| Single | Zero keeps the original shape. A signed nonzero value resizes a single closed profile. |
-| Symmetric | Enter the **total** wall thickness. Half lies on either side of the path. |
-| Two offsets | Enter two signed distances. The second must exceed the first. For a one-sided wall set one distance to zero. |
+| Extrude → Offset | Result |
+| --- | --- |
+| None / Profile shift | Zero keeps the original shape. A signed nonzero shift resizes a supported closed profile. |
+| Single-Sided | End offset sets the wall on one side in Ascend NX. For a shared open-path workflow with NX, choose Two-Sided with Start offset at 0. |
+| Two-Sided | Enter Start offset and End offset. Tab moves to the next field. Enter inside the dialog can accept the extrusion. |
+| Symmetric | Enter the distance on **each** side. A 0.5 mm value produces a 1 mm wall. |
+| Total thickness | Enter the **whole** width. A 1 mm value gives 0.5 mm per side. |
+| Two offsets (legacy) | Uses the earlier pair of signed distances. The second must exceed the first. Previously saved sides are preserved. |
 
-Positive offsets go outward around a closed loop. They go left along an open path as viewed from the positive normal of the section. A straight chain uses mitered corners. An open line, straight chain or individual circular arc uses square ends. Keep **Open profile** at **As drawn** to follow an open path. Choosing a closure method first also creates a wall along the added edges. The two half-plane cut modes are incompatible with wall offsets.
+For a new signed open wall, view the section from the tip of the extrusion arrow. A positive offset is on the right as you follow the path. **Reverse offset direction** changes the side without reversing travel. Reversing either the path or the extrusion also swaps the side. Reversing both restores it. Positive distances on a closed loop normally go outward. [Compare the 14 cases](../usability/U21-PATHS.html#nx-compare) for the supported open L.
 
-For a solid, closed loops produce separate bands. Sheet output sweeps their rails, including the returns at open ends. Thickness is measured in the plane of the section. Wall collapse, touching bands, overlapping material and a revolved profile crossing its axis are rejected. Thin sections support up to 128 independent paths. Closed offsets must preserve one valid loop per rail.
+Straight chains have mitered corners. An open line, straight chain or individual circular arc has square ends. Keep **Open profile** at **As drawn** to follow an open path. Choosing a closure method first can create a wall along the added edges. Half-plane cuts cannot be combined with wall offsets.
 
-**Example** — On ZX, draw a line from (0, 5) to (4, 5). Revolve it about the absolute Z axis through 180° with **Two offsets** set to 0 mm and 2 mm. The result is a 4 mm long half-tube with 5 mm and 7 mm radii. The section line remains editable.
+New Extrude walls use Solid. Choosing a wall while editing a plain sheet changes the preview to Solid. Removing the offset before accepting restores Sheet. A saved uncapped offset sheet retains its original geometry. Without a wall or closure, use Inferred or Sheet on an open profile. Explicit Solid blocks OK. See [the two differing NXOpen results](../usability/evidence/U21-offsets.json).
+
+Thickness is measured in the section plane. Wall collapse, touching bands, overlapping material and a revolved profile crossing its axis are rejected. Thin sections support up to 128 independent paths. Closed offsets must preserve a valid loop per rail.
+
+**Revolve example.** On ZX, draw a line from (0, 5) to (4, 5). Revolve it about the absolute Z axis through 180° with **Two offsets (legacy)** set to 0 mm and 2 mm. The result is a 4 mm long half-tube with 5 mm and 7 mm radii. The section line stays editable.
 
 ## Set the travel
 

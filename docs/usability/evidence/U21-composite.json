@@ -1,0 +1,17 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "checks": {
+    "lengths_mm": [
+      6.0,
+      20.0,
+      14.0
+    ],
+    "reopened_mm": 14.0,
+    "revised_mm": 15.0,
+    "unchanged_on_rejection": true,
+    "section_keys": [
+      "{\"local_edge_v1\":[\"Part::GeomLine\",false,[6.0,0.0,0.0],[1.0,0.0,0.0],[],0]}",
+      "{\"local_edge_v1\":[\"Part::GeomLine\",false,[10.0,3.0,0.0],[0.0,1.0,0.0],[],0]}"
+    ]
+  }
+}

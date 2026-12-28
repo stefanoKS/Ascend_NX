@@ -1,0 +1,107 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "checks": {
+    "crowded": {
+      "en": {
+        "candidates": 13,
+        "filters": 11,
+        "rims": 2,
+        "exact_name": true
+      },
+      "ja": {
+        "candidates": 13,
+        "filters": 11,
+        "rims": 2,
+        "exact_name": true
+      }
+    },
+    "targets": [
+      {
+        "width": 1400,
+        "viewport": [
+          993,
+          604
+        ],
+        "bar": [
+          249,
+          7,
+          534,
+          30
+        ],
+        "rule_width": 195,
+        "pointer": [
+          209,
+          7,
+          37,
+          23
+        ],
+        "recipients": 4
+      },
+      {
+        "width": 1150,
+        "viewport": [
+          743,
+          604
+        ],
+        "bar": [
+          428,
+          7,
+          305,
+          30
+        ],
+        "rule_width": 195,
+        "pointer": [
+          388,
+          7,
+          37,
+          23
+        ],
+        "recipients": 4
+      },
+      {
+        "width": 1024,
+        "viewport": [
+          617,
+          604
+        ],
+        "bar": [
+          388,
+          33,
+          203,
+          59
+        ],
+        "rule_width": 195,
+        "pointer": [
+          388,
+          7,
+          37,
+          23
+        ],
+        "recipients": 4
+      },
+      {
+        "width": 920,
+        "viewport": [
+          513,
+          604
+        ],
+        "bar": [
+          81,
+          456,
+          390,
+          30
+        ],
+        "rule_width": 195,
+        "pointer": [
+          41,
+          456,
+          37,
+          23
+        ],
+        "recipients": 4
+      }
+    ]
+  },
+  "screen": "Qt offscreen 1920 × 1080",
+  "scope": "Synthetic overlapping picks, delayed click, search, local filters, active command position and actual Qt hit recipients. No monitor test."
+}

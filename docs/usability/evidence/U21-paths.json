@@ -1,0 +1,340 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "profiles": [
+    {
+      "tool": "polyline",
+      "plane_z_mm": 0,
+      "stroke_mm": [
+        12,
+        8
+      ],
+      "screen_px": [
+        1366,
+        768
+      ],
+      "window_px": [
+        1362,
+        764
+      ],
+      "language": "en",
+      "theme": "light",
+      "presses": 15,
+      "frames": {
+        "tool": {
+          "file": "U21-path-en-line-tool.png",
+          "sha256": "a238963487bb8b2764abc004ac6d50a79224b955dc23ea19723765167fc565a4",
+          "position": [
+            483,
+            101
+          ]
+        },
+        "first": {
+          "file": "U21-path-en-line-first.png",
+          "sha256": "e826fe32ead6addfcefcf62d255d0f72fcfb0bd82b3d50934c6dca6fe1c26646",
+          "position": [
+            1073,
+            273
+          ]
+        },
+        "second": {
+          "file": "U21-path-en-line-second.png",
+          "sha256": "0a5846a4f2eaef95714f4ef1ceb9815a70c9365f5e9751406e596f373eefbf65",
+          "position": [
+            1073,
+            273
+          ]
+        },
+        "stop": {
+          "file": "U21-path-en-line-stop.png",
+          "sha256": "403a4177f00fe521c40c67533cf32cb4a2f2da7abeb189ac9f681ecbe2b0bd86",
+          "position": [
+            1010,
+            710
+          ]
+        },
+        "pick": {
+          "file": "U21-path-en-line-pick.png",
+          "sha256": "d15ab665c7c3a665570881eab163bab01eb4dc1bf1b124433dcac07a26d721bb",
+          "position": [
+            914,
+            507
+          ]
+        },
+        "end": {
+          "file": "U21-path-en-line-end.png",
+          "sha256": "6985210a2444ccc499146e5868955ca65b8a65584245ded9c60cff634739f897",
+          "position": [
+            233,
+            742
+          ]
+        },
+        "result": {
+          "file": "U21-path-en-line-result.png",
+          "sha256": "c0ae2a2551c68a1b2d683ba656b58a363b643cbce99e5f58480e24e2888a1360",
+          "position": null
+        }
+      },
+      "centerline_pixels": 94,
+      "changed_by_captions": 0,
+      "sheet_area_mm2": 100,
+      "faces": 2,
+      "solids": 0,
+      "native_reopen": true,
+      "undo_redo": true
+    },
+    {
+      "tool": "sketch_profile",
+      "plane_z_mm": 0,
+      "stroke_mm": [
+        12,
+        8
+      ],
+      "screen_px": [
+        1366,
+        768
+      ],
+      "window_px": [
+        1362,
+        764
+      ],
+      "language": "en",
+      "theme": "light",
+      "presses": 14,
+      "frames": {
+        "tool": {
+          "file": "U21-path-en-line-tool.png",
+          "sha256": "a238963487bb8b2764abc004ac6d50a79224b955dc23ea19723765167fc565a4",
+          "position": [
+            196,
+            101
+          ]
+        },
+        "first": {
+          "file": "U21-path-en-profile-first.png",
+          "sha256": "bc129a19ae236107e43274d3d8e41f13f06ef202dba038cce390607e61d49eac",
+          "position": [
+            1073,
+            273
+          ]
+        },
+        "second": {
+          "file": "U21-path-en-profile-second.png",
+          "sha256": "2b624902908097e6b748a0ee2b2d6743164bc10c3e0627a16ea8f5757e19ea6f",
+          "position": [
+            1073,
+            273
+          ]
+        },
+        "stop": {
+          "file": "U21-path-en-profile-stop.png",
+          "sha256": "1c11572d1ea92de8fed6b72ed8a482a4d221858f09d4da5131394452dbb0822a",
+          "position": null
+        },
+        "pick": {
+          "file": "U21-path-en-line-pick.png",
+          "sha256": "d15ab665c7c3a665570881eab163bab01eb4dc1bf1b124433dcac07a26d721bb",
+          "position": [
+            914,
+            507
+          ]
+        },
+        "end": {
+          "file": "U21-path-en-line-end.png",
+          "sha256": "6985210a2444ccc499146e5868955ca65b8a65584245ded9c60cff634739f897",
+          "position": [
+            233,
+            742
+          ]
+        },
+        "result": {
+          "file": "U21-path-en-line-result.png",
+          "sha256": "c0ae2a2551c68a1b2d683ba656b58a363b643cbce99e5f58480e24e2888a1360",
+          "position": null
+        }
+      },
+      "centerline_pixels": 94,
+      "changed_by_captions": 0,
+      "sheet_area_mm2": 100,
+      "faces": 2,
+      "solids": 0,
+      "native_reopen": true,
+      "undo_redo": true
+    },
+    {
+      "tool": "polyline",
+      "plane_z_mm": 5,
+      "stroke_mm": [
+        12,
+        8
+      ],
+      "screen_px": [
+        1280,
+        720
+      ],
+      "window_px": [
+        1276,
+        716
+      ],
+      "language": "ja",
+      "theme": "dark",
+      "presses": 20,
+      "frames": {
+        "tool": {
+          "file": "U21-path-ja-line-tool.png",
+          "sha256": "db6a114d43755dc5d4f3387a187842214aced145e14beb8e3f4b645e72da1c43",
+          "position": [
+            557,
+            101
+          ]
+        },
+        "first": {
+          "file": "U21-path-ja-line-first.png",
+          "sha256": "6bc84f38d702d1b695aa5790443e22fcdfc5b7d720bc35e1773ded9ecbe59e81",
+          "position": [
+            1037,
+            273
+          ]
+        },
+        "second": {
+          "file": "U21-path-ja-line-second.png",
+          "sha256": "9cd837e6a0ba8adfee9e85a40dc90ea97fa5392b7098a25b53be03d87eee9358",
+          "position": [
+            1037,
+            273
+          ]
+        },
+        "stop": {
+          "file": "U21-path-ja-line-stop.png",
+          "sha256": "e93213190417db3d58d0917843d666bd3443ac3b8fcf70f829541548e10793ff",
+          "position": [
+            1033,
+            628
+          ]
+        },
+        "pick": {
+          "file": "U21-path-ja-line-pick.png",
+          "sha256": "d5550f920b0bd9b237ec91da163c8160c6dfdb29c630db11b55ea910c509b80d",
+          "position": [
+            868,
+            455
+          ]
+        },
+        "end": {
+          "file": "U21-path-ja-line-end.png",
+          "sha256": "c6655a2e3ec373d1df52093a7c66985ba676084943e344df1ded13c2f0c196f6",
+          "position": [
+            226,
+            692
+          ]
+        },
+        "result": {
+          "file": "U21-path-ja-line-result.png",
+          "sha256": "1893e7bae629e54a1ba4ffc2206e9220009ed5a69b827036a0d3aaa2d31486af",
+          "position": null
+        }
+      },
+      "centerline_pixels": 81,
+      "changed_by_captions": 0,
+      "sheet_area_mm2": 100,
+      "faces": 2,
+      "solids": 0,
+      "native_reopen": true,
+      "undo_redo": true
+    },
+    {
+      "tool": "sketch_profile",
+      "plane_z_mm": 5,
+      "stroke_mm": [
+        12,
+        8
+      ],
+      "screen_px": [
+        1280,
+        720
+      ],
+      "window_px": [
+        1276,
+        716
+      ],
+      "language": "ja",
+      "theme": "dark",
+      "presses": 19,
+      "frames": {
+        "tool": {
+          "file": "U21-path-ja-line-tool.png",
+          "sha256": "db6a114d43755dc5d4f3387a187842214aced145e14beb8e3f4b645e72da1c43",
+          "position": [
+            298,
+            101
+          ]
+        },
+        "first": {
+          "file": "U21-path-ja-profile-first.png",
+          "sha256": "a17ae96879ecfff0c2056af161d6364228fd4d144284d389e415680052a92277",
+          "position": [
+            1037,
+            273
+          ]
+        },
+        "second": {
+          "file": "U21-path-ja-profile-second.png",
+          "sha256": "7c564d4eca79a8b724c11e4679f45933208594a7bad87ed93f6d7f84f591fda1",
+          "position": [
+            1037,
+            273
+          ]
+        },
+        "stop": {
+          "file": "U21-path-ja-profile-stop.png",
+          "sha256": "e140676104ab08bc7365ac13aa0539b769c23add47beeab8a985277ecfccb871",
+          "position": null
+        },
+        "pick": {
+          "file": "U21-path-ja-line-pick.png",
+          "sha256": "d5550f920b0bd9b237ec91da163c8160c6dfdb29c630db11b55ea910c509b80d",
+          "position": [
+            868,
+            455
+          ]
+        },
+        "end": {
+          "file": "U21-path-ja-line-end.png",
+          "sha256": "c6655a2e3ec373d1df52093a7c66985ba676084943e344df1ded13c2f0c196f6",
+          "position": [
+            226,
+            692
+          ]
+        },
+        "result": {
+          "file": "U21-path-ja-line-result.png",
+          "sha256": "1893e7bae629e54a1ba4ffc2206e9220009ed5a69b827036a0d3aaa2d31486af",
+          "position": null
+        }
+      },
+      "centerline_pixels": 81,
+      "changed_by_captions": 0,
+      "sheet_area_mm2": 100,
+      "faces": 2,
+      "solids": 0,
+      "native_reopen": true,
+      "undo_redo": true
+    }
+  ],
+  "typed": true,
+  "scope": "Extrude an open, two-leg profile. Compare pixels along the projected 12 mm leg with captions on and off. Check validity, support, undo, redo and native reopen with a 5 mm sheet.",
+  "prior": {
+    "source_sha256": "8fb7b9016efb1122c053e3100ed17005e90558935b455920259414fcd87b73bd",
+    "case": "English Polyline on a 1366 by 768 screen",
+    "centerline_pixels": 94,
+    "changed_by_captions": 49,
+    "midpoint_obscured": true
+  },
+  "before": {
+    "file": "U21-path-before.png",
+    "sha256": "d55c4ea0522630b8e56e414ece8b6bf2d4caf59d8bd380f145d5f170ae33b6eb"
+  },
+  "after": {
+    "file": "U21-path-after.png",
+    "sha256": "5cb6cfd00a4e7d1fbb4b0326f51d56815dbf25f47e6bd1536380f0de0295c71f"
+  }
+}

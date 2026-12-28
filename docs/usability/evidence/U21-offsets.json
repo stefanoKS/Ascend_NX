@@ -1,0 +1,368 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "reference": "U21-nx-offsets.json",
+  "cases": [
+    {
+      "id": "sheet",
+      "outcome": "sheet",
+      "faces": 2,
+      "edges": 7,
+      "vertices": 6,
+      "area_mm2": 100.0,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        5.0,
+        12.0,
+        8.0,
+        10.0
+      ],
+      "native_reopen": true,
+      "undo_redo": true,
+      "match": true
+    },
+    {
+      "id": "solid-request",
+      "outcome": "rejected",
+      "match": false,
+      "cancel_restored": true,
+      "note": "Use Inferred for an unoffset open sheet. Explicit Solid requires closure or a wall."
+    },
+    {
+      "id": "sym-half",
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 250.0,
+      "bounds_mm": [
+        0.0,
+        -0.5,
+        5.0,
+        12.5,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 100.0,
+      "native_reopen": true,
+      "undo_redo": true,
+      "match": true
+    },
+    {
+      "id": "sym-full",
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 300.0,
+      "bounds_mm": [
+        0.0,
+        -1.0,
+        5.0,
+        13.0,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 200.0,
+      "native_reopen": true,
+      "undo_redo": true,
+      "match": true
+    },
+    {
+      "id": "sym-sheet",
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 250.0,
+      "bounds_mm": [
+        0.0,
+        -0.5,
+        5.0,
+        12.5,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 100.0,
+      "native_reopen": true,
+      "undo_redo": true,
+      "match": true
+    },
+    {
+      "id": "one-side",
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 262.0,
+      "bounds_mm": [
+        0.0,
+        -1.0,
+        5.0,
+        13.0,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 105.0,
+      "native_reopen": true,
+      "undo_redo": true,
+      "match": false,
+      "note": "Ascend accepts this extra open wall. Choose Two-Sided with start zero for the shared case."
+    },
+    {
+      "id": "pair",
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 250.0,
+      "bounds_mm": [
+        0.0,
+        -0.5,
+        5.0,
+        12.5,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 100.0,
+      "native_reopen": true,
+      "undo_redo": true,
+      "match": true
+    },
+    {
+      "id": "zero-one",
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 262.0,
+      "bounds_mm": [
+        0.0,
+        -1.0,
+        5.0,
+        13.0,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 105.0,
+      "native_reopen": true,
+      "undo_redo": true,
+      "match": true,
+      "images": {
+        "en-forward": {
+          "file": "U21-wall-en-forward.png",
+          "sha256": "cec2f77efb1a655fe3cb52572034c69b27aaf0a3eb43a34c681a195ab1b59016",
+          "target": [
+            46,
+            694
+          ],
+          "reverse": false,
+          "outcome": "solid",
+          "faces": 8,
+          "edges": 18,
+          "vertices": 12,
+          "area_mm2": 262.0,
+          "bounds_mm": [
+            0.0,
+            -1.0,
+            5.0,
+            13.0,
+            8.0,
+            10.0
+          ],
+          "volume_mm3": 105.0
+        },
+        "en-reverse": {
+          "file": "U21-wall-en-reverse.png",
+          "sha256": "0ede414b54421a0fdea55b4acfb9f150dfdcc30ea35d89c48e96dba31578bc3a",
+          "target": [
+            46,
+            710
+          ],
+          "reverse": true,
+          "outcome": "solid",
+          "faces": 8,
+          "edges": 18,
+          "vertices": 12,
+          "area_mm2": 238.0,
+          "bounds_mm": [
+            0.0,
+            0.0,
+            5.0,
+            12.0,
+            8.0,
+            10.0
+          ],
+          "volume_mm3": 95.0
+        },
+        "ja-forward": {
+          "file": "U21-wall-ja-forward.png",
+          "sha256": "01d7b79a45624d866b231eafa423577c8a4f162f789386b75001f966780fcfd6",
+          "target": [
+            46,
+            688
+          ],
+          "reverse": false,
+          "outcome": "solid",
+          "faces": 8,
+          "edges": 18,
+          "vertices": 12,
+          "area_mm2": 262.0,
+          "bounds_mm": [
+            0.0,
+            -1.0,
+            5.0,
+            13.0,
+            8.0,
+            10.0
+          ],
+          "volume_mm3": 105.0
+        },
+        "ja-reverse": {
+          "file": "U21-wall-ja-reverse.png",
+          "sha256": "5eb33a2f33b7d0a5e161ed8b401be7cea58ba877d6cbd7c643ed47df3bc03e12",
+          "target": [
+            46,
+            688
+          ],
+          "reverse": true,
+          "outcome": "solid",
+          "faces": 8,
+          "edges": 18,
+          "vertices": 12,
+          "area_mm2": 238.0,
+          "bounds_mm": [
+            0.0,
+            0.0,
+            5.0,
+            12.0,
+            8.0,
+            10.0
+          ],
+          "volume_mm3": 95.0
+        }
+      }
+    },
+    {
+      "id": "minus-one-zero",
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 238.0,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        5.0,
+        12.0,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 95.0,
+      "native_reopen": true,
+      "undo_redo": true,
+      "match": true
+    },
+    {
+      "id": "minus-z",
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 238.0,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        0.0,
+        12.0,
+        8.0,
+        5.0
+      ],
+      "volume_mm3": 95.0,
+      "native_reopen": true,
+      "undo_redo": true,
+      "match": true
+    },
+    {
+      "id": "flip-order",
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 238.0,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        5.0,
+        12.0,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 95.0,
+      "native_reopen": true,
+      "undo_redo": true,
+      "match": true
+    },
+    {
+      "id": "back-input",
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 238.0,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        5.0,
+        12.0,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 95.0,
+      "native_reopen": true,
+      "undo_redo": true,
+      "match": true
+    },
+    {
+      "id": "back-input-minus-z",
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 262.0,
+      "bounds_mm": [
+        0.0,
+        -1.0,
+        0.0,
+        13.0,
+        8.0,
+        5.0
+      ],
+      "volume_mm3": 105.0,
+      "native_reopen": true,
+      "undo_redo": true,
+      "match": true
+    },
+    {
+      "id": "back-input-flip-order",
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 262.0,
+      "bounds_mm": [
+        0.0,
+        -1.0,
+        5.0,
+        13.0,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 105.0,
+      "native_reopen": true,
+      "undo_redo": true,
+      "match": true
+    }
+  ],
+  "scope": "Direct panel inputs with a synthetic sketch. Section reversal is reproduced by using the measured path start. Compared the body type, counts, bounds, area and solid volume. This does not measure physical clicks or arbitrary section shapes."
+}

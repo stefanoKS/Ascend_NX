@@ -13,13 +13,13 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 from PySide6.QtCore import Qt, QObject, QEvent, qVersion
 from PySide6.QtWidgets import QApplication, QWidget, QDialogButtonBox
 from shiboken6 import isValid
-from verification.selection_checks import (fixture, Window, flush, close_window,
+from verification.selection_checks import (fixture, Window, flush, close_window, open_options,
                                            SelectRow, FieldRow, ReferenceStep)
 from verification.snapshot import fingerprint
 
 COMMANDS = ("extrude", "revolve", "sweep", "swept", "through_curves", "curve_mesh",
             "law_extension", "thicken", "fillet", "chamfer", "extract_geometry", "extend_sheet",
-            "composite", "bridge", "divide_curve", "move_face")
+            "composite", "bridge", "divide_curve", "move_face", "plane", "sketch", "studio_spline")
 FAMILIES = ("plane", "axis", "point", "csys", "wcs")
 
 
@@ -76,15 +76,15 @@ def check_panel(w, folder, kind, palette):
                 continue
             p.scroll.ensureWidgetVisible(row)
             flush()
-            row.more.click()
-            flush()
-            box = row.options_dialog
+            box, modes = open_options(p, row)
             assert box.isVisible(), (kind, row.key)
             try:
                 n = box.rule.count() if box.rule else 0
                 for i in range(n):
                     assert not box.rule.itemIcon(i).isNull(), (kind, row.key, i)
                 inputs.append(dict(name=row.key, rule_count=n, type_count=box.type.count()))
+                if modes:
+                    inputs[-1]["snap_modes"] = modes
                 if n and not any(x["rule_count"] for x in inputs[:-1]):
                     save(box, folder, kind + "-" + palette + "-options")
             finally:

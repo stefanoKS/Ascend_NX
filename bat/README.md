@@ -2,9 +2,9 @@
 
 **[Get Install.bat](https://github.com/stefanoKS/Ascend_NX/blob/main/bat/Install.bat)** · [First steps](GettingStarted.html) · [Runtime versions and notices](../runtime/README.md)
 
-## U20 build
+## U21 build
 
-The 26 December bootstrap uses application commit `0ace87790f5cb7889d650325a13493a07edc3e7d`. A copy of Install.bat downloaded earlier remains pinned to its earlier application. Download the current file for an update. A full checkout uses the adjacent source files. The installed application includes **First steps**. The [handover](../HANDOVER.md), [current review](../docs/usability/index.html) and [installation evidence](../docs/usability/evidence/U20-install.json) travel with the source and private offline package. Installation staged 632 matching files, including 624 application modules. The source commit and subsequent bootstrap version appear together in the receipt.
+The U21 installer selects application `bf6ffd01b392`. Use a fresh **Install.bat** to download it. A copy downloaded earlier keeps its original pin. A full checkout uses the adjacent source. The [installation receipt](../docs/usability/evidence/U21-install.json) identifies the application commit, the subsequent bootstrap pin and the verified contents. The [development handover](../HANDOVER.md) and [review](../docs/usability/U21.html) are in the repository. Open **First steps** in setup. The installed app starts a new millimeter Model with Datum CSYS. The separate U21 practice set is described in the [local handover](../HANDOVER.md#local-offline-handover). Keep earlier private U20 offline packages separate from this version.
 
 Installation tests used separate folders on the development PC. An independent clean Windows test remains open. Keep any original FCStd models and their backups outside the installation directory.
 

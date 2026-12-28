@@ -31,7 +31,11 @@ Run [run.cmd](../run.cmd) from the repository root. [The development entry point
 
 The user profile, desktop launchers, private CAD and examples stay outside this folder. [Setup](../bat/setup/stage.py) and [packaging](../verification/portable.py) use explicit package lists. Review both if adding a new application package.
 
-## Follow a U5–U20 interaction
+## Follow a U5–U21 interaction
+
+For [U21](../docs/usability/U21.html), begin at [inferred datum input](ui/parameters/plane_inference.py), [sketch setup](ui/sketch_tools/setup.py) and [tangent proposals](sketching/inference.py). [Snap identification](ui/commands/curves/spline_snap.py) and [point replay](modeling/curve/snap_points.py) lead to [Studio Spline](modeling/curve/studio_spline.py). The [Extrude rows](ui/commands/extents/extent_rows.py), [section rules](ui/commands/extents/section_bar.py) and [edge resolution](ui/commands/extents/extent_sections.py) keep the highlighted member aligned with the saved profile. Compare [dimension layout](ui/parameters/dimensions.py) and [visibility](ui/viewport/visibility.py) with the [single-part replay](../docs/usability/part_flow.py).
+
+The [Extrude command](ui/commands/extents/extent_tasks.py) handles the temporary body type during an offset edit. The [wall geometry](modeling/extents/limits_wall.py) computes the cross-section. Japanese [numbered point prompts](ui/shell/sketch_ja.py) and [wall messages](ui/shell/language.py) keep the underlying field IDs and user names unchanged.
 
 To trace the new path, start with [candidate types](ui/selection/quick_candidates.py), [Composite selection](ui/commands/curves/composite_selection.py) and [member edits](ui/commands/curves/composite_edit.py). Follow [mesh inputs](ui/commands/surfaces/through_tasks.py) or [Swept rows](ui/commands/surfaces/swept_rows.py) for the section identity. The active row owns each pick. Keep display labels, popup locations and translations outside native references.
 

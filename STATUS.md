@@ -1,12 +1,22 @@
 # Ascend NX status
 
-**26 December 2026 UTC · U13–U20.** [Start with the design review](docs/usability/index.html) or the [operator guide](docs/usability/SELECTION-GUIDE.md). M0 is the only accepted milestone. M1–M4 and full NX equivalence remain open.
+**U21 · Holiday pause · 28 December 2026 UTC.** The current Windows development build is ready to use. [Launch Ascend NX](Ascend%20NX.cmd) in a prepared checkout or [install it on another PC](bat/README.md). The owner will decide when to resume. No work is scheduled. M0 remains the only accepted milestone. M1–M4 and complete NX equivalence remain open.
 
-[One-page handover](docs/usability/HANDOVER.html) · [Engineering handover](HANDOVER.md) · [Command index](docs/usability/U20-COMMANDS.html) · [Inputs](docs/usability/SELECTION-REVIEW.html) · [Tests](docs/usability/U20-CHECKS.html) · [Validation](docs/VALIDATION.md) · [Libraries](docs/TECHNOLOGY.md)
+[Brief handover](docs/usability/HANDOVER.html) · [Engineering handover](HANDOVER.md) · [Commands](docs/usability/U21-COMMANDS.html) · [Inputs](docs/usability/SELECTION-REVIEW.html) · [Tests](docs/usability/U21-CHECKS.html) · [Validation](docs/VALIDATION.md) · [Libraries](docs/TECHNOLOGY.md)
 
-## Holiday pause
+## U21 results
 
-[U21 · Seven owner reports](HANDOVER.md#next-checkpoint) take priority after the break. They cover datum inference, entry into sketch mode, tangency and snaps, visibility after Finish Sketch, Studio Spline point acquisition, open-section Extrude and per-command defaults. All seven await reproduction. The latest request covers documentation only.
+[All 2,670 tests](docs/usability/U21-CHECKS.html) passed without skips. The same 817 tests also passed at each of 150% and 200%. The [integrated record](docs/usability/evidence/U21.json) covers application `bf6ffd01b392`, setup pin `da19edc29d82` and source fingerprint `82aa30bc36da`. The [illustrated guide](docs/usability/U21-WALK.html) and [shorter exercise](docs/usability/U21-PATHS.html) work in English and Japanese.
+
+The seven reports are covered by the [datum-to-sheet part walk](docs/usability/evidence/U21-part.json) and targeted tests. Inferred plane selection accepts a displayed datum. Sketch placement closes on OK. A saved tangent follows its circle. Finish restores the model view. Studio Spline acquires exact points from visible geometry and Extrude infers a sheet for an open profile. A trimmed spline on an imported sheet retained its direction under the tested parent edits.
+
+[Two unsewn sheets](docs/usability/evidence/U21-exchange.json) returned through NX 2406.1700 with their areas and heights intact. The [spline comparison](docs/usability/U21-SPLINES.html) separates agreement at the supplied points from agreement between them. The [next check](HANDOVER.md#next-checkpoint) is U22. Physical interaction in the owner’s role still needs review.
+
+The [two-leg exercise](docs/usability/U21-PATHS.html) gives the exact keystrokes for Profile and Polyline. At 5 mm travel both returned a 100 mm² two-face sheet. [Typed dimensions](docs/usability/evidence/U21-typed.json) produced the same flat-sheet area across seven window and scale configurations. In [pointer-only placements](docs/usability/evidence/U21-new-model.json) the size varies with the nearest screen pixel. Selecting a sheet displays the area and edge length separately.
+
+The [wall comparison](docs/usability/U21-PATHS.html#wall) uses the same two lengths. A 1 mm total thickness creates a solid of 100 mm³ with 250 mm² area. The [saved sheet edit](tests/extents/test_wall_output.py) restores Sheet if the offset is removed before accepting. Previously saved uncapped offset sheets remain editable. The [language checks](tests/command_windows/test_wall_translation.py) cover offset settings, user-defined names and solid counts. A [numbered Polyline prompt](tests/sketch_workflow/test_numbered_prompts.py) now follows the language setting during point entry.
+
+On the same sketch, **Offset → Two-Sided** with 0 and 1 mm gives 105 mm³ outside the bend. **Reverse offset direction** gives 95 mm³. [Twelve of 14 NXOpen cases](docs/usability/evidence/U21-offsets.json) matched. Explicit Solid on the open wire and Single-Sided differ. The [handover](HANDOVER.md#u21-results) gives the shared choices. [Installed input tests](docs/usability/evidence/U21-installed-picks.json) add 125% and 175% checks for tangent, spline and wall placement.
 
 ## Verified through U20
 
@@ -51,13 +61,14 @@ All [2,302 tests in 340 modules](docs/usability/U12-CHECKS.html) passed with no 
 
 - Check the operator’s NX role, mouse timing, selection feedback, dialog placement and physical display scaling. Japanese command titles and selected workflows work, with some English prompts and annotations remaining. Layer selection, rendering and some geometry filters still differ.
 - Exercise imported seams, mixed owners, complex offsets, partial curves, closed-path orientation and advanced laws on representative parts. Use the [per-command audit](docs/usability/NX-SURFACE-AUDIT.md).
-- Keep the [UR10e](docs/usability/B1.html) second. The [current solver check](docs/usability/evidence/U20-robot.json) used the private assembly locally. The earlier U17 independent NX checks used the synthetic [Guide](docs/usability/evidence/U17-exchange.json) and [five features](docs/usability/evidence/U17-surfaces.json). The [earlier robot return](docs/guides/UR10E.md#independent-nx-import-and-return) has known label, face and storage differences.
+- The [UR10e](docs/usability/evidence/U21-robot.json) remained the second verification. Only its measurements are public in this checkout. Earlier U17 independent checks used the [Guide](docs/usability/evidence/U17-exchange.json) and [five features](docs/usability/evidence/U17-surfaces.json). The [earlier robot return](docs/guides/UR10E.md#independent-nx-import-and-return) has known label, face and storage differences.
 - T14 still requires an independent clean offline Windows environment. Operator acceptance, distribution and dependency review, the isolated cross-part prototype and M1–M4 sign-off remain open. Drafting waits for M4.
 
 ## Which copy to use
 
 | Copy | Evidence | Limit |
 | --- | --- | --- |
+| U21 | [Evidence](docs/usability/evidence/U21.json), [part](docs/usability/evidence/U21-part.json), [NX reference](docs/usability/evidence/U21-nx2406.json), [tests](docs/usability/U21-CHECKS.html) | Use the source and setup revisions in the [handover](HANDOVER.md). Checkpoint evidence applies to that source. |
 | U18–U20 | [Results](docs/usability/evidence/U20.json), [rail](docs/usability/evidence/U18-composite.json), [network](docs/usability/evidence/U19-network.json), [pick targets](docs/usability/evidence/U20-feedback.json), [setup](docs/usability/evidence/U20-install.json) | Program `0ace87790f5c`, installer `6504ccc4e33d`, source `a3ec0e67a385`. |
 | U16 and U17 | [Tested source](docs/usability/evidence/U16.json), [plate](docs/usability/evidence/U16-history.json), [inputs](docs/usability/SELECTION-REVIEW.html), [pins](docs/usability/evidence/U17-pins.json), [NX exchange](docs/usability/evidence/U17-exchange.json) and [setup](docs/usability/evidence/U16-install.json) | Earlier build. Program `4f7d6ff8c1c6`, installer `5d8f0b2102f3`, source `a642007c9c03`. |
 | U12 integrated build | [Overview](docs/usability/evidence/U12.json), [selection](docs/usability/evidence/U12-picks.json), [Guide](docs/usability/evidence/U12-walkthrough.json), [installed Guide](docs/usability/evidence/U12-installed-walkthrough.json), [surface comparison](docs/usability/evidence/U12-surface.json) and [installation](docs/usability/evidence/U12-install.json) | Historical comparison. Source prefix `45a35a2acda5`. Operator and independent offline qualification remain open. |
@@ -69,7 +80,7 @@ All [2,302 tests in 340 modules](docs/usability/U12-CHECKS.html) passed with no 
 | U4 regression | [2,030 distinct tests passed](docs/usability/CHECKS.html) in 1,494.151 s on source `6d79615871d0`. No skips. | This run predates the installer. |
 | Offline source checkout | [Eight hidden Windows launches and 28 focused tests](docs/usability/evidence/U4-offline.json) passed on repeat | Same PC. A first Guide check failed after reporting ready. The exact cause is unresolved. |
 | Start of usability work | [1,521 pre-change passes](docs/usability/evidence/U0.json) on 25 December | Baseline only |
-| Current offline package | See the [local archive and receipt](HANDOVER.md#local-offline-handover) on the development PC. | Local only. The published installer downloads its own verified files. |
+| U20 offline package | See the [local archive and receipt](HANDOVER.md#local-offline-handover) on the development PC. | Local only. The published installer downloads its own verified files. |
 | Prior Windows offline ZIP | [Private launch and selected tests](docs/evidence/offline.json) from an isolated folder on the same PC | Older than the latest workspace, with no clean-machine sign-off |
 | 23 December regression | [1,508 passes in 955.109 seconds](docs/evidence/regression.json), including on-model dimensions and pin seating | Earlier than the local extraction expansion |
 | Workspace at the 23 December pause | [Local extraction](docs/guides/EXTRACTION.md), STEP trim checks, two focused runs of 46 and 29 tests and [three external sheet returns](docs/evidence/nx2406-extract.json) | The following full run was stopped on request after 868 successful test lines. It produced no final verdict. |

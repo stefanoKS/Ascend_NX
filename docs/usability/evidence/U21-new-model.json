@@ -1,0 +1,254 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "profiles": [
+    {
+      "width": 1150,
+      "height": 745,
+      "scale": 1.0,
+      "logical_px": [
+        1920,
+        1080
+      ],
+      "language": "en",
+      "theme": "light",
+      "viewport": [
+        743,
+        499
+      ],
+      "restored_camera": true,
+      "sketch_edges": 7,
+      "both_tangents": true,
+      "snaps": [
+        "center",
+        "curve",
+        "mid"
+      ],
+      "model_zoom": 6.65585489,
+      "sketch_zoom": 6.56666667,
+      "radius_mm": 9.9749099,
+      "line_mm": 19.94923858,
+      "sheet_areas_mm2": [
+        121.25050549,
+        99.74619289
+      ],
+      "undo_steps": 5,
+      "presses": 41,
+      "typed_dimensions": false,
+      "native_reopen": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 1.0,
+      "logical_px": [
+        1920,
+        1080
+      ],
+      "language": "ja",
+      "theme": "dark",
+      "viewport": [
+        873,
+        474
+      ],
+      "restored_camera": true,
+      "sketch_edges": 7,
+      "both_tangents": true,
+      "snaps": [
+        "center",
+        "curve",
+        "mid"
+      ],
+      "model_zoom": 6.23352907,
+      "sketch_zoom": 6.15,
+      "radius_mm": 10.0,
+      "line_mm": 20.0,
+      "sheet_areas_mm2": [
+        121.54959791,
+        100.0
+      ],
+      "undo_steps": 5,
+      "presses": 41,
+      "typed_dimensions": false,
+      "native_reopen": true,
+      "illustration": "U21-new-sheets.png"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scale": 1.0,
+      "logical_px": [
+        1920,
+        1080
+      ],
+      "language": "en",
+      "theme": "light",
+      "viewport": [
+        959,
+        522
+      ],
+      "restored_camera": true,
+      "sketch_edges": 7,
+      "both_tangents": true,
+      "snaps": [
+        "center",
+        "curve",
+        "mid"
+      ],
+      "model_zoom": 7.04439464,
+      "sketch_zoom": 6.95,
+      "radius_mm": 10.0,
+      "line_mm": 20.0,
+      "sheet_areas_mm2": [
+        121.66247877,
+        100.0
+      ],
+      "undo_steps": 5,
+      "presses": 41,
+      "typed_dimensions": false,
+      "native_reopen": true,
+      "illustration": "U21-new-finish.png"
+    },
+    {
+      "width": 1560,
+      "height": 920,
+      "scale": 1.0,
+      "logical_px": [
+        1920,
+        1080
+      ],
+      "language": "en",
+      "theme": "light",
+      "viewport": [
+        1153,
+        674
+      ],
+      "restored_camera": true,
+      "sketch_edges": 7,
+      "both_tangents": true,
+      "snaps": [
+        "center",
+        "curve",
+        "mid"
+      ],
+      "model_zoom": 9.61213561,
+      "sketch_zoom": 9.48333333,
+      "radius_mm": 9.96485062,
+      "line_mm": 19.92970123,
+      "sheet_areas_mm2": [
+        121.35573844,
+        99.64850615
+      ],
+      "undo_steps": 5,
+      "presses": 41,
+      "typed_dimensions": false,
+      "native_reopen": true
+    },
+    {
+      "width": 1720,
+      "height": 977,
+      "scale": 1.0,
+      "logical_px": [
+        1920,
+        1080
+      ],
+      "language": "ja",
+      "theme": "dark",
+      "viewport": [
+        1313,
+        731
+      ],
+      "restored_camera": true,
+      "sketch_edges": 7,
+      "both_tangents": true,
+      "snaps": [
+        "center",
+        "curve",
+        "mid"
+      ],
+      "model_zoom": 10.57503848,
+      "sketch_zoom": 10.43333333,
+      "radius_mm": 10.01608909,
+      "line_mm": 20.03194888,
+      "sheet_areas_mm2": [
+        121.50212611,
+        100.15974441
+      ],
+      "undo_steps": 5,
+      "presses": 41,
+      "typed_dimensions": false,
+      "native_reopen": true
+    },
+    {
+      "width": 1560,
+      "height": 920,
+      "scale": 1.5,
+      "logical_px": [
+        1707,
+        960
+      ],
+      "language": "en",
+      "theme": "light",
+      "viewport": [
+        1153,
+        674
+      ],
+      "restored_camera": true,
+      "sketch_edges": 7,
+      "both_tangents": true,
+      "snaps": [
+        "center",
+        "curve",
+        "mid"
+      ],
+      "model_zoom": 9.61213561,
+      "sketch_zoom": 9.48333333,
+      "radius_mm": 9.96485062,
+      "line_mm": 19.92970123,
+      "sheet_areas_mm2": [
+        121.35573844,
+        99.64850615
+      ],
+      "undo_steps": 5,
+      "presses": 41,
+      "typed_dimensions": false,
+      "native_reopen": true
+    },
+    {
+      "width": 1560,
+      "height": 920,
+      "scale": 2.0,
+      "logical_px": [
+        1920,
+        1080
+      ],
+      "language": "ja",
+      "theme": "dark",
+      "viewport": [
+        1153,
+        674
+      ],
+      "restored_camera": true,
+      "sketch_edges": 7,
+      "both_tangents": true,
+      "snaps": [
+        "center",
+        "curve",
+        "mid"
+      ],
+      "model_zoom": 9.61213561,
+      "sketch_zoom": 9.48333333,
+      "radius_mm": 9.96485062,
+      "line_mm": 19.92970123,
+      "sheet_areas_mm2": [
+        121.35573844,
+        99.64850615
+      ],
+      "undo_steps": 5,
+      "presses": 41,
+      "typed_dimensions": false,
+      "native_reopen": true
+    }
+  ],
+  "typed": false,
+  "scope": "New Model dialog, untouched view scales, Qt offscreen pointer recipients. Clicks round to the nearest logical pixel. Sheet areas are checked against the resulting measured stroke or spline length times 5 mm travel."
+}

@@ -1,6 +1,7 @@
 # Orchestrating implementation
 
-**26 December 2026 UTC · Paused after U20.** The lead coordinated three specialist assignments for [U13–U20](usability/GATES.md). [Handover](../HANDOVER.md#next-checkpoint) and the [next comparison](usability/PARITY-PLAN.md) set the review order. The [input inventory](usability/SELECTION-REVIEW.html), [command comparison](usability/U20-COMMANDS.html) and [verification record](VALIDATION.md) distinguish behavior from menu presence.
+**Holiday pause · 28 December 2026 UTC.** The three final read-only reviews have returned. The lead checked the setup routes, corrected the export sequence and clarified how to make a hidden sketch visible again. There is no active assignment or scheduled restart. On the owner's return, reconcile the published source and run the [handover checks](../HANDOVER.md#repeat-the-review) before assigning U22.
+**U21 · 27 December 2026 UTC.** The lead coordinated three native Codex specialists on one part. Start with the [handover](../HANDOVER.md#u21-results), [design review](usability/U21.html), [input inventory](usability/SELECTION-REVIEW.html) and [next comparison](usability/PARITY-PLAN.md). Preserve the source identity in the [integrated record](usability/evidence/U21.json).
 
 ## Running a shared review
 
@@ -15,6 +16,21 @@ Use native Codex subagents for new assignments. Verify them in the lead’s live
 5. The lead checks the complete workflow, records limitations and produces the HTML review. Publish only the verified revision when authorized. Check that the installed copy behaves like the working copy. Preserve earlier evidence under its original identifier.
 
 Each handoff gives the revision, fixture, first different action, expected and measured result, modified paths, commands, pass or failure, outstanding questions and any pending approval. An idle chat or a completed run from an earlier cycle does not count as a current assignment.
+
+## U21 assignments and follow-up
+
+The specialists used private copies of the same fixture. The lead checked each patch against its starting files and integrated it once. After the first freeze the specialists exchanged review subjects. Evidence from a private trial applies to that revision only.
+
+| Owner | Work returned for integration | Preserve in the next review |
+| --- | --- | --- |
+| Backend and geometry selection | Associative points and stable open fits. Tangency after radius edits, stationary snap feedback and conic links after a center translation or adjacent retrim. Independently checked the 1 mm wall, reversed paths, invalid edits and inch conversion. | Extend the [open fit comparison](usability/U21-SPLINES.html) to periodic and constrained curves. Recheck old links before changing an edge rule. |
+| Frontend and command dialogs | Inferred sections, branches, internal Sketch return and filter restoration after Frame. Verified typed [Polyline and Profile](usability/U21-PATHS.html) paths and measured label obstruction. Fixed Japanese numbered Point and Pole prompts and verified language changes while typing. | Check mixed-owner sections, returning from a canceled pick, and active input after a seam change. |
+| Icons and visual consistency | Datum and CSYS selection, Body type recovery, dimension clearance and Japanese workspace readouts. Checked the button recipients and preservation of user names. Localized the six offset choices, counts and invalid wall messages. | Review physical scales, remaining English prompt fragments and symbol recognition. Confirm a name equal to a command remains unchanged. |
+| Lead and integration | Coordinated frozen trials, direct Shift-click, sketch and WCS label clearance, area display, shared commands, trimmed edges, offset wall edits, NX comparisons, application setup, evidence and publication. | Repeat the [single part](usability/evidence/U21-part.json) and [new model](usability/evidence/U21-new-model.json) checks before U22. Keep the robot second. |
+
+For the final signed-wall review the geometry specialist implemented and checked the side calculation, the dialog specialist exercised both reverse switches, drag and native reopen, and the visual specialist corrected live callout sizing and the narrow Japanese note. The lead integrated the signed input, visible direction switch, precise fractional picks and installer pin. The specialists then checked the [offset comparison](usability/evidence/U21-offsets.json), [illustrated clicks](usability/U21-WALK.html) and [wall instructions](usability/U21-PATHS.html#wall) against the combined code without editing it. Preserve the distinction between an NXOpen measurement, a programmed Qt gesture and an operator’s graphical settings.
+
+The lead kept two spline families apart during the first comparison and six further spacings apart during the tie check. New comparison work should use fresh curves. Report whether the test checked a builder, real Qt input, a native save and edit, an exchange return or a physical operator. The first four do not settle a subjective workstation comparison.
 
 ## U20 assignments and follow-up
 
@@ -40,7 +56,7 @@ This table combines results by discipline across U13–U17. Three native Codex s
 | Icons and visual consistency | Method and rule artwork, highlighting, labels, narrow controls, keyboard traversal and both palettes. | Read the exact Art and Windows reports before selecting a pair. Check at 16 px and both simulated scales. Keep visual assertions separate from operator recognition. |
 | Lead and integration | Combined source, pick lifecycle, surface and edge integration, dimension interception fix, regression runs, synthetic NX returns, installer, benchmark and publication. | Own shared contracts, executable fingerprint, release evidence and the final push. Verify the installed modules come from the actual installed directory. |
 
-These responsibilities describe the checks to cover. The lead can reassign a completed specialist to another discipline. Avoid concurrent writers in the same file. Apply the [escalation agreement](../AGENTS.md#escalation-review) before any approval request. U18–U20 are recorded above. The [U21 owner reports](../HANDOVER.md#next-checkpoint) come first after resumption. No new assignment is running by virtue of this document.
+These are earlier responsibilities. Assign a completed specialist to another discipline only after the previous handoff. Apply the [escalation agreement](#lead-confirmation-before-escalation) throughout the review.
 
 ## U12 assignments and follow-up
 
@@ -142,11 +158,11 @@ For a single agent, run the same work packets in dependency order. Switch roles 
 
 ## Next integration packet
 
-Choose the first reproducible part or interaction issue from [U16](usability/U16.html) or the owner's explicit priority. Use [the next plan](usability/PARITY-PLAN.md) to assign bounded tasks. Cross-part extraction remains an [isolated historical candidate](../HANDOVER.md#cross-part-extraction).
+Start with a user-reported failure or the [U22 comparison](usability/PARITY-PLAN.md#order-for-the-next-comparisons). Reuse the [U21 single-part sequence](usability/check_part_flow.py). Cross-part extraction remains an [isolated historical candidate](../HANDOVER.md#cross-part-extraction).
 
 | Step | Acceptance evidence | Stop condition |
 | --- | --- | --- |
-| Baseline | Confirm working changes, revision, runtime and [U20 source](usability/evidence/U20.json). Read the [requirements](REQUIREMENTS.md) and [operator checks](ACCEPTANCE.md#operator-review-checks). | No editing over an unknown local change or active writer. |
+| Baseline | Confirm working changes, revision, runtime and [U21 source](usability/evidence/U21.json). Read the [requirements](REQUIREMENTS.md) and [operator checks](ACCEPTANCE.md#operator-review-checks). | No editing over an unknown local change or active writer. |
 | Reproduce | Identify the exact command, role, start selection, screen size, mouse and keyboard sequence, expected geometry and visible difference. Check official Siemens sources first. | A related API name cannot establish visual behavior. Keep unobserved details open. |
 | Resolve | Use a synthetic fixture. Verify normal and invalid input, cancellation, undo, save and reopen. Preserve Work Part, occurrence paths and the open caller. | Stop for unexpected mutation, ambiguity or loss of an existing reference. |
 | Integrate | Run the [appropriate checks](../verification/README.md) and complete the shared W0–W6 sequence on the same frozen input. Check the robot second if the change affects it. | A failed or interrupted run applies only to that candidate. Preserve prior results. |

@@ -17,6 +17,22 @@ def load(name):
     return json.loads((DATA/name).read_text(encoding="utf-8"))
 
 
+def sources_for(gate):
+    """Retain the dated comparison and attach current findings only to reviewed rows."""
+    topics = load("U8-links.json")
+    changes = {}
+    if gate == "U21":
+        for row in load("U21-options.json"):
+            key = row["id"]
+            if (key in changes or not all(row[field].strip() for field in
+                    ("source", "topic", "nx_class", "observed", "gap"))
+                    or urlsplit(row["topic"]).hostname != "docs.sw.siemens.com"):
+                raise ValueError("Check the U21 reference for " + key)
+            topics[key] = row["topic"]
+            changes[key] = row
+    return topics, changes
+
+
 def symbol(key, current=True):
     if current and registered(key):
         return svg_for(key)
@@ -114,10 +130,10 @@ def locations(key, actions):
 
 
 def build():
-    gate = "U20" if "--u20" in sys.argv else "U16" if "--u16" in sys.argv else "U12" if "--u12" in sys.argv else "U8"
+    gate = next((g for g in ("U21", "U20", "U16", "U12") if "--" + g.lower() in sys.argv), "U8")
     current = gate != "U8"
     actions = load(gate+"-actions.json")
-    links = load("U8-links.json")
+    links, updates = sources_for(gate)
     base = load(gate+"-base.json")
     picks = load(gate+"-picks.json") if current else {}
     optional = load(gate+"-optional.json") if current else {}
@@ -139,6 +155,8 @@ def build():
             if not all(r.get(k,"").strip() for k in ("id","source","observed","gap","nx_class")):
                 raise ValueError("Incomplete comparison "+repr(r))
             all_rows[r["id"]].append(r)
+    for key in updates:
+        all_rows.setdefault(key, [])
     core = set(actions["commands"])
     if core != set(base["commands"]) or set(links) != set(all_rows):
         raise ValueError("Reconcile the comparison with the command catalog")
@@ -147,7 +165,7 @@ def build():
         raise ValueError("Missing commands "+repr(missing))
     output = []
     for key, group in all_rows.items():
-        item = group[0]
+        item = updates[key] if key in updates else group[0]
         url = links[key]
         if urlsplit(url).hostname not in {"docs.sw.siemens.com","blogs.sw.siemens.com"}:
             raise ValueError("Review source "+url)
@@ -189,8 +207,10 @@ def build():
         output.append(dict(case=check, check_file="../../"+source_file, result=case.get("measure",{}), key=key,title=title,ja=ja,finder=finder,paths=paths,
                            symbol=symbol(key,current),proof=proof,family=family,
                            controls=controls,ref=url,source=item["source"],
-                           cls=list(dict.fromkeys(r["nx_class"] for r in group)),
+                           cls=list(dict.fromkeys(r["nx_class"] for r in [item, *group])),
                            notes=[[r["observed"],r["gap"]] for r in group]))
+        if key in updates:
+            output[-1]["current"] = [item["observed"], item["gap"]]
         if current and key in picks["commands"]:
             fields = picks["commands"][key]["inputs"]
             visible = [x for x in fields if x["opened"]]
@@ -234,7 +254,15 @@ def build():
         template = template.replace("cell('In Ascend NX',now)", "cell('U8 comparison',now)")
         template = template.replace("cell('Limit or follow-up',gap", "cell('U8 follow-up',gap")
     if current:
-        template = template.replace("U12", gate).replace("U11.html", (gate if gate in ("U16", "U20") else "U11") + ".html")
+        template = template.replace("U12", gate).replace("U11.html", (gate if gate in ("U16", "U20", "U21") else "U11") + ".html")
+    if gate == "U21":
+        template = template.replace("for(const [now,gap] of x.notes)", """if(x.current){
+   cell('U21 behavior',x.current[0]);
+   cell('U21 limits and checks',x.current[1],'warn');
+ }
+ for(const [now,gap] of x.notes)""")
+        template = template.replace("The original U8 comparison notes remain dated for reference.",
+            "The latest findings are labeled U21. Older U8 notes describe the earlier build.")
     data = json.dumps(model,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     html = template.replace("<!-- RECORDS -->",data)
     (HERE/(gate+"-COMMANDS.html" if current else "COMMAND-REVIEW.html")).write_text(html,encoding="utf8",newline="\n")

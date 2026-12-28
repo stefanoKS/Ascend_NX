@@ -1,6 +1,6 @@
 # Ribbon guide for one Ascend NX session
 
-**26 December 2026 · U20 handover.** [Modeling workflow](WORKFLOWS.md) · [U5 navigation review](usability/U5.html) · [U20 review](usability/U20.html) · [Command review](usability/U20-COMMANDS.html)
+**28 December 2026 · U21 handover.** [Modeling workflow](WORKFLOWS.md) · [U5 navigation review](usability/U5.html) · [U21 review](usability/U21.html) · [Command review](usability/U21-COMMANDS.html)
 
 [History and Show Sketch](usability/U9.html) · [Input browser](usability/SELECTION-REVIEW.html) · [Per-tool selection](usability/U10.html) · [Method icons](usability/U11.html) · [NX comparison plan](usability/PARITY-PLAN.md)
 
@@ -10,6 +10,7 @@ Open the command and activate a yellow input. From the ellipsis, choose the supp
 
 Start from the default English layout below. **Home**, **Modeling**, **Curve**, **Surface** and **Assembly** organize commands in one window. Browsing tabs keeps the displayed assembly, Work Part, selections, camera, active dialog, preview and undo history. **Sketch** appears in context. At smaller widths open a group arrow or **More** for hidden rows.
 
+For the [current modeling example](usability/U21-WALK.html), start on **Home**. **Datum Plane** opens on Inferred. **Sketch** asks for its support and closes placement on OK. In **Curve → Studio Spline**, the yellow Specify Points row and **Snap Point** strip control the next input. **Home → Extrude** uses a separate curve rule and body type. Look under **Offset** for **Reverse offset direction**.
 - **Find or restore a command.** Press **Ctrl+Space** or **Ctrl+K**. Right-click a ribbon command to add it to Favorites under the star. Use **Ctrl+F1** to collapse or restore the ribbon. Use **Ctrl+F3** to recover the active command window.
 - **Customize the layout.** Open **Ribbon Options** at the lower right of the ribbon. Choose a group to toggle individual commands or show or hide the group. Use **Show Tabs**, **Roles → New User Role…**, **Customize Favorites…** or **Minimize Ribbon**. To undo a layout change, reset the named tab or use **Reset Current Role**. These controls leave the model history intact.
 - **Switch language or theme.** Use the upper-right buttons labeled with the next choice, such as **日本語** and **Dark**. The same buttons switch back to **English** and **Light**.

@@ -1,9 +1,10 @@
 # Usability review gates
 
-## U13–U20 · Input behavior and measured results
+## U13–U21 · Input behavior and measured results
 
-26 December 2026 UTC. [Current review](index.html) · [Selection guide](SELECTION-GUIDE.md) · [307 tools and methods](SELECTION-REVIEW.html) · [Proof and limits](../VALIDATION.md) · [Next comparisons](PARITY-PLAN.md)
+27 December 2026 UTC. [Current review](index.html) · [Selection guide](SELECTION-GUIDE.md) · [310 tools and methods](SELECTION-REVIEW.html) · [Proof and limits](../VALIDATION.md) · [Next comparisons](PARITY-PLAN.md)
 
+**Holiday handover · 28 December 2026 UTC.** The [U21 results](../../HANDOVER.md#u21-results) are available for use. Development and acceptance are paused. The [next comparison](../../HANDOVER.md#next-checkpoint) awaits an explicit restart.
 | Gate | Implemented and verified | Check next with an operator |
 | --- | --- | --- |
 | [U13 · Regions and members](U13.html) | Highlight an interior area with a hole, accept the selected owner, edit an individual set and refuse a side change. | Identify the first wrong member or contour in a crowded profile. |
@@ -14,10 +15,20 @@
 | [U18 · Edit a curve](U18.html) | Choose one of three overlapping candidates. Change its rule. Remove a segment. Reopen the two retained edges in a new process. | Compare a trimmed spline at a split imported seam. Try delayed Shift and immediate Shift separately. |
 | [U19 · Mesh and sweep](U19.html) | Pick the original crossing rail. Reopen and change it. Preserve the seam when a section moves. | Inspect periodic profiles, split guides and the visibility of the chosen start. |
 | [U20 · Selection and layout](U20.html) | Test QuickPick filters, floating controls, the Distance editor and rim picks. Repeat the installation and robot benchmark. | Try a physical two-monitor setup and an imported part. Check the first visual or input difference. |
+| [U21 · Datum to sheet](U21.html) | Pick a CSYS plane, enter Sketch, verify both tangent proposals and Finish, snap a spline, extrude the open path and redisplay the sketch. Compare trimmed STEP references and [324 spline cases](U21-SPLINES.html). | Check the first different gesture in the working NX role. Use a periodic profile and a split guide for U22. |
 
-Each page includes current behavior, next steps, an optional feedback form and recorded evidence. The response is saved locally. A review is separate from operator acceptance. The current measured source is `a3ec0e67a385`. See [U16](U16.html) for the earlier hover correction.
+Each page includes current behavior, next steps, user input and recorded evidence. The feedback form saves a local response. The [source and verdict](evidence/U21.json) apply to the measured build. User acceptance and formal release approval remain separate decisions.
 
-To [repeat the nine comparisons](SELECTION-GUIDE.md#repeat-the-examples), use `python -IB -X utf8 docs/usability/replay_selection.py --display` from a prepared Windows checkout. The new measurements stay in an isolated folder. The separate U17 STEP return and private robot checks are outside that replay.
+### U21 acceptance sequence
+
+1. Follow the [part steps](U21-WALK.html) at 100%, 150% and 200%. Verify the recipient of every press, active field, hover, attachment and drawing transition. Capture before and after Finish. Reopen in another process and change the support, then make a deliberately ambiguous change.
+2. Check the affirmative and rejected inputs for each default. Inspect the [builder reference](evidence/U21-nx2406.json), [spline comparisons](U21-SPLINES.html), [part return](evidence/U21-exchange.json) and [limits](../VALIDATION.md). They answer different questions.
+3. [Repeat the nine retained examples](SELECTION-GUIDE.md#repeat-the-examples) on the same source. Keep the two display paths and the actual screen sizes. The new [part](check_part_flow.py) and [spline](check_spline_reference.py) replays are separate from these nine. Use the [robot](evidence/U21-robot.json) as a second check.
+4. Start again from **New → Model** with the default camera. Repeat the [fresh-part check](check_new_model.py) with the normal hidden ABS reference. Check both tangent sides in the new model. Run the separate [tangent](../../tests/sketch_workflow/test_tangent_snap.py) and [spline](../../tests/curve_inputs/test_spline_snaps.py) tests for Shift-click, Shift+Enter, changing Snap under a stationary pointer and moving from Frame to Degree and back to point input.
+5. Compare the same section [with and without thickness](U21-PATHS.html#wall). Test the explicit open Solid rejection, Cancel, the next command, the 1 mm wall and native reopen. Switch language while entering an angle and while fixing an invalid thickness. Recheck the [saved sheet edit](../../tests/extents/test_wall_output.py).
+6. Reproduce the [signed offsets](check_offset_reference.py) and compare the new wall with a saved signed wall. Use **Reverse offset direction** and distinguish it from the extrusion arrow. Verify the [two exceptions](evidence/U21-offsets.json) and a live language switch.
+7. Run [installed input](check_installed_picks.py) in the matching staged application. Compare the same physical pixel on move, press and release at fractional display scale. Check that a free rim pick, tangent contact and spline snap keep the indicated point.
+8. Sign off the source fingerprint and installer pin only after the test index agrees with discovery. A source-level success or scripted click is insufficient for operator, T14 or distribution approval.
 
 ## U9–U12 · Selection and feedback
 
@@ -111,21 +122,26 @@ The installed NX 2406.1700 public API descriptions for BlockDialog, FaceCollecto
 
 ## Review package
 
-Start with [U20](U20.html) and follow the [curve](U18.html) and [surface](U19.html) changes. For history, start with [U16](U16.html) and follow [U13](U13.html), [U14](U14.html), [U15](U15.html) and [U17](U17.html). Earlier comparisons remain accessible through [U12](U12.html). The live input browser and icon trial follow the current revision. Use an earlier checkout to reproduce older pages exactly.
+Start with [U21](U21.html). The [command comparison](U21-COMMANDS.html) combines earlier observations with the [U21 option notes](evidence/U21-options.json). The [topic map](evidence/U8-links.json) records the earlier route research. The [current Finder and menu results](evidence/U21-actions.json) and [base trial](evidence/U21-base.json) distinguish command queries, subcommands, authoring and native edit checks. The command index includes 476 catalog commands and 100 datum and WCS choices. The 20 assembly relation and three Boolean choices use menus. Keep prior evidence with its own build.
 
-The comparison uses ten option files under `evidence`. They contain 650 rows across 639 distinct IDs. Eleven shared IDs have two observations each. The [topic map](evidence/U8-links.json), [interaction check](evidence/U20-actions.json) and [base trial](evidence/U20-base.json) cover the same set of command IDs where applicable. The topic map and historical option notes come from U8. [Current checks](U20-CHECKS.html) use the [U20 case record](evidence/U20-tests.json). The comparison lists the tested Finder query for all 476 catalog commands and 97 datum and WCS choices. It keeps the ribbon title separate when the actual query differs. The 20 relation and three Boolean choices were opened from menus. Historical pages retain their original scope. The [14 worked examples](SELECTION-GUIDE.md) pair the selected tool, field and rule with measured results or overlapping-object counts. The [nine reports](replay_selection.py) test broader workflows. These counts measure different things.
+The [input browser](SELECTION-REVIEW.html) shows how to expose alternate rows and which input owns the next pick. It links to the [worked examples](SELECTION-GUIDE.md). The [named tests](U21-CHECKS.html) use the [recorded discovery list](evidence/U21-tests.json). A comparison entry, dialog visit and independent geometry check are different units of evidence.
 
 Use [U0](U0.html) for the original baseline, [U1](U1.html) for windows, [U2](U2.html) for selection, [U3](U3.html) for icons and [U4](U4.html) for the integrated run. Start functional review with [B0](B0.html), then [B1](B1.html). The deliberate **Partial** label identifies open settings and geometry cases. **Review ready** means that operator input is still welcome.
 
-The current build links [input details](SELECTION-REVIEW.html), the [command index](U20-COMMANDS.html), [test browser](U20-CHECKS.html) and [handover](HANDOVER.html). First reproduce the [probe sequence](../../verification/README.md). In the pinned interpreter and a disposable Qt profile run `docs/usability/build_selection_review.py --art --u20` and then `docs/usability/build_gallery.py --u20`. These use the English and Japanese control observations, active rules and catalog. The [gallery](evidence/U20-gallery.json) and [U11 comparison](evidence/U11-gallery.json) retain separate source identifiers. With all U20 captures present the following commands use Python 3.10 or newer. Regenerate in a disposable copy first.
+Use a disposable checkout with the [verified measurements](../../verification/README.md). First use the pinned interpreter and a disposable Qt profile for `docs/usability/build_selection_review.py --art --u21` and `docs/usability/build_gallery.py --u21`. The [gallery](evidence/U21-gallery.json) and [earlier U11 comparison](evidence/U11-gallery.json) retain separate source identifiers. With the matching U21 captures and evidence present, rebuild the local review in this order.
 
 ```powershell
-python -IB docs/usability/build_command_review.py --u20
-python -IB docs/usability/build_selection_review.py --u20
-python -IB docs/usability/build_icon_review.py --u20
-python -IB docs/usability/build_checks.py --u20
-python -IB docs/usability/publish.py
+python -IB -X utf8 docs/usability/build_command_review.py --u21
+python -IB -X utf8 docs/usability/build_selection_review.py --u21
+python -IB -X utf8 docs/usability/build_icon_review.py --u21
+python -IB -X utf8 docs/usability/build_checks.py --u21
+python -IB -X utf8 docs/usability/build_spline_review.py
+python -IB -X utf8 docs/usability/build_click_guide.py
+python -IB -X utf8 docs/usability/build_profile_guide.py
+python -IB -X utf8 docs/usability/publish.py
 ```
+
+The [two-leg guide](U21-PATHS.html) reads [measured frames](evidence/U21-paths.json) from the [New Model procedure](check_new_model.py). Its image hashes and focus points belong to the named runs. The [contact panel](U21-WALK.html#contacts) reads [the five saved positions](evidence/U21-contacts.json). The [signed wall panel](U21-PATHS.html#nx-compare) compares the two 14-case records. Keep the measured direction and the two explicit differences visible. Both guides embed [their shared stylesheet](procedure.css) on generation. Compare the label-on and label-off captures on the same projection and profile.
 
 The [recognition trial](ICON-REVIEW.html) checks two command symbols at a time using the light and dark vectors from the matching checkout. It shuffles twelve pairs. An operator can download a local text record of the first choice, palette, size and language. A browser check of the score and labels confirms the page works. Only an operator can assess which icons are recognizable.
 

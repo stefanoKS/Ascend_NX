@@ -1,0 +1,77 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "build": "87b14eec553d0baa",
+  "opened": [
+    {
+      "file": "01 Place a sketch.FCStd",
+      "features": 0,
+      "sha256": "09dad77540de850046b1ecf9efcd9c6ba41b4dac04d107941b8e0cddca5ebf6d"
+    },
+    {
+      "file": "02 Choose a tangent.FCStd",
+      "features": 1,
+      "sha256": "dbe91989eaa5df5432bb5411155bba8770c1f5ce1d3d3238615b334c068d7c87"
+    },
+    {
+      "file": "03 Snap the spline.FCStd",
+      "features": 1,
+      "sha256": "bcf6e041ce6b001eec24e595771c05e666b29eb2ab99e0056c7b0fe7c7cf5a2e"
+    },
+    {
+      "file": "04 Extrude the spline.FCStd",
+      "features": 2,
+      "sha256": "99d968045321a0e7c79089cae82e77b032874105731f477ab1123e40c28fb26a"
+    },
+    {
+      "file": "05 Pick a single line.FCStd",
+      "features": 3,
+      "sha256": "e3941e270a41867d40a94411a8207177a987e5d8eaec559fb62beafd3ac8980b"
+    },
+    {
+      "file": "06 Show the sketch.FCStd",
+      "features": 4,
+      "sha256": "5f2d9a713ae218ebedd5e26ebaa7743e36381e5a12f80605b6df5b5fa23b2a2a"
+    },
+    {
+      "file": "07 Edit the datum.FCStd",
+      "features": 4,
+      "sha256": "71250ddb4d11322618026b6bab2bdeac3fcf68d69925f312d66edae0688b6184"
+    },
+    {
+      "file": "08 Extrude an open chain.FCStd",
+      "features": 1,
+      "sha256": "0e4bb026484ec2dfe46a702b9b5ce60c5a82afafa94d1c3e75d7a075a30f03bf"
+    }
+  ],
+  "step": 1,
+  "actions": [
+    "support confirmed and setup closed",
+    "circle reopened directly in Sketch",
+    "model circle center snapped",
+    {
+      "part": 4,
+      "travel_mm": 5,
+      "preview_area_mm2": 121.31523235106626
+    },
+    {
+      "part": 5,
+      "travel_mm": 5,
+      "preview_area_mm2": 99.99999999999999
+    },
+    "restored consumed sketch and undid Show",
+    "datum offset moved both sheets",
+    {
+      "part": 8,
+      "travel_mm": 5,
+      "preview_area_mm2": 100.0
+    }
+  ],
+  "method": "Installed app. Called Open on each synthetic file with automated file choice and STEP report. Tested selection on the visible navigator and view.",
+  "center_overlap_choices": 3,
+  "step_sheets": 2,
+  "step_solids": 0,
+  "step_area_mm2": 221.31523235106465,
+  "files_unchanged": true,
+  "step_sha256": "6f7f50a6d5858fbf7dd184100037dedfa02509d281c256e77b8b19f612433604",
+  "limits": "Synthetic projects only. Native IDs and STEP dates can change between independent runs. The hashes refer to the example files used in this installed trial."
+}

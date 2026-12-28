@@ -1,5 +1,21 @@
 # File and exchange contract
 
+## U21 · A pair of open sheets
+
+The [part replay](usability/check_part_flow.py) extrudes a spline and a 20 mm line 5 mm along Z, saves the native project and exports AP242. A separate native reopen checks a datum edit from 5 to 11 mm and its undo. The [new comparison](usability/evidence/U21-exchange.json) starts with AP242 in millimeters and returns through an independent Siemens NX 2406.1700 AP214 export. The flat sheet measures 100 mm² and the curved one about 121.315232 mm². Both span 5–10 mm along Z. They touch along one line. Keep them as two unsewn sheets. Check validity on each shell separately. Do not infer a solid from their contact.
+
+The transfer recovers the boundaries. The native project carries the datum, automatic tangent, linked spline points, selection intent, explicit visibility and feature edits. The geometric STEP return does not reconstruct these. The [trimmed edge case](../tests/curve_inputs/test_trimmed_import.py) is a separate local test of a STEP sheet beside a fork. It verifies a selected interval under re-trimming and rejects ambiguous replacements.
+
+Use the [sheet checker](usability/check_sheet_exchange.py) to repeat the measurement. Start with the AP242 file under `en-light-100` in the new part replay folder. Import that file into the reference system without sewing. Save the result as a separate AP214 file in millimeters, with surfaces enabled. Supply the two full paths in this order.
+
+```powershell
+python -IB -X utf8 docs/usability/check_sheet_exchange.py "<part-walk-folder>\en-light-100\U21.step" "<return-folder>\Returned.step"
+```
+
+The checker writes a fresh local report and two native saves. It checks units, independent shells, STEP import reports, the reopened scene and 1,156 sampled points. It does not launch the other CAD system or certify who wrote the returned file. Record that provenance during the external test.
+
+## Earlier U17 and U20 exchange results
+
 **26 December 2026 · U17 verification.** The U17 [assembly report](usability/evidence/U17-exchange.json) and [five-feature report](usability/evidence/U17-surfaces.json) use source `a642007c9c03`. Earlier exchange records below remain specific to their own revisions.
 
 U20 repeated the [mirrored native example](usability/evidence/U20-pins.json), [Guide workflow](usability/evidence/U20-walkthrough.json) and [private UR10e check](usability/evidence/U20-robot.json) on source `a3ec0e67a385`. The independent Siemens read and return evidence remains tied to U17. The local round trip cannot extend it to this revision or to untested customer parts.

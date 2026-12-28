@@ -1,5 +1,9 @@
 # Datum settings and curve placement
 
+## Select a displayed datum
+
+In a millimeter **Model**, start **Home → Datum Plane**. **Inferred** is first. Activate **Select Object** and click the displayed **Datum CSYS → XY plane**. Check the highlight and owner, type 5 in **Distance** under **At Distance**, then click **OK**. Use the navigator to select an overlapping ABS reference by name. Switching to a named construction method is still available. [Compare the actual view and placement](../usability/U21-WALK.html#en-01).
+
 ## Place a plane along a curve
 
 1. Create a rail from X = 0 to X = 80 mm. Open **Datum Plane → Normal to curve** and select the rail. Use the target for a view pick or the three dots for more selection choices.

@@ -1,0 +1,362 @@
+{
+  "en-light-100": {
+    "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+    "qt": "6.11.3",
+    "occt": "8.0.2",
+    "language": "en",
+    "theme": "light",
+    "platform": "offscreen",
+    "scale": 1.0,
+    "logical_px": [
+      1920,
+      1080
+    ],
+    "checks": {
+      "datum": {
+        "method": "inferred",
+        "reference": "Datum CSYS.XY",
+        "offset_mm": 5
+      },
+      "placement": {
+        "plane_z_mm": 5,
+        "remaining_windows": 0,
+        "active_tab": "Sketch"
+      },
+      "sketch": {
+        "edges": 7,
+        "restored_camera": true,
+        "shown_datums": true,
+        "upper_y_mm": 8.660254038,
+        "relation": "tangent"
+      },
+      "spline": {
+        "rows": 3,
+        "kinds": [
+          "center",
+          "curve",
+          "mid"
+        ],
+        "center_mm": [
+          0.0,
+          0.0,
+          5.0
+        ],
+        "z_mm": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "degree": 5,
+        "poles": 6,
+        "length_mm": 24.26304647
+      },
+      "curved_sheet": {
+        "area_mm2": 121.315232,
+        "expected_mm2": 121.315232
+      },
+      "callouts": {
+        "reachable": [
+          "start",
+          "end"
+        ],
+        "limits_mm": [
+          25,
+          5
+        ],
+        "sections": [
+          "spline",
+          "line"
+        ],
+        "covered": 0
+      },
+      "line_sheet": {
+        "area_mm2": 100.0,
+        "width_mm": 20,
+        "travel_mm": 5,
+        "solids": 0,
+        "inferred": "Single",
+        "explicit_cancel": true,
+        "options_opened": true,
+        "edge_row_revealed": true
+      },
+      "undo_count": 5,
+      "redisplay": {
+        "datum_session_only": true,
+        "sketch_undo_steps": 1,
+        "timeline_stations": [
+          4,
+          1,
+          4
+        ],
+        "history_undone": true
+      },
+      "verified_press_targets": 48
+    },
+    "pixels": [
+      1920,
+      1080
+    ],
+    "reopen": {
+      "areas_mm2": [
+        121.315232,
+        100.0
+      ],
+      "original_z_mm": [
+        5,
+        10
+      ],
+      "edited_z_mm": [
+        11,
+        16
+      ],
+      "ambiguous_change_rejected": true,
+      "preserved_state_and_depth": true,
+      "edit_undone": true,
+      "step_shells": 2,
+      "step_solids": 0,
+      "checked_each_sheet": true,
+      "touching": true,
+      "sketch_redisplay_saved": true
+    }
+  },
+  "en-light-150": {
+    "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+    "qt": "6.11.3",
+    "occt": "8.0.2",
+    "language": "en",
+    "theme": "light",
+    "platform": "offscreen",
+    "scale": 1.5,
+    "logical_px": [
+      1707,
+      960
+    ],
+    "checks": {
+      "datum": {
+        "method": "inferred",
+        "reference": "Datum CSYS.XY",
+        "offset_mm": 5
+      },
+      "placement": {
+        "plane_z_mm": 5,
+        "remaining_windows": 0,
+        "active_tab": "Sketch"
+      },
+      "sketch": {
+        "edges": 7,
+        "restored_camera": true,
+        "shown_datums": true,
+        "upper_y_mm": 8.660254038,
+        "relation": "tangent"
+      },
+      "spline": {
+        "rows": 3,
+        "kinds": [
+          "center",
+          "curve",
+          "mid"
+        ],
+        "center_mm": [
+          0.0,
+          0.0,
+          5.0
+        ],
+        "z_mm": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "degree": 5,
+        "poles": 6,
+        "length_mm": 24.26304647
+      },
+      "curved_sheet": {
+        "area_mm2": 121.315232,
+        "expected_mm2": 121.315232
+      },
+      "callouts": {
+        "reachable": [
+          "start",
+          "end"
+        ],
+        "limits_mm": [
+          25,
+          5
+        ],
+        "sections": [
+          "spline",
+          "line"
+        ],
+        "covered": 0
+      },
+      "line_sheet": {
+        "area_mm2": 100.0,
+        "width_mm": 20,
+        "travel_mm": 5,
+        "solids": 0,
+        "inferred": "Single",
+        "explicit_cancel": true,
+        "options_opened": true,
+        "edge_row_revealed": true
+      },
+      "undo_count": 5,
+      "redisplay": {
+        "datum_session_only": true,
+        "sketch_undo_steps": 1,
+        "timeline_stations": [
+          4,
+          1,
+          4
+        ],
+        "history_undone": true
+      },
+      "verified_press_targets": 48
+    },
+    "pixels": [
+      2560,
+      1440
+    ],
+    "reopen": {
+      "areas_mm2": [
+        121.315232,
+        100.0
+      ],
+      "original_z_mm": [
+        5,
+        10
+      ],
+      "edited_z_mm": [
+        11,
+        16
+      ],
+      "ambiguous_change_rejected": true,
+      "preserved_state_and_depth": true,
+      "edit_undone": true,
+      "step_shells": 2,
+      "step_solids": 0,
+      "checked_each_sheet": true,
+      "touching": true,
+      "sketch_redisplay_saved": true
+    }
+  },
+  "ja-dark-200": {
+    "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+    "qt": "6.11.3",
+    "occt": "8.0.2",
+    "language": "ja",
+    "theme": "dark",
+    "platform": "offscreen",
+    "scale": 2.0,
+    "logical_px": [
+      1920,
+      1080
+    ],
+    "checks": {
+      "datum": {
+        "method": "inferred",
+        "reference": "Datum CSYS.XY",
+        "offset_mm": 5
+      },
+      "placement": {
+        "plane_z_mm": 5,
+        "remaining_windows": 0,
+        "active_tab": "Sketch"
+      },
+      "sketch": {
+        "edges": 7,
+        "restored_camera": true,
+        "shown_datums": true,
+        "upper_y_mm": 8.660254038,
+        "relation": "tangent"
+      },
+      "spline": {
+        "rows": 3,
+        "kinds": [
+          "center",
+          "curve",
+          "mid"
+        ],
+        "center_mm": [
+          0.0,
+          0.0,
+          5.0
+        ],
+        "z_mm": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "degree": 5,
+        "poles": 6,
+        "length_mm": 24.26304647
+      },
+      "curved_sheet": {
+        "area_mm2": 121.315232,
+        "expected_mm2": 121.315232
+      },
+      "callouts": {
+        "reachable": [
+          "start",
+          "end"
+        ],
+        "limits_mm": [
+          25,
+          5
+        ],
+        "sections": [
+          "spline",
+          "line"
+        ],
+        "covered": 0
+      },
+      "line_sheet": {
+        "area_mm2": 100.0,
+        "width_mm": 20,
+        "travel_mm": 5,
+        "solids": 0,
+        "inferred": "Single",
+        "explicit_cancel": true,
+        "options_opened": true,
+        "edge_row_revealed": true
+      },
+      "undo_count": 5,
+      "redisplay": {
+        "datum_session_only": true,
+        "sketch_undo_steps": 1,
+        "timeline_stations": [
+          4,
+          1,
+          4
+        ],
+        "history_undone": true
+      },
+      "verified_press_targets": 48
+    },
+    "pixels": [
+      3840,
+      2160
+    ],
+    "reopen": {
+      "areas_mm2": [
+        121.315232,
+        100.0
+      ],
+      "original_z_mm": [
+        5,
+        10
+      ],
+      "edited_z_mm": [
+        11,
+        16
+      ],
+      "ambiguous_change_rejected": true,
+      "preserved_state_and_depth": true,
+      "edit_undone": true,
+      "step_shells": 2,
+      "step_solids": 0,
+      "checked_each_sheet": true,
+      "touching": true,
+      "sketch_redisplay_saved": true
+    }
+  }
+}

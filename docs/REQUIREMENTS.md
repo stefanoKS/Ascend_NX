@@ -13,6 +13,10 @@ The intended operator already knows NX. The priority is to preserve familiar mod
 | A01–A06 | [Placement](guides/MATE-OPTIONS.md), [mirrors](guides/MIRROR-OPTIONS.md) and [seating](guides/SEAT-COMPONENTS.md) | Full assembly cases and separate review of the cross-part extraction prototype |
 | X1–X4 | [File contract](EXCHANGE.md) and [runtime](../runtime/README.md) | Repeatability on a clean offline machine, comparable timings and release review |
 
+The [U21 part checks](ACCEPTANCE.md#operator-review-checks) clarify U1–U7 and P01–P08. A visible selection cue must agree with the accepted point after a modifier key or snap change. Earlier dimension editors must yield to drawing. A temporary reference filter must restore the operator’s point filter. A center translation or retrim must not silently reverse a saved curve attachment. [The two-leg example](usability/U21-PATHS.html) exercises open sections with typed dimensions and inferred sheet output.
+
+Check a stationary pointer at fractional scale with the same view, pixel and modifiers for move, press and release. The previewed contact and saved relation must agree. For new signed open walls, show the effect of path order, travel and offset direction before acceptance. Preserve older signed wall geometry across edit and reopen.
+
 ## First dependency
 
 Implement the absolute part basis, WCS, Datum CSYS and datum geometry before sketching. Pass T00 in [acceptance](ACCEPTANCE.md). Datum references to faces or curves are added when those supports exist. The [feature register](FEATURES.md) assigns individual checks to stages. The original P and A numbers below are requirement families. Three-digit register IDs identify planning rows within those families.
@@ -53,6 +57,7 @@ The [usability reviews](usability/GATES.md) use their own numbering. For example
 | [U18 · Curve members](usability/U18.html) | U13, U14 | Keep the intended member, order and source references when editing a collection. Expose overlapping candidates with local type filters and icons. |
 | [U19 · Surface references](usability/U19.html) | U14, U18 | Use the selected original crossing rail. Preserve section seam identity on edit, reorder, cancellation and native reopen. |
 | [U20 · Control access](usability/U20.html) | U15, U16 | Make the active row, rule and next valid hit accessible while editing a sheet. Retain language, geometry identity and manually placed dimensions. |
+| [U21 · Inferred construction](usability/U21.html) | U13–U20 | Use the visible CSYS, accept a sketch support, choose a tangent side, restore the model view and snap Studio Spline to a center and curve. Resolve open sections as sheets. Preserve explicit rules, reject ambiguous replacements and retain exact references through undo and native reopen. |
 
 The [sketch](usability/SKETCH-INTERACTION.md) and [curve](usability/CURVE-INTERACTION.md) notes document method limits. An exercised example covers its stated inputs. Matching the operator's NX role, monitor layout, interaction cost and full option set still needs direct comparison.
 

@@ -1,0 +1,168 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "scope": "Synthetic 12 mm by 8 mm open polyline on an XY datum at Z = 5 mm. The test constructs the sketch, then uses the Home ribbon and actual viewport and command recipients. It scrolls the dialog to reveal the controls. The two shown commands are separated by Cancel and a blank click.",
+  "formula": {
+    "sheet_area_mm2": "(12 + 8) * 5",
+    "wall_volume_mm3": "(12 + 8) * 1 * 5",
+    "wall_area_mm2": "2 * 20 + (2 * 20 + 2 * 1) * 5"
+  },
+  "profiles": {
+    "en-light-100": {
+      "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+      "qt": "6.11.3",
+      "occt": "8.0.2",
+      "language": "en",
+      "theme": "light",
+      "platform": "offscreen",
+      "scale": 1.0,
+      "logical_px": [
+        1920,
+        1080
+      ],
+      "checks": {
+        "legs_mm": [
+          12,
+          8
+        ],
+        "end_mm": 5,
+        "sheet_area_mm2": 100.0,
+        "explicit_solid_error": "Untitled · Extrude 1 · Close every section loop for a solid or choose Sheet",
+        "offset_choice": "Total thickness",
+        "zero_wall_error": "Untitled · Extrude 1 · Enter a positive thickness",
+        "total_thickness_mm": 1,
+        "volume_mm3": 100.0,
+        "area_mm2": 250.0,
+        "preview": "1 solid   ·   100.00000 mm³",
+        "bounds_mm": [
+          -10.0,
+          -20.5,
+          5.0,
+          2.5,
+          -12.0,
+          10.0
+        ],
+        "solids": 1,
+        "faces": 8,
+        "undo_steps": 1,
+        "cancel_restored": true,
+        "undo_redo": true,
+        "native_reopen": true
+      },
+      "presses": 16,
+      "images": {
+        "sheet": {
+          "file": "U21-wall-en-sheet.png",
+          "sha256": "9748211c47c2a692d5d9226a0b5ceab3f6eb16c6c2d272da0e9f02404ca79e73"
+        },
+        "wall": {
+          "file": "U21-wall-en-wall.png",
+          "sha256": "23b78455f634fafd5ec7a5a406027f48ac7b7bbea3d8a69664d6d485df25e388"
+        },
+        "result": {
+          "file": "U21-wall-en-result.png",
+          "sha256": "86c920ac2978dc057a757c307923cf5fa264cbf6dcb7c653c1651d80ee7cbadc"
+        }
+      }
+    },
+    "en-light-150": {
+      "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+      "qt": "6.11.3",
+      "occt": "8.0.2",
+      "language": "en",
+      "theme": "light",
+      "platform": "offscreen",
+      "scale": 1.5,
+      "logical_px": [
+        1707,
+        960
+      ],
+      "checks": {
+        "legs_mm": [
+          12,
+          8
+        ],
+        "end_mm": 5,
+        "sheet_area_mm2": 100.0,
+        "explicit_solid_error": "Untitled · Extrude 1 · Close every section loop for a solid or choose Sheet",
+        "offset_choice": "Total thickness",
+        "zero_wall_error": "Untitled · Extrude 1 · Enter a positive thickness",
+        "total_thickness_mm": 1,
+        "volume_mm3": 100.0,
+        "area_mm2": 250.0,
+        "preview": "1 solid   ·   100.00000 mm³",
+        "bounds_mm": [
+          -10.0,
+          -20.5,
+          5.0,
+          2.5,
+          -12.0,
+          10.0
+        ],
+        "solids": 1,
+        "faces": 8,
+        "undo_steps": 1,
+        "cancel_restored": true,
+        "undo_redo": true,
+        "native_reopen": true
+      },
+      "presses": 16
+    },
+    "ja-dark-200": {
+      "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+      "qt": "6.11.3",
+      "occt": "8.0.2",
+      "language": "ja",
+      "theme": "dark",
+      "platform": "offscreen",
+      "scale": 2.0,
+      "logical_px": [
+        1920,
+        1080
+      ],
+      "checks": {
+        "legs_mm": [
+          12,
+          8
+        ],
+        "end_mm": 5,
+        "sheet_area_mm2": 100.0,
+        "explicit_solid_error": "Untitled · Extrude 1 · ソリッドの断面はすべて閉じるか、シートを選択してください",
+        "offset_choice": "全厚",
+        "zero_wall_error": "Untitled · Extrude 1 · 肉厚には 0 より大きい値を入力してください。",
+        "total_thickness_mm": 1,
+        "volume_mm3": 100.0,
+        "area_mm2": 250.0,
+        "preview": "ソリッド 1 個   ·   100.00000 mm³",
+        "bounds_mm": [
+          -10.0,
+          -20.5,
+          5.0,
+          2.5,
+          -12.0,
+          10.0
+        ],
+        "solids": 1,
+        "faces": 8,
+        "undo_steps": 1,
+        "cancel_restored": true,
+        "undo_redo": true,
+        "native_reopen": true
+      },
+      "presses": 16,
+      "images": {
+        "sheet": {
+          "file": "U21-wall-ja-sheet.png",
+          "sha256": "9bc13589cec3ebab87485d73875e483ba4b6a43e6c1c2052c1a7378dd2aa299b"
+        },
+        "wall": {
+          "file": "U21-wall-ja-wall.png",
+          "sha256": "e8f1ef7a18da3377cf5c1f18afb2194bb11f6285a82d19542c3cdb32346092e0"
+        },
+        "result": {
+          "file": "U21-wall-ja-result.png",
+          "sha256": "a26f316b4e9d28ce5364b5c41afec798e2836ce68e0db4e0156e4f632eea6f29"
+        }
+      }
+    }
+  }
+}

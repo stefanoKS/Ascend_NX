@@ -1,12 +1,12 @@
 # Evidence and dependency register
 
-The initial inventory dates from 23 December 2026. The [technology summary](TECHNOLOGY.md) and [verification record](VALIDATION.md) describe the 26 December U20 build. These references guide comparisons. Each measured result has its own scope.
+The initial inventory dates from 23 December 2026. The [technology summary](TECHNOLOGY.md) and [verification record](VALIDATION.md) describe the U21 holiday build. These references guide comparisons. Each measured result has its own scope.
 
 ## Current interaction references
 
-The [Siemens source key](NX-SOURCES.md) maps Part Navigator and section behavior to individual NX 2406 topics. The [input review](usability/SELECTION-REVIEW.html) carries the actual Ascend NX labels from startup and alternate command modes. In U20 the links and previous observations are retained from U8. The navigator, input and geometry checks have their own later evidence.
+The [Siemens source key](NX-SOURCES.md) maps Part Navigator and section behavior to individual NX 2406 topics. The [input review](usability/SELECTION-REVIEW.html) carries the actual Ascend NX labels from startup and alternate command modes. U21 adds a focused [comparison of eleven command entries](usability/evidence/U21-options.json) to the historical topic map. The navigator, input and geometry checks have their own later evidence.
 
-Use the [U20 comparison](usability/U20-COMMANDS.html) to trace a command to its Siemens help or related article, the recorded controls and an outstanding question. The [source map](usability/evidence/U8-links.json) associates 639 entries with 500 distinct online pages. [NX-SOURCES](NX-SOURCES.md) distinguishes official help, the installed public NXOpen interface and operator observation.
+Use the [U21 comparison](usability/U21-COMMANDS.html) to trace a command to its Siemens help or related article, the recorded controls and an outstanding question. The [historical source map](usability/evidence/U8-links.json) associates 639 entries with 500 distinct online pages. [NX-SOURCES](NX-SOURCES.md) distinguishes official help, the installed public NXOpen interface and operator observation.
 
 The [click audit](usability/NX-CLICK-AUDIT.md) and [navigator comparison](usability/NAVIGATOR-INTERACTION.md) cover left-click, context menus, selection filters, display and the three modeling and assembly navigators. Use [sketch](usability/SKETCH-INTERACTION.md), [curve](usability/CURVE-INTERACTION.md) and [assembly](usability/ASSEMBLY-OPTIONS.md) notes for command-specific limits. A matching API entry does not establish a dialog’s appearance. No live NX operator comparison is claimed for U5–U8.
 

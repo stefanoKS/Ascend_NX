@@ -1,0 +1,572 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "width": 1560,
+  "height": 920,
+  "scale": 1.0,
+  "scope": "Local coordinates in the synthetic English part. Captures immediately precede the recorded input. The typed values, programmatic camera setup and automatic checks are separate.",
+  "events": [
+    {
+      "event": 0,
+      "action": "click",
+      "ctrl": false,
+      "target": "QToolButton",
+      "x": 86,
+      "y": 101
+    },
+    {
+      "event": 1,
+      "action": "hover",
+      "ctrl": false,
+      "target": "View",
+      "x": 1208,
+      "y": 599
+    },
+    {
+      "event": 2,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 1208,
+      "y": 599
+    },
+    {
+      "event": 3,
+      "action": "click",
+      "ctrl": false,
+      "target": "QLineEdit",
+      "x": 587,
+      "y": 503
+    },
+    {
+      "event": 4,
+      "action": "click",
+      "ctrl": false,
+      "target": "QPushButton",
+      "x": 593,
+      "y": 793
+    },
+    {
+      "event": 5,
+      "action": "click",
+      "ctrl": false,
+      "target": "QToolButton",
+      "x": 33,
+      "y": 101
+    },
+    {
+      "event": 6,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 1371,
+      "y": 584
+    },
+    {
+      "event": 7,
+      "action": "click",
+      "ctrl": false,
+      "target": "QPushButton",
+      "x": 672,
+      "y": 598
+    },
+    {
+      "event": 8,
+      "action": "click",
+      "ctrl": false,
+      "target": "QToolButton",
+      "x": 370,
+      "y": 101
+    },
+    {
+      "event": 9,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 984,
+      "y": 558
+    },
+    {
+      "event": 10,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 1084,
+      "y": 558
+    },
+    {
+      "event": 11,
+      "action": "click",
+      "ctrl": false,
+      "target": "QToolButton",
+      "x": 243,
+      "y": 101
+    },
+    {
+      "event": 12,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 1184,
+      "y": 558
+    },
+    {
+      "event": 13,
+      "action": "hover",
+      "ctrl": false,
+      "target": "View",
+      "x": 1034,
+      "y": 645
+    },
+    {
+      "event": 14,
+      "action": "hover",
+      "ctrl": false,
+      "target": "View",
+      "x": 1034,
+      "y": 471
+    },
+    {
+      "event": 15,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 1034,
+      "y": 471
+    },
+    {
+      "event": 16,
+      "action": "click",
+      "ctrl": false,
+      "target": "QToolButton",
+      "x": 243,
+      "y": 101
+    },
+    {
+      "event": 17,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 884,
+      "y": 758
+    },
+    {
+      "event": 18,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 1084,
+      "y": 758
+    },
+    {
+      "event": 19,
+      "action": "click",
+      "ctrl": false,
+      "target": "QToolButton",
+      "x": 305,
+      "y": 101
+    },
+    {
+      "event": 20,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 1214,
+      "y": 478
+    },
+    {
+      "event": 21,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 1294,
+      "y": 368
+    },
+    {
+      "event": 22,
+      "action": "click",
+      "ctrl": false,
+      "target": "QToolButton",
+      "x": 1237,
+      "y": 866
+    },
+    {
+      "event": 23,
+      "action": "click",
+      "ctrl": false,
+      "target": "WorkTabs",
+      "x": 214,
+      "y": 48
+    },
+    {
+      "event": 24,
+      "action": "click",
+      "ctrl": false,
+      "target": "QToolButton",
+      "x": 326,
+      "y": 101
+    },
+    {
+      "event": 25,
+      "action": "hover",
+      "ctrl": false,
+      "target": "View",
+      "x": 984,
+      "y": 532
+    },
+    {
+      "event": 26,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 984,
+      "y": 532
+    },
+    {
+      "event": 27,
+      "action": "hover",
+      "ctrl": false,
+      "target": "View",
+      "x": 970,
+      "y": 587
+    },
+    {
+      "event": 28,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 970,
+      "y": 587
+    },
+    {
+      "event": 29,
+      "action": "hover",
+      "ctrl": false,
+      "target": "View",
+      "x": 848,
+      "y": 611
+    },
+    {
+      "event": 30,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 848,
+      "y": 611
+    },
+    {
+      "event": 31,
+      "action": "click",
+      "ctrl": false,
+      "target": "QPushButton",
+      "x": 613,
+      "y": 823
+    },
+    {
+      "event": 32,
+      "action": "click",
+      "ctrl": false,
+      "target": "QWidget",
+      "x": 148,
+      "y": 682
+    },
+    {
+      "event": 33,
+      "action": "click",
+      "ctrl": false,
+      "target": "WorkTabs",
+      "x": 78,
+      "y": 48
+    },
+    {
+      "event": 34,
+      "action": "click",
+      "ctrl": false,
+      "target": "QToolButton",
+      "x": 175,
+      "y": 101
+    },
+    {
+      "event": 35,
+      "action": "click",
+      "ctrl": false,
+      "target": "DimensionEdit",
+      "x": 1051,
+      "y": 488
+    },
+    {
+      "event": 36,
+      "action": "click",
+      "ctrl": false,
+      "target": "QPushButton",
+      "x": 613,
+      "y": 823
+    },
+    {
+      "event": 37,
+      "action": "click",
+      "ctrl": false,
+      "target": "QToolButton",
+      "x": 175,
+      "y": 101
+    },
+    {
+      "event": 38,
+      "action": "click",
+      "ctrl": false,
+      "target": "QToolButton",
+      "x": 727,
+      "y": 353
+    },
+    {
+      "event": 39,
+      "action": "click",
+      "ctrl": false,
+      "target": "QComboBox",
+      "x": 965,
+      "y": 388
+    },
+    {
+      "event": 40,
+      "action": "click",
+      "ctrl": false,
+      "target": "QWidget",
+      "x": 996,
+      "y": 415
+    },
+    {
+      "event": 41,
+      "action": "click",
+      "ctrl": false,
+      "target": "QPushButton",
+      "x": 875,
+      "y": 546
+    },
+    {
+      "event": 42,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 814,
+      "y": 591
+    },
+    {
+      "event": 43,
+      "action": "click",
+      "ctrl": false,
+      "target": "QPushButton",
+      "x": 747,
+      "y": 823
+    },
+    {
+      "event": 44,
+      "action": "click",
+      "ctrl": false,
+      "target": "QToolButton",
+      "x": 175,
+      "y": 101
+    },
+    {
+      "event": 45,
+      "action": "hover",
+      "ctrl": false,
+      "target": "View",
+      "x": 814,
+      "y": 591
+    },
+    {
+      "event": 46,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 814,
+      "y": 591
+    },
+    {
+      "event": 47,
+      "action": "click",
+      "ctrl": false,
+      "target": "DimensionEdit",
+      "x": 956,
+      "y": 682
+    },
+    {
+      "event": 48,
+      "action": "click",
+      "ctrl": false,
+      "target": "QPushButton",
+      "x": 613,
+      "y": 823
+    },
+    {
+      "event": 49,
+      "action": "click",
+      "ctrl": false,
+      "target": "QWidget",
+      "x": 258,
+      "y": 613
+    },
+    {
+      "event": 50,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 1525,
+      "y": 863
+    },
+    {
+      "event": 51,
+      "action": "click",
+      "ctrl": false,
+      "target": "QWidget",
+      "x": 258,
+      "y": 636
+    },
+    {
+      "event": 52,
+      "action": "click",
+      "ctrl": false,
+      "target": "View",
+      "x": 1525,
+      "y": 863
+    },
+    {
+      "event": 53,
+      "action": "click",
+      "ctrl": true,
+      "target": "QWidget",
+      "x": 300,
+      "y": 659
+    },
+    {
+      "event": 54,
+      "action": "click",
+      "ctrl": true,
+      "target": "QWidget",
+      "x": 310,
+      "y": 728
+    }
+  ],
+  "images": {
+    "2": "c7f92eda5a0a859c055cdc87a95bb4759fb127a2d519caa1b715e409fb848a39",
+    "4": "f3896609296bc4dbf74d14fb1bad8c3429d28ea933b93399f54506464aaf3773",
+    "7": "be054c168d1b2da777c9b080150d98c2aed04f7b3357a4ded6d110f8dba460ca",
+    "15": "e80961582dcdf0dd61ca325469e30ecad8d63c0ea3e00d36332b72cb53f1b3c3",
+    "22": "975073c09697100f3ab66a682a591bfcf765666b74f29ca81b5da3370ac65c61",
+    "23": "0d81ca9bb08882a340ddc52928bcc073d2f57befdea6108012ebb9efa83cf413",
+    "26": "6a617014d8ccd2d2880b77388ae6201c572e9c6987da429aa9d00f1f95b3a6aa",
+    "28": "afaf310a6fdf048804ee6ee6c5e9105d1dd3f6f13af383b21117915db19be31b",
+    "30": "03461a9217880e337b3728f25143a3c91d397122eb68028139d7b1335374d4b6",
+    "31": "e7136f16a6357781cbe7ff06747b44b00fd691feaade22923e540e192893077d",
+    "36": "e2073370837ecdcdc4de7f5ea9f2acade4a57972a277bf70b335d3f80eab65f8",
+    "38": "9f692734dc8fe01ca006d854c5cd7016fdeef8b5eb168e0cef1d92bd2d0b0d03",
+    "40": "2136838d264f17335b25145df2c8293b6b12547b2106c25fc911670053ef9166",
+    "46": "4f3162e9358a0b7474eb9b42fc77705d718faebf2b02769153d6f21e091cc00f",
+    "48": "e953a461a00f40ab9cd1d68998302428cc9398b678e16be7bfbb56f1815bf8b5",
+    "49": "f9280044461f235adf27ef563e9dfcf40f51868d26e3a6956edada5e28dce1dc",
+    "51": "01a9d01cacc1d7f74b7eaa0bdc2a1efe1ed366425e6f99e6704c31922e0757d7",
+    "53": "0b9481a75ee2c4b470c4335284a10044a035061032b49adfc6cb05cc645d1406",
+    "54": "77657e9fb564eb95e5d970e55294afed9fb8fb7479c8e7a07e8f19ee7de9851d"
+  },
+  "checks": {
+    "datum": {
+      "method": "inferred",
+      "reference": "Datum CSYS.XY",
+      "offset_mm": 5
+    },
+    "placement": {
+      "plane_z_mm": 5,
+      "remaining_windows": 0,
+      "active_tab": "Sketch"
+    },
+    "sketch": {
+      "edges": 7,
+      "restored_camera": true,
+      "shown_datums": true,
+      "upper_y_mm": 8.660254038,
+      "relation": "tangent"
+    },
+    "spline": {
+      "rows": 3,
+      "kinds": [
+        "center",
+        "curve",
+        "mid"
+      ],
+      "center_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "z_mm": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "degree": 5,
+      "poles": 6,
+      "length_mm": 24.26304647
+    },
+    "curved_sheet": {
+      "area_mm2": 121.315232,
+      "expected_mm2": 121.315232
+    },
+    "callouts": {
+      "reachable": [
+        "start",
+        "end"
+      ],
+      "limits_mm": [
+        25,
+        5
+      ],
+      "sections": [
+        "spline",
+        "line"
+      ],
+      "covered": 0
+    },
+    "line_sheet": {
+      "area_mm2": 100.0,
+      "width_mm": 20,
+      "travel_mm": 5,
+      "solids": 0,
+      "inferred": "Single",
+      "explicit_cancel": true,
+      "options_opened": true,
+      "edge_row_revealed": true
+    },
+    "undo_count": 5,
+    "redisplay": {
+      "datum_session_only": true,
+      "sketch_undo_steps": 1,
+      "timeline_stations": [
+        4,
+        1,
+        4
+      ],
+      "history_undone": true
+    },
+    "verified_press_targets": 48
+  },
+  "files": {
+    "2": "U21-pick-02.png",
+    "4": "U21-01-plane.png",
+    "7": "U21-02-placement.png",
+    "15": "U21-03-tangent.png",
+    "22": "U21-pick-22.png",
+    "23": "U21-pick-23.png",
+    "26": "U21-05-center.png",
+    "28": "U21-pick-28.png",
+    "30": "U21-pick-30.png",
+    "31": "U21-pick-31.png",
+    "36": "U21-07-spline-sheet.png",
+    "38": "U21-pick-38.png",
+    "40": "U21-pick-40.png",
+    "46": "U21-pick-46.png",
+    "48": "U21-pick-48.png",
+    "49": "U21-pick-49.png",
+    "51": "U21-pick-51.png",
+    "53": "U21-pick-53.png",
+    "54": "U21-pick-54.png"
+  }
+}

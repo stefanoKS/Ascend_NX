@@ -1,0 +1,489 @@
+{
+  "reference": "Siemens NX 2406.1700",
+  "method": "Independent licensed NXOpen extrusion trials on two straight lines. MeasureFaces supplied the area and MeasureBodies supplied the volume of solids. Each case has a separate starting X station. The bounds and section start below are local to that station. They include the actual reversal of the section or extrusion axis.",
+  "points_mm": [
+    [
+      0,
+      0,
+      5
+    ],
+    [
+      12,
+      0,
+      5
+    ],
+    [
+      12,
+      8,
+      5
+    ]
+  ],
+  "travel_mm": 5,
+  "part_units": "mm",
+  "procedure": "For back-input, reverse the points before making the two lines. For flip-order, reverse the section loop after adding the curves. For minus-z, use the negative Z vector. Start the extrusion at zero. The section start and tangent are measured before committing. Signed pairs are start and end. A symmetric value specifies the distance on one side.",
+  "scope": "Fresh parametric parts and builder operations. No NX settings or operator events were measured.",
+  "cases": [
+    {
+      "id": "sheet",
+      "request": "default",
+      "offset": "NoOffset",
+      "values_mm": [
+        0.0,
+        0.0
+      ],
+      "path_start_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "extrude_z": 1,
+      "outcome": "sheet",
+      "faces": 2,
+      "edges": 7,
+      "vertices": 6,
+      "area_mm2": 100.0,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        5.0,
+        12.0,
+        8.0,
+        10.0
+      ]
+    },
+    {
+      "id": "solid-request",
+      "request": "Solid",
+      "offset": "NoOffset",
+      "values_mm": [
+        0.0,
+        0.0
+      ],
+      "path_start_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "extrude_z": 1,
+      "outcome": "sheet",
+      "faces": 2,
+      "edges": 7,
+      "vertices": 6,
+      "area_mm2": 100.0,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        5.0,
+        12.0,
+        8.0,
+        10.0
+      ]
+    },
+    {
+      "id": "sym-half",
+      "request": "default",
+      "offset": "SymmetricOffset",
+      "values_mm": [
+        0.0,
+        0.5
+      ],
+      "path_start_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "extrude_z": 1,
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 250.0,
+      "bounds_mm": [
+        0.0,
+        -0.5,
+        5.0,
+        12.5,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 100.0
+    },
+    {
+      "id": "sym-full",
+      "request": "default",
+      "offset": "SymmetricOffset",
+      "values_mm": [
+        0.0,
+        1.0
+      ],
+      "path_start_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "extrude_z": 1,
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 300.0,
+      "bounds_mm": [
+        0.0,
+        -1.0,
+        5.0,
+        13.0,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 200.0
+    },
+    {
+      "id": "sym-sheet",
+      "request": "Sheet",
+      "offset": "SymmetricOffset",
+      "values_mm": [
+        0.0,
+        0.5
+      ],
+      "path_start_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "extrude_z": 1,
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 250.0,
+      "bounds_mm": [
+        0.0,
+        -0.5,
+        5.0,
+        12.5,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 100.0
+    },
+    {
+      "id": "one-side",
+      "request": "default",
+      "offset": "SingleOffset",
+      "values_mm": [
+        0.0,
+        1.0
+      ],
+      "path_start_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "extrude_z": 1,
+      "outcome": "rejected",
+      "reason": "No single offset for this open section."
+    },
+    {
+      "id": "pair",
+      "request": "default",
+      "offset": "NonsymmetricOffset",
+      "values_mm": [
+        -0.5,
+        0.5
+      ],
+      "path_start_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "extrude_z": 1,
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 250.0,
+      "bounds_mm": [
+        0.0,
+        -0.5,
+        5.0,
+        12.5,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 100.0
+    },
+    {
+      "id": "zero-one",
+      "request": "default",
+      "offset": "NonsymmetricOffset",
+      "values_mm": [
+        0.0,
+        1.0
+      ],
+      "path_start_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "extrude_z": 1,
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 262.0,
+      "bounds_mm": [
+        0.0,
+        -1.0,
+        5.0,
+        13.0,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 105.0
+    },
+    {
+      "id": "minus-one-zero",
+      "request": "default",
+      "offset": "NonsymmetricOffset",
+      "values_mm": [
+        -1.0,
+        0.0
+      ],
+      "path_start_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "extrude_z": 1,
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 238.0,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        5.0,
+        12.0,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 95.0
+    },
+    {
+      "id": "minus-z",
+      "request": "default",
+      "offset": "NonsymmetricOffset",
+      "values_mm": [
+        0.0,
+        1.0
+      ],
+      "path_start_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "extrude_z": -1,
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 238.0,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        0.0,
+        12.0,
+        8.0,
+        5.0
+      ],
+      "volume_mm3": 95.0
+    },
+    {
+      "id": "flip-order",
+      "request": "default",
+      "offset": "NonsymmetricOffset",
+      "values_mm": [
+        0.0,
+        1.0
+      ],
+      "path_start_mm": [
+        12.0,
+        8.0,
+        5.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "extrude_z": 1,
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 238.0,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        5.0,
+        12.0,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 95.0
+    },
+    {
+      "id": "back-input",
+      "request": "default",
+      "offset": "NonsymmetricOffset",
+      "values_mm": [
+        0.0,
+        1.0
+      ],
+      "path_start_mm": [
+        12.0,
+        8.0,
+        5.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "extrude_z": 1,
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 238.0,
+      "bounds_mm": [
+        0.0,
+        0.0,
+        5.0,
+        12.0,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 95.0
+    },
+    {
+      "id": "back-input-minus-z",
+      "request": "default",
+      "offset": "NonsymmetricOffset",
+      "values_mm": [
+        0.0,
+        1.0
+      ],
+      "path_start_mm": [
+        12.0,
+        8.0,
+        5.0
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "extrude_z": -1,
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 262.0,
+      "bounds_mm": [
+        0.0,
+        -1.0,
+        0.0,
+        13.0,
+        8.0,
+        5.0
+      ],
+      "volume_mm3": 105.0
+    },
+    {
+      "id": "back-input-flip-order",
+      "request": "default",
+      "offset": "NonsymmetricOffset",
+      "values_mm": [
+        0.0,
+        1.0
+      ],
+      "path_start_mm": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "extrude_z": 1,
+      "outcome": "solid",
+      "faces": 8,
+      "edges": 18,
+      "vertices": 12,
+      "area_mm2": 262.0,
+      "bounds_mm": [
+        0.0,
+        -1.0,
+        5.0,
+        13.0,
+        8.0,
+        10.0
+      ],
+      "volume_mm3": 105.0
+    }
+  ]
+}

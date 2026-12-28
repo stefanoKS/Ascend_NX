@@ -1,0 +1,948 @@
+{
+  "before_commit": "621852b",
+  "after_commit": "84c5a8d",
+  "before_source_sha256": "bbebde6426003ee6b8c006a9e5db519d220724d5156557e2436817dcb0aab926",
+  "after_source_sha256": "e8964f1ee6885052f6148882f4ef9c01d1787551378d161500d65a0440608e43",
+  "probe_sha256": "81bbdd1981187c3aae01f06ae3e34d55f25fba1dd6720a79fd245b56e0cab148",
+  "candidate_probe_sha256": "2cb649d5b641c3e36d264591d37fd1f4808e0c56975490ce5a788fd82b74d719",
+  "scope": "Windows Qt offscreen dispatch to the top-level QWindow. The viewport event filter receives all three events. Python profiling observes place_from_view. This checks a line placed in a live sketch. No Finish, native reopen, installed copy or physical device is implied.",
+  "protocol": "The candidate probe differs from the baseline probe only in its checkout directory. For each physical sample both builds received identical local and global positions for all three events. The two separate QTest controls use differing move and press positions, so they are excluded from the stationary comparison.",
+  "recipient": "One ui.view.View per fresh document. An event filter installed only on that instance recorded MouseMove, MouseButtonPress and MouseButtonRelease. Each stationary event was dispatched at the same top-level physical-pixel coordinate. The actual downstream placement arguments were observed without altering the sketch code.",
+  "controls": "QTest.mouseMove(widget, QPoint) and mousePress(widget, QPoint) can report different coordinates for the same requested QPoint. The moving QTest cases compare delivery and are not stationary failure counts.",
+  "units": "Screen pixels are physical. View-local pixels and radial gaps are logical. Negative gaps are inside the R10 circle. Endpoint error is Euclidean distance from the displayed preview to the solved line endpoint in mm.",
+  "display": {
+    "qt": "6.11.3",
+    "scale": 1.75,
+    "physical_px": [
+      2560,
+      1440
+    ],
+    "logical_px": [
+      1463,
+      823
+    ],
+    "window_px": [
+      1380,
+      770
+    ],
+    "view_px": [
+      973,
+      524
+    ],
+    "language": "ja",
+    "theme": "dark"
+  },
+  "sketch": {
+    "plane_z_mm": 5,
+    "radius_mm": 10,
+    "start_mm": [
+      19.97613365155127,
+      -0.0
+    ],
+    "view_px_per_mm": 6.983333333333333,
+    "circle_center_local_px": [
+      486.5,
+      262.0
+    ],
+    "target_local_px": [
+      521.4166666666666,
+      322.4774406976133
+    ]
+  },
+  "stationary_summary": {
+    "cases": 5,
+    "before_mismatches": 3,
+    "after_mismatches": 0,
+    "max_before_endpoint_error_mm": 0.2565019909988192,
+    "max_after_endpoint_error_mm": 6.264177007233766e-13
+  },
+  "stationary_cases": [
+    {
+      "case": "near inside",
+      "screen_px": [
+        1629.0,
+        956.0
+      ],
+      "before": {
+        "hover_local_px": [
+          520.4285714285711,
+          321.8571428571428
+        ],
+        "press_local_px": [
+          520.4285714285711,
+          321.8571428571428
+        ],
+        "release_local_px": [
+          520.4285714285711,
+          321.8571428571428
+        ],
+        "hover_screen_px": [
+          1629.0,
+          956.0
+        ],
+        "press_screen_px": [
+          1629.0,
+          956.0
+        ],
+        "release_screen_px": [
+          1629.0,
+          956.0
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": true,
+        "placement_local_px": [
+          521,
+          322
+        ],
+        "press_to_placement_error_px": 0.5890150893742864,
+        "hover_xy_mm": [
+          4.8585066484827255,
+          -8.571428571428577
+        ],
+        "placement_xy_mm": [
+          4.940334128878272,
+          -8.591885441527463
+        ],
+        "hover_radial_gap_px": -1.0290783035456794,
+        "placement_radial_gap_px": -0.6217013629773033,
+        "cue": "On 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve",
+          "tangent"
+        ],
+        "matches_cue": false,
+        "preview_endpoint_mm": [
+          4.931173430172628,
+          -8.699628072599397
+        ],
+        "accepted_endpoint_mm": [
+          5.005973715651,
+          -8.656802363356
+        ],
+        "accepted_endpoint_error_mm": 0.08619236671449412,
+        "local_record_sha256": "4215f992e0ef0493af231da64666b84a8fdfb4223a7ac0a479a9bcd8ddef3df4"
+      },
+      "after": {
+        "hover_local_px": [
+          520.4285714285711,
+          321.8571428571428
+        ],
+        "press_local_px": [
+          520.4285714285711,
+          321.8571428571428
+        ],
+        "release_local_px": [
+          520.4285714285711,
+          321.8571428571428
+        ],
+        "hover_screen_px": [
+          1629.0,
+          956.0
+        ],
+        "press_screen_px": [
+          1629.0,
+          956.0
+        ],
+        "release_screen_px": [
+          1629.0,
+          956.0
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": true,
+        "placement_local_px": [
+          520.4285714285711,
+          321.8571428571428
+        ],
+        "press_to_placement_error_px": 0.0,
+        "hover_xy_mm": [
+          4.8585066484827255,
+          -8.571428571428577
+        ],
+        "placement_xy_mm": [
+          4.8585066484827255,
+          -8.571428571428577
+        ],
+        "hover_radial_gap_px": -1.0290783035456794,
+        "placement_radial_gap_px": -1.0290783035456794,
+        "cue": "On 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve"
+        ],
+        "matches_cue": true,
+        "preview_endpoint_mm": [
+          4.931173430172628,
+          -8.699628072599397
+        ],
+        "accepted_endpoint_mm": [
+          4.931173430173,
+          -8.699628072599
+        ],
+        "accepted_endpoint_error_mm": 5.442062769991853e-13,
+        "local_record_sha256": "188a50d47fb7333139ebec9a1cffacf0fa31f51d62702a6384ab1ff9ba92518a"
+      }
+    },
+    {
+      "case": "near inside",
+      "screen_px": [
+        1629.0,
+        955.0
+      ],
+      "before": {
+        "hover_local_px": [
+          520.4285714285711,
+          321.2857142857142
+        ],
+        "press_local_px": [
+          520.4285714285711,
+          321.2857142857142
+        ],
+        "release_local_px": [
+          520.4285714285711,
+          321.2857142857142
+        ],
+        "hover_screen_px": [
+          1629.0,
+          955.0
+        ],
+        "press_screen_px": [
+          1629.0,
+          955.0
+        ],
+        "release_screen_px": [
+          1629.0,
+          955.0
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": true,
+        "placement_local_px": [
+          521,
+          322
+        ],
+        "press_to_placement_error_px": 0.9147320339192321,
+        "hover_xy_mm": [
+          4.8585066484827255,
+          -8.48960109103308
+        ],
+        "placement_xy_mm": [
+          4.940334128878272,
+          -8.591885441527463
+        ],
+        "hover_radial_gap_px": -1.525618706426073,
+        "placement_radial_gap_px": -0.6217013629773033,
+        "cue": "On 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve",
+          "tangent"
+        ],
+        "matches_cue": false,
+        "preview_endpoint_mm": [
+          4.96701896907061,
+          -8.67921209332349
+        ],
+        "accepted_endpoint_mm": [
+          5.005973715651,
+          -8.656802363356
+        ],
+        "accepted_endpoint_error_mm": 0.044940719602140806,
+        "local_record_sha256": "cf1b34fad8d2e0f396b3bfd88e2a391b8deead14dbe70a5564a794011da94b1d"
+      },
+      "after": {
+        "hover_local_px": [
+          520.4285714285711,
+          321.2857142857142
+        ],
+        "press_local_px": [
+          520.4285714285711,
+          321.2857142857142
+        ],
+        "release_local_px": [
+          520.4285714285711,
+          321.2857142857142
+        ],
+        "hover_screen_px": [
+          1629.0,
+          955.0
+        ],
+        "press_screen_px": [
+          1629.0,
+          955.0
+        ],
+        "release_screen_px": [
+          1629.0,
+          955.0
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": true,
+        "placement_local_px": [
+          520.4285714285711,
+          321.2857142857142
+        ],
+        "press_to_placement_error_px": 0.0,
+        "hover_xy_mm": [
+          4.8585066484827255,
+          -8.48960109103308
+        ],
+        "placement_xy_mm": [
+          4.8585066484827255,
+          -8.48960109103308
+        ],
+        "hover_radial_gap_px": -1.525618706426073,
+        "placement_radial_gap_px": -1.525618706426073,
+        "cue": "On 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve"
+        ],
+        "matches_cue": true,
+        "preview_endpoint_mm": [
+          4.96701896907061,
+          -8.67921209332349
+        ],
+        "accepted_endpoint_mm": [
+          4.967018969071,
+          -8.679212093323
+        ],
+        "accepted_endpoint_error_mm": 6.264177007233766e-13,
+        "local_record_sha256": "18ea6a8b5818ef44dd96742e0bc708016ed7ba8e005ac4debe1c61fa4b1b27e6"
+      }
+    },
+    {
+      "case": "near inside",
+      "screen_px": [
+        1632.0,
+        953.0
+      ],
+      "before": {
+        "hover_local_px": [
+          522.1428571428571,
+          320.1428571428571
+        ],
+        "press_local_px": [
+          522.1428571428571,
+          320.1428571428571
+        ],
+        "release_local_px": [
+          522.1428571428571,
+          320.1428571428571
+        ],
+        "hover_screen_px": [
+          1632.0,
+          953.0
+        ],
+        "press_screen_px": [
+          1632.0,
+          953.0
+        ],
+        "release_screen_px": [
+          1632.0,
+          953.0
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": true,
+        "placement_local_px": [
+          523,
+          321
+        ],
+        "press_to_placement_error_px": 1.212183053462699,
+        "hover_xy_mm": [
+          5.103989089669265,
+          -8.325946130242084
+        ],
+        "placement_xy_mm": [
+          5.226730310262519,
+          -8.448687350835339
+        ],
+        "hover_radial_gap_px": -1.6350554808771325,
+        "placement_radial_gap_px": -0.4557432915914035,
+        "cue": "On 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve",
+          "tangent"
+        ],
+        "matches_cue": false,
+        "preview_endpoint_mm": [
+          5.226357360514102,
+          -8.525560904726449
+        ],
+        "accepted_endpoint_mm": [
+          5.005973715651,
+          -8.656802363356
+        ],
+        "accepted_endpoint_error_mm": 0.2565019909988192,
+        "local_record_sha256": "6e027e9e3d262392d95c84d8a1f3a952ffaf9dba43b3805bed92ac181898e597"
+      },
+      "after": {
+        "hover_local_px": [
+          522.1428571428571,
+          320.1428571428571
+        ],
+        "press_local_px": [
+          522.1428571428571,
+          320.1428571428571
+        ],
+        "release_local_px": [
+          522.1428571428571,
+          320.1428571428571
+        ],
+        "hover_screen_px": [
+          1632.0,
+          953.0
+        ],
+        "press_screen_px": [
+          1632.0,
+          953.0
+        ],
+        "release_screen_px": [
+          1632.0,
+          953.0
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": true,
+        "placement_local_px": [
+          522.1428571428571,
+          320.1428571428571
+        ],
+        "press_to_placement_error_px": 0.0,
+        "hover_xy_mm": [
+          5.103989089669265,
+          -8.325946130242084
+        ],
+        "placement_xy_mm": [
+          5.103989089669265,
+          -8.325946130242084
+        ],
+        "hover_radial_gap_px": -1.6350554808771325,
+        "placement_radial_gap_px": -1.6350554808771325,
+        "cue": "On 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve"
+        ],
+        "matches_cue": true,
+        "preview_endpoint_mm": [
+          5.226357360514102,
+          -8.525560904726449
+        ],
+        "accepted_endpoint_mm": [
+          5.226357360514,
+          -8.525560904726
+        ],
+        "accepted_endpoint_error_mm": 4.608790255595441e-13,
+        "local_record_sha256": "7359633f53f9f197c31300b776ffc749bed9993e3ef4b311edde076d44161b75"
+      }
+    },
+    {
+      "case": "nearest rim",
+      "screen_px": [
+        1631.0,
+        957.0
+      ],
+      "before": {
+        "hover_local_px": [
+          521.5714285714286,
+          322.42857142857133
+        ],
+        "press_local_px": [
+          521.5714285714286,
+          322.42857142857133
+        ],
+        "release_local_px": [
+          521.5714285714286,
+          322.42857142857133
+        ],
+        "hover_screen_px": [
+          1631.0,
+          957.0
+        ],
+        "press_screen_px": [
+          1631.0,
+          957.0
+        ],
+        "release_screen_px": [
+          1631.0,
+          957.0
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": true,
+        "placement_local_px": [
+          522,
+          323
+        ],
+        "press_to_placement_error_px": 0.714285714285802,
+        "hover_xy_mm": [
+          5.022161609273768,
+          -8.653256051824073
+        ],
+        "placement_xy_mm": [
+          5.083532219570395,
+          -8.735083532219587
+        ],
+        "hover_radial_gap_px": 0.03523862100655713,
+        "placement_radial_gap_px": 0.7446377341322447,
+        "cue": "Tangent 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve",
+          "tangent"
+        ],
+        "matches_cue": true,
+        "preview_endpoint_mm": [
+          5.005973715651146,
+          -8.656802363356222
+        ],
+        "accepted_endpoint_mm": [
+          5.005973715651,
+          -8.656802363356
+        ],
+        "accepted_endpoint_error_mm": 2.6604613269310135e-13,
+        "local_record_sha256": "1c7e503280f270834c1adb922cbd362e5fd83f42ebc14640606a889f0d814476"
+      },
+      "after": {
+        "hover_local_px": [
+          521.5714285714286,
+          322.42857142857133
+        ],
+        "press_local_px": [
+          521.5714285714286,
+          322.42857142857133
+        ],
+        "release_local_px": [
+          521.5714285714286,
+          322.42857142857133
+        ],
+        "hover_screen_px": [
+          1631.0,
+          957.0
+        ],
+        "press_screen_px": [
+          1631.0,
+          957.0
+        ],
+        "release_screen_px": [
+          1631.0,
+          957.0
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": true,
+        "placement_local_px": [
+          521.5714285714286,
+          322.42857142857133
+        ],
+        "press_to_placement_error_px": 0.0,
+        "hover_xy_mm": [
+          5.022161609273768,
+          -8.653256051824073
+        ],
+        "placement_xy_mm": [
+          5.022161609273768,
+          -8.653256051824073
+        ],
+        "hover_radial_gap_px": 0.03523862100655713,
+        "placement_radial_gap_px": 0.03523862100655713,
+        "cue": "Tangent 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve",
+          "tangent"
+        ],
+        "matches_cue": true,
+        "preview_endpoint_mm": [
+          5.005973715651146,
+          -8.656802363356222
+        ],
+        "accepted_endpoint_mm": [
+          5.005973715651,
+          -8.656802363356
+        ],
+        "accepted_endpoint_error_mm": 2.6604613269310135e-13,
+        "local_record_sha256": "56fcdb17d4fc3d36872e589d092ad770a50ef19feb0fa629fbb0e74ca53d4618"
+      }
+    },
+    {
+      "case": "clearly inside",
+      "screen_px": [
+        1628.0,
+        952.0
+      ],
+      "before": {
+        "hover_local_px": [
+          519.8571428571427,
+          319.57142857142856
+        ],
+        "press_local_px": [
+          519.8571428571427,
+          319.57142857142856
+        ],
+        "release_local_px": [
+          519.8571428571427,
+          319.57142857142856
+        ],
+        "hover_screen_px": [
+          1628.0,
+          952.0
+        ],
+        "press_screen_px": [
+          1628.0,
+          952.0
+        ],
+        "release_screen_px": [
+          1628.0,
+          952.0
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": true,
+        "placement_local_px": [
+          520,
+          320
+        ],
+        "press_to_placement_error_px": 0.45175395145270264,
+        "hover_xy_mm": [
+          4.776679168087244,
+          -8.244118649846587
+        ],
+        "placement_xy_mm": [
+          4.797136038186147,
+          -8.305489260143215
+        ],
+        "hover_radial_gap_px": -3.296363404226015,
+        "placement_radial_gap_px": -2.8538588654039128,
+        "cue": "On 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve"
+        ],
+        "matches_cue": true,
+        "preview_endpoint_mm": [
+          5.013324606257753,
+          -8.652547393241516
+        ],
+        "accepted_endpoint_mm": [
+          5.001532225524,
+          -8.65936922628
+        ],
+        "accepted_endpoint_error_mm": 0.013623422821551405,
+        "local_record_sha256": "a837737cb0a033364e423d0d4c392b5a4c8761d56ea919287ce948ca0d4039b6"
+      },
+      "after": {
+        "hover_local_px": [
+          519.8571428571427,
+          319.57142857142856
+        ],
+        "press_local_px": [
+          519.8571428571427,
+          319.57142857142856
+        ],
+        "release_local_px": [
+          519.8571428571427,
+          319.57142857142856
+        ],
+        "hover_screen_px": [
+          1628.0,
+          952.0
+        ],
+        "press_screen_px": [
+          1628.0,
+          952.0
+        ],
+        "release_screen_px": [
+          1628.0,
+          952.0
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": true,
+        "placement_local_px": [
+          519.8571428571427,
+          319.57142857142856
+        ],
+        "press_to_placement_error_px": 0.0,
+        "hover_xy_mm": [
+          4.776679168087244,
+          -8.244118649846587
+        ],
+        "placement_xy_mm": [
+          4.776679168087244,
+          -8.244118649846587
+        ],
+        "hover_radial_gap_px": -3.296363404226015,
+        "placement_radial_gap_px": -3.296363404226015,
+        "cue": "On 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve"
+        ],
+        "matches_cue": true,
+        "preview_endpoint_mm": [
+          5.013324606257753,
+          -8.652547393241516
+        ],
+        "accepted_endpoint_mm": [
+          5.013324606258,
+          -8.652547393242
+        ],
+        "accepted_endpoint_error_mm": 5.426036002890011e-13,
+        "local_record_sha256": "43396cbe462182b36c83d49f1927e8900403228346e9e3e3edffece5034574a0"
+      }
+    }
+  ],
+  "moving_qtest_controls": [
+    {
+      "case": "QTest at (521, 322)",
+      "screen_px": [
+        1629.0,
+        956.0
+      ],
+      "before": {
+        "hover_local_px": [
+          520.4285714285711,
+          321.8571428571428
+        ],
+        "press_local_px": [
+          521.0,
+          322.0
+        ],
+        "release_local_px": [
+          521.0,
+          322.0
+        ],
+        "hover_screen_px": [
+          1629.0,
+          956.0
+        ],
+        "press_screen_px": [
+          1629.25,
+          955.5
+        ],
+        "release_screen_px": [
+          1629.25,
+          955.5
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": false,
+        "placement_local_px": [
+          521,
+          322
+        ],
+        "press_to_placement_error_px": 0.0,
+        "hover_xy_mm": [
+          4.8585066484827255,
+          -8.571428571428577
+        ],
+        "placement_xy_mm": [
+          4.940334128878272,
+          -8.591885441527463
+        ],
+        "hover_radial_gap_px": -1.0290783035456794,
+        "placement_radial_gap_px": -0.6217013629773033,
+        "cue": "On 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve",
+          "tangent"
+        ],
+        "matches_cue": false,
+        "preview_endpoint_mm": [
+          4.931173430172628,
+          -8.699628072599397
+        ],
+        "accepted_endpoint_mm": [
+          5.005973715651,
+          -8.656802363356
+        ],
+        "accepted_endpoint_error_mm": 0.08619236671449412,
+        "local_record_sha256": "7f0899cd658a1c286eedbdacaf288cf70a88a1b1a9e16fdee22e92a5901eefb6"
+      },
+      "after": {
+        "hover_local_px": [
+          520.4285714285711,
+          321.8571428571428
+        ],
+        "press_local_px": [
+          521.0,
+          322.0
+        ],
+        "release_local_px": [
+          521.0,
+          322.0
+        ],
+        "hover_screen_px": [
+          1629.0,
+          956.0
+        ],
+        "press_screen_px": [
+          1629.25,
+          955.5
+        ],
+        "release_screen_px": [
+          1629.25,
+          955.5
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": false,
+        "placement_local_px": [
+          521.0,
+          322.0
+        ],
+        "press_to_placement_error_px": 0.0,
+        "hover_xy_mm": [
+          4.8585066484827255,
+          -8.571428571428577
+        ],
+        "placement_xy_mm": [
+          4.940334128878272,
+          -8.591885441527463
+        ],
+        "hover_radial_gap_px": -1.0290783035456794,
+        "placement_radial_gap_px": -0.6217013629773033,
+        "cue": "On 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve",
+          "tangent"
+        ],
+        "matches_cue": false,
+        "preview_endpoint_mm": [
+          4.931173430172628,
+          -8.699628072599397
+        ],
+        "accepted_endpoint_mm": [
+          5.005973715651,
+          -8.656802363356
+        ],
+        "accepted_endpoint_error_mm": 0.08619236671449412,
+        "local_record_sha256": "760124b8e00ade9648ba23360f16605789641182c78cc724173241d20006214d"
+      }
+    },
+    {
+      "case": "QTest at (522, 323)",
+      "screen_px": [
+        1631.0,
+        957.0
+      ],
+      "before": {
+        "hover_local_px": [
+          521.5714285714286,
+          322.4285714285712
+        ],
+        "press_local_px": [
+          522.0,
+          323.0
+        ],
+        "release_local_px": [
+          522.0,
+          323.0
+        ],
+        "hover_screen_px": [
+          1631.0,
+          957.0
+        ],
+        "press_screen_px": [
+          1631.0,
+          957.25
+        ],
+        "release_screen_px": [
+          1631.0,
+          957.25
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": false,
+        "placement_local_px": [
+          522,
+          323
+        ],
+        "press_to_placement_error_px": 0.0,
+        "hover_xy_mm": [
+          5.022161609273768,
+          -8.653256051824057
+        ],
+        "placement_xy_mm": [
+          5.083532219570395,
+          -8.735083532219587
+        ],
+        "hover_radial_gap_px": 0.03523862100645789,
+        "placement_radial_gap_px": 0.7446377341322447,
+        "cue": "Tangent 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve",
+          "tangent"
+        ],
+        "matches_cue": true,
+        "preview_endpoint_mm": [
+          5.005973715651146,
+          -8.656802363356222
+        ],
+        "accepted_endpoint_mm": [
+          5.005973715651,
+          -8.656802363356
+        ],
+        "accepted_endpoint_error_mm": 2.6604613269310135e-13,
+        "local_record_sha256": "77fe6d136db63929ce48c5b93dc7edf79c4980e7a893ce813c59f7681f9ac9b4"
+      },
+      "after": {
+        "hover_local_px": [
+          521.5714285714286,
+          322.4285714285712
+        ],
+        "press_local_px": [
+          522.0,
+          323.0
+        ],
+        "release_local_px": [
+          522.0,
+          323.0
+        ],
+        "hover_screen_px": [
+          1631.0,
+          957.0
+        ],
+        "press_screen_px": [
+          1631.0,
+          957.25
+        ],
+        "release_screen_px": [
+          1631.0,
+          957.25
+        ],
+        "same_view_recipient": true,
+        "fixed_pointer": false,
+        "placement_local_px": [
+          522.0,
+          323.0
+        ],
+        "press_to_placement_error_px": 0.0,
+        "hover_xy_mm": [
+          5.022161609273768,
+          -8.653256051824057
+        ],
+        "placement_xy_mm": [
+          5.083532219570395,
+          -8.735083532219587
+        ],
+        "hover_radial_gap_px": 0.03523862100645789,
+        "placement_radial_gap_px": 0.7446377341322447,
+        "cue": "Tangent 1",
+        "accepted_relations": [
+          "coincident",
+          "point_on_curve",
+          "tangent"
+        ],
+        "matches_cue": true,
+        "preview_endpoint_mm": [
+          5.005973715651146,
+          -8.656802363356222
+        ],
+        "accepted_endpoint_mm": [
+          5.005973715651,
+          -8.656802363356
+        ],
+        "accepted_endpoint_error_mm": 2.6604613269310135e-13,
+        "local_record_sha256": "fddd42cf8cbde21ffa0aa8bb65554e3d47520d1400742415251a4cec2a9d830e"
+      }
+    }
+  ],
+  "version_note": "This comparison belongs to the two named application and installer builds. The final U21 checkout rechecks the behavior in its regression suite and the installed model replay."
+}

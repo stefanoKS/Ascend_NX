@@ -35,7 +35,8 @@ ARC = "method=Three points;method=Two tangents"
 LOFT = "output=Solid;boolean=Unite;u_rebuild=Template;v_rebuild=Template"
 EXTENT = "boolean=Unite;region=Datum point;start_limit=Until Selected;limit=Until Selected"
 MODES = {
-    "threaded_hole":HOLE, "hole":HOLE, "extrude":EXTENT+";limit=Until Next;vector_method=Two Points",
+    "sketch": "origin_method=point",
+    "threaded_hole":HOLE, "hole":HOLE, "extrude":"!Section Options;"+EXTENT+";limit=Until Next;vector_method=Two Points",
     "revolve":EXTENT, "block":"method=Diagonal points;boolean=Unite",
     **{k:"boolean=Unite" for k in ("sphere","cylinder","cone","tube","variational_sweep")},
     "boolean":"more_tools=on;boolean=Subtract;more_targets=on",
@@ -125,7 +126,9 @@ def change(p, action):
             return "Click " + name
         return
     key, value = action.split("=", 1)
-    w = p.fields.get(key)
+    # Placement choices exist only until OK. They are deliberately absent
+    # from the feature parameters saved on Finish Sketch.
+    w = p.setup.origin if p.kind == "sketch" and key == "origin_method" else p.fields.get(key)
     if not available(w):
         return
     title = caption(p,key,w)

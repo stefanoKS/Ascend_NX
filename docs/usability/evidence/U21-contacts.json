@@ -1,0 +1,313 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "profiles": [
+    {
+      "scale": 1.75,
+      "language": "ja",
+      "theme": "dark",
+      "pixels": [
+        2560,
+        1440
+      ],
+      "screen_px": [
+        1629.0,
+        956.0
+      ],
+      "local_px": [
+        520.4285714285713,
+        321.8571428571429
+      ],
+      "events": [
+        "MouseMove",
+        "MouseButtonPress",
+        "MouseButtonRelease"
+      ],
+      "same_view": true,
+      "hover": {
+        "point_mm": [
+          4.931173430172628,
+          -8.699628072599397
+        ],
+        "cue": "On 1"
+      },
+      "accepted_mm": [
+        4.931173430173,
+        -8.699628072599
+      ],
+      "saved_mm": [
+        4.931173430173,
+        -8.699628072599
+      ],
+      "relations": [
+        "coincident",
+        "point_on_curve"
+      ],
+      "error_mm": 5.442062769991853e-13,
+      "images": {
+        "hover": {
+          "file": "U21-contact-1-hover.png",
+          "sha256": "d0324ba975b81b83c1334edea39c7921c477c413b4ac482045593977efa6fe81",
+          "width": 1703,
+          "height": 917
+        },
+        "accepted": {
+          "file": "U21-contact-1-accepted.png",
+          "sha256": "255fa325d700ba0a43f54adb02401eaa473d4536b941795b7fc9e3b6449f7f99",
+          "width": 1703,
+          "height": 917
+        }
+      },
+      "native_reopen": true,
+      "undo_redo": true,
+      "undo_steps": 1,
+      "presses": 16
+    },
+    {
+      "scale": 1.75,
+      "language": "ja",
+      "theme": "dark",
+      "pixels": [
+        2560,
+        1440
+      ],
+      "screen_px": [
+        1629.0,
+        955.0
+      ],
+      "local_px": [
+        520.4285714285713,
+        321.2857142857142
+      ],
+      "events": [
+        "MouseMove",
+        "MouseButtonPress",
+        "MouseButtonRelease"
+      ],
+      "same_view": true,
+      "hover": {
+        "point_mm": [
+          4.96701896907061,
+          -8.67921209332349
+        ],
+        "cue": "On 1"
+      },
+      "accepted_mm": [
+        4.967018969071,
+        -8.679212093323
+      ],
+      "saved_mm": [
+        4.967018969071,
+        -8.679212093323
+      ],
+      "relations": [
+        "coincident",
+        "point_on_curve"
+      ],
+      "error_mm": 6.264177007233766e-13,
+      "images": {
+        "hover": {
+          "file": "U21-contact-2-hover.png",
+          "sha256": "9da8dbfad817d8bd381e7d65cac726501b514128a01ec96d3f258bf0c43d16b5",
+          "width": 1703,
+          "height": 917
+        },
+        "accepted": {
+          "file": "U21-contact-2-accepted.png",
+          "sha256": "b4e1f2fded862670920edcbd51ffcaa5060d52e5669d561003bfe21c02d8659c",
+          "width": 1703,
+          "height": 917
+        }
+      },
+      "native_reopen": true,
+      "undo_redo": true,
+      "undo_steps": 1,
+      "presses": 16
+    },
+    {
+      "scale": 1.75,
+      "language": "ja",
+      "theme": "dark",
+      "pixels": [
+        2560,
+        1440
+      ],
+      "screen_px": [
+        1632.0,
+        953.0
+      ],
+      "local_px": [
+        522.1428571428571,
+        320.1428571428571
+      ],
+      "events": [
+        "MouseMove",
+        "MouseButtonPress",
+        "MouseButtonRelease"
+      ],
+      "same_view": true,
+      "hover": {
+        "point_mm": [
+          5.226357360514102,
+          -8.525560904726449
+        ],
+        "cue": "On 1"
+      },
+      "accepted_mm": [
+        5.226357360514,
+        -8.525560904726
+      ],
+      "saved_mm": [
+        5.226357360514,
+        -8.525560904726
+      ],
+      "relations": [
+        "coincident",
+        "point_on_curve"
+      ],
+      "error_mm": 4.608790255595441e-13,
+      "images": {
+        "hover": {
+          "file": "U21-contact-3-hover.png",
+          "sha256": "aca0a4aa1ca58fffdf5e11f0d0b392118cc88719056c6291812955484ea855d9",
+          "width": 1703,
+          "height": 917
+        },
+        "accepted": {
+          "file": "U21-contact-3-accepted.png",
+          "sha256": "47036328657de46966dea17da2208843345ea2ce7a66e08c2733340146a96f8c",
+          "width": 1703,
+          "height": 917
+        }
+      },
+      "native_reopen": true,
+      "undo_redo": true,
+      "undo_steps": 1,
+      "presses": 16
+    },
+    {
+      "scale": 1.75,
+      "language": "ja",
+      "theme": "dark",
+      "pixels": [
+        2560,
+        1440
+      ],
+      "screen_px": [
+        1631.0,
+        957.0
+      ],
+      "local_px": [
+        521.5714285714286,
+        322.42857142857144
+      ],
+      "events": [
+        "MouseMove",
+        "MouseButtonPress",
+        "MouseButtonRelease"
+      ],
+      "same_view": true,
+      "hover": {
+        "point_mm": [
+          5.005973715651146,
+          -8.656802363356222
+        ],
+        "cue": "Tangent 1"
+      },
+      "accepted_mm": [
+        5.005973715651,
+        -8.656802363356
+      ],
+      "saved_mm": [
+        5.005973715651,
+        -8.656802363356
+      ],
+      "relations": [
+        "coincident",
+        "point_on_curve",
+        "tangent"
+      ],
+      "error_mm": 2.6604613269310135e-13,
+      "images": {
+        "hover": {
+          "file": "U21-contact-4-hover.png",
+          "sha256": "c2aab4b8823b3cf3ce0436fed8bb0913571d3daf3dcfabc1b3b1e2ff2e018f3f",
+          "width": 1703,
+          "height": 917
+        },
+        "accepted": {
+          "file": "U21-contact-4-accepted.png",
+          "sha256": "0e9d506824bddd7b5a1f2cc846825a6e1acb91ec44f1e4c074123fc79148902b",
+          "width": 1703,
+          "height": 917
+        }
+      },
+      "native_reopen": true,
+      "undo_redo": true,
+      "undo_steps": 1,
+      "presses": 16
+    },
+    {
+      "scale": 1.75,
+      "language": "ja",
+      "theme": "dark",
+      "pixels": [
+        2560,
+        1440
+      ],
+      "screen_px": [
+        1628.0,
+        952.0
+      ],
+      "local_px": [
+        519.8571428571428,
+        319.57142857142856
+      ],
+      "events": [
+        "MouseMove",
+        "MouseButtonPress",
+        "MouseButtonRelease"
+      ],
+      "same_view": true,
+      "hover": {
+        "point_mm": [
+          5.013324606257753,
+          -8.652547393241516
+        ],
+        "cue": "On 1"
+      },
+      "accepted_mm": [
+        5.013324606258,
+        -8.652547393242
+      ],
+      "saved_mm": [
+        5.013324606258,
+        -8.652547393242
+      ],
+      "relations": [
+        "coincident",
+        "point_on_curve"
+      ],
+      "error_mm": 5.426036002890011e-13,
+      "images": {
+        "hover": {
+          "file": "U21-contact-5-hover.png",
+          "sha256": "498905244f100f7d93338af0865628437fb062bb57de2ad5272a770cb4c02dd9",
+          "width": 1703,
+          "height": 917
+        },
+        "accepted": {
+          "file": "U21-contact-5-accepted.png",
+          "sha256": "360c78c06a02c87b84deab5551f0b838ce1b4e2d640ca7a7d8f263918b87dc89",
+          "width": 1703,
+          "height": 917
+        }
+      },
+      "native_reopen": true,
+      "undo_redo": true,
+      "undo_steps": 1,
+      "presses": 16
+    }
+  ],
+  "typed": true,
+  "scope": "Five independent Japanese dark New Model runs. Use the 175% virtual screen and the same physical pixel throughout the final hover, press and release. Compare the live cue, solved line and native sketch. Positions apply to this display and fixture only."
+}

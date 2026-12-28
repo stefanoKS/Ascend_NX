@@ -1,18 +1,34 @@
 # NX source key and coverage boundaries
 
-**26 December 2026 · U20.** See [status](../STATUS.md), [command review](usability/U20-COMMANDS.html), [selection by command](usability/SELECTION-REVIEW.html) and [the review](usability/U20.html). Each reference describes the supported part of a workflow. Product equivalence remains open.
+**27 December 2026 · U21.** See [status](../STATUS.md), [command review](usability/U21-COMMANDS.html), [selection by command](usability/SELECTION-REVIEW.html) and [the review](usability/U21.html). Each comparison describes a bounded workflow. The desktop role, customer defaults and operator acceptance remain distinct from builder behavior.
 
 The comparison target is mechanical design in NX 2406.1700. The [Siemens new-user page](https://www.siemens.com/en-us/products/designcenter/cad-software/new-user/) introduces the main workflows. For individual controls, prefer the release-specific help below. The [reference notes](usability/NX-REFERENCE.md) cover command windows, keyboard and mouse behavior, visual cues and earlier review gates.
 
 ## Reading the command review
 
-1. Look up a command in the [action index](usability/evidence/U20-actions.json). The English and Japanese labels and tab paths describe Ascend NX. The finder flag records a search check within this program.
+1. Look up a command in the [action index](usability/evidence/U21-actions.json). The English and Japanese labels and tab paths describe Ascend NX. The finder flag records a search check within this program.
 2. Use the same internal ID in the [topic map](usability/evidence/U8-links.json). A Siemens dialog topic can establish available choices. Read-only NXOpen metadata can establish the associated feature class, selection rule or property. Neither proves a particular click sequence or pixel position in a configured role.
 3. Read the observed behavior and the gap together. The [click audit](usability/NX-CLICK-AUDIT.md) separates documented interactions from local choices. For a complete comparison, check placement, left and right clicks, preview, invalid picks, cancellation and the saved result in a specified role. Unchecked behavior remains open.
 
+## NX 2406 topics used for U21
+
+The [option notes](usability/evidence/U21-options.json) retain the command, topic and remaining gap for each U21 entry. The [measured reference](usability/evidence/U21-nx2406.json) records synthetic NXOpen inputs independently from the help comparison.
+
+| Action | Official Siemens reference | Comparison boundary |
+| --- | --- | --- |
+| Pick the datum | [Datum Plane](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id652256/id652226/feat_datum_plane_dialg.html) · [Offset from two inferred lines](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id652256/id652226/id911242.html) | Ascend opens Inferred first. The uninitialized NXOpen plane returned Undefined. The builder alone cannot establish the graphical default. |
+| Enter Sketch | [Manual placement](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/xid1849545/xid1849716/xid1850134/xid2291122.html) · [Automatic placement](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/xid1849545/xid1849716/xid1850134/xid1931583.html) | The owner requested placement followed by OK. The tested NX sketch builder uses inferred plane selection. A different creation style can have a different confirmation sequence. |
+| Place a tangent | [Close a profile with lines](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/xid1849545/xid1849716/xid1849553/xid1849735/xid1849975.html) | The accepted contact on either side and its response to an edited radius are Ascend regression results. Pointer capture in the owner's NX role remains open. |
+| Pick spline inputs | [Studio Spline](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid863171/id651566/id653696/sspline_options_dialog.html) | The measured NX builder used degree 5, Through Points, View plane and associative input. The [324 cases](usability/U21-SPLINES.html) compare CAD geometry. They do not verify every continuity control. |
+| Choose curves or a face | [Selection intent](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/selecting_objects/xid1852418/uiu_selection_intent_ov.html) · [Sections](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654176/feat_sel_intent_egsection.html) · [Edit a collection](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/id654176/feat_sel_intent_modify.html) · [Composite Curve](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid863171/id651596/id651976/ext_cur_op.html) | Rules depend on the active tool. The specific choice of a separate open stroke in a mixed sketch is an Ascend policy. Overlap and fork tests check for wrong-owner selection. |
+| Extrude the section | [Extrude](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/modeling/xid867532/id651611/id652566/feat_extrude_dialog.html) | The NXOpen builder's new End was 25 mm or 1 inch. It produced sheets for open lines, a chain and the trial spline. Without a section offset, NXOpen returned a sheet even after a solid request. Ascend rejects that explicit combination and permits Inferred or Sheet. The help associates a solid with a closed boundary or an offset on an open section. An explicit builder request can still return a different body type. The [wall trial](usability/U21-PATHS.html#wall) checks area, solid volume and edits independently. |
+| Reverse an offset | [NXOpen measurements](usability/evidence/U21-nx-offsets.json) · [Ascend comparison](usability/evidence/U21-offsets.json) | On the 12 + 8 mm open path, changing the path direction or the extrusion vector reverses the side of the positive offset. Twelve of 14 outcomes agreed, including the bounding boxes and face, edge and vertex counts. The second difference concerns SingleOffset. NXOpen rejected it here. Ascend permits Single-Sided. Use Two-Sided from 0 to 1 mm for the shared outer wall. |
+
+The licensed reference step used clean synthetic parts. The tests and program use the recorded numerical values without installing NX. No vendor UI, runtime, part file or translator is packaged.
+
 ## NX 2406 topics used for U13–U20
 
-The following Siemens help pages guided the comparisons. Use the [input guide](usability/SELECTION-GUIDE.md) for implemented gestures and [current test record](usability/evidence/U20.json) for measured behavior. Click location, icons, saved references and the result of a particular model edit require their own evidence.
+The following Siemens help pages guided the comparisons. Use the [input guide](usability/SELECTION-GUIDE.md) for implemented gestures and [U20 test record](usability/evidence/U20.json) for measured behavior. Click location, icons, saved references and the result of a particular model edit require their own evidence.
 
 | Review | Official documentation | Comparison scope |
 | --- | --- | --- |

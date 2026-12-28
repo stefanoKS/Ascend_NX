@@ -2,6 +2,7 @@
 
 **Update after the original audit.** The [current guide](SELECTION-GUIDE.md) and [U14](U14.html) now cover open sections joined from separate curve features, replacement and active inputs. [U15](U15.html) adds explicit wall sources, tangent growth, saved base collections and editable rim selection. [U19](U19.html) exercises wrapped rails and seams. [U20](U20.html) measures free-edge selection while the distance is visible. See the [U17 five-feature NX return](evidence/U17-surfaces.json). Historical gaps below describe the earlier build. These fixtures leave advanced laws, complex offsets and imported seams open.
 
+**U21 follow-up.** See [the spline measurements](U21-SPLINES.html) and [open curves and wall offsets](U21-PATHS.html) for the later cases. The [next comparison](PARITY-PLAN.md) is queued for after the break. The original command matrix below remains a historical audit.
 26 December 2026 · [Interaction checks](CURVE-INTERACTION.md) · [Selection intent](https://docs.sw.siemens.com/documentation/external/PL20231101866122454/en-US/nx_help/nx/2406/nx_help/en-US/selecting_objects/xid1852418/uiu_selection_intent_ov.html) · [Search data](evidence/U7-curve-options.json)
 
 **Scope.** The matrix contains 117 distinct Ascend command IDs, 47 under Curve and 70 under Surface including Trim Body. Shared construction, navigation and sketch-editor controls are reviewed separately. A row describes an action or recorded input, followed by a difference or a check still needed. It is not a pass count.

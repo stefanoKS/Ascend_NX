@@ -1,0 +1,52 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "checks": {
+    "region": {
+      "quantity": "volume_mm3",
+      "preview": 1778.62833059,
+      "accepted": 1778.62833059,
+      "redone": 1778.62833059,
+      "reopened": 1778.62833059
+    },
+    "guard": {
+      "quantity": "volume_mm3",
+      "preview": 2412.0,
+      "accepted": 2412.0,
+      "redone": 2412.0,
+      "reopened": 2412.0,
+      "rejected_x_mm": [
+        20,
+        20.1
+      ],
+      "centroid_x_mm": 29.95,
+      "at_19_8_mm": 2424.0
+    },
+    "members": {
+      "initial": 48.0,
+      "quantity": "area_mm2",
+      "preview": 20.0,
+      "accepted": 20.0,
+      "redone": 20.0,
+      "reopened": 20.0
+    },
+    "stations": {
+      "quantity": "area_mm2",
+      "preview": 360.0,
+      "accepted": 360.0,
+      "redone": 360.0,
+      "reopened": 360.0,
+      "ordered_sections": 2,
+      "parents": 4
+    },
+    "replace": {
+      "initial": 180.0,
+      "duplicate_rejected": true,
+      "quantity": "area_mm2",
+      "preview": 100.0,
+      "accepted": 100.0,
+      "redone": 100.0,
+      "reopened": 100.0
+    }
+  },
+  "scope": "Isolated offscreen Qt. Synthetic geometry, preset command parameters, viewport clicks, geometry checks, undo, redo and native reopen."
+}

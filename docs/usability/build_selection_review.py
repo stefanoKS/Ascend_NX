@@ -10,8 +10,8 @@ from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-GATE = "U20" if "--u20" in sys.argv else "U16" if "--u16" in sys.argv else "U12"
-ART = GATE if GATE in ("U16", "U20") else "U11"
+GATE = next((g for g in ("U21", "U20", "U16") if "--" + g.lower() in sys.argv), "U12")
+ART = GATE if GATE in ("U16", "U20", "U21") else "U11"
 sys.path[:0] = [str(HERE),str(ROOT/"src"), str(ROOT)]
 from ui.tool_icons import svg_for
 
@@ -102,6 +102,15 @@ def capture():
     labels = {k:actions["commands"][k.partition("/")[0]]["ja"]+" / "+v for k,v in names.items()}
     result = {"source_sha256":data["source_sha256"], "rules":drawings, "labels":capture_labels(data),
               "method_titles_ja":labels}
+    if GATE == "U21":
+        from ui.commands.curves.spline_snap_bar import ART as SNAP_ART, MODES
+        from ui.selection.selection_art import TYPES
+        points, = [r for r in data["commands"]["studio_spline"]["inputs"] if r["input"] == "points"]
+        if points["snap_modes"] != list(MODES):
+            raise ValueError("The tested Snap Point menu does not match the live registry")
+        images = {"point": svg_layers(_stack(TYPES["point"])), "infer": drawings["Infer"],
+                  **{k: svg_layers(v) for k, v in SNAP_ART.items()}}
+        result["snaps"] = {k: dict(name=name, ja=japanese(name), svg=images[k]) for k, name in MODES.items()}
     (HERE/"evidence"/(GATE+"-rules.json")).write_text(
         json.dumps(result, indent=2, ensure_ascii=False)+"\n", encoding="utf-8", newline="\n")
 
@@ -201,7 +210,8 @@ def render():
     datums, assembly = read(GATE+"-datums.json"), read(GATE+"-assembly.json")
     if not (picks["source_sha256"] == datums["source_sha256"] == assembly["source_sha256"]):
         raise ValueError("The reference and assembly checks must use this build")
-    topics = read("U8-links.json")
+    from build_command_review import sources_for
+    topics, current = sources_for(GATE)
     rows = []
     entries = picks["commands"]
     for key, command in sorted(entries.items(), key=lambda item:item[1]["title"].casefold()):
@@ -257,7 +267,14 @@ def render():
     values = dict(rows=rows, rules=rules["rules"], summary=stats, direct=direct["cases"],
                   curves=curves["cases"], segments=curves["segments_xy_mm"], assembly_types=sheets,
                   datum_types=datums["subtypes"], subtypes={**picks["subtypes"], **extra["subtypes"]})
-    if GATE in ("U16", "U20"):
+    if GATE == "U21":
+        values["snaps"] = rules["snaps"]
+        values["updates"] = current
+        part = read("U21-part.json")
+        if len(part) != 3 or any(trial["source_sha256"] != picks["source_sha256"] for trial in part.values()):
+            raise ValueError("Use the U21 part walk from the recorded build at three display scales")
+        values["part"] = part["en-light-100"]["checks"]
+    if GATE in ("U16", "U20", "U21"):
         trials = {}
         for name in ("sections", "surfaces"):
             measured = read(f"{GATE}-{name}.json")
@@ -268,15 +285,16 @@ def render():
                     raise ValueError(f"Geometry changed during {key}")
                 trials[key] = check
         values["trials"] = trials
-    if GATE == "U20":
-        rail, network, layout, picks_at_cursor = [
-            read(name) for name in ("U18-composite.json", "U19-network.json",
-                                    "U20-extend.json", "U20-feedback.json")]
+    if GATE in ("U20", "U21"):
+        ids = ("U18", "U19", "U20", "U20") if GATE == "U20" else ("U21",) * 4
+        rail, network, layout, picks_at_cursor = [read(prefix + "-" + suffix + ".json")
+            for prefix, suffix in zip(ids, ("composite", "network", "extend", "feedback"), strict=True)]
         if any(data["source_sha256"] != picks["source_sha256"]
                for data in (rail, network, layout, picks_at_cursor)):
             raise ValueError("The path and surface examples must use the recorded program")
         solids = {row["name"]: row["volume_mm3"] for row in network["measurements"]}
-        areas = {row["areas_and_checks"][4] for row in layout["trials"]}
+        areas = {row["edited_mm2"] if GATE == "U21" else row["areas_and_checks"][4]
+                 for row in layout["trials"]}
         if len(areas) != 1:
             raise ValueError("Active side extension changed between layouts")
         values["situations"] = dict(
@@ -504,6 +522,9 @@ function example(id,field,rule){
   show(title,photo,detail,Number(t.reopened.toFixed(3))+(area?' mm²':' mm³'),'after native reopen');
  };
  const scenario=data.situations;
+ if(data.part&&id==='extrude'&&rule==='Infer')show('Pick a separate line inside a mixed sketch','U21-08-open-line',
+  'Click the 20 mm line away from the circle and tangent. Keep Infer Curves, set End to 5 mm and inspect the highlighted section.',
+  data.part.line_sheet.area_mm2+' mm²','on one flat sheet. Complete Section still takes the full sketch.');
  if(scenario){
   if(id==='composite'&&rule==='Feature')show('Remove one segment','U18-partial-panel',
    'Pick an 8 + 6 + 6 mm rail as one feature. Shift-click the last segment. Check both remaining names before OK.',
@@ -610,16 +631,35 @@ function input(row,i) {
   let term=word($('query').value.trim());
   const requested=initialRule;
   initialRule=null;
-  showRule(ruleKeys.includes(requested)?requested:ruleKeys.find(k=>term&&word([box.titles[k],...box.rules[k].map(title)].join(' ')).includes(term))||ruleKeys[0]);
+  const startup=data.part&&row.id==='extrude'&&box.input==='section'&&ruleKeys.includes('Infer')?'Infer':ruleKeys[0];
+  showRule(ruleKeys.includes(requested)?requested:ruleKeys.find(k=>term&&word([box.titles[k],...box.rules[k].map(title)].join(' ')).includes(term))||startup);
   let option=$('rules').querySelector('[aria-pressed=true]');
   $('rules').scrollTop=Math.max(0,option.offsetTop-$('rules').firstChild.offsetTop-38);
  } else {
   chooseType(box.types);
   $('note').textContent=box.point_check?(box.point_check.filter_offered?'Point references can be used for unlocked alignment.':'With rotation locked, a point alone has no direction. Choose an axis or plane.'):'No multi-rule list appeared for this input. Use its type filter or named references where available.';
+   if(box.snap_modes&&data.snaps){
+    $('heading').hidden=false;
+    $('heading').textContent='Snap Point';
+    $('mods').innerHTML=box.snap_modes.map(key=>{
+      const item=data.snaps[key];
+      return '<li class="line">'+item.svg.replace('<svg ','<svg width="22" height="22" ')+
+       '<span>'+clean(item.name)+' · '+clean(item.ja)+'</span></li>';
+    }).join('');
+    $('note').textContent='Use the three dots to choose a snap or open Selection Options. Alt bypasses snapping for one placement. Release a linked row to move it freely.';
+   }
  }
 }
 function moreInfo(row) {
  let result='';
+ if(data.updates?.[row.id]){
+  const review=data.updates[row.id];
+  const step={plane:'01','plane/inferred':'01','plane/offset':'02',sketch:'03',line:'04',studio_spline:'07',extrude:'12'}[row.id];
+  const destination=step?'U21-WALK.html#en-'+step:'U21.html';
+  const compare=row.id==='studio_spline'?' · <a href="U21-SPLINES.html">Compare fitted curves ↗</a>':'';
+  result+='<div class="block"><h3>U21 workflow</h3><p>'+clean(review.observed)+'</p><p>'+
+    clean(review.gap)+'</p><a href="'+destination+'">'+(step?'Inspect the click':'Design review')+' ↗</a>'+compare+'</div>';
+ }
  if(data.trials){
   const current=data.situations&&({
    composite:['U18','Retarget a picked segment or filter an overlap'],
