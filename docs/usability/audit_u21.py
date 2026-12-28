@@ -81,6 +81,27 @@ def check_evidence(record):
         launch = transfer["shortcuts"]
         require(launch["desktop"] and launch["install_folder"] and launch["icon"]
                 and launch["model_exit"] == launch["guide_exit"] == 0, "Shortcut starts")
+        checkout = transfer["working_copy"]
+        require(checkout["fresh_git_archive_audited"] and checkout["matched_inputs"] == record["inputs"]
+                and checkout["matched_startup_inputs"] == read("U21-picks.json")["summary"]["opened"]
+                and checkout["matched_selection_reports"] == record["replay"]["reports_matched"]
+                and checkout["repeated_part_profiles"] == sorted(read("U21-part.json")),
+                "Repeated checkout checks")
+        practice = transfer["practice"]
+        parts = read("U21-practice.json")["opened"]
+        example_hashes = {r["file"]: r["sha256"] for r in parts}
+        require(example_hashes[practice["fixture"]] == practice["practice_sha256"]
+                and practice["practice_files_unchanged"] and practice["verified_modules"] > 0
+                and checkout["windows_smoke_tests"]["native_practice_files"] == len(parts),
+                "Downloaded application and practice part")
+        require(len(practice["cases"]) == 2 and
+                {(c["language"], c["theme"]) for c in practice["cases"]} == {("en", "light"), ("ja", "dark")},
+                "Installed exercise profiles")
+        for case in practice["cases"]:
+            require(case["faces"] == 2 and case["solid_count"] == 0 and case["area_mm2"] == 100
+                    and case["show_undo_redo"] and case["saved_copy_reopened"]
+                    and case["recipient_count"] == 7, "Open-chain exercise")
+        print("Verified the download receipt, shortcuts and bilingual open-chain exercise")
     print("Verified", len(files), "measurement and image hashes")
 
 

@@ -1,0 +1,125 @@
+{
+  "source_sha256": "82aa30bc36da3f95b1c9ee76c4dd28e45ab9d9d044dd384194d3f2d8e0138ffa",
+  "application_commit": "bf6ffd01b3923d9e00adbeef6e9fde06e12908a2",
+  "bootstrap_commit": "da19edc29d82ad7613e7fdf68a1794e01e9ce402",
+  "main_at_download": "678dbc493b8e292cb4ff0bafb85840a434670f9d",
+  "source_url": "https://raw.githubusercontent.com/stefanoKS/Ascend_NX/main/bat/Install.bat",
+  "installer_sha256": "9915a9f70245ecfee3f36b7084911898bb9efe9f45d02703849c58a31c9a7042",
+  "archive_manifest_sha256": "69d8e7b6e365ed5aeea1199e303dbcf7af2d2ead4c9e24581859086d0b145a21",
+  "runtime_sha256": "097f7bb05e43770583599ed9f079ae3a70649be23a776fa7c426cb33c3413a5a",
+  "started_utc": "2026-12-28T00:40:10+00:00",
+  "finished_utc": "2026-12-28T00:42:10+00:00",
+  "steps": {
+    "download": {
+      "started_utc": "2026-12-28T00:40:11+00:00",
+      "finished_utc": "2026-12-28T00:40:11+00:00",
+      "seconds": 0.469,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    "bootstrap": {
+      "started_utc": "2026-12-28T00:40:11+00:00",
+      "finished_utc": "2026-12-28T00:42:02+00:00",
+      "seconds": 110.687,
+      "log_sha256": "2a5226b19e687daa45c4b7248e97b083a9187229eda634837fd119d5d895d815",
+      "exit": 0
+    },
+    "shortcuts": {
+      "started_utc": "2026-12-28T00:42:02+00:00",
+      "finished_utc": "2026-12-28T00:42:10+00:00",
+      "seconds": 7.375,
+      "log_sha256": "d99b34b7c0a016803d84dfd8488ae42c59b779abf9f08ede5824640394a5b041",
+      "exit": 0
+    }
+  },
+  "method": "Isolated online Windows installation from the raw single-file installer. Setup verified the pinned source manifest and private runtime. Both shortcuts were examined. Copies of the disposable desktop shortcut launched smoke checks after the temporary checkout had been removed.",
+  "entry_files": 1,
+  "installed_directory": "87b14eec553d0baa",
+  "installed_files": 637,
+  "matched_checkout": true,
+  "temporary_source_removed": true,
+  "shortcuts": {
+    "desktop": true,
+    "install_folder": true,
+    "icon": true,
+    "model_exit": 0,
+    "guide_exit": 0
+  },
+  "scope": "Same Windows test host. A separate clean machine and independent offline acceptance remain open.",
+  "working_copy": {
+    "fresh_git_archive_audited": true,
+    "matched_inputs": 1164,
+    "windows_smoke_tests": {
+      "model": true,
+      "guide": true,
+      "native_practice_files": 8,
+      "step_practice_files": 1
+    },
+    "focused_tests": 33,
+    "matched_startup_inputs": 439,
+    "repeated_part_profiles": [
+      "en-light-100",
+      "en-light-150",
+      "ja-dark-200"
+    ],
+    "matched_selection_reports": 9,
+    "log_sha256": {
+      "origPart": "f6f6ff5410e5631c50c0ea923d0e1b400caf1a8143eaf75de8471c0fc392bdd7",
+      "origNine": "b7423b4ce42d093c628eb02cb453b97bc6ee149c17961c4515192ba6f90bea03",
+      "focused": "506cf5a70fb9ce44fd72412d5a844b5f4af5c1864923f8241aae0109af02a170",
+      "model": "ae618a1cd4a7d43edb47ed5faef78398825ce504d23b6129129b27e58f05d1b1",
+      "guide": "21ee34c94c8f4a5ba9a5a72264e00ba396639822ef64b3adbf8eecd2d6e245f9"
+    }
+  },
+  "practice": {
+    "practice_sha256": "0e4bb026484ec2dfe46a702b9b5ce60c5a82afafa94d1c3e75d7a075a30f03bf",
+    "cases": [
+      {
+        "language": "en",
+        "theme": "light",
+        "window": [
+          1500,
+          900
+        ],
+        "first_leg": [
+          393,
+          369
+        ],
+        "recipient_count": 7,
+        "faces": 2,
+        "area_mm2": 100,
+        "solid_count": 0,
+        "show_undo_redo": true,
+        "saved_copy_reopened": true
+      },
+      {
+        "language": "ja",
+        "theme": "dark",
+        "window": [
+          1280,
+          720
+        ],
+        "first_leg": [
+          334,
+          265
+        ],
+        "recipient_count": 7,
+        "faces": 2,
+        "area_mm2": 100,
+        "solid_count": 0,
+        "show_undo_redo": true,
+        "saved_copy_reopened": true
+      }
+    ],
+    "verified_modules": 310,
+    "fixture": "08 Extrude an open chain.FCStd",
+    "practice_files_unchanged": true,
+    "matched_copies": [
+      "development checkout",
+      "staged installation",
+      "downloaded installation"
+    ],
+    "method": "Opened the practice part with an automated file chooser. On each virtual Qt display, cleared selection, clicked Extrude on Home and one leg, entered 5 mm in the view, pressed Enter and OK, clicked Show and cleared selection. Checked undo and redo of visibility and reopened a separate native save. The procedure used the matching application modules and Python interpreter from each installation. File handling was automated. Counts exclude keys.",
+    "package_sha256": "cfe51280052c411cea0b438e59e55ced9a68426331eaad856cff9dd987ac1fce"
+  }
+}

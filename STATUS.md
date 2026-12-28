@@ -8,6 +8,8 @@
 
 [All 2,670 tests](docs/usability/U21-CHECKS.html) passed without skips. The same 817 tests also passed at each of 150% and 200%. The [integrated record](docs/usability/evidence/U21.json) covers application `bf6ffd01b392`, setup pin `da19edc29d82` and source fingerprint `82aa30bc36da`. The [illustrated guide](docs/usability/U21-WALK.html) and [shorter exercise](docs/usability/U21-PATHS.html) work in English and Japanese.
 
+[Installation from GitHub](docs/usability/evidence/U21-download.json) matched all 637 application files. The restored checkout and the downloaded installation both passed the short [sheet exercise](docs/usability/U21-PATHS.html) in English and Japanese. See the [quick start](HANDOVER.md#use-the-current-build) for the separate practice set.
+
 The seven reports are covered by the [datum-to-sheet part walk](docs/usability/evidence/U21-part.json) and targeted tests. Inferred plane selection accepts a displayed datum. Sketch placement closes on OK. A saved tangent follows its circle. Finish restores the model view. Studio Spline acquires exact points from visible geometry and Extrude infers a sheet for an open profile. A trimmed spline on an imported sheet retained its direction under the tested parent edits.
 
 [Two unsewn sheets](docs/usability/evidence/U21-exchange.json) returned through NX 2406.1700 with their areas and heights intact. The [spline comparison](docs/usability/U21-SPLINES.html) separates agreement at the supplied points from agreement between them. The [next check](HANDOVER.md#next-checkpoint) is U22. Physical interaction in the owner’s role still needs review.

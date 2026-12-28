@@ -8,6 +8,10 @@ The [reviewed program](https://github.com/stefanoKS/Ascend_NX/commit/bf6ffd01b39
 
 **Holiday closeout · 28 December 2026 UTC.** After storage became available, Git verified both repositories. Every pending document matched the recovery copy. The application update preserved the recorded M0 file and restored the final fingerprint in the original working folder. A new Windows smoke check opened Model and the Guide assembly there. The [selection inspection](usability/evidence/U21-picks.json) reproduced all 439 startup inputs across 190 commands. All 33 focused tests passed, including fixed-pixel picks, offset direction, live labels and the section intersection cases. These repeat checks do not increase the 2,670 distinct tests.
 
+**Published download.** The [online receipt](usability/evidence/U21-download.json) records the Git revision at download, application and bootstrap commits, checksums, installer exit codes and shortcut checks. A clean Git clone at `678dbc493b8e` passed the archive and evidence audit. The single-file installer fetched its application and runtime into a separate folder. All 637 staged files matched. Copies of the disposable desktop shortcut started Model and Guide after the temporary source was removed. The tests left the user's own desktop intact.
+
+The same short exercise used practice file 08 in the checkout, the offline installation and the published download. Each run used an automated file chooser with Qt input on an English light 1,500 × 900 or Japanese dark 1,280 × 720 window. Seven pointer presses after opening the part exercised the empty viewport, ribbon, first leg, in-view dimension, OK, Show and deselection. Each run created a valid two-face 100 mm² sheet, restored Sketch 1, checked undo and redo and reopened a new native save. Each installation loaded 310 application modules for this exercise. The original examples stayed unchanged. These repeat results are separate from the clean-machine and physical operator gates.
+
 ### What was measured in U21
 
 | Check | Result and scope |

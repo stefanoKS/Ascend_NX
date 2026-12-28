@@ -114,6 +114,8 @@ python -IB -X utf8 docs/usability/check_part_flow.py
 python -IB -X utf8 docs/usability/check_new_model.py
 python -IB -X utf8 docs/usability/check_new_model.py --typed
 python -IB -X utf8 docs/usability/check_new_model.py --chain
+python -IB -X utf8 docs/usability/check_new_model.py --contacts
+python -IB -X utf8 docs/usability/check_offset_reference.py
 python -IB -X utf8 docs/usability/check_spline_reference.py
 python -IB -X utf8 docs/usability/replay_selection.py --display
 ```

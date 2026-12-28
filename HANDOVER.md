@@ -11,6 +11,8 @@
 3. For a short check, open `08 Extrude an open chain.FCStd` from the separate [local practice set](#local-offline-handover). Clear the selection, start **Home → Extrude** and click the first leg once with **Infer Curves**. Both legs should highlight. Enter **5** in the in-view **End** box, press Enter and choose OK. Verify a 100 mm² sheet. Click the dash in **Show** beside **Sketch 1**, then click blank space to check that the sketch stays visible.
 4. Use **Save As** for an editable native copy. Use STEP for exchange. A STEP return does not restore the original feature tree or assembly constraints.
 
+**Published installer verified.** On 28 December a fresh clone of [the U21 handover](https://github.com/stefanoKS/Ascend_NX/commit/678dbc493b8e292cb4ff0bafb85840a434670f9d) passed the archive audit. A separate [download test](docs/usability/evidence/U21-download.json) started with only Install.bat and matched all 637 application files. The shortcuts opened Model and Guide after setup removed its temporary source. The short exercise above passed in the checkout and both local and downloaded installations, in English light and Japanese dark. It included Show, undo, redo and reopening a copy. These trials used the development PC. Testing on an independent clean machine remains open.
+
 [All 2,670 tests](docs/usability/U21-CHECKS.html) passed. Each configured display also passed the same 817-case subset. [Validation](docs/VALIDATION.md) records the two NXOpen differences, prior failures, storage interruption and remaining acceptance work. No input is required during the break.
 
 ## U21 results

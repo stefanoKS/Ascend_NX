@@ -6,7 +6,7 @@
 
 The U21 installer selects application `bf6ffd01b392`. Use a fresh **Install.bat** to download it. A copy downloaded earlier keeps its original pin. A full checkout uses the adjacent source. The [installation receipt](../docs/usability/evidence/U21-install.json) identifies the application commit, the subsequent bootstrap pin and the verified contents. The [development handover](../HANDOVER.md) and [review](../docs/usability/U21.html) are in the repository. Open **First steps** in setup. The installed app starts a new millimeter Model with Datum CSYS. The separate U21 practice set is described in the [local handover](../HANDOVER.md#local-offline-handover). Keep earlier private U20 offline packages separate from this version.
 
-Installation tests used separate folders on the development PC. An independent clean Windows test remains open. Keep any original FCStd models and their backups outside the installation directory.
+The [published download check](../docs/usability/evidence/U21-download.json) started from a single Install.bat on 28 December 2026. Setup downloaded the pinned program and runtime, matched all 637 application files and created both shortcuts. After the temporary source was removed, the shortcut checks opened Model and Guide. [The two-leg exercise](../docs/usability/U21-PATHS.html) also passed with the downloaded application. These checks used disposable folders on the development PC. An independent clean Windows test remains open. Keep original FCStd models and backups outside the installation directory.
 
 ## New PC
 
